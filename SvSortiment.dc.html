@@ -37,7 +37,6 @@ a{color:#111111}a:hover{color:#474747}
 <header style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
 <h1 class="st-h1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.08; letter-spacing: -0.015em; color: #111111">{{ title }}</h1>
 <p style="margin: 0; font-size: 18px; color: #474747">{{ lead }}<sc-if value="{{ introDraft }}" hint-placeholder-val="{{ false }}"> <span title="{{ t.draftTitle }}" style="{{ badgeStyle }}">{{ t.draft }}</span></sc-if></p>
-<sc-if value="{{ hasIntro }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #5c5c5c">{{ countLead }}</p></sc-if>
 <sc-if value="{{ hasGuide }}" hint-placeholder-val="{{ false }}"><a href="{{ guideHref }}" onClick="{{ openGuide }}" style="align-self: flex-start; display: flex; align-items: center; gap: 16px; min-height: 56px; margin-top: 6px; padding: 8px 12px 8px 16px; border-radius: 10px; border: 1.5px solid #111111; text-decoration: none; background: #f5f5f4"><span style="display: flex; flex-direction: column; line-height: 1.35"><b style="font-size: 16px; color: #111111">{{ guideTitle }}</b><span style="font-size: 14px; color: #474747">{{ guideText }}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></sc-if>
 </header>
 
@@ -230,7 +229,7 @@ const TXT = {
   sv: { home: 'Startsida', all: 'Sortiment', crumbAria: 'Du är här', asideAria: 'Kategorier och filter', allCats: 'Alla kategorier', allIn: 'Alla', filter: 'Filtrera', close: 'Stäng', clear: 'Rensa', clearAll: 'Rensa alla', clearF: 'Rensa filtren', search: 'Sök', searchIn: (x) => 'Sök i ' + x.toLowerCase(), sorted: 'Populärast först', activeAria: 'Valda filter', img: 'Produktbild', otherSize: 'Annat mått', how: 'Så mäter du',
     guideBl: 'Osäker? Hitta rätt brunnslock', guideLu: 'Osäker? Hitta rätt lucka', guideText: 'Svara på 3 frågor, så filtrerar vi åt dig',
     count: (n) => n + (n === 1 ? ' produkt' : ' produkter'), show: (n) => 'Visa ' + n + (n === 1 ? ' produkt' : ' produkter'), more: (n) => 'Visa fler (' + n + ' till)',
-    lead: (n, s) => n + ' produkter i ' + s + ' produktgrupper. Välj en produktgrupp eller sök.', leadSub: (n) => n + (n === 1 ? ' produkt' : ' produkter') + '. Filtrera eller sök.', homeLead: 'Sex kategorier efter användning. Välj en kategori.',
+    lead: () => 'Välj en produktgrupp eller sök.', leadSub: () => 'Filtrera eller sök.', homeLead: 'Sex kategorier efter användning. Välj en kategori.',
     missing: (n, f) => n + (n === 1 ? ' produkt saknar uppgift om ' : ' produkter saknar uppgift om ') + f.toLowerCase() + ' och visas inte med filtret.',
     emptyH: 'Inga produkter matchar.', emptyT: 'Ta bort något filter eller sök på något annat. Du kan också ringa oss på 0920-52 00 56.',
     sizes: (n) => n + ' storlekar', sizesList: (s) => 'Storlekar: ' + s, from: 'från ', quote: 'Pris på offert', someQuote: 'Vissa storlekar på offert', incl: 'inkl. moms', exkl: 'exkl. moms', noCls: 'Klass saknas',
@@ -243,7 +242,7 @@ const TXT = {
   fi: { home: 'Etusivu', all: 'Valikoima', crumbAria: 'Olet tässä', asideAria: 'Kategoriat ja suodattimet', allCats: 'Kaikki kategoriat', allIn: 'Kaikki', filter: 'Suodata', close: 'Sulje', clear: 'Tyhjennä', clearAll: 'Tyhjennä kaikki', clearF: 'Tyhjennä suodattimet', search: 'Hae', searchIn: (x) => 'Hae: ' + x.toLowerCase(), sorted: 'Suosituimmat ensin', activeAria: 'Valitut suodattimet', img: 'Tuotekuva', otherSize: 'Muu mitta', how: 'Näin mittaat',
     guideBl: 'Epävarma? Löydä oikea kaivonkansi', guideLu: 'Epävarma? Löydä oikea luukku', guideText: 'Vastaa 3 kysymykseen, niin suodatamme puolestasi',
     count: (n) => n + ' tuotetta', show: (n) => 'Näytä ' + n + ' tuotetta', more: (n) => 'Näytä lisää (' + n + ' jäljellä)',
-    lead: (n, s) => n + ' tuotetta, ' + s + ' tuoteryhmää. Valitse tuoteryhmä tai hae.', leadSub: (n) => n + ' tuotetta. Suodata tai hae.', homeLead: 'Kuusi kategoriaa käyttötarkoituksen mukaan. Valitse kategoria.',
+    lead: () => 'Valitse tuoteryhmä tai hae.', leadSub: () => 'Suodata tai hae.', homeLead: 'Kuusi kategoriaa käyttötarkoituksen mukaan. Valitse kategoria.',
     missing: (n, f) => n + ' tuotteelta puuttuu tieto: ' + f.toLowerCase() + '. Niitä ei näytetä suodattimen kanssa.',
     emptyH: 'Yksikään tuote ei vastaa valintoja.', emptyT: 'Poista jokin suodatin tai hae muulla sanalla. Voit myös soittaa meille: 0920-52 00 56.',
     sizes: (n) => n + ' kokoa', sizesList: (s) => 'Koot: ' + s, from: 'alkaen ', quote: 'Hinta tarjouksella', someQuote: 'Osa koista tarjouksella', incl: 'sis. alv', exkl: 'alv 0', noCls: 'Luokka puuttuu',
@@ -541,7 +540,7 @@ class Component extends DCLogic {
           close: () => this.setState({ gOpen: false }), pageHref: GUIDE + '?g=' + S.gId, pageTxt: L2('Öppna guiden som egen sida', 'Avaa apuri omana sivunaan') };
       })(), guideTitle: gId === 'luckor' ? T.guideLu : T.guideBl, guideText: T.guideText,
       lead: SEARCH ? (LANG === 'fi' ? 'Haku: "' + S.q.trim() + '"' : 'Sökning: "' + S.q.trim() + '"') : tl ? tl.intro : subObj ? T.leadSub(nAll) : T.lead(nAll, nGroups),
-      hasIntro: !!tl, introDraft: !!(tl && tl.introDraft), badgeStyle: badgeStyle + '; margin-left: 4px', countLead: subObj ? T.count(nAll) : T.countCat(nAll, nGroups),
+      hasIntro: !!tl, introDraft: !!(tl && tl.introDraft), badgeStyle: badgeStyle + '; margin-left: 4px',
       hasText: !!tl && (ctBlocks.length > 0 || tl.faq.length > 0), ctH: tl ? (LANG === 'fi' && tl.h ? tl.h : T.ctH(title)) : '', ctBlocks: ctBlocks,
       ctLong: ctLong, ctOpenS: String(!!S.ctOpen), ctMore: S.ctOpen ? T.less : T.more2, ctToggle: () => this.setState({ ctOpen: !S.ctOpen }), ctChevron: S.ctOpen ? 'transform: rotate(180deg)' : '',
       hasFaq: !!tl && tl.faq.length > 0, faq: tl ? tl.faq.map((f) => ({ q: f.q, a: f.a.map((x) => ({ x: x })) })) : [],
