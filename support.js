@@ -325,10 +325,17 @@
     meta: function (k) { var m = readCart().meta || {}; return k ? m[k] : m; },
     // Korin rahti rahtimallin kohdan 3.2 mukaan. lines: [{ id, fr, kg, qty, quote }] (id tai pt/per kertoo lavatyypin)
     // Palauttaa { price, key, label, note, options, pallets, quote }. quote = true: yli 5 lavaa, rahti offeroidaan (price null).
-    freight: function (lines, lang) {
+    // opts.trace = true lisää tulokseen trace-taulukon (Fraktlabbet): jokainen tarkistettu ehto luvuineen. Ei vaikuta hintaan.
+    freight: function (lines, lang, opts) {
       lang = lang || 'fi';
-      var ls = (lines || this.lines(lang)).filter(function (l) { return !l.quote; });
-      if (!ls.length) return { price: 0, label: '', options: [] };
+      var tr = opts && opts.trace ? [] : null;
+      var step = function (rule, check, values, hit) { tr.push({ rule: rule, check: check, values: values, hit: hit }); };
+      var done = function (r) { if (tr) { r.trace = tr; if (n) r.palletTypes = n; } return r; };
+      var f1 = function (x) { return String(Math.round(x * 10) / 10); };
+      var all = lines || this.lines(lang);
+      var ls = all.filter(function (l) { return !l.quote; });
+      if (tr) step('1', 'Lines without a shop price are left out of this calculation (the cart page turns such a cart into a quote request)', (all.length - ls.length) + ' of ' + all.length + ' lines left out', all.length > ls.length);
+      if (!ls.length) return done({ price: 0, label: '', options: [] });
       // Painoportaat koko korille (rahtimalli.md 3.2, esimerkkiarvot, SB vahvistaa):
       // ombud enintään 20 kg, kotiinkuljetus pakettina enintään 30 kg, tung kotiinkuljetus enintään 150 kg, sen yli lava;
       // lavalla kulkee muita tuotteita enintään 1 000 kg; yli 5 lavaa tarjoukseen.
@@ -357,10 +364,11 @@
       var same = T('Samma pris i hela Sverige.', 'Sama hinta koko Ruotsiin.');
       // Fallback: jos tuotteelta puuttuu paino, rahtia ei arvata. SB laskee rahdin ja ilmoittaa sen ennen lähetystä (rahtimalli.md 3.2).
       var missing = ls.filter(function (l) { return l.kg == null; });
+      if (tr) step('0', 'Any line without weight?', missing.length ? missing.map(function (l) { return l.qty + ' x ' + (l.name || l.id || l.fr); }).join(', ') : 'all lines have a weight', missing.length > 0);
       if (missing.length) {
         var mn = T('Vi räknar frakten och meddelar dig innan vi skickar. Du godkänner frakten innan leverans.', 'Laskemme rahdin ja ilmoitamme sen ennen lähetystä. Hyväksyt rahdin ennen toimitusta.');
-        return { price: null, quote: true, later: true, key: 'calc', label: T('beräknas av oss', 'lasketaan erikseen'), priceTxt: T('Beräknas', 'Lasketaan'), note: mn,
-          options: [{ id: 'calc', label: T('Frakt beräknas av oss', 'Rahti lasketaan erikseen'), text: mn, price: null }] };
+        return done({ price: null, quote: true, later: true, key: 'calc', label: T('beräknas av oss', 'lasketaan erikseen'), priceTxt: T('Beräknas', 'Lasketaan'), note: mn,
+          options: [{ id: 'calc', label: T('Frakt beräknas av oss', 'Rahti lasketaan erikseen'), text: mn, price: null }] });
       }
       var kgTxt = Math.round(W).toLocaleString('sv-SE') + ' kg';
       var money = function (n) { return Math.round(n).toLocaleString('sv-SE') + ' kr'; };
@@ -374,11 +382,21 @@
       var wTxt = T('Ordern väger ' + kgTxt + '. ', 'Tilaus painaa ' + kgTxt + '. ');
       // Yli 10 isoa tuotetta ei mahdu pakettina eikä raskaana kotiinkuljetuksena: suoraan lavalle painosta riippumatta.
       if (largeQty > FREIGHT_LARGE_PER_PALLET) unknownPall = true;
+      if (tr) {
+        var sh = Object.keys(share).map(function (k) { return k + ' ' + f1(share[k] * 100) + '% of a pallet'; });
+        step('', 'Totals', 'total ' + f1(W) + ' kg, large items ' + largeQty + ', pallet goods ' + (hasPall ? 'yes' : 'no') + (sh.length ? ' (own pallet types: ' + sh.join(', ') + ')' : '') + ', other goods ' + f1(riderKg) + ' kg', null);
+      }
       // 1 Koko kori enintään 30 kg: kotiinkuljetus pakettina, myös lavatuotteilla (kevyt lavatilaus)
-      if (W <= HOME_KG && !unknownPall && (hasPall || has.skrym || W > OMB_KG)) return home(wTxt);
+      var c3 = W <= HOME_KG && !unknownPall && (hasPall || has.skrym || W > OMB_KG);
+      if (tr) step('3', 'Total <= ' + HOME_KG + ' kg and at most ' + FREIGHT_LARGE_PER_PALLET + ' large items, and the cart is not small items only at <= ' + OMB_KG + ' kg', f1(W) + ' kg, ' + largeQty + ' large, ' + (hasPall || has.skrym ? 'has pallet or large goods' : 'small items only'), c3);
+      if (c3) return done(home(wTxt));
       // 2b Koko kori yli 30 kg mutta enintään 150 kg: tung kotiinkuljetus rahtina kotiovelle, myös lavatuotteilla
-      if (W > HOME_KG && W <= HEAVY_KG && !unknownPall) return heavy(T('Ordern väger ' + kgTxt + ' och körs hem som gods. ', 'Tilaus painaa ' + kgTxt + ' ja ajetaan kotiin rahtina. '));
-      if (hasPall || W > HEAVY_KG || largeQty > FREIGHT_LARGE_PER_PALLET) {
+      var c4 = W > HOME_KG && W <= HEAVY_KG && !unknownPall;
+      if (tr) step('4', 'Total over ' + HOME_KG + ' kg and <= ' + HEAVY_KG + ' kg, at most ' + FREIGHT_LARGE_PER_PALLET + ' large items', f1(W) + ' kg, ' + largeQty + ' large', c4);
+      if (c4) return done(heavy(T('Ordern väger ' + kgTxt + ' och körs hem som gods. ', 'Tilaus painaa ' + kgTxt + ' ja ajetaan kotiin rahtina. ')));
+      var c5 = hasPall || W > HEAVY_KG || largeQty > FREIGHT_LARGE_PER_PALLET;
+      if (tr) step('5', 'Pallet goods in the cart, total over ' + HEAVY_KG + ' kg, or more than ' + FREIGHT_LARGE_PER_PALLET + ' large items', (hasPall ? 'pallet goods' : 'no pallet goods') + ', ' + f1(W) + ' kg, ' + largeQty + ' large', c5);
+      if (c5) {
         // 2 Lavat: lavatuotteet osuuksina lavatyypeittäin (summa pyöristetään ylöspäin), eri tyypit lasketaan yhteen.
         // Muut tuotteet kulkevat lavojen mukana enintään 1 000 kg; sen yli ne vievät lisää yleislavoja.
         // Ilman lavatuotteita yli 150 kg:n kori menee yleislavoille painon mukaan (enintään 1 000 kg per lava).
@@ -390,6 +408,14 @@
         if (extra) n.general = (n.general || 0) + extra;
         var pallets = 0, pp = 0;
         Object.keys(n).forEach(function (k) { pallets += n[k]; pp += n[k] * PT[k].price; });
+        if (tr) {
+          Object.keys(share).forEach(function (k) { step('5', 'Own pallet type ' + k + ': shares added up and rounded up', f1(share[k] * 100) + '% of a pallet = ' + n[k] + ' pallet(s)', null); });
+          step('5', hasOwn ? 'Other goods ride free on those pallets up to ' + RIDER_KG + ' kg and ' + FREIGHT_LARGE_PER_PALLET + ' large items; extra general pallets for what is over, whichever needs more'
+            : 'No own pallet types: general pallets, one per started ' + PALL_KG + ' kg or per started ' + FREIGHT_LARGE_PER_PALLET + ' large items, whichever is more, at least one',
+            hasOwn ? 'other goods ' + f1(riderKg) + ' kg, ' + largeQty + ' large: ' + extra + ' extra general pallet(s)' : f1(W) + ' kg = ' + Math.ceil(W / PALL_KG) + ', ' + largeQty + ' large = ' + nLarge + ': ' + extra + ' general pallet(s)', null);
+          step('5', 'Pallet price', Object.keys(n).map(function (k) { return n[k] + ' x ' + k + ' ' + PT[k].price + ' kr'; }).join(' + ') + ' = ' + pp + ' kr', null);
+          step('6', 'More than ' + MAX_PALL + ' pallets?', pallets + ' pallet(s)', pallets > MAX_PALL);
+        }
         var pl = pallets + ' ' + T(pallets === 1 ? 'pall' : 'pallar', pallets === 1 ? 'lava' : 'lavaa');
         var why = hasOwn ? (riderKg > RIDER_KG ? T('Övriga produkter väger ' + Math.round(riderKg).toLocaleString('sv-SE') + ' kg och behöver egna pallar. ', 'Muut tuotteet painavat ' + Math.round(riderKg).toLocaleString('sv-SE') + ' kg ja tarvitsevat omat lavat. ')
             : riderKg > 0 ? T('Lättare produkter följer med pallen utan extra kostnad. ', 'Kevyemmät tuotteet kulkevat lavan mukana ilman lisähintaa. ') : '')
@@ -397,15 +423,17 @@
         // 3 Yli 5 lavaa: rahti offeroidaan, eikä sitä lisätä summaan
         if (pallets > MAX_PALL) {
           var qn = T('Över ' + MAX_PALL + ' pallar räknar vi frakten i en offert.', 'Yli ' + MAX_PALL + ' lavan rahdin laskemme tarjouksessa.');
-          return { price: null, quote: true, key: 'offert', pallets: pallets, estimate: pp, label: pl, priceTxt: T('Offereras', 'Tarjouksella'), note: qn,
-            options: [{ id: 'offert', label: T('Frakt offereras, ', 'Rahti tarjouksella, ') + pl, text: qn + ' ' + same, price: null }] };
+          return done({ price: null, quote: true, key: 'offert', pallets: pallets, estimate: pp, label: pl, priceTxt: T('Offereras', 'Tarjouksella'), note: qn,
+            options: [{ id: 'offert', label: T('Frakt offereras, ', 'Rahti tarjouksella, ') + pl, text: qn + ' ' + same, price: null }] });
         }
-        return { price: pp, key: 'pall', pallets: pallets, label: T('Pall, ', 'Lava, ') + pl, note: same + nk, options: [{ id: 'pall', label: T('Pallfrakt, ', 'Lavarahti, ') + pl, text: why + same + nk, price: pp }] };
+        return done({ price: pp, key: 'pall', pallets: pallets, label: T('Pall, ', 'Lava, ') + pl, note: same + nk, options: [{ id: 'pall', label: T('Pallfrakt, ', 'Lavarahti, ') + pl, text: why + same + nk, price: pp }] });
       }
-      if (has.skrym) return home(T('Stora lock levereras hem. ', 'Isot kannet toimitetaan kotiin. '));
-      return { price: FREIGHT_OMBUD_PRICE, key: 'ombud', label: T('Paket till ombud', 'Paketti noutopisteeseen'), note: nk.trim(), options: [
+      if (tr) step('3', 'Large item in the cart (no pickup point)', has.skrym ? 'yes' : 'no', !!has.skrym);
+      if (has.skrym) return done(home(T('Stora lock levereras hem. ', 'Isot kannet toimitetaan kotiin. ')));
+      if (tr) step('2', 'Only small items and total <= ' + OMB_KG + ' kg', f1(W) + ' kg', true);
+      return done({ price: FREIGHT_OMBUD_PRICE, key: 'ombud', label: T('Paket till ombud', 'Paketti noutopisteeseen'), note: nk.trim(), options: [
         { id: 'ombud', label: T('Paket till ombud', 'Paketti noutopisteeseen'), text: T('Hämta hos närmaste utlämningsställe.', 'Nouda lähimmästä noutopisteestä.') + nk, price: FREIGHT_OMBUD_PRICE },
-        { id: 'dorr', label: T('Paket hem till dörren', 'Paketti kotiovelle'), text: T('Lämnas vid dörren eller kvitteras.', 'Jätetään ovelle tai kuitataan.'), price: FREIGHT_HOME_PRICE } ] };
+        { id: 'dorr', label: T('Paket hem till dörren', 'Paketti kotiovelle'), text: T('Lämnas vid dörren eller kvitteras.', 'Jätetään ovelle tai kuitataan.'), price: FREIGHT_HOME_PRICE } ] });
     }
   };
 
