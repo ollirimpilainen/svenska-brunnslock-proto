@@ -218,7 +218,7 @@
       pool.priced.forEach(function (id) {
         var p = c['w' + id], one = FL.shop(FL.lines([[id, 1]])); unitN++;
         var txt = ''; try { txt = String(window.SBFreight.unit(Object.assign({ id: 'w' + id }, p), 'sv', 'inkl')); } catch (e) { txt = 'error'; }
-        var ok = one.price == null ? /beräknas|offert/i.test(txt) : txt.replace(/\s/g, ' ').indexOf(Math.round(one.price).toLocaleString('sv-SE').replace(/\s/g, ' ')) >= 0;
+        var ok = one.price == null ? /beräknas|offert|offereras/i.test(txt) && !/(^|\D)0 kr/.test(txt) : txt.replace(/\s/g, ' ').indexOf(Math.round(one.price).toLocaleString('sv-SE').replace(/\s/g, ' ')) >= 0;
         if (!ok) unitBad.push(p.sv[0] + ': cart ' + kr(one.price) + ', product card "' + txt + '"');
       });
       var S = STATE.summary;
