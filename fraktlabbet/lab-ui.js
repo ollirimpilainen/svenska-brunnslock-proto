@@ -43,7 +43,7 @@
       '<p class="totals"><span>Total weight <b>' + nf(t.kg) + ' kg</b>' + (t.missing ? ' <span class="flag">' + t.missing + ' line(s) without weight</span>' : '') + '</span><span>Large items <b>' + t.large + '</b></span></p>' +
       '<div class="two">' + resultBlock('Prototype (SBCart.freight)', r.shop) + resultBlock('Independent implementation', r.indep) + '</div>' +
       (r.agree ? '<p class="ok-line">Both implementations give the same rule, price and pallets.</p>' : '<p class="bad-line">Implementations disagree: ' + esc(r.why.join(', ')) + '</p>') +
-      (r.shop.rule === 1 && r.shop.rest && r.shop.rest.label != null ? '<p class="muted">If the customer removes the quote products, the prototype cart gives ' + esc(r.shop.rest.label || 'no freight') + ', ' + kr(r.shop.rest.price) + ' for the rest.</p>' : '') +
+      (r.shop.rule === 0 && r.shop.rest && r.shop.rest.label != null ? '<p class="muted">If the customer removes the quote products, the prototype cart gives ' + esc(r.shop.rest.label || 'no freight') + ', ' + kr(r.shop.rest.price) + ' for the rest.</p>' : '') +
       '<div class="two traces"><div><h4>Prototype trace, in code order</h4>' + shopTrace(r.shop.trace) + '</div><div><h4>Independent trace</h4>' + indepTrace(r.indep.steps) + '</div></div>';
   }
   function openDialog(title, html) {

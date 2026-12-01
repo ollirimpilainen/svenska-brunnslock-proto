@@ -124,14 +124,14 @@ class Component extends DCLogic {
     const ship = opts.find((o) => o.id === this.meta.ship) || opts[0] || { id: this.fr.key, label: '', price: this.fr.price };
     const fq = !!this.fr.quote || ship.price == null;
     const STEP4 = { ombud: () => 'Paketet kommer till ditt ombud', dorr: () => 'Paketet kommer hem till dörren', skrym: () => 'Leveransen kommer hem till dig', pall: (k) => (k === 1 ? 'Pallen levereras' : 'Pallarna levereras') + ' till leveransadressen', offert: () => 'Vi hör av oss om frakten' };
-    // Rahti puuttuu (tuotteelta puuttuu paino, SBCart.freight key 'calc'): Genero-ehdotus D24. Tuotteet maksetaan nyt, SB laskee rahdin 1 arkipäivässä ja lähettää maksulinkin (fakturalla rahti lisätään laskuun), tilaus lähtee kun rahti on maksettu tai hyväksytty.
+    // Rahti puuttuu (tuotteelta puuttuu paino, SBCart.freight key 'calc'), D24 päätetty 1.12.2026: asiakas lähetti tilauksen maksamatta.
+    // SB laskee rahdin 1 arkipäivässä ja lähettää maksulinkin koko tilaukselle (tuotteet ja rahti). Tilaus lähtee toimittajalle, kun se on maksettu.
     const isCalc = this.fr.key === 'calc' || !!this.fr.later;
-    const inv = /faktura/i.test(this.meta.pay || '') && !/klarna/i.test(this.meta.pay || '');
     const dot = (on) => 'width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: Archivo, Inter, sans-serif; font-weight: 700; ' + (on ? 'background: #111111; color: #ffffff' : 'border: 1.5px solid #111111');
     const calcSteps = [
-      ['Orderbekräftelse', inv ? 'Du har fått den på e-post. Produkterna står på fakturan. Frakten ingår inte än.' : 'Du har fått den på e-post. Produkterna är betalda. Frakten ingår inte än.'],
-      ['Vi räknar frakten', inv ? 'Inom 1 arbetsdag mejlar vi fraktkostnaden och lägger den på fakturan.' : 'Inom 1 arbetsdag mejlar vi fraktkostnaden med en betalningslänk (kort, Swish, Klarna eller Qliro).'],
-      [inv ? 'Du godkänner frakten' : 'Du betalar frakten', inv ? 'Svara på mejlet. När du har godkänt frakten skickar vi beställningen.' : 'Betala via länken i mejlet. Sedan skickar vi beställningen.'],
+      ['Orderbekräftelse', 'Du har fått den på e-post. Du har inte betalat något än.'],
+      ['Vi räknar frakten', 'Inom 1 arbetsdag mejlar vi en betalningslänk för hela beställningen, produkter och frakt.'],
+      ['Du betalar via länken', 'Där ser du totalsumman och väljer hur du betalar. Sedan beställer vi från leverantören.'],
       ['Spårningskod när paketet skickas', 'Du får den med e-post, så att du kan följa leveransen hos transportören.'],
       ['Leveransen kommer till dig', 'Om något dröjer hör vi av oss så tidigt vi kan.']
     ].map((x, i) => ({ n: i + 1, h: x[0], t: x[1], dot: dot(i === 0) }));
@@ -145,7 +145,7 @@ class Component extends DCLogic {
       total: f(sum + (fq ? 0 : ship.price)) + (fq ? ' + frakt' : ''), incl: !ex, ex: ex,
       vatSum: kr(Math.round(sum + (fq ? 0 : ship.price)) - Math.round((sum + (fq ? 0 : ship.price)) / 1.25)), pay: kr(sum + (fq ? 0 : ship.price)) + (fq ? ' + frakt' : ''),
       step4: (STEP4[ship.id] || STEP4.skrym)(n),
-      payTxt: this.meta.pay ? 'Betalning: ' + this.meta.pay : 'Betalsätt enligt ditt val i kassan'
+      payTxt: isCalc ? 'Betalning: inget betalt än. Betalningslänk för hela beställningen inom 1 arbetsdag.' : this.meta.pay ? 'Betalning: ' + this.meta.pay : 'Betalsätt enligt ditt val i kassan'
     };
   }
 }

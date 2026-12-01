@@ -144,14 +144,28 @@ let unitMismatch = 0, bigWrong = 0, noKgProducts = 0; const unitEx = [], bigEx =
 for (const id of ids) {
   const c = cat[id]; if (c.kg == null) noKgProducts++;
   const one = freight([{ id, fr: c.fr, kg: c.kg, qty: 1, name: c.sv ? c.sv[0] : id }]);
-  if (ctx.SBFreight && ctx.SBFreight.unit) {
-    let txt = ''; try { txt = String(ctx.SBFreight.unit(Object.assign({ id }, c), 'sv', 'inkl')); } catch (e) { txt = 'ERR'; }
-    const p = one.price == null ? null : Math.round(one.price).toLocaleString('sv-SE');
-    if (p && txt.replace(/\s/g, ' ').indexOf(p.replace(/\s/g, ' ')) < 0) { unitMismatch++; if (unitEx.length < 5) unitEx.push(`${c.sv ? c.sv[0] : id}: kori ${p} kr, kortti "${txt}"`); }
-  }
   if (c.fr === 'skrym' && c.kg != null) { const r = freight([{ id, fr: c.fr, kg: c.kg, qty: 57, name: id }]); if (!(r.price == null || (r.pallets || 0) >= 6)) { bigWrong++; if (bigEx.length < 5) bigEx.push('57 x ' + (c.sv ? c.sv[0] : id) + ' kg ' + c.kg + ': ' + r.label); } }
 }
-check('tuotekortin rahti = korin rahti yhdelle kappaleelle', unitMismatch === 0, unitMismatch + ' tuotetta: ' + unitEx.join(' | '));
+// Tuotekortin rahti = korin rahti yhdelle kappaleelle, kaikille katalogin tuotteille (myös hinnattomat ja hinnattomaksi menevä rahti).
+// Hinnaton tuote: kortti puhuu tarjouksesta. Rahti ilman hintaa: kortti sanoo saman kuin kori (beräknas av oss tai offereras), ei koskaan "0 kr".
+const unitText = (c) => { try { return String(ctx.SBFreight.unit(c, 'sv', 'inkl')).replace(/\s/g, ' '); } catch (e) { return 'ERR'; } };
+let unitN = 0;
+for (const id of Object.keys(cat)) {
+  const c = cat[id], name = c.sv ? c.sv[0] : id, txt = unitText(Object.assign({ id }, c)); unitN++;
+  let ok, cart;
+  if (c.price == null) { cart = 'offertförfrågan'; ok = /offert/i.test(txt); }
+  else {
+    const one = freight([{ id, fr: c.fr, kg: c.kg, pt: c.pt, per: c.per, qty: 1, name }]);
+    if (one.key === 'calc') { cart = 'beräknas av oss'; ok = /beräknas av oss/i.test(txt); }
+    else if (one.price == null) { cart = 'offereras (' + one.label + ')'; ok = /offereras/i.test(txt); }
+    else { const p = Math.round(one.price).toLocaleString('sv-SE').replace(/\s/g, ' '); cart = p + ' kr'; ok = txt.indexOf(p) >= 0; }
+  }
+  if (/(^|\D)0 kr/.test(txt)) ok = false;
+  if (!ok) { unitMismatch++; if (unitEx.length < 5) unitEx.push(`${name}: kori ${cart}, kortti "${txt}"`); }
+}
+check('tuotekortin rahti = korin rahti yhdelle kappaleelle, kaikki ' + unitN + ' tuotetta (myös hinnattomat)', unitMismatch === 0, unitMismatch + ' tuotetta: ' + unitEx.join(' | '));
+const huge = unitText({ id: 'x', n: 'Testlucka', fr: 'pall', kg: 9400, price: 1000 });
+check('yksi tuote yli 5 lavaa: tuotekortti "Frakt offereras", ei 0 kr', /offereras/i.test(huge) && !/(^|\D)0 kr/.test(huge), huge);
 check('57 isoa tuotetta vie aina vähintään 6 lavaa', bigWrong === 0, bigWrong + ' tuotetta: ' + bigEx.join(' | '));
 check('paino puuttuu: SB laskee rahdin (pieni)', run([L('ombud', null, 1)]).kind === 'calc', show(run([L('ombud', null, 1)])));
 check('paino puuttuu: SB laskee rahdin (iso, 57 kpl)', run([L('skrym', null, 57)]).kind === 'calc', show(run([L('skrym', null, 57)])));

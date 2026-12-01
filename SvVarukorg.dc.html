@@ -74,12 +74,12 @@ a{color:#111111}a:hover{color:#474747}
 <sc-if value="{{ hasFr }}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px"><span>{{ frLabel }}<small style="display: block; font-size: 13px; color: #5c5c5c">{{ frNote }}</small></span><b>{{ frSum }}</b></div></sc-if>
 <sc-if value="{{ incl }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: #474747"><span>Varav moms 25 %</span><span>{{ vatSum }}</span></div>
-<div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-weight: 700; font-size: 18px; color: #111111"><span>Totalt</span><span>{{ totalLabel }}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-weight: 700; font-size: 18px; color: #111111"><span>{{ totTitle }}</span><span>{{ totalLabel }}</span></div>
 </sc-if>
 <sc-if value="{{ ex }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-size: 15px"><span>Totalt exkl. moms</span><b>{{ totalLabel }}</b></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-size: 15px"><span>{{ totExTitle }}</span><b>{{ totalLabel }}</b></div>
 <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: #474747"><span>Moms 25 %</span><span>{{ vatSum }}</span></div>
-<div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-weight: 700; font-size: 18px; color: #111111"><span>Att betala</span><span>{{ payLabel }}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-weight: 700; font-size: 18px; color: #111111"><span>{{ payTitle }}</span><span>{{ payLabel }}</span></div>
 </sc-if>
 <sc-if value="{{ noQuote }}" hint-placeholder-val="{{ true }}">
 <a href="{{ checkoutHref }}" style="min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 17px; text-decoration: none">Till kassan</a>
@@ -166,8 +166,11 @@ class Component extends DCLogic {
         // Rahti koko korille (support.js SBCart.freight). Yli 5 lavaa: rahti offeroidaan, eikä sitä lisätä summaan.
         const f = typeof window !== 'undefined' && window.SBCart && window.SBCart.freight ? window.SBCart.freight(priced.map((l) => { const c = CAT[l.id] || {}; return { id: l.id, name: l.name, fr: l.fr || c.fr || 'skrym', kg: l.kg != null ? l.kg : c.kg, pt: l.pt || c.pt, per: l.per || c.per, qty: l.qty }; }), 'sv') : { price: 590, label: '' };
         const fq = !!f.quote, gross = sum + (fq ? 0 : f.price), net = Math.round(gross / 1.25), kr = (n) => Math.round(n).toLocaleString('sv-SE') + ' kr';
+        // Frakt beräknas av oss (vikt saknas, D24 beslutat 1.12.2026): kunden skickar beställningen utan att betala, summan är utan frakt
+        const calc = !!f.later;
         return { hasFr: priced.length > 0, frLabel: 'Frakt' + (f.label ? ', ' + f.label.toLowerCase() : ''), frNote: f.note || 'Samma pris i hela Sverige.', frSum: fq ? f.priceTxt : fmt(f.price),
           frQuoteOnly: fq && !f.later && !hasQuote, noQuote: !hasQuote && (!fq || !!f.later), incl: !ex, ex: ex,
+          totTitle: calc ? 'Totalt utan frakt' : 'Totalt', totExTitle: calc ? 'Totalt exkl. moms, utan frakt' : 'Totalt exkl. moms', payTitle: calc ? 'Totalt inkl. moms, utan frakt' : 'Att betala',
           totalLabel: fmt(gross), payLabel: kr(gross), vatSum: ex ? kr(Math.round(gross) - net) : kr(gross - gross / 1.25) };
       })(),
       zip: S.zip, typeZip: (e) => this.setState({ zip: e.target.value, zipErr: false }),

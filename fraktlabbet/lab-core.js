@@ -9,10 +9,10 @@
   var FL = {};
 
   // SBFreight result key -> rule number of rahtimalli.md 3.2
-  var RULE_OF_KEY = { calc: 0, ombud: 2, skrym: 3, tung: 4, pall: 5, offert: 6 };
+  var RULE_OF_KEY = { calc: 1, ombud: 2, skrym: 3, tung: 4, pall: 5, offert: 6 };
   FL.RULES = {
-    0: { name: 'SB calculates freight', short: 'SB calculates' },
-    1: { name: 'Quote request', short: 'Quote request' },
+    0: { name: 'Quote request', short: 'Quote request' },
+    1: { name: 'SB calculates freight, order sent without payment', short: 'SB calculates' },
     2: { name: 'Pickup point parcel', short: 'Pickup point' },
     3: { name: 'Parcel home', short: 'Parcel home' },
     4: { name: 'Heavy home delivery', short: 'Heavy home' },
@@ -43,7 +43,7 @@
   };
 
   // The shop's decision exactly as the cart page (SvVarukorg.dc.html) makes it:
-  // a product without a shop price turns the cart into a quote request (rule 1); otherwise SBCart.freight decides.
+  // a product without a shop price turns the cart into a quote request (rule 0); otherwise SBCart.freight decides.
   FL.shop = function (lines) {
     var trace = true; // the trace also carries the pallet types
     var priced = lines.filter(function (l) { return l.price != null; });
@@ -53,8 +53,8 @@
     }), 'sv', { trace: trace }) : { price: 0, trace: [] };
     if (hasQuote) {
       var q = lines.filter(function (l) { return l.price == null; }).map(function (l) { return l.qty + ' x ' + l.name; }).join(', ');
-      return { rule: 1, price: null, pallets: null, palletTypes: null, label: 'Quote request',
-        trace: [{ rule: '1', check: 'Any product without a shop price? (checked by the cart page before SBCart.freight)', values: q, hit: true }],
+      return { rule: 0, price: null, pallets: null, palletTypes: null, label: 'Quote request',
+        trace: [{ rule: '0', check: 'Any product without a shop price? (checked by the cart page before SBCart.freight)', values: q, hit: true }],
         rest: f, raw: f };
     }
     var rule = RULE_OF_KEY[f.key];
@@ -98,7 +98,7 @@
     { g: 'common', t: 'One large Composite lid', note: '95 orders: one Lätt Brunnslock 1050 Composite', items: [[1266, 1]], expect: { rule: 3, price: 590 } },
     { g: 'common', t: 'One 1150 Composite', note: '59 orders', items: [[1267, 1]], expect: { rule: 3, price: 590 } },
     { g: 'common', t: 'Two 750 Composite', note: '47 orders, 16 kg', items: [[1263, 2]], expect: { rule: 2, price: 172 } },
-    { g: 'common', t: 'Lid and sealing ring', note: '18 orders. The sealing ring has no weight in the catalog', items: [[1263, 1], [3658, 1]], expect: { rule: 0, price: null } },
+    { g: 'common', t: 'Lid and sealing ring', note: '18 orders. The sealing ring has no weight in the catalog', items: [[1263, 1], [3658, 1]], expect: { rule: 1, price: null } },
 
     { g: 'limits', t: '20.0 kg, small items only', note: 'Rule 2 limit, inclusive', items: [[7615, 2]], expect: { rule: 2, price: 172 } },
     { g: 'limits', t: '20.1 kg, small items only', note: '0.1 kg over the pickup point limit', items: [[7615, 1], [15290, 1], [1138, 1]], expect: { rule: 3, price: 590 } },
@@ -121,10 +121,10 @@
     { g: 'mixed', t: '57 Composite 1340', note: 'The case found on 26.11.: 798 kg, but 57 large lids', items: [[1286, 57]], expect: { rule: 6, price: null, pallets: 6 } },
     { g: 'mixed', t: 'Two Betonglock 1000 till brunnsring', note: 'Document is open: does every 1000 lid get the Betonglock 1000 pallet, or only 1000/600?', items: [[2563, 2]], expect: null },
 
-    { g: 'data', t: 'Lätt Brunnslock 800 PE', note: 'The document example says 5 kg and 172 kr, but the catalog has no weight', items: [[1120, 1]], expect: { rule: 0, price: null } },
-    { g: 'data', t: 'Lätt Brunnslock 1100 PE', note: '30 orders last year, no weight in the catalog', items: [[1122, 1]], expect: { rule: 0, price: null } },
-    { g: 'data', t: 'Quote product and a light lid', note: 'Pumpbrunn SVB 2500 has no shop price and no weight', items: [[7561, 1], [1263, 1]], expect: null },
-    { g: 'data', t: 'Quote product and a product without weight', note: 'Rule 0 is listed before rule 1 in the document', items: [[7561, 1], [3658, 1]], expect: null },
+    { g: 'data', t: 'Lätt Brunnslock 800 PE', note: 'The document example says 5 kg and 172 kr, but the catalog has no weight', items: [[1120, 1]], expect: { rule: 1, price: null } },
+    { g: 'data', t: 'Lätt Brunnslock 1100 PE', note: '30 orders last year, no weight in the catalog', items: [[1122, 1]], expect: { rule: 1, price: null } },
+    { g: 'data', t: 'Quote product and a light lid', note: 'Pumpbrunn SVB 2500 has no shop price and no weight. The quote product wins (decided 1.12.)', items: [[7561, 1], [1263, 1]], expect: { rule: 0, price: null } },
+    { g: 'data', t: 'Quote product and a product without weight', note: 'The quote product wins over the missing weight (decided 1.12.)', items: [[7561, 1], [3658, 1]], expect: { rule: 0, price: null } },
     { g: 'data', t: 'Körbar lucka 900×900', note: 'Catalog weight 9 400 kg looks like a data error', items: [[4082, 1]], expect: { rule: 6, price: null } }
   ];
   FL.GROUPS = { common: 'Common orders', limits: 'Limits', mixed: 'Mixed carts', data: 'Missing weight and quote products' };
@@ -162,8 +162,8 @@
     if (!lines) return { o: o, bucket: 'missing', missingIds: o.items.filter(function (x) { return !cat()['w' + x[0]]; }).map(function (x) { return x[0]; }) };
     var r = FL.run(lines, opts);
     var p = r.shop.price, bucket;
-    if (r.shop.rule === 0) bucket = 'calc';
-    else if (r.shop.rule === 1 || r.shop.rule === 6) bucket = 'quote';
+    if (r.shop.rule === 1) bucket = 'calc';
+    else if (r.shop.rule === 0 || r.shop.rule === 6) bucket = 'quote';
     else if (p === o.paid) bucket = 'same';
     else if (p > o.paid) bucket = 'more';
     else bucket = 'less';
@@ -186,7 +186,7 @@
   };
   // A random cart of real catalog products: 1 to 5 lines, mostly small quantities, sometimes up to 80.
   // A line is a quote-only product with probability 3 %, a priced product without weight 4 %, otherwise a priced product with a weight.
-  // (Picking evenly from the whole catalog would put most carts in rule 0, because many products have no weight.)
+  // (Picking evenly from the whole catalog would put most carts in rule 1, because many products have no weight.)
   FL.randomCart = function (rnd, pool) {
     var n = 1 + Math.floor(rnd() * 5), items = [], seen = {};
     for (var i = 0; i < n; i++) {

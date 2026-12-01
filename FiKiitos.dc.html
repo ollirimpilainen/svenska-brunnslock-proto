@@ -108,14 +108,14 @@ class Component extends DCLogic {
     const ship = opts.find((o) => o.id === this.meta.ship) || opts[0] || { id: this.fr.key, label: '', price: this.fr.price };
     const fq = !!this.fr.quote || ship.price == null;
     const STEP4 = { ombud: () => 'Paketti saapuu noutopisteeseesi', dorr: () => 'Paketti tuodaan kotiovellesi', skrym: () => 'Toimitus tuodaan kotiisi', pall: (k) => (k === 1 ? 'Lava toimitetaan' : 'Lavat toimitetaan') + ' toimitusosoitteeseen', offert: () => 'Otamme yhteyttä rahdista' };
-    // Rahti puuttuu (tuotteelta puuttuu paino, SBCart.freight key 'calc'): Genero-ehdotus D24.
+    // Rahti puuttuu (tuotteelta puuttuu paino, SBCart.freight key 'calc'), D24 päätetty 1.12.2026: asiakas lähetti tilauksen maksamatta.
+    // SB laskee rahdin 1 arkipäivässä ja lähettää maksulinkin koko tilaukselle (tuotteet ja rahti).
     const isCalc = this.fr.key === 'calc' || !!this.fr.later;
-    const inv = /lasku|faktura/i.test(this.meta.pay || '') && !/klarna/i.test(this.meta.pay || '');
     const dot = (on) => 'width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: Archivo, Inter, sans-serif; font-weight: 700; ' + (on ? 'background: #111111; color: #ffffff' : 'border: 1.5px solid #111111');
     const calcSteps = [
-      ['Tilausvahvistus', inv ? 'Saat sen sähköpostiin. Tuotteet ovat laskulla. Rahti ei ole vielä mukana.' : 'Saat sen sähköpostiin. Tuotteet on maksettu. Rahti ei ole vielä mukana.'],
-      ['Laskemme rahdin', inv ? 'Lähetämme rahdin hinnan sähköpostilla 1 arkipäivän kuluessa ja lisäämme sen laskuun.' : 'Lähetämme rahdin hinnan sähköpostilla 1 arkipäivän kuluessa, mukana maksulinkki (kortti, Swish, Klarna tai Qliro).'],
-      [inv ? 'Hyväksyt rahdin' : 'Maksat rahdin', inv ? 'Vastaa viestiin. Kun olet hyväksynyt rahdin, lähetämme tilauksen.' : 'Maksa viestin linkistä. Sen jälkeen lähetämme tilauksen.'],
+      ['Tilausvahvistus', 'Saat sen sähköpostiin. Et ole vielä maksanut mitään.'],
+      ['Laskemme rahdin', 'Lähetämme 1 arkipäivässä maksulinkin koko tilaukselle, tuotteet ja rahti.'],
+      ['Maksat linkistä', 'Näet loppusumman ja valitset maksutavan. Sen jälkeen tilaamme tuotteet toimittajalta.'],
       ['Seurantakoodi, kun lähetys lähtee', 'Saat sen sähköpostiin ja voit seurata toimitusta kuljetusyhtiön sivulla.'],
       ['Toimitus tulee perille', 'Jos jokin viivästyy, kerromme siitä mahdollisimman aikaisin.']
     ].map((x, i) => ({ n: i + 1, h: x[0], t: x[1], dot: dot(i === 0) }));
@@ -127,7 +127,7 @@ class Component extends DCLogic {
       frLabel: isCalc ? 'Rahti' : 'Rahti, ' + String((ship.id === 'pall' || ship.id === 'offert' ? this.fr.label : ship.label) || '').toLowerCase(), frSum: isCalc ? 'Lasketaan erikseen' : fq ? 'Tarjouksella' : f(ship.price),
       total: f(sum + (fq ? 0 : ship.price)) + (fq ? ' + rahti' : ''),
       step4: (STEP4[ship.id] || STEP4.skrym)(n),
-      payTxt: this.meta.pay ? 'Maksu: ' + this.meta.pay : 'Maksutapa kassalla tekemäsi valinnan mukaan'
+      payTxt: isCalc ? 'Maksu: ei vielä maksettu. Maksulinkki koko tilaukselle 1 arkipäivässä.' : this.meta.pay ? 'Maksu: ' + this.meta.pay : 'Maksutapa kassalla tekemäsi valinnan mukaan'
     };
   }
 }

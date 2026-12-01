@@ -74,12 +74,12 @@ a{color:#111111}a:hover{color:#474747}
 <sc-if value="{{ hasFr }}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px"><span>{{ frLabel }}<small style="display: block; font-size: 13px; color: #5c5c5c">{{ frNote }}</small></span><b>{{ frSum }}</b></div></sc-if>
 <sc-if value="{{ incl }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: #474747"><span>Josta alv 25 %</span><span>{{ vatSum }}</span></div>
-<div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-weight: 700; font-size: 18px; color: #111111"><span>Yhteensä</span><span>{{ totalLabel }}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-weight: 700; font-size: 18px; color: #111111"><span>{{ totTitle }}</span><span>{{ totalLabel }}</span></div>
 </sc-if>
 <sc-if value="{{ ex }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-size: 15px"><span>Yhteensä alv 0</span><b>{{ totalLabel }}</b></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-size: 15px"><span>{{ totExTitle }}</span><b>{{ totalLabel }}</b></div>
 <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: #474747"><span>Alv 25 %</span><span>{{ vatSum }}</span></div>
-<div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-weight: 700; font-size: 18px; color: #111111"><span>Maksettava</span><span>{{ payLabel }}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-weight: 700; font-size: 18px; color: #111111"><span>{{ payTitle }}</span><span>{{ payLabel }}</span></div>
 </sc-if>
 <sc-if value="{{ noQuote }}" hint-placeholder-val="{{ true }}">
 <a href="{{ checkoutHref }}" style="min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 17px; text-decoration: none">Kassalle</a>
@@ -163,10 +163,13 @@ class Component extends DCLogic {
       vatSum: Math.round(sum - sum / 1.25).toLocaleString('fi-FI') + ' kr',
       ...(() => {
         // Rahti koko korille (support.js SBCart.freight). Yli 5 lavaa: rahti offeroidaan, eikä sitä lisätä summaan.
-        const f = typeof window !== 'undefined' && window.SBCart && window.SBCart.freight ? window.SBCart.freight(priced.map((l) => { const c = CAT[l.id] || {}; return { id: l.id, fr: l.fr || c.fr || 'skrym', kg: l.kg != null ? l.kg : c.kg, qty: l.qty }; }), 'fi') : { price: 590, label: '' };
+        const f = typeof window !== 'undefined' && window.SBCart && window.SBCart.freight ? window.SBCart.freight(priced.map((l) => { const c = CAT[l.id] || {}; return { id: l.id, name: l.name, fr: l.fr || c.fr || 'skrym', kg: l.kg != null ? l.kg : c.kg, pt: l.pt || c.pt, per: l.per || c.per, qty: l.qty }; }), 'fi') : { price: 590, label: '' };
         const fq = !!f.quote, gross = sum + (fq ? 0 : f.price), net = Math.round(gross / 1.25), kr = (n) => Math.round(n).toLocaleString('fi-FI') + ' kr';
+        // Rahti lasketaan erikseen (paino puuttuu, D24 päätetty 1.12.2026): asiakas lähettää tilauksen maksamatta, summa on ilman rahtia
+        const calc = !!f.later;
         return { hasFr: priced.length > 0, frLabel: 'Rahti' + (f.label ? ', ' + f.label.toLowerCase() : ''), frNote: fq ? f.note : 'Sama hinta koko Ruotsiin.', frSum: fq ? f.priceTxt : fmt(f.price),
-          frQuoteOnly: fq && !hasQuote, noQuote: !hasQuote && !fq, incl: !ex, ex: ex,
+          frQuoteOnly: fq && !calc && !hasQuote, noQuote: !hasQuote && (!fq || calc), incl: !ex, ex: ex,
+          totTitle: calc ? 'Yhteensä ilman rahtia' : 'Yhteensä', totExTitle: calc ? 'Yhteensä alv 0, ilman rahtia' : 'Yhteensä alv 0', payTitle: calc ? 'Yhteensä sis. alv, ilman rahtia' : 'Maksettava',
           totalLabel: fmt(gross), payLabel: kr(gross), vatSum: ex ? kr(Math.round(gross) - net) : kr(gross - gross / 1.25) };
       })(),
       zip: S.zip, typeZip: (e) => this.setState({ zip: e.target.value, zipErr: false }),

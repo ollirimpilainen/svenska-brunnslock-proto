@@ -99,7 +99,7 @@ const GROUPS = [
   ['order', 'Beställning'], ['leverans', 'Leverans'], ['offert', 'Offert'], ['konto', 'Konto'], ['faktura', 'Faktura'], ['mkt', 'Marknadsföring']
 ];
 
-const D24 = JSON.parse(fs.readFileSync(path.join(__dirname, 'epost-d24.json'), 'utf8')); // Förslag D24 (frakt beräknas av oss), tillagt 26.11.
+const D24 = JSON.parse(fs.readFileSync(path.join(__dirname, 'epost-d24.json'), 'utf8')); // D24 (frakt beräknas av oss), tillagt 26.11., beslutat 1.12.: beställningen skickas utan betalning, betalningslänk för hela beställningen
 const M = [
   // ----- Beställning
   { id: 'ny-bestallning', g: 'order', name: 'Ny beställning (till SB)', status: 'launch', sys: 'WooCommerce', woo: 'Ny beställning (standard)',
@@ -119,9 +119,9 @@ const M = [
     subject: 'Tack för din beställning SB-10482', pre: D24['frakt-beraknas'].pre,
     body: () => D24['frakt-beraknas'].body },
 
-  { id: 'frakt-betala', g: 'order', name: 'Frakt att betala', status: 'decide', sys: 'WooCommerce', woo: 'Nytt mejl med betalningslänk från {{betalpartner, MAK1}}',
+  { id: 'frakt-betala', g: 'order', name: 'Betala din beställning (frakten är räknad)', status: 'decide', sys: 'WooCommerce', woo: 'Nytt mejl med betalningslänk från {{betalpartner, MAK1}}',
     trigger: D24['frakt-betala'].trigger, from: FROM, to: 'Kunden (Anna Exempel, privat)',
-    subject: 'Frakt att betala för SB-10482', pre: D24['frakt-betala'].pre,
+    subject: 'Betala din beställning SB-10482', pre: D24['frakt-betala'].pre,
     body: () => D24['frakt-betala'].body },
 
   { id: 'pausad', g: 'order', name: 'Beställningen väntar (Pausad, faktura)', status: 'launch', sys: 'WooCommerce', woo: 'Pausad order (standard)',
@@ -262,8 +262,8 @@ const M = [
 const V = {
   'ny-bestallning': ['keep', 'SB:s signal att agera. WooCommerce-standard, kostar inget.'],
   'behandlas': ['keep', 'Krävs: orderbekräftelse och kvitto. En mall med två varianter (faktura, frakt beräknas av oss).'],
-  'frakt-beraknas': ['merge', 'Variant av Orderbekräftelse: samma mejl, fraktraden säger Beräknas av oss (D24).'],
-  'frakt-betala': ['keep', 'Kunden måste betala frakten. Behövs bara om SB väljer D24.'],
+  'frakt-beraknas': ['merge', 'Variant av Orderbekräftelse: samma mejl, fraktraden säger Beräknas av oss och inget är betalt än (D24 beslutat 1.12.).'],
+  'frakt-betala': ['keep', 'Kunden betalar hela beställningen, produkter och frakt, med en länk (D24 beslutat 1.12.).'],
   'pausad': ['merge', 'Variant av Orderbekräftelse för fakturakunder. Inget extra mejl när SB godkänner fakturan.'],
   'kundnotering': ['keep', 'Bara när SB skriver något, t.ex. delad leverans. Standard, kostar inget.'],
   'avbruten': ['keep', 'Kunden måste veta att ordern inte kommer. Bara till kunden, SB:s kopia stängs av.'],
@@ -385,7 +385,7 @@ ${CSS}
 <main>
 <div class="intro">
 <h1>E-post från butiken</h1>
-<p class="sum">Genomgång 26.11.: ${M.length} meddelanden blev <b>${CNT('keep')} som skickas vid lansering</b> (2 av dem till SB). ${CNT('merge')} slås ihop med Orderbekräftelse, ${CNT('drop')} skickas inte och ${CNT('later')} kommer senare. <b>I en vanlig beställning får kunden 2 mejl:</b> Orderbekräftelse och Skickad. Fakturakund: 3, med fakturan från Fortnox. Om frakten beräknas av oss (D24): ett till, Frakt att betala.</p>
+<p class="sum">Genomgång 26.11.: ${M.length} meddelanden blev <b>${CNT('keep')} som skickas vid lansering</b> (2 av dem till SB). ${CNT('merge')} slås ihop med Orderbekräftelse, ${CNT('drop')} skickas inte och ${CNT('later')} kommer senare. <b>I en vanlig beställning får kunden 2 mejl:</b> Orderbekräftelse och Skickad. Fakturakund: 3, med fakturan från Fortnox. Om frakten beräknas av oss (D24): ett till, betalningslänken för hela beställningen.</p>
 <p>En och samma mall för alla mejl. Texterna är exempel. Ordernummer, priser och kunder är exempel med riktiga produkter och priser från katalogen. <span class="ph">Streckad ruta</span> = SB bestämmer.</p>
 <div class="width" role="group" aria-label="Bredd på mejlen"><span>Visa mejlen i</span><button type="button" data-w="375px">Mobil 375 px</button><button type="button" data-w="600px" aria-pressed="true">Dator 600 px</button></div>
 </div>

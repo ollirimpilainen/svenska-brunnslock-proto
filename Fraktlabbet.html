@@ -46,7 +46,7 @@
   .pill.green { background: var(--green-bg); color: var(--green); } .pill.red { background: var(--red-bg); color: var(--red); } .pill.grey { background: var(--grey-bg); color: var(--muted); }
   .flag { font-size: 12px; font-weight: 600; color: var(--amber); background: var(--amber-bg); padding: 0 6px; border-radius: 4px; }
   .rt { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: 12px; font-weight: 700; color: #fff; background: #6b7378; vertical-align: 1px; }
-  .rt.r0 { background: #8a5a00; } .rt.r1 { background: #6f4aa6; } .rt.r2 { background: #2f7d6d; } .rt.r3 { background: #1f5f8b; } .rt.r4 { background: #2b4a7a; } .rt.r5 { background: #8b3d1f; } .rt.r6 { background: #b3261e; }
+  .rt.r0 { background: #6f4aa6; } .rt.r1 { background: #8a5a00; } .rt.r2 { background: #2f7d6d; } .rt.r3 { background: #1f5f8b; } .rt.r4 { background: #2b4a7a; } .rt.r5 { background: #8b3d1f; } .rt.r6 { background: #b3261e; }
   details summary { cursor: pointer; font-weight: 600; color: var(--acc); font-size: 14px; }
   details[open] summary { margin-bottom: 8px; }
   table.lines { width: 100%; border-collapse: collapse; font-size: 13px; margin: 6px 0; }
@@ -139,8 +139,8 @@
     <div class="tablewrap"><table class="as">
       <thead><tr><th>#</th><th>Condition</th><th>Delivery</th><th>Price</th></tr></thead>
       <tbody>
-        <tr><td><span class="rt r0">0</span></td><td>A product has no weight</td><td>SB calculates the freight after the order</td><td>no price in the shop</td></tr>
-        <tr><td><span class="rt r1">1</span></td><td>A quote product (no shop price) or Offertfrakt product in the cart</td><td>Quote request</td><td>no price in the shop</td></tr>
+        <tr><td><span class="rt r0">0</span></td><td>A quote product (no shop price) or Offertfrakt product in the cart</td><td>Quote request</td><td>no price in the shop</td></tr>
+        <tr><td><span class="rt r1">1</span></td><td>A product has no weight</td><td>The customer sends the order without paying. SB calculates the freight within 1 working day and sends a payment link for the whole order (products and freight)</td><td>no price in the shop</td></tr>
         <tr><td><span class="rt r2">2</span></td><td>Only small products and at most 20 kg</td><td>Pickup point, or parcel home</td><td>172 kr, home 590 kr</td></tr>
         <tr><td><span class="rt r3">3</span></td><td>At most 30 kg and at most 10 large items</td><td>Parcel home</td><td>590 kr</td></tr>
         <tr><td><span class="rt r4">4</span></td><td>At most 150 kg and at most 10 large items</td><td>Heavy home delivery</td><td>1 240 kr</td></tr>
@@ -208,7 +208,7 @@
     <div class="tablewrap"><table class="as">
       <thead><tr><th>Assumption</th><th>Value in this demo</th><th>Source</th><th>Status</th></tr></thead>
       <tbody>
-        <tr><td>Rule 0 is checked before rule 1</td><td>The document lists rule 0 (missing weight) first. <b id="as-qnokg"></b> quote products in the catalog have no weight, so a cart with one of them is rule 0 by the document's order and never reaches rule 1. The prototype cart checks quote products first and always sends such a cart as a quote request.</td><td>rahtimalli.md 3.2, SvVarukorg.dc.html, independent implementation</td><td><span class="st st-conf">conflict</span></td></tr>
+        <tr><td>Quote product before missing weight</td><td>A quote product always wins: the cart is sent as a quote request, also when a product has no weight (<b id="as-qnokg"></b> quote products in the catalog have no weight). Until 30.11. the document listed missing weight first, which disagreed with the prototype cart in 990 of 20 000 random carts.</td><td>Decided 1.12.2026 (D24); rahtimalli.md 3.2, SvVarukorg.dc.html, independent implementation</td><td><span class="st st-ok">decided</span></td></tr>
         <tr><td>Pickup point limit</td><td>20 kg for the whole cart, small items only</td><td>rahtimalli.md 3.2 and 4 (q4), public carrier limits</td><td><span class="st st-est">estimate</span> <span class="st st-ask">ask SB</span></td></tr>
         <tr><td>Parcel home limit</td><td>30 kg for the whole cart</td><td>DSV 30, DHL Parcel Connect 31.5, PostNord 35 kg per parcel</td><td><span class="st st-est">estimate</span> <span class="st st-ask">ask SB</span></td></tr>
         <tr><td>Heavy home delivery</td><td>Up to 150 kg, 1 240 kr</td><td>New step; price of today's "Hemleverans pall"</td><td><span class="st st-est">estimate</span> <span class="st st-ask">ask SB</span></td></tr>
@@ -222,7 +222,7 @@
         <tr><td>AP plinths</td><td>General pallet goods, counted by weight</td><td>Current Pall class; rahti-testit: they ride free with TP plinths today</td><td><span class="st st-ask">ask SB</span></td></tr>
         <tr><td>Pallet types do not mix</td><td>Plinth, Betonglock 1000 and 1200 pallets are counted separately</td><td>rahtimalli.md 3.2, q5</td><td><span class="st st-ask">ask SB</span></td></tr>
         <tr><td>Freight profile of each product</td><td>Small, large, pallet goods or plinth from catalog.js (today's freight classes)</td><td>Classification is partly inconsistent, e.g. a 31 kg cast iron lid is pallet goods and a 15 kg Composite lid is large</td><td><span class="st st-ask">ask SB</span> (q3)</td></tr>
-        <tr><td>Product weights</td><td>From catalog.js. <b id="as-nokg"></b> priced products have no weight and go to rule 0.</td><td>tuotedata-master.xlsx via catalog.js</td><td><span class="st st-ok">checked</span> count; weights needed before launch</td></tr>
+        <tr><td>Product weights</td><td>From catalog.js. <b id="as-nokg"></b> priced products have no weight and go to rule 1.</td><td>tuotedata-master.xlsx via catalog.js</td><td><span class="st st-ok">checked</span> count; weights needed before launch</td></tr>
         <tr><td>Suspicious weight</td><td>Körbar lucka 900×900 is 9 400 kg in the catalog, which gives 10 pallets</td><td>catalog.js</td><td><span class="st st-ask">ask SB</span></td></tr>
         <tr><td>Old freight in section 3</td><td>Freight the order paid, excl. VAT x 1.25</td><td>data/rahti-korit-12kk.txt (WooCommerce orders, 12 months)</td><td><span class="st st-ok">checked</span></td></tr>
         <tr><td>Same price in all of Sweden</td><td>No postcode needed</td><td>Current shop, rahtimalli.md 3.3</td><td><span class="st st-ok">checked</span> today; <span class="st st-ask">ask SB</span> (q7)</td></tr>
@@ -234,7 +234,7 @@
       <li>Physical size: whether the goods really fit on a parcel or pallet. Only weight and item counts are modelled.</li>
       <li>nShift or DHL prices, labels and tracking.</li>
       <li>The WooCommerce shipping method that will replace this prototype code. It must be tested again when built.</li>
-      <li>Freight for products without a weight. Those carts get no price until the weight is added.</li>
+      <li>Freight for products without a weight. Those carts get no price: the customer sends the order without paying and SB sends a payment link for the whole order.</li>
       <li>Unloading, delivery to several addresses, countries other than Sweden, or the excl. VAT view.</li>
       <li>How customers react to the new prices.</li>
     </ul>
@@ -247,10 +247,10 @@
   <div class="dlg-b" id="dlg-body"></div>
 </dialog>
 
-<script src="catalog.js?v=3"></script>
-<script src="support.js?v=3"></script>
-<script src="fraktlabbet/independent.js?v=3"></script>
-<script src="fraktlabbet/lab-core.js?v=3"></script>
-<script src="fraktlabbet/lab-ui.js?v=3"></script>
+<script src="catalog.js?v=4"></script>
+<script src="support.js?v=4"></script>
+<script src="fraktlabbet/independent.js?v=4"></script>
+<script src="fraktlabbet/lab-core.js?v=4"></script>
+<script src="fraktlabbet/lab-ui.js?v=4"></script>
 </body>
 </html>

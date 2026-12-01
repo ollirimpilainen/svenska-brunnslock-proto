@@ -2,6 +2,7 @@
  * Independent reference implementation of the Svenska Brunnslock freight rule.
  * Source: service-design/rahtimalli.md, section 3.2 "Korin laskusaanto" (with 3.1 and 4 as context).
  * Written from the document only, without looking at any other implementation.
+ * 1.12.2026: rule order changed with the document (D24 decided): quote product is now rule 0, missing weight rule 1.
  */
 (function (root) {
   'use strict';
@@ -101,20 +102,20 @@
     steps.push('Cart: ' + lines.length + ' line(s), total ' + totalKg + ' kg, ' + largeCount + ' large item(s).');
 
     // Rule 0
-    if (missingWeight) {
-      steps.push('Rule 0: a product has no weight, so freight is calculated by SB (no price in the shop).');
-      out.rule = 0; out.delivery = 'calc';
+    if (hasOffer) {
+      steps.push('Rule 0: cart has a quote-only product or an Offertfrakt product, so the cart is sent as a quote request and freight comes in the quote.');
+      out.rule = 0; out.delivery = 'quote';
       return out;
     }
-    steps.push('Rule 0: every product has a weight, no match.');
+    steps.push('Rule 0: no quote-only or Offertfrakt product, no match.');
 
     // Rule 1
-    if (hasOffer) {
-      steps.push('Rule 1: cart has a quote-only product or an Offertfrakt product, so freight comes in the quote.');
-      out.rule = 1; out.delivery = 'quote';
+    if (missingWeight) {
+      steps.push('Rule 1: a product has no weight, so SB calculates the freight (no price in the shop, the order is sent without payment).');
+      out.rule = 1; out.delivery = 'calc';
       return out;
     }
-    steps.push('Rule 1: no quote-only or Offertfrakt product, no match.');
+    steps.push('Rule 1: every product has a weight, no match.');
 
     // Rule 2
     if (onlySmall && totalKg <= LIMIT_OMBUD_KG) {
@@ -216,9 +217,9 @@
 
   independentFreight.assumptions = [
     'Rule order is applied literally: 0, 1, 2, 3, 4, 5, then 6. Rule 6 can only be reached after rule 5 matches (rule 5 covers everything rule 4 does not), so rule 6 is treated as an override of rule 5: pallets are counted first and if there are more than 5 the result is rule 6 (pallet-quote, price null). The document examples (57 Composite 1340, 120 TP 600) confirm this reading.',
-    'Rule 0 is checked before rule 1, so a cart with a weightless product returns rule 0 (calc) even if it also contains a quote-only or Offertfrakt product.',
+    'Rule 0 (quote product) is checked before rule 1 (missing weight), so a cart with a quote-only or Offertfrakt product returns rule 0 (quote) even if it also contains a weightless product.',
     'Missing weight means kg is null, undefined or not a finite number. kg = 0 counts as a known weight of 0 kg.',
-    'Rule 1 matches when any line has offer === true or fr === "offert".',
+    'Rule 0 matches when any line has offer === true or fr === "offert".',
     'Small ("Pieni") = fr "ombud". Large ("Iso", the "isoa tuotetta" counted in rules 3, 4, 5 and the pallet steps) = fr "skrym" only. Pallet goods (pall, plint) are never counted as large items, even when bulky. largeCount is the sum of qty over skrym lines.',
     'Rule 2 requires every line to be fr "ombud" and total weight <= 20 kg (limits are inclusive: "enintaan"). An empty cart vacuously satisfies "only small products" and returns rule 2.',
     'Rules 3 and 4 have no profile condition: any cart (including pallet goods such as a light cast iron lid or AP plinth, or concrete plinths) that is <= 30 kg (rule 3) or <= 150 kg (rule 4) with <= 10 large items gets parcel home or heavy home delivery. Rule 3 thereby also catches small-only carts between 20 and 30 kg.',

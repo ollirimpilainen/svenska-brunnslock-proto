@@ -106,20 +106,24 @@ a{color:#111111}a:hover{color:#474747}
 
 <section aria-labelledby="k3" style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid #e2e2e0; padding-top: 28px">
 <h2 id="k3" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 22px; color: #111111">3. Betalning</h2>
+<!-- Frakt beräknas av oss (D24 beslutat 1.12.2026): inget betalsätt, kunden skickar beställningen utan att betala och får en betalningslänk för hela beställningen -->
+<sc-if value="{{ isCalc }}" hint-placeholder-val="{{ false }}"><div role="note" style="display: flex; flex-direction: column; gap: 6px; background: #f5f5f4; border-radius: 8px; padding: 16px; font-size: 15px; color: #1a1a1a"><b style="color: #111111; font-size: 16px">Du betalar inget nu</b><span>Frakten för den här beställningen räknar vi själva. Inom 1 arbetsdag mejlar vi en betalningslänk för hela beställningen, produkter och frakt. Där väljer du hur du betalar.</span></div></sc-if>
+<sc-if value="{{ notCalc }}" hint-placeholder-val="{{ true }}">
 <sc-for list="{{ pays }}" as="p" hint-placeholder-count="2">
 <label style="{{ p.style }}">
 <span style="display: flex; gap: 10px; align-items: center"><input type="radio" name="pay" checked="{{ p.on }}" onChange="{{ p.pick }}" style="width: 18px; height: 18px; margin: 0; accent-color: #111111"><span><b style="display: block">{{ p.label }}</b><span style="font-size: 13px; color: #5c5c5c">{{ p.text }}</span></span></span>
 </label>
 </sc-for>
+</sc-if>
 <label style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 15px; cursor: pointer">
 <input type="checkbox" checked="{{ f.terms }}" onChange="{{ toggleTerms }}" style="width: 18px; height: 18px; margin: 3px 0 0; accent-color: #111111">
 <span>Jag har läst och godkänner <a href="#" style="font-weight: 600">köpvillkoren</a>.<sc-if value="{{ er.terms }}" hint-placeholder-val="{{ false }}"><span role="alert" style="display: block; font-size: 13px; font-weight: 600">Godkänn köpvillkoren för att slutföra beställningen.</span></sc-if></span>
 </label>
 <sc-if value="{{ valid }}" hint-placeholder-val="{{ true }}">
-<a href="SvTack.dc.html" onClick="{{ finish }}" style="min-height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 18px; text-decoration: none">Slutför beställningen</a>
+<a href="SvTack.dc.html" onClick="{{ finish }}" style="min-height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 18px; text-decoration: none">{{ btnTxt }}</a>
 </sc-if>
 <sc-if value="{{ invalid }}" hint-placeholder-val="{{ false }}">
-<button type="submit" style="min-height: 56px; border: 0; border-radius: 6px; background: #111111; color: #ffffff; font: inherit; font-weight: 600; font-size: 18px; cursor: pointer">Slutför beställningen</button>
+<button type="submit" style="min-height: 56px; border: 0; border-radius: 6px; background: #111111; color: #ffffff; font: inherit; font-weight: 600; font-size: 18px; cursor: pointer">{{ btnTxt }}</button>
 <sc-if value="{{ showErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 15px; font-weight: 600">Några uppgifter saknas. Se de markerade fälten ovan.</p></sc-if>
 </sc-if>
 <sc-if value="{{ frQuote }}" hint-placeholder-val="{{ false }}">
@@ -140,13 +144,14 @@ a{color:#111111}a:hover{color:#474747}
 <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; border-top: 1px solid #e2e2e0; padding-top: 12px"><span>{{ frLabel }}</span><b>{{ frSum }}</b></div>
 <sc-if value="{{ notForetag }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: #474747"><span>Varav moms 25 %</span><span>{{ vatSum }}</span></div>
-<div style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-weight: 700; font-size: 18px; color: #111111"><span>Totalt</span><span>{{ totalSum }}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-weight: 700; font-size: 18px; color: #111111"><span>{{ totTitle }}</span><span>{{ totalSum }}</span></div>
 </sc-if>
 <sc-if value="{{ isForetag }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-size: 15px"><span>Totalt exkl. moms</span><b>{{ totalSum }}</b></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-size: 15px"><span>{{ totExTitle }}</span><b>{{ totalSum }}</b></div>
 <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: #474747"><span>Moms 25 %</span><span>{{ vatSum }}</span></div>
-<div style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-weight: 700; font-size: 18px; color: #111111"><span>Att betala</span><span>{{ paySum }}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-weight: 700; font-size: 18px; color: #111111"><span>{{ payTitle }}</span><span>{{ paySum }}</span></div>
 </sc-if>
+<sc-if value="{{ isCalc }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-weight: 700; font-size: 18px; color: #111111"><span>Att betala nu</span><span>0 kr</span></div></sc-if>
 <p style="margin: 0; font-size: 13px; color: #5c5c5c">{{ vatNote }}</p>
 </aside>
 </div>
@@ -204,6 +209,8 @@ class Component extends DCLogic {
     // Yli 5 lavaa: rahti offeroidaan (price null), eikä sitä lisätä summaan
     const fq = !!fr.quote, frPrice = fq || ship.price == null ? 0 : ship.price, gross = sum + frPrice, net = Math.round(gross / 1.25);
     const payLabel = (pays.find((p) => p.id === payNow) || pays[0]).label;
+    // Frakt beräknas av oss (vikt saknas): ingen betalning i kassan, betalningslänk för hela beställningen inom 1 arbetsdag
+    const calc = !!fr.later;
     const inp = {};
     ['company', 'orgnr', 'ref', 'email', 'phone', 'name', 'street', 'zip', 'city', 'msg'].forEach((k) => { inp[k] = set(k); });
     return {
@@ -214,8 +221,10 @@ class Component extends DCLogic {
       zipShown: String(F.zip).trim() || 'ditt postnummer',
       ships: ships.map((s) => ({ ...s, priceTxt: s.price == null ? fr.priceTxt : fmt(s.price), on: ship.id === s.id, style: opt(ship.id === s.id), pick: () => this.setState({ ship: s.id }) })),
       empty: empty, quoteOnly: quoteOnly, noAcc: !this.acc, accName: this.acc ? (this.acc.company || (this.acc.first + ' ' + this.acc.last)) : '',
-      frLabel: ship.id === 'none' ? 'Frakt' : 'Frakt, ' + ((ship.id === 'pall' || ship.id === 'offert' ? fr.label : ship.label) || '').toLowerCase(), frSum: ship.id === 'none' ? (quoteOnly ? 'Ingår i offerten' : '0 kr') : fq ? fr.priceTxt : fmt(ship.price), totalSum: fmt(gross), paySum: kr(gross), frQuote: fq && !fr.later, frNote: fr.note || '', notForetag: !fo,
-      finish: () => { if (SBc && SBc.setMeta) { SBc.setMeta('pay', payLabel); SBc.setMeta('ship', ship.id); SBc.setMeta('vat', fo ? 'exkl' : 'inkl'); } },
+      isCalc: calc, notCalc: !calc, btnTxt: calc ? 'Skicka beställning' : 'Slutför beställningen',
+      totTitle: calc ? 'Totalt utan frakt' : 'Totalt', totExTitle: calc ? 'Totalt exkl. moms, utan frakt' : 'Totalt exkl. moms', payTitle: calc ? 'Totalt inkl. moms, utan frakt' : 'Att betala',
+      frLabel: ship.id === 'none' || calc ? 'Frakt' : 'Frakt, ' + ((ship.id === 'pall' || ship.id === 'offert' ? fr.label : ship.label) || '').toLowerCase(), frSum: ship.id === 'none' ? (quoteOnly ? 'Ingår i offerten' : '0 kr') : calc ? 'Beräknas av oss' : fq ? fr.priceTxt : fmt(ship.price), totalSum: fmt(gross), paySum: kr(gross), frQuote: fq && !fr.later, frNote: fr.note || '', notForetag: !fo,
+      finish: () => { if (SBc && SBc.setMeta) { SBc.setMeta('pay', calc ? 'Betalningslänk för hela beställningen' : payLabel); SBc.setMeta('ship', ship.id); SBc.setMeta('vat', fo ? 'exkl' : 'inkl'); } },
       pays: pays.map((p) => ({ ...p, on: payNow === p.id, style: opt(payNow === p.id), pick: () => this.setState({ pay: p.id }) })),
       toggleNoSign: () => this.setState({ f: { ...F, noSign: !F.noSign } }),
       toggleTerms: () => this.setState({ f: { ...F, terms: !F.terms } }),

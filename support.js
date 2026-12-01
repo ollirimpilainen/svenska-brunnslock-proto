@@ -334,7 +334,7 @@
       var f1 = function (x) { return String(Math.round(x * 10) / 10); };
       var all = lines || this.lines(lang);
       var ls = all.filter(function (l) { return !l.quote; });
-      if (tr) step('1', 'Lines without a shop price are left out of this calculation (the cart page turns such a cart into a quote request)', (all.length - ls.length) + ' of ' + all.length + ' lines left out', all.length > ls.length);
+      if (tr) step('0', 'Lines without a shop price are left out of this calculation (the cart page turns such a cart into a quote request)', (all.length - ls.length) + ' of ' + all.length + ' lines left out', all.length > ls.length);
       if (!ls.length) return done({ price: 0, label: '', options: [] });
       // Painoportaat koko korille (rahtimalli.md 3.2, esimerkkiarvot, SB vahvistaa):
       // ombud enintään 20 kg, kotiinkuljetus pakettina enintään 30 kg, tung kotiinkuljetus enintään 150 kg, sen yli lava;
@@ -362,11 +362,12 @@
       });
       var T = function (sv, fi) { return lang === 'sv' ? sv : fi; };
       var same = T('Samma pris i hela Sverige.', 'Sama hinta koko Ruotsiin.');
-      // Fallback: jos tuotteelta puuttuu paino, rahtia ei arvata. SB laskee rahdin ja ilmoittaa sen ennen lähetystä (rahtimalli.md 3.2).
+      // Sääntö 1: jos tuotteelta puuttuu paino, rahtia ei arvata. Asiakas lähettää tilauksen maksamatta, SB laskee rahdin 1 arkipäivässä
+      // ja lähettää maksulinkin koko tilaukselle, tuotteet ja rahti (rahtimalli.md 3.2, D24 päätetty 1.12.2026). Tarjoustuote (sääntö 0) ratkaistaan ennen tätä korisivulla.
       var missing = ls.filter(function (l) { return l.kg == null; });
-      if (tr) step('0', 'Any line without weight?', missing.length ? missing.map(function (l) { return l.qty + ' x ' + (l.name || l.id || l.fr); }).join(', ') : 'all lines have a weight', missing.length > 0);
+      if (tr) step('1', 'Any line without weight?', missing.length ? missing.map(function (l) { return l.qty + ' x ' + (l.name || l.id || l.fr); }).join(', ') : 'all lines have a weight', missing.length > 0);
       if (missing.length) {
-        var mn = T('Vi räknar frakten och meddelar dig innan vi skickar. Du godkänner frakten innan leverans.', 'Laskemme rahdin ja ilmoitamme sen ennen lähetystä. Hyväksyt rahdin ennen toimitusta.');
+        var mn = T('Du betalar inget nu. Vi räknar frakten inom 1 arbetsdag och mejlar en betalningslänk för hela beställningen, produkter och frakt.', 'Et maksa mitään nyt. Laskemme rahdin 1 arkipäivässä ja lähetämme maksulinkin koko tilaukselle, tuotteet ja rahti.');
         return done({ price: null, quote: true, later: true, key: 'calc', label: T('beräknas av oss', 'lasketaan erikseen'), priceTxt: T('Beräknas', 'Lasketaan'), note: mn,
           options: [{ id: 'calc', label: T('Frakt beräknas av oss', 'Rahti lasketaan erikseen'), text: mn, price: null }] });
       }
@@ -450,6 +451,8 @@
     var pa = it.pt ? { type: it.pt, per: it.per } : palletOf({ fr: fr, n: n, perPall: it.perPall });
     var f = window.SBCart.freight([{ fr: fr, kg: it.kg, qty: 1, name: n, pt: pa && pa.type, per: pa && pa.per }], lang);
     if (f.later) return lang === 'sv' ? 'Frakt beräknas av oss' : 'Rahti lasketaan erikseen';
+    // Yli 5 lavaa jo yhdellä kappaleella: rahti tarjouksessa, kuten korissa (ei "Pallfrakt från 0 kr")
+    if (f.price == null || f.key === 'offert') return lang === 'sv' ? 'Frakt offereras' : 'Rahti tarjouksella';
     var kr = Math.round(ex ? f.price / 1.25 : f.price).toLocaleString('sv-SE') + ' kr';
     var sv = lang === 'sv';
     if (f.key === 'ombud') return (sv ? 'Frakt från ' : 'Rahti alkaen ') + kr;
