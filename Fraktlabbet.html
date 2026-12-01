@@ -135,16 +135,17 @@
 <main class="wrap">
   <section id="rule">
     <h2>The rule being tested</h2>
-    <p class="lead">The first matching rule decides. Limits are for the whole cart. Large items count toward "at most 10".</p>
+    <p class="lead">In order: does every product have a price, does every product have a weight, and then weight and freight class decide. The first rule that matches wins. Limits are for the whole cart.</p>
+    <p class="lead">Every product has a weight and a freight class: <b>small</b> (fits a service point parcel), <b>large</b> (a parcel, never to a service point, at most 10 per parcel or pallet) or <b>pallet goods</b>. Plinths and concrete lids also have their own pallet type and a count per pallet.</p>
     <div class="tablewrap"><table class="as">
       <thead><tr><th>#</th><th>Condition</th><th>Delivery</th><th>Price</th></tr></thead>
       <tbody>
-        <tr><td><span class="rt r0">0</span></td><td>A quote product (no shop price) or Offertfrakt product in the cart</td><td>Quote request</td><td>no price in the shop</td></tr>
-        <tr><td><span class="rt r1">1</span></td><td>A product has no weight</td><td>The customer sends the order without paying. SB calculates the freight within 1 working day and sends a payment link for the whole order (products and freight)</td><td>no price in the shop</td></tr>
-        <tr><td><span class="rt r2">2</span></td><td>Only small products and at most 20 kg</td><td>Pickup point, or parcel home</td><td>172 kr, home 590 kr</td></tr>
-        <tr><td><span class="rt r3">3</span></td><td>At most 30 kg and at most 10 large items</td><td>Parcel home</td><td>590 kr</td></tr>
-        <tr><td><span class="rt r4">4</span></td><td>At most 150 kg and at most 10 large items</td><td>Heavy home delivery</td><td>1 240 kr</td></tr>
-        <tr><td><span class="rt r5">5</span></td><td>Over 150 kg or over 10 large items</td><td>Pallets: plinths and Betonglock 1000/1200 on their own pallets by count, the rest by weight (1 000 kg) and large items (10) per pallet</td><td>plinth pallet 2 400, general 1 480, Betonglock 1000 2 080, 1200 2 750 kr</td></tr>
+        <tr><td><span class="rt r0">0</span></td><td>A product without a price (quote or Offertfrakt product)</td><td>Quote request. Always wins, also when a product has no weight</td><td>no price in the shop</td></tr>
+        <tr><td><span class="rt r1">1</span></td><td>A product without a weight</td><td>Sent without payment. SB adds the freight within 1 working day and sends one payment link for products and freight</td><td>no price in the shop</td></tr>
+        <tr><td><span class="rt r2">2</span></td><td>Only small products, at most 20 kg</td><td>Service point, or parcel home</td><td>172 kr, home 590 kr</td></tr>
+        <tr><td><span class="rt r3">3</span></td><td>At most 30 kg, at most 10 large products</td><td>Parcel home, any class</td><td>590 kr</td></tr>
+        <tr><td><span class="rt r4">4</span></td><td>At most 150 kg, at most 10 large products</td><td>Heavy home delivery to the door, also pallet goods such as one cast iron lid</td><td>1 240 kr</td></tr>
+        <tr><td><span class="rt r5">5</span></td><td>Heavier, or over 10 large products</td><td>Pallets: plinths and concrete lids on their own pallets by count, the rest by weight (1 000 kg) and large products (10) per pallet</td><td>plinth pallet 2 400, general 1 480, Betonglock 1000 2 080, 1200 2 750 kr</td></tr>
         <tr><td><span class="rt r6">6</span></td><td>More than 5 pallets</td><td>Freight in a quote</td><td>no price in the shop</td></tr>
       </tbody>
     </table></div>
