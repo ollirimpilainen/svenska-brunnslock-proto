@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Installera kabelbrunn utan motgjutning</title>
+<script src="./support.js"></script>
+<script src="/_blob/c0d6d013e75ba4a67e7b4818d7641e67"></script>
+<link rel="stylesheet" href="/_blob/3bdda651c7d56307a86f775ab5e64505">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+.na-body h3{padding-top:24px}
+.na-body ol{margin:0;padding-left:0;list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:12px}
+.na-body ol li{counter-increment:st;position:relative;padding-left:46px;min-height:32px}
+.na-body ol li::before{content:counter(st);position:absolute;left:0;top:-1px;width:32px;height:32px;border-radius:999px;background:#111111;color:#ffffff;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.na-tbl.w td:first-child{white-space:normal;min-width:150px}
+.na-toc3 a{padding-left:22px !important;font-size:14px !important;color:#474747 !important}
+@media (max-width: 760px){.na-toc3 a{padding-left:14px !important;color:#111111 !important}}
+/* Lohkokirjasto 4.12. P2: FAQ (I11), På sidan (I12) */
+.sb-faq summary{list-style:none}.sb-faq summary::-webkit-details-marker{display:none}
+.sb-faq summary::after{content:"+";flex:none;font-size:22px;line-height:1;font-weight:400;color:#474747}.sb-faq[open] summary::after{content:"\2212"}
+.np-toc a[aria-current="true"]{background:#f5f5f4;font-weight:600}
+@media (max-width: 760px){.np-toc a[aria-current="true"]{background:#111111 !important;color:#ffffff !important;border-color:#111111 !important}}
+/* Lohkokirjasto 4.12.: I01 painikkeet, I15 kentat, I18 globaali fokusrengas */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #111111;outline-offset:2px}
+.sb-b1:hover{background:#474747 !important;color:#ffffff !important}
+.sb-b2:hover{background:#f5f5f4 !important;color:#111111 !important}
+.sb-b3:hover{background:#e6e6e6 !important;color:#111111 !important}
+.sb-b1:disabled,.sb-b1[aria-disabled="true"],.sb-b2:disabled,.sb-b2[aria-disabled="true"],.sb-b3:disabled,.sb-b3[aria-disabled="true"]{background:#f5f5f4 !important;border-color:#e2e2e0 !important;color:#a3a3a1 !important;cursor:not-allowed}
+body{margin:0}
+a{color:#111111}a:hover{color:#474747}
+.gkb:hover{border-color:#8a8a88}
+.gkb:hover .gkb-t{text-decoration:underline}
+.gkb:focus-visible{outline:3px solid #111111;outline-offset:2px}
+.np-toc a:hover{background:#f5f5f4}
+.na-body h2{margin:0;padding-top:40px;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:32px;line-height:1.15;color:#111111}
+.na-body h3{margin:0;font-family:Archivo,Inter,sans-serif;font-weight:700;font-size:21px;line-height:1.25;color:#111111}
+.na-body p{margin:0}
+.na-body ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.na-tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:600px}
+.na-tbl th{text-align:left;font-size:13px;font-weight:700;color:#474747;padding:10px 12px 10px 0;border-bottom:1.5px solid #111111;vertical-align:bottom}
+.na-tbl td{padding:12px 12px 12px 0;border-bottom:1px solid #e2e2e0;vertical-align:top}
+.na-tbl td:first-child{font-family:Archivo,Inter,sans-serif;font-weight:700;color:#111111;white-space:nowrap}
+.na-swipe{display:none}
+@media (max-width: 760px){
+.na-h1{font-size:34px !important}
+.na-body h2{font-size:26px !important;padding-top:28px !important}
+.na-side{flex:1 1 100% !important;position:static !important;padding-top:20px !important}
+.np-toc ul{flex-direction:row !important;overflow-x:auto;gap:8px !important;padding-bottom:4px !important}
+.np-toc li a{white-space:nowrap;border:1px solid #bdbdbb !important;border-radius:999px !important;padding:0 14px !important;min-height:40px !important}
+.np-toc h2{display:none !important}
+.na-body{padding-top:8px !important}
+.na-swipe{display:block}
+.na-hero{aspect-ratio:4 / 3 !important}
+.na-sec{padding-top:40px !important;padding-bottom:40px !important}
+.na-sec h2{font-size:26px !important}
+.na-cta a.na-big{font-size:26px !important}
+.na-hide{display:none !important}
+}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6">
+<dc-import name="SvHeader" cart="{{ cart }}" vat="{{ vat }}" on-vat="{{ setVat }}" hint-size="100%,180px"></dc-import>
+<main>
+
+<article>
+<header style="max-width: 1240px; margin: 0 auto; padding: 24px 24px 40px; display: flex; flex-direction: column; gap: 16px">
+<nav aria-label="Du är här" style="font-size: 14px; color: #474747; display: flex; gap: 6px; flex-wrap: wrap">
+<a href="SvStartsida.dc.html" style="text-decoration: none; padding: 10px 0">Startsida</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
+<a href="SvGuider.dc.html" style="text-decoration: none; padding: 10px 0">Guider och dokument</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
+<a href="SvGuider-kabelbrunnar.dc.html" style="text-decoration: none; padding: 10px 0">Kabelbrunnar</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
+<span aria-current="page" style="padding: 10px 0; color: #111111">Installera kabelbrunn utan motgjutning</span>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 860px">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">Guide · Kabelbrunnar</span>
+<h1 class="na-h1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; color: #111111">Installera kabelbrunn utan motgjutning</h1>
+<p style="margin: 0; font-size: 19px; color: #474747; max-width: 38em">När en kabelbrunn ska väljas i ett mark- eller VA-projekt är det lätt att fastna i en gammal standard: kabelbrunn i betong. Den lösningen är välkänd, robust och ofta självklar i projekteringen. Ändå har utvecklingen gått snabbt. Prefabricerade lättviktsbrunnar utan betongfyllning flyttar nu fram positionerna, inte minst i entreprenader där tid, logistik och återställning styr kalkylen.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: #5c5c5c; align-items: center">
+<span>Lästid 15 min</span>
+<span>Uppdaterad 8 oktober 2026</span>
+</div>
+</div>
+</header>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+<img class="na-hero" src="/_blob/4483546242c757a374526d10701ebecb" alt="Kompositbrunn OXPRO" style="width: 100%; aspect-ratio: 21 / 8; object-fit: cover; border-radius: 10px; background: #ececea; display: block">
+<figcaption style="font-size: 13px; color: #5c5c5c">Kompositbrunn OXPRO för kabel och fiber.</figcaption>
+</figure>
+</div>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
+
+<aside class="na-side" style="flex: 0 1 250px; min-width: 0; padding-top: 48px; position: sticky; top: 0; display: flex; flex-direction: column; gap: 24px">
+<nav class="np-toc" aria-labelledby="toc-h" style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="toc-h" style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">På sidan</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px">
+<li><a href="#varfor-installation-utan-betongfyllning" aria-current="true" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Varför installation utan betongfyllning får större betydelse</a></li>
+<li><a href="#skillnaden-mot-betongbrunn-i-montage" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Skillnaden mot betongbrunn i montage</a></li>
+<li><a href="#montage-aterfyllning-och-packning" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Montage, återfyllning och packning</a></li>
+<li><a href="#produkter" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Brunnar som installeras utan motgjutning</a></li>
+<li class="na-toc3"><a href="#modular-montering-och-maskinbehov" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Modulär montering och maskinbehov</a></li>
+<li class="na-toc3"><a href="#knock-out-hal-och-fardiga" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Knock-out-hål och färdiga genomföringar</a></li>
+<li class="na-toc3"><a href="#arbetsmiljo-vid-installation" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Arbetsmiljö vid installation</a></li>
+<li class="na-toc3"><a href="#aterstallning-och-aterfyllning-i-vagomra" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Återställning och återfyllning i vägområde</a></li>
+<li class="na-toc3"><a href="#materialval-och-koldtalighet" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Materialval och köldtålighet</a></li>
+<li class="na-toc3"><a href="#logistik-pa-byggarbetsplatsen" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Logistik på byggarbetsplatsen</a></li>
+<li class="na-toc3"><a href="#nar-betong-fortfarande-ar-ratt" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">När betong fortfarande är rätt val</a></li>
+<li class="na-toc3"><a href="#var-kostnaderna-faktiskt-minskar" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Var kostnaderna faktiskt minskar</a></li>
+</ul>
+</nav>
+<div class="na-hide" style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<b style="font-family: Archivo, Inter, sans-serif; font-size: 17px; color: #111111">Offert på kabelbrunnar</b>
+<span style="font-size: 14px; color: #474747">Skicka ritning eller mängdförteckning, så räknar vi på brunn, lock och frakt.</span>
+<a class="sb-b1" href="SvOffert.dc.html" style="align-self: flex-start; min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none">Begär offert</a>
+</div>
+</aside>
+
+<div class="na-body" style="flex: 999 1 560px; min-width: 0; max-width: 740px; padding: 48px 0 72px; display: flex; flex-direction: column; gap: 16px; font-size: 17px">
+
+<p>I stället för att bygga upp en brunnslösning kring gjutning på plats eller betongåterfyllning bygger konceptet på en formstabil, självbärande konstruktion som kan installeras direkt i mark med färre tunga moment. Det påverkar inte bara montagetiden, utan även schaktplanering, maskinbehov, arbetsmiljö och tempot i återfyllning och packning.</p>
+<h2 id="varfor-installation-utan-betongfyllning">Varför installation utan betongfyllning får större betydelse</h2>
+<p>I många projekt är det sällan själva brunnen som blir flaskhalsen. Det är momenten runt omkring som drar tid: lyft, stagning, anpassning i schakt, väntetid mellan arbetssteg och återställning av markytor. När en kabelbrunn kan installeras utan platsgjuten betong förändras hela arbetskedjan.</p>
+<p>Självbärande system är utformade för att klara belastningar och sidotryck utan behov av intern stagning och utan återfyllning med betong. Det är en tydlig skillnad mot lösningar där betongen är en bärande del av installationsmetoden. För en platschef eller kalkylator innebär det färre poster i produktionsplanen och mindre risk att ett litet schaktmoment växer till ett tidskrävande delprojekt.</p>
+<p>Det blir extra relevant i vägområden och andra känsliga miljöer. Trafikverkets standardvillkor betonar att området efter ledningsarbete ska återställas till tidigare skick, och att återfyllnad samt packning är centrala moment. När färre arbetssteg krävs i schakten blir det enklare att hålla flödet genom hela entreprenaden.</p>
+<h2 id="skillnaden-mot-betongbrunn-i-montage">Skillnaden mot betongbrunn i montage</h2>
+<p>En traditionell kabelbrunn i betong har fortfarande en stark plats i branschen. Den uppfattas ofta som tung, stabil och väl beprövad, och den bilden stämmer i många fall. Samtidigt innebär vikten och konstruktionen att den ofta kräver mer kringarbete, både logistiskt och praktiskt.</p>
+<p>En lättviktsbrunn utan betongfyllning fungerar utifrån ett annat synsätt. Här är brunnen konstruerad för att bära sin funktion redan från start. Formen hålls av materialet och designen, inte av en kompletterande gjutning runt brunnen. Det kortar vägen från leverans till färdig installation.</p>
+<p>Tabellen nedan fångar de viktigaste skillnaderna i entreprenadperspektiv.</p>
+<p class="na-swipe" style="font-size: 14px; color: #5c5c5c">Svep i sidled för att se hela tabellen.</p>
+<div style="overflow-x: auto; border-radius: 6px">
+<table class="na-tbl w">
+<thead><tr><th scope="col">Aspekt</th><th scope="col">Traditionell kabelbrunn i betong</th><th scope="col">Självbärande brunn utan betongfyllning</th><th scope="col">Effekt i entreprenaden</th></tr></thead>
+<tbody>
+<tr><td>Transport och hantering</td><td>Tung produkt, ofta mer lyftkrävande</td><td>Lättare system, enklare att hantera</td><td>Mindre beroende av tunga lyft</td></tr>
+<tr><td>Montage i schakt</td><td>Ofta fler moment kring passning och stabilisering</td><td>Direkt markförläggning med färre steg</td><td>Snabbare installation</td></tr>
+<tr><td>Intern stagning</td><td>Kan behövas beroende på lösning</td><td>Uppges inte behövas enligt testunderlag</td><td>Färre arbetsmoment i brunnen</td></tr>
+<tr><td>Återfyllning</td><td>Kan kombineras med betonginsatser</td><td>Uppges inte kräva återfyllning med betong</td><td>Kortare ledtid till packning och återställning</td></tr>
+<tr><td>Rörinföringar</td><td>Ofta beroende av förberedda öppningar</td><td>Vanligt med ohålade eller anpassningsbara väggar</td><td>Enklare anpassning på plats</td></tr>
+<tr><td>Arbetsmiljö</td><td>Tyngre hantering och större maskinbehov</td><td>Modulära steg möjliga med lägre styckvikter</td><td>Smidigare arbetsflöde</td></tr>
+</tbody>
+</table>
+</div>
+<p>Skillnaden syns alltså inte bara i materialvalet. Den syns i hela entreprenadens rytm. Materialens egenskaper i övrigt jämförs i guiden <a href="SvArtikel-komposit-eller-betong.dc.html" style="font-weight: 600">Kabelbrunn i komposit eller betong</a>.</p>
+<h2 id="montage-aterfyllning-och-packning">Montage, återfyllning och packning</h2>
+<p>När en kabelbrunn installeras i mark är sidotryck, schaktutrymme och återfyllning inte sidofrågor. De är kärnan i ett lyckat montage. Om brunnen kräver betong för att nå rätt funktion uppstår en extra arbetskedja med materialleverans, gjutning och väntetid innan nästa moment kan påbörjas.</p>
+<p>En självbärande konstruktion adresserar just detta. Både OXPRO och Nexus installeras utan motgjutning: OXPRO redovisar horisontella prov på fristående provkroppar utan sidostöd, Nexus bygger på en dubbelväggig konstruktion som enligt tillverkaren inte kräver betong runt brunnen. I båda fallen kan intern stagning och återfyllning med betong tas bort ur arbetskedjan. I praktiken innebär det att återfyllning och packning kan planeras mer rakt, utan att brunnen först måste byggas in med betong för att fungera enligt tänkt metod.</p>
+<p>Grunderna gäller ändå oförändrat. Bäddningen ska vara korrekt uppbyggd och packad, kringfyllnaden stabil och jämnt fördelad runt brunnen, och höjdsättningen ska stämma mot färdig marknivå. Just för en självbärande brunn är den jämna kringfyllnaden viktigare än för en tung betongbrunn, eftersom konstruktionen har mindre egenvikt som håller den i läge under packningen.</p>
+<p>Ett montage i rätt ordning ser i praktiken ut så här: schakt till projekterad nivå, uppbyggd och packad bädd av friktionsmaterial, brunnen placerad och kontrollerad i höjd och lodlinje, genomföringar upptagna där rören faktiskt kommer in, rören anslutna och tätade, och först därefter återfyllning i skikt med packning varvat runt brunnen. Höjdkontrollen görs innan återfyllningen låser läget, inte efter.</p>
+<p>Packningen intill brunnen sker med lättare utrustning än den som används i vägkroppen i övrigt, och i skikt som följer tillverkarens anvisning. Alltför kraftig packning direkt mot väggen ger höga lokala sidotryck, medan otillräcklig packning ger sättningar och nivåskillnader mot beläggningen. Båda felen märks först efter första vintern, vilket gör att de sällan kopplas till montagemomentet. Packning intill brunnen behöver ske i skikt och med rätt utrustning, så att sidotrycket blir jämnt och brunnen inte trycks ur läge. Genomföringar tätas mot inträngande jord och vatten, och kabelns böjradie ska hållas genom hela införingen.</p>
+<p>Direkta effekter i markarbetet:</p>
+<ul>
+<li>Kortare installationstid per brunn</li>
+<li>Färre väntemoment mellan arbetssteg</li>
+<li>Mindre beroende av speciallyft</li>
+<li>Renare logistik i schaktområdet</li>
+<li>Tydligare flöde till återfyllning, packning och återställning</li>
+</ul>
+<section aria-labelledby="produkter" style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<h2 id="produkter">Brunnar som installeras utan motgjutning</h2>
+<a href="SvSortiment.dc.html?kat=el&sub=kabelbrunn" style="font-size: 15px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Alla kabelbrunnar</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px">
+<sc-for list="{{ prods }}" as="p" hint-placeholder-count="3">
+<article style="background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column"><a href="{{ p.href }}" tabindex="-1" aria-hidden="true" style="display: block; text-decoration: none"><div style="aspect-ratio: 4 / 3; background: #f3f3f1; overflow: hidden; display: flex; align-items: center; justify-content: center"><sc-if value="{{ p.img }}" hint-placeholder-val="{{ true }}"><img src="{{ p.img }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; mix-blend-mode: multiply"></sc-if><sc-if value="{{ p.ph }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{ p.ph }}" style="font-size: 13px; color: #474747; text-align: center; padding: 12px">{{ p.ph }}</span></sc-if></div></a><div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1"><h3 style="margin: 0; padding-top: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25; color: #111111; min-height: 42px"><a href="{{ p.href }}" style="color: inherit; text-decoration: none">{{ p.name }}</a></h3><div style="display: flex; flex-direction: column; min-height: 108px"><sc-for list="{{ p.facts }}" as="f" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #e2e2e0"><span style="font-size: 13px; color: #5c5c5c">{{ f.l }}</span><span style="font-size: 14px; font-weight: 600; color: #111111; font-variant-numeric: tabular-nums; text-align: right">{{ f.v }}</span></div></sc-for></div><div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px"><sc-if value="{{ p.buy }}" hint-placeholder-val="{{ true }}"><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; color: #111111; font-variant-numeric: tabular-nums">{{ p.price }} <span style="font-family: Inter, system-ui, sans-serif; font-weight: 400; font-size: 12px; color: #474747">{{ p.vat }}</span></span></sc-if><sc-if value="{{ p.quote }}" hint-placeholder-val="{{ false }}"><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; line-height: 1.4; color: #111111">Pris på offert</span></sc-if><a class="sb-b1" href="{{ p.href }}" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 6px; background: #111111; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap">Visa produkten<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></article>
+</sc-for>
+</div>
+</section>
+<h3 id="modular-montering-och-maskinbehov">Modulär montering och maskinbehov</h3>
+<p>Modulära kabelbrunnar har blivit ett starkt alternativ i många projekt eftersom de kombinerar anpassningsbarhet med låg vikt. Systemen kan byggas ihop på plats och justeras efter schakt, röranslutningar och höjdförhållanden. Det sparar tid när verkligheten i fält inte följer ritningen fullt ut.</p>
+<p>I GRP-baserade system finns lösningar som levereras flat packed och monteras av hörndelar och raka väggdelar. Sektionerna sammanfogas enligt tillverkarens anvisning, i vissa system med medföljande peg och gummiklubba. Det ger en modulär och skalbar uppbyggnad som lämpar sig väl när logistiken är viktig eller när flera olika brunnsstorlekar behövs inom samma entreprenad. När höjden byggs i sektioner blir kontrollen över slutnivån bättre, och brunnen kan anpassas utan omfattande omarbetning.</p>
+<p>För projekt där logistik och åtkomst är avgörande blir detta särskilt relevant. I stället för att planera in tunga lyft för varje brunn kan materialet bäras fram och monteras där det behövs. Det minskar maskinberoendet och gör tidplanen mindre känslig för störningar.</p>
+<p>Praktiska fördelar med modulär uppbyggnad:</p>
+<ul>
+<li>Mindre transportvolym per brunn</li>
+<li>Enklare inbärning till trånga lägen</li>
+<li>Anpassning av höjd och utformning på plats</li>
+<li>Färre tunga lyftmoment</li>
+<li>Bättre beredskap för framtida förändringar i nätet</li>
+</ul>
+<p>Modularitet betyder också att brunnen kan vara bättre rustad för framtida förändringar. Om anläggningen byggs ut, om fler ledningar tillkommer eller om åtkomstkraven skärps är det en styrka att systemet redan från början är tänkt för skalbarhet.</p>
+<p>Modulär montering ställer samtidigt egna krav. Sektionernas fogar ska monteras enligt anvisning och kontrolleras innan återfyllning, eftersom en ofullständigt sammanfogad fog blir svår att åtgärda när schaktet är fyllt. Det är också värt att räkna med montagetid på plats i tidplanen: den totala tiden blir normalt kortare än för en tung brunn, men arbetet flyttas från maskin till montör, vilket påverkar bemanningen i momentet snarare än maskinbehovet.</p>
+<p>För lagerhållning och avrop är flat packad leverans en praktisk fördel. Flera brunnsstorlekar kan hållas på samma yta, och delarna kan bäras in till lägen som en kranbil inte når. I etappvisa projekt gör det att avropen kan följa arbetsplatsens tempo, i stället för att hela volymen behöver levereras och mellanlagras vid etappstart.</p>
+<h3 id="knock-out-hal-och-fardiga">Knock-out-hål och färdiga genomföringar</h3>
+<p>En traditionell brunnslösning kan kräva mer planering än man först tror. Transport, lossning, placering i schakt och anpassning för inkommande rör eller kabelskydd blir flera separata steg, ofta med olika resurser inblandade.</p>
+<p>Många plast- och kompositbrunnar har färdiga knock-out-hål som knackas ut med hammare. Det innebär att montören i många lägen slipper ta fram hålsåg, borrutrustning eller annan extra verktygsuppsättning för enklare anpassningar på plats. Ohålade väggar ger motsvarande frihet: öppningar tas upp där rör och slang faktiskt kommer in, i stället för där de ritades.</p>
+<p>Effekten är att installationen blir mer förutsägbar. När schaktet är klart kan arbetet ofta gå vidare med färre avbrott, färre maskinberoenden och mindre väntetid mellan arbetsmomenten.</p>
+<p>Håltagningen ska ändå göras med omsorg. Öppningen tas upp i rätt storlek för aktuell rördimension, kanterna rensas och genomföringen tätas med den tätning eller manschett som systemet är avsett för. En för stor öppning eller en fog utan tätning ger inträngning av finmaterial och vatten, vilket över tid fyller brunnen och gör serviceläget sämre.</p>
+<p>Placeringen av införingarna påverkar också arbetsutrymmet inne i brunnen. Rör som kommer in på samma nivå och i motsatta väggar ger raka dragvägar, medan införingar i samma hörn tvingar kabeln till hårdare böjar. Eftersom öppningarna tas upp på plats är det ett val som kan göras utifrån hur schaktet faktiskt ser ut, och det är en av de tydligaste praktiska fördelarna med ohålade väggar.</p>
+<p>Skäl till att den här kategorin ofta sparar tid i fält:</p>
+<ul>
+<li>Lägre transportvikt och enklare lossning</li>
+<li>Smidigare placering i schakt</li>
+<li>Knock-out för snabb håltagning</li>
+<li>Mindre behov av specialverktyg</li>
+<li>Bättre arbetsflöde även vid senare servicejobb</li>
+</ul>
+<h3 id="arbetsmiljo-vid-installation">Arbetsmiljö vid installation</h3>
+<p>Tid är en stark faktor i entreprenadprojekt, men arbetsmiljön väger minst lika tungt. Här blir viktfrågan konkret. Arbetsmiljöverkets vägledning för belastningsergonomi anger att manuella lyft över 25 kg i de flesta fall är olämpliga, även under goda förhållanden. Samma vägledning visar att laster kring 15 kg kan innebära risk när hanteringen sker ofta, under längre tid eller i ogynnsamma arbetsställningar.</p>
+<p>Det sätter många traditionella installationsmoment i perspektiv. Vid schaktarbete, där underlaget kan vara ojämnt och arbetsställningen sällan idealisk, blir varje kilo mer kännbart än på ett plant lagergolv. När brunnsdelar är lättare att bära, rikta och sätta på plats minskar risken för belastningsbesvär och behovet av improviserade lyftlösningar.</p>
+<p>Arbetsmiljöaspekter som är särskilt tydliga:</p>
+<ul>
+<li><b style="color: #111111">25 kg:</b> manuella lyft över denna nivå är enligt vägledningen i de flesta fall olämpliga</li>
+<li><b style="color: #111111">15 kg:</b> risk kan uppstå redan här vid frekvent hantering, böjd rygg eller arbete under knähöjd</li>
+<li><b style="color: #111111">Mindre maskinberoende:</b> färre tunga lyft ger mindre väntan på utrustning</li>
+<li><b style="color: #111111">Bättre precision:</b> kontrollerat arbete ger snabbare passning och anslutning</li>
+<li><b style="color: #111111">Lockets vikt:</b> ska bedömas separat, eftersom driftpersonal öppnar brunnen återkommande under hela livslängden</li>
+</ul>
+<p>Arbetsmiljö är inte bara en fråga om regelefterlevnad. Det handlar också om tempo, precision och ork över hela arbetsdagen, särskilt i projekt där många installationer ska genomföras under kort tid.</p>
+<p>Arbetet i och kring schaktet har fler riskmoment än lyften. Att arbeta med böjd rygg över en schaktkant, att bära delar på ojämnt underlag och att rikta en brunn i lodlinje nere i schaktet är moment där lasten är måttlig men arbetsställningen ogynnsam. Vägledningens lägre nivå kring 15 kg blir relevant just där, eftersom hanteringen sker upprepat och sällan i idealläge.</p>
+<p>En praktisk konsekvens är att styckvikten per del är mer intressant än brunnens totalvikt. Ett system som byggs av delar under de ergonomiska riktvärdena kan hanteras av montörerna utan lyfthjälpmedel, medan en enhet med samma totalvikt i ett stycke kräver maskin. Det påverkar både bemanning och möjligheten att arbeta i lägen där en kranbil inte kommer fram.</p>
+<p>Lockets vikt bör bedömas separat och för hela livslängden. Brunnskroppen hanteras en gång, vid installationen, medan locket öppnas återkommande av driftpersonal under decennier. Där kan en lättare locklösning eller en locköppnare vara den åtgärd som ger mest arbetsmiljönytta per krona.</p>
+<h3 id="aterstallning-och-aterfyllning-i-vagomra">Återställning och återfyllning i vägområde</h3>
+<p>Vid ledningsarbete i vägområde räcker det inte att brunnen kommer på plats snabbt. Markområdet ska också återställas korrekt. Trafikverkets villkor understryker att området ska återställas till det skick som rådde före arbetets början. Där finns också krav kopplade till schaktläge, fyllnadshöjd och hur sidoområde samt dike hanteras.</p>
+<p>Det gör valet av kabelbrunn mer strategiskt än det kan verka vid första anblick. En lösning som minskar tunga och tidskrävande moment i schakten ger bättre förutsättningar för ett kontrollerat återställningsarbete. När återfyllning och packning kan ske i ett tydligare flöde blir det enklare att nå rätt kvalitet i slutskedet.</p>
+<p>I projekt där schaktkant, trafikpåverkan och åtkomst är känsliga frågor kan den typen av förenkling få större betydelse än materialpriset på själva brunnen. Höjdsättningen förtjänar särskild uppmärksamhet: en teleskopisk eller flytande betäckning gör det möjligt att få locket i exakt nivå med färdig beläggning, vilket minskar risken för sättningar och efterjusteringar.</p>
+<p>Återställningen behöver planeras redan i schaktskedet. Fyllnadsmaterial, skikttjocklek och packningsgrad ska följa den standard som gäller för vägkroppen, och överbyggnaden kring brunnen ska byggas upp så att den inte får en styvhetsskillnad mot omgivande yta. Ett vanligt fel är att brunnen sätts korrekt men att beläggningen kring den läggs i ett moment som inte medger tillräcklig packning intill ramen, vilket ger en sättning i just den kant som trafiken belastar mest.</p>
+<p>Dokumentation av återställningen är också en del av leveransen i vägområde. Inmätt läge, fyllnadshöjd, använt material och packningskontroll bör redovisas, eftersom det är den dokumentationen som ligger till grund för bedömningen om området är återställt till tidigare skick. När återställningsmomenten är få och tydliga blir den redovisningen enklare att få komplett.</p>
+<h3 id="materialval-och-koldtalighet">Materialval och köldtålighet</h3>
+<p>Den här produktkategorin bygger ofta på lättviktsmaterial med hög formstabilitet. Två vanliga konstruktioner är glasfiberarmerad kompositplast, ofta kallad GRP, och dubbelväggig PP-plast. Båda används för att skapa brunnar som kan installeras utan platsgjuten betong, men de lämpar sig delvis för olika typer av anläggningar.</p>
+<p>GRP-baserade lösningar används ofta när styvhet, vridstyvhet och lång livslängd står högt på kravlistan. Dubbelväggig PP-plast är i många fall ett starkt alternativ för lättare applikationer inom fiber, tele och el, särskilt när flexibilitet för rördragning är viktig. Polyeten och polypropylen har egenskaper som passar väl i markmiljö: de ruttnar inte, rostar inte och står emot fukt, kemikalier och temperaturpåverkan.</p>
+<p>I svenska förhållanden är köldtåligheten en praktisk fråga. Moderna plastbrunnar uppges ofta klara temperaturer ned till omkring minus 30 grader, vilket gör dem relevanta för stora delar av landet. Det ger trygghet både i nyanläggning och vid kompletteringar i befintliga nät.</p>
+<p>Egenskaper som återkommer i kategorin oavsett fabrikat:</p>
+<ul>
+<li><b style="color: #111111">Låg vikt:</b> enklare hantering, snabbare montage och mindre behov av tung utrustning</li>
+<li><b style="color: #111111">Ohålade eller förberedda väggar:</b> öppningar tas upp där rör och slang faktiskt kommer in</li>
+<li><b style="color: #111111">Modulär konstruktion:</b> delar kan monteras och anpassas direkt på plats</li>
+<li><b style="color: #111111">Formstabilitet:</b> brunnen behåller funktion utan gjutning runt konstruktionen</li>
+<li><b style="color: #111111">Köldtålighet:</b> relevant i hela landet, inte bara i norra Sverige</li>
+</ul>
+<p>Lättviktsbrunnar finns i olika trafikklasser beroende på modell och betäckning. För gångtrafik kan A15 vara tillräckligt, för körbara ytor krävs högre nivåer, och då måste hela systemet bedömas, inte bara brunnskroppen. Klasser och tonvärden finns i guiden <a href="SvArtikel-barighet-och-vikt.dc.html" style="font-weight: 600">Bärighet och belastningsklasser för kabelbrunnar</a>.</p>
+<h3 id="logistik-pa-byggarbetsplatsen">Logistik på byggarbetsplatsen</h3>
+<p>Det är på arbetsplatsen som skillnaden mellan lättviktsbrunn och betongbrunn märks allra tydligast. En lätt kabelbrunn kan flyttas, placeras och justeras med betydligt mindre resursinsats. Det sparar tid, minskar risken vid hantering och gör det lättare att hålla en ren produktionsplan.</p>
+<p>I projekt där många brunnar ska installeras över ett större område blir logistiken ofta lika viktig som själva materialet. Leveranser, mellanlagring, lyftplanering och tillgång till maskiner påverkar både tid och ekonomi. Om brunnen kan komma packad i platt format och monteras på plats blir det enklare att få in större volymer på mindre yta.</p>
+<p>Skillnaden blir extra tydlig i fiberutbyggnad, elnätsprojekt, innerstadsarbeten och mindre entreprenader där varje lyft, varje transport och varje timme i schakt påverkar helheten. Typiska situationer där lättviktsbrunnar och modulära system ger störst effekt:</p>
+<ul>
+<li>Trånga stadsmiljöer med begränsad framkomlighet</li>
+<li>Fiberutbyggnad i etapper</li>
+<li>Fastighetsnära anslutningar</li>
+<li>Arbetsplatser med begränsad maskintillgång</li>
+<li>Projekt med höga krav på arbetsmiljö</li>
+<li>Installationer där snabb återställning är prioriterad</li>
+</ul>
+<p>När materialet tar mindre plats och kan hanteras stegvis blir det lättare att planera leveranser efter arbetsplatsens tempo i stället för tvärtom.</p>
+<h3 id="nar-betong-fortfarande-ar-ratt">När betong fortfarande är rätt val</h3>
+<p>Det vore fel att beskriva kabelbrunn i betong som ett föråldrat alternativ. Betong har fortfarande tydliga styrkor, och i vissa projekt är det det bästa valet. Det centrala är att välja efter entreprenadens verkliga behov, inte efter vana.</p>
+<p>Situationer där betong fortfarande kan vara lämpligt:</p>
+<ul>
+<li><b style="color: #111111">Projekterad standard:</b> när handlingar och detaljlösningar redan är låsta till betong</li>
+<li><b style="color: #111111">Tung miljö:</b> när kravbilden prioriterar hög massa och traditionell uppbyggnad</li>
+<li><b style="color: #111111">Enhetlighet i nätet:</b> när samma brunnstyp används genomgående i ett större befintligt system</li>
+<li><b style="color: #111111">Lokala rutiner:</b> när entreprenadorganisationen är optimerad för betongbrunnar</li>
+</ul>
+<p>Samtidigt bör samma projekt alltid pröva om lättviktsalternativ kan ge en bättre totalekonomi. Det gäller särskilt i arbeten där installationstid, åtkomst och återställning är pressade parametrar. I många projekt blir den bästa vägen inte att helt lämna betongbrunnen, utan att använda den mer selektivt.</p>
+<h3 id="var-kostnaderna-faktiskt-minskar">Var kostnaderna faktiskt minskar</h3>
+<p>Många tittar först på inköpspriset per brunn. Det ger sällan hela bilden. I en entreprenad uppstår kostnaden i kedjan av aktiviteter runt produkten, och där är det summan av många små aktiviteter som avgör utfallet. Extra håltagning, väntan på maskin, fler personer vid lyft, återställning efter tung hantering och tidsförluster mellan leverans och montage är vanliga poster som sällan ser dramatiska ut var för sig.</p>
+<p>När intern stagning och betongåterfyllning kan tas bort påverkas flera kostnadsposter samtidigt. När brunnen dessutom går snabbare att transportera in, anpassa och montera minskar antalet mantimmar kring varje installation. Om samma arbetslag kan slutföra fler brunnar per dag får projektet en bättre rytm.</p>
+<p>Där kalkyleffekten blir tydligast:</p>
+<ul>
+<li><b style="color: #111111">Lyft och maskinbehov:</b> färre eller mindre tunga lyft kan minska etablerings- och driftkostnader</li>
+<li><b style="color: #111111">Montagetid:</b> kortare tid i schakt ger lägre produktionskostnad per installerad brunn</li>
+<li><b style="color: #111111">Betongmoment:</b> utebliven gjutning innebär färre material- och arbetssteg</li>
+<li><b style="color: #111111">Återställning:</b> snabbare väg till återfyllning och packning förbättrar flödet</li>
+<li><b style="color: #111111">Risk och störning:</b> mindre komplex installation kan minska stillestånd och omtag</li>
+<li><b style="color: #111111">Följdkostnader:</b> mindre fysisk belastning ger stabilare produktion över etappen</li>
+</ul>
+<p>I projekt med många brunnar blir skillnaden särskilt tydlig, eftersom en liten besparing per enhet snabbt får effekt över en hel etapp. Vilken brunnstyp och vilket material som passar respektive del av nätet behandlas i guiden <a href="SvArtikel-valja-ratt-kabelbrunn.dc.html" style="font-weight: 600">Välja rätt kabelbrunn för olika projekt</a>. Grunderna om kabelbrunnens funktion finns i guiden <a href="SvArtikel-allt-om-kabelbrunnar.dc.html" style="font-weight: 600">Allt du behöver veta om kabelbrunnar</a>. Material och tillbehör för kabelbrunnar finns i produktkategorin <a href="SvSortiment.dc.html?kat=el&sub=kabelbrunn" style="font-weight: 600">Material kabelbrunnar</a>.</p>
+
+</div>
+</div>
+</div>
+</article>
+
+<section class="na-sec" style="padding: 0 0 64px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
+<div class="na-cta" style="background: #f5f5f4; border-radius: 10px; padding: 32px; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 640px">
+<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111; line-height: 1.15">Planerar du ett kabelstråk?</h2>
+<p style="margin: 0; color: #474747">Skicka ritningen eller mängdförteckningen med en offertförfrågan. Visa oss underlaget tidigt, så hjälper vi till med format, lock och klass innan brunnarna är specificerade.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; padding-top: 8px">
+<a class="sb-b1" href="SvOffert.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none">Begär offert</a>
+</div>
+</div>
+<a class="na-big" href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 34px; color: #111111; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">0920-52 00 56</a>
+</div>
+</div>
+</section>
+<section class="na-sec" aria-labelledby="rel-h" style="padding: 0 0 80px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+<h2 id="rel-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Fler guider om kabelbrunnar</h2>
+<a href="SvGuider.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Alla guider</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px 16px; align-items: stretch">
+<sc-for list="{{ more }}" as="g" hint-placeholder-count="3">
+<a class="gkb" href="{{ g.href }}" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; text-decoration: none; color: #111111; min-width: 0">
+<div class="gkb-media" style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<sc-if value="{{ g.img }}" hint-placeholder-val="{{ true }}"><img src="{{ g.img }}" alt="" style="width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; mix-blend-mode: multiply; display: block"></sc-if>
+<sc-if value="{{ g.ph }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{ g.ph }}" style="font-size: 13px; color: #474747; text-align: center; padding: 12px">{{ g.ph }}</span></sc-if>
+</div>
+<div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 6px; background: #111111; color: #ffffff; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Guide</span>{{ g.topic }}</span>
+<b class="gkb-t" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ g.title }}</b>
+<span style="font-size: 14px; line-height: 1.5; color: #474747; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ g.text }}</span>
+<span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #474747"><span style="display: inline-flex; gap: 6px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ g.meta }}</span><sc-if value="{{ g.cta }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 600; color: #111111" aria-hidden="true">{{ g.cta }} →</span></sc-if></span>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+</main>
+<dc-import name="SvFooter" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl') }; }
+  renderVals() {
+    // Texten bygger på nuvarande guide /guider/kabelbrunnar/installation-utan-motgjutning (svenskabrunnslock.se, uppdaterad 2026-10-08). Sakinnehållet oförändrat, tankstreck ersatta.
+    const ex = this.state.vat === 'exkl';
+    const kr = (n) => Math.round(ex ? n / 1.25 : n).toLocaleString('sv-SE').replace(/\s/g, '\u00a0') + '\u00a0kr';
+    const vatL = ex ? 'exkl. moms' : 'inkl. moms';
+    const G = (o) => Object.assign({ img: '', ph: '', cta: 'Läs guiden' }, o);
+    const P = (o) => Object.assign(o, { buy: !!o.p, quote: !o.p, price: o.p ? kr(o.p) : '', vat: o.p ? vatL : '' });
+    return {
+      cart: (typeof window !== 'undefined' && window.SBCart) ? window.SBCart.count() : 0,
+      vat: this.state.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); },
+      more: [
+        G({"href": "SvArtikel-allt-om-kabelbrunnar.dc.html", "topic": "Kabelbrunnar", "title": "Allt du behöver veta om kabelbrunnar", "text": "Funktion, miljöer, dimensioner från 500 till 3 000 mm, säkerhet och arbetsmiljö.", "meta": "Lästid 9 min", "img": "/_blob/4483546242c757a374526d10701ebecb"}),
+        G({"href": "SvArtikel-valja-ratt-kabelbrunn.dc.html", "topic": "Kabelbrunnar", "title": "Hur väljer du rätt kabelbrunn för olika projekt?", "text": "Placering, trafik, markförhållanden, brunnstyp och checklista för upphandling.", "meta": "Lästid 11 min", "img": "/_blob/4483546242c757a374526d10701ebecb"}),
+        G({"href": "SvArtikel-barighet-och-vikt.dc.html", "topic": "Kabelbrunnar", "title": "Bärighet och belastningsklasser för kabelbrunnar", "text": "EN 124-klasserna A15 till F900 och hur du läser dokumenterad lastprovning.", "meta": "Lästid 13 min", "img": "/_blob/4483546242c757a374526d10701ebecb"})
+      ],
+      prods: [
+        P({"name": "Kompositbrunn OXPRO 900×900", "facts": [{"l": "Format", "v": "900×900\u00a0mm"}, {"l": "Lock upp till", "v": "F900"}, {"l": "Material", "v": "GRP"}], "p": null, "href": "SvProdukt.dc.html?id=14907", "img": "/_blob/4483546242c757a374526d10701ebecb", "ph": ""}),
+        P({"name": "Kabelbrunn Nexus 600×900", "facts": [{"l": "Format", "v": "600×900\u00a0mm"}, {"l": "Belastningsklass", "v": "C250"}, {"l": "Material", "v": "Plast, dubbelväggig"}], "p": null, "href": "SvProdukt.dc.html?id=9176", "img": "", "ph": "Produktbild: Kabelbrunn Nexus"}),
+        P({"name": "Kabelbrunn Nexus 600×1200", "facts": [{"l": "Format", "v": "600×1 200\u00a0mm"}, {"l": "Belastningsklass", "v": "C250"}, {"l": "Material", "v": "Plast, dubbelväggig"}], "p": null, "href": "SvProdukt.dc.html?id=9181", "img": "", "ph": "Produktbild: Kabelbrunn Nexus"})
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

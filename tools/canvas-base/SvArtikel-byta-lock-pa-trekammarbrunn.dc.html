@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Byta lock på trekammarbrunn och slambrunn</title>
+<script src="./support.js"></script>
+<script src="/_blob/c0d6d013e75ba4a67e7b4818d7641e67"></script>
+<link rel="stylesheet" href="/_blob/3bdda651c7d56307a86f775ab5e64505">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+.na-body h3{padding-top:24px}
+.na-body ol{margin:0;padding-left:0;list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:12px}
+.na-body ol li{counter-increment:st;position:relative;padding-left:46px;min-height:32px}
+.na-body ol li::before{content:counter(st);position:absolute;left:0;top:-1px;width:32px;height:32px;border-radius:999px;background:#111111;color:#ffffff;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.na-tbl.w td:first-child{white-space:normal;min-width:150px}
+.na-toc3 a{padding-left:22px !important;font-size:14px !important;color:#474747 !important}
+@media (max-width: 760px){.na-toc3 a{padding-left:14px !important;color:#111111 !important}}
+/* Lohkokirjasto 4.12. P2: FAQ (I11), På sidan (I12) */
+.sb-faq summary{list-style:none}.sb-faq summary::-webkit-details-marker{display:none}
+.sb-faq summary::after{content:"+";flex:none;font-size:22px;line-height:1;font-weight:400;color:#474747}.sb-faq[open] summary::after{content:"\2212"}
+.np-toc a[aria-current="true"]{background:#f5f5f4;font-weight:600}
+@media (max-width: 760px){.np-toc a[aria-current="true"]{background:#111111 !important;color:#ffffff !important;border-color:#111111 !important}}
+/* Lohkokirjasto 4.12.: I01 painikkeet, I15 kentat, I18 globaali fokusrengas */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #111111;outline-offset:2px}
+.sb-b1:hover{background:#474747 !important;color:#ffffff !important}
+.sb-b2:hover{background:#f5f5f4 !important;color:#111111 !important}
+.sb-b3:hover{background:#e6e6e6 !important;color:#111111 !important}
+.sb-b1:disabled,.sb-b1[aria-disabled="true"],.sb-b2:disabled,.sb-b2[aria-disabled="true"],.sb-b3:disabled,.sb-b3[aria-disabled="true"]{background:#f5f5f4 !important;border-color:#e2e2e0 !important;color:#a3a3a1 !important;cursor:not-allowed}
+body{margin:0}
+a{color:#111111}a:hover{color:#474747}
+.gkb:hover{border-color:#8a8a88}
+.gkb:hover .gkb-t{text-decoration:underline}
+.gkb:focus-visible{outline:3px solid #111111;outline-offset:2px}
+.np-toc a:hover{background:#f5f5f4}
+.na-body h2{margin:0;padding-top:40px;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:32px;line-height:1.15;color:#111111}
+.na-body h3{margin:0;font-family:Archivo,Inter,sans-serif;font-weight:700;font-size:21px;line-height:1.25;color:#111111}
+.na-body p{margin:0}
+.na-body ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.na-tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:600px}
+.na-tbl th{text-align:left;font-size:13px;font-weight:700;color:#474747;padding:10px 12px 10px 0;border-bottom:1.5px solid #111111;vertical-align:bottom}
+.na-tbl td{padding:12px 12px 12px 0;border-bottom:1px solid #e2e2e0;vertical-align:top}
+.na-tbl td:first-child{font-family:Archivo,Inter,sans-serif;font-weight:700;color:#111111;white-space:nowrap}
+.na-swipe{display:none}
+@media (max-width: 760px){
+.na-h1{font-size:34px !important}
+.na-body h2{font-size:26px !important;padding-top:28px !important}
+.na-side{flex:1 1 100% !important;position:static !important;padding-top:20px !important}
+.np-toc ul{flex-direction:row !important;overflow-x:auto;gap:8px !important;padding-bottom:4px !important}
+.np-toc li a{white-space:nowrap;border:1px solid #bdbdbb !important;border-radius:999px !important;padding:0 14px !important;min-height:40px !important}
+.np-toc h2{display:none !important}
+.na-body{padding-top:8px !important}
+.na-swipe{display:block}
+.na-hero{aspect-ratio:4 / 3 !important}
+.na-sec{padding-top:40px !important;padding-bottom:40px !important}
+.na-sec h2{font-size:26px !important}
+.na-cta a.na-big{font-size:26px !important}
+.na-hide{display:none !important}
+}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6">
+<dc-import name="SvHeader" cart="{{ cart }}" vat="{{ vat }}" on-vat="{{ setVat }}" hint-size="100%,180px"></dc-import>
+<main>
+
+<article>
+<header style="max-width: 1240px; margin: 0 auto; padding: 24px 24px 40px; display: flex; flex-direction: column; gap: 16px">
+<nav aria-label="Du är här" style="font-size: 14px; color: #474747; display: flex; gap: 6px; flex-wrap: wrap">
+<a href="SvStartsida.dc.html" style="text-decoration: none; padding: 10px 0">Startsida</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
+<a href="SvGuider.dc.html" style="text-decoration: none; padding: 10px 0">Guider och dokument</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
+<a href="SvGuider-latta-brunnslock.dc.html" style="text-decoration: none; padding: 10px 0">Lätta brunnslock</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
+<span aria-current="page" style="padding: 10px 0; color: #111111">Byta lock på trekammarbrunn och slambrunn</span>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 860px">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">Guide · Lätta brunnslock</span>
+<h1 class="na-h1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; color: #111111">Byta lock på trekammarbrunn och slambrunn: steg för steg</h1>
+<p style="margin: 0; font-size: 19px; color: #474747; max-width: 38em">Att byta lock på en trekammarbrunn eller slambrunn är ett arbete som många fastighetsägare kan utföra själva. Rätt förberedelse gör skillnad: du behöver mäta korrekt, välja rätt locktyp och ta hänsyn till de säkerhetsregler som gäller vid avloppsarbete. Den här guiden går igenom allt du behöver veta, från mätning och val av lock till det faktiska bytet.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: #5c5c5c; align-items: center">
+<span>Lästid 6 min</span>
+<span>Uppdaterad 23 november 2026</span>
+</div>
+</div>
+</header>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+<img class="na-hero" src="/_blob/9442adffb3e576503bf045fd08a26beb" alt="Lätt Brunnslock 1050 Composite, öppet på en trekammarbrunn" style="width: 100%; aspect-ratio: 21 / 8; object-fit: cover; border-radius: 10px; background: #ececea; display: block">
+<figcaption style="font-size: 13px; color: #5c5c5c">Lätt Brunnslock 1050 Composite på en rak betongbrunn.</figcaption>
+</figure>
+</div>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
+
+<aside class="na-side" style="flex: 0 1 250px; min-width: 0; padding-top: 48px; position: sticky; top: 0; display: flex; flex-direction: column; gap: 24px">
+<nav class="np-toc" aria-labelledby="toc-h" style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="toc-h" style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">På sidan</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px">
+<li><a href="#varfor-kan-du-behova-byta" aria-current="true" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Varför kan du behöva byta locket?</a></li>
+<li><a href="#kan-du-byta-locket-sjalv" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Kan du byta locket själv?</a></li>
+<li><a href="#sakerhet-vid-avloppsarbete" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Säkerhet vid avloppsarbete</a></li>
+<li><a href="#verktyg-och-material-du-behover" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Verktyg och material du behöver</a></li>
+<li><a href="#steg-1-mat-oppningen-och" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Steg 1: Mät öppningen och kontrollera brunnstypen</a></li>
+<li><a href="#steg-2-valj-ratt-lock" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Steg 2: Välj rätt lock</a></li>
+<li><a href="#steg-3-ta-bort-det" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Steg 3: Ta bort det gamla locket</a></li>
+<li><a href="#steg-4-installera-det-nya" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Steg 4: Installera det nya locket</a></li>
+<li><a href="#nar-bor-du-byta-locket" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">När bör du byta locket på slambrunnens överdel?</a></li>
+<li><a href="#fragor" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Vanliga frågor</a></li>
+<li><a href="#produkter" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Hitta rätt lock till din trekammarbrunn</a></li>
+</ul>
+</nav>
+<div class="na-hide" style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<b style="font-family: Archivo, Inter, sans-serif; font-size: 17px; color: #111111">Vilket lock passar din brunn?</b>
+<span style="font-size: 14px; color: #474747">Tre frågor: brunnstyp, vad som kör över locket och ringens mått.</span>
+<a class="sb-b1" href="SvProduktguide.dc.html?g=brunnslock" style="align-self: flex-start; min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none">Hitta rätt lock</a>
+</div>
+</aside>
+
+<div class="na-body" style="flex: 999 1 560px; min-width: 0; max-width: 740px; padding: 48px 0 72px; display: flex; flex-direction: column; gap: 16px; font-size: 17px">
+
+<h2 id="varfor-kan-du-behova-byta">Varför kan du behöva byta locket?</h2>
+<p>Det finns flera vanliga orsaker till att locket på en trekammarbrunn eller slambrunn behöver bytas ut:</p>
+<ul>
+<li><b style="color: #111111">Locket är sprucket eller skadat:</b> vanligt på äldre betonglock som utsatts för frost eller tunga laster.</li>
+<li><b style="color: #111111">Locket sitter fast eller går inte att öppna:</b> rost, kalk eller jordtryck kan ha gjort det obrukbart.</li>
+<li><b style="color: #111111">Du vill byta till ett lättare lock:</b> ett betonglock på 1000 mm kan väga 140-160 kg; komposit- eller plastlock väger avsevärt mindre.</li>
+<li><b style="color: #111111">Säkerhets- eller barnsäkringskrav:</b> du behöver ett lås eller ett lock med säkrare stängningsfunktion.</li>
+<li><b style="color: #111111">Slamtömning:</b> slamtömmaren har påpekat att locket är uttjänt eller för tungt.</li>
+<li><b style="color: #111111">Renovering eller markarbete:</b> du höjer eller sänker brunnshöjden och behöver ett nytt lock i rätt nivå.</li>
+</ul>
+<h2 id="kan-du-byta-locket-sjalv">Kan du byta locket själv?</h2>
+<p>Att byta ut locket på en trekammarbrunn är i de flesta fall ett arbete för privatpersoner utan särskild utbildning, förutsatt att du enbart ersätter locket och inte utför arbete inne i brunnen eller på rörsystemet.</p>
+<p>Däremot bör du anlita en certifierad VA-entreprenör om:</p>
+<ul>
+<li>brunnen behöver tömmas eller åtgärdas på insidan</li>
+<li>du misstänker skador på röranslutningar eller brunnsväggar</li>
+<li>kommunens bestämmelser kräver det vid din anläggningstyp</li>
+</ul>
+<p>Kontrollera alltid med din kommun om din avloppsanläggning kräver anmälan eller tillstånd vid åtgärder.</p>
+<h2 id="sakerhet-vid-avloppsarbete">Säkerhet vid avloppsarbete</h2>
+<p>En trekammarbrunn och slambrunn innehåller avloppsvatten som producerar gaser, bland annat svavelväte och metan. Gaserna kan vara giftiga och i hög koncentration explosiva. Följ dessa regler:</p>
+<ul>
+<li>Arbeta alltid med god ventilation. Öppna inte brunnen i ett slutet utrymme utan ventilation.</li>
+<li>Titta ned i brunnen, lägg dig inte över öppningen. Andas inte in direkt vid öppningen.</li>
+<li>Rök inte och använd ingen öppen låga i närheten.</li>
+<li>Ha alltid en person bredvid som håller uppsikt.</li>
+<li>Klättra aldrig ned i brunnen utan rätt utrustning och utbildning. Det är det farligaste momentet och orsakar olyckor varje år.</li>
+</ul>
+<p>Vid enbart lockrensning och lockbyte på markytan är riskerna begränsade, men respektera ovanstående punkter.</p>
+<h2 id="verktyg-och-material-du-behover">Verktyg och material du behöver</h2>
+<p>Samla ihop följande innan du börjar:</p>
+<ul>
+<li>Måttband eller skjutmått</li>
+<li>Locköppnare (krok eller lyftverktyg anpassat för brunnslock). Ta aldrig ett tungt lock med bara händerna</li>
+<li>Skyddshandskar</li>
+<li>Skyddsglasögon</li>
+<li>Diskborste eller högtryckstvätt för rengöring av falsen</li>
+<li>Eventuellt tätningsmedel (kontrollera produktens specifikation)</li>
+<li>Nytt lock i rätt dimension och material</li>
+</ul>
+<h2 id="steg-1-mat-oppningen-och">Steg 1: Mät öppningen och kontrollera brunnstypen</h2>
+<p>Innan du beställer ett nytt lock behöver du veta exakt vilken dimension din brunn har. Trekammarbrunnar är vanligast med innermått diameter 600 mm, 900 mm, 1000 mm, 1200 mm och 1500 mm innerdiameter, äldre anläggningar kan i vissa fall ha andra mått.</p>
+<p>Mät innerdiametern på öppningen (inte yttermåttet på ramen) och notera:</p>
+<ul>
+<li>Innerdiameter på brunnshålet (mm)</li>
+<li><b style="color: #111111">Typ av ram eller fals:</b> är det en betongfals, en ingjuten stålram eller en plastring?</li>
+<li><b style="color: #111111">Brunnens material:</b> betong, plast eller tegelmurat?</li>
+<li>Finns det en befintlig ram som ska behållas, eller ska hela lockenheten bytas?</li>
+</ul>
+<p>Ett lock till trekammarbrunn på 1050 mm passar brunnshål med en innerdiameter på ca 900 mm, men det skiljer sig åt beroende på tillverkare och montagelösning. Kontrollera alltid produktens specifikation mot ditt uppmätta mått.</p>
+<div style="border: 1.5px solid #111111; border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; font-size: 16px">
+<b style="color: #111111">Osäker på måttet?</b>
+<span style="color: #474747">Produktguiden frågar efter ringens mått och visar lock som passar din brunn.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 0 24px"><a href="SvProduktguide.dc.html?g=brunnslock" style="font-weight: 600; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center">Hitta rätt lock</a><a href="SvArtikel-mata-brunnen.dc.html" style="font-weight: 600; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center">Så mäter du brunnen</a></div>
+</div>
+<h2 id="steg-2-valj-ratt-lock">Steg 2: Välj rätt lock</h2>
+<p>Det finns flera locktyper att välja mellan. De viktigaste aspekterna att ta ställning till:</p>
+<p class="na-swipe" style="font-size: 14px; color: #5c5c5c">Svep i sidled för att se hela tabellen.</p>
+<div style="overflow-x: auto; border-radius: 6px">
+<table class="na-tbl">
+<thead><tr><th scope="col">Faktor</th><th scope="col">Alternativ</th><th scope="col">Att tänka på</th></tr></thead>
+<tbody>
+<tr><td>Material</td><td>Gjutjärn, komposit/plast, aluminium, betong</td><td>Gjutjärn är tyngst och mest beständigt; komposit är lättare och klarar normalt markbruk</td></tr>
+<tr><td>Vikt</td><td>5-100 kg beroende på material och dimension</td><td>Välj ett lättare lock om du behöver öppna brunnen regelbundet för tömning</td></tr>
+<tr><td>Belastningsklass</td><td>A15 (lätt fotgängare) till D400 (tung trafik)</td><td>De flesta tomtplacerade trekammarbrunnar klarar sig med A15 eller B125</td></tr>
+<tr><td>Låsning</td><td>Olåst, nyckellås, säkerhetslås</td><td>Välj låsbart lock om det finns barn i närheten</td></tr>
+<tr><td>Ventilation</td><td>Utan hål, med ventilationshål, med avluftningsnippel</td><td>En trekammarbrunn behöver i regel luftning via ett separat rör, så locket behöver sällan ventilationshål</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="steg-3-ta-bort-det">Steg 3: Ta bort det gamla locket</h2>
+<p>Så här går borttagningen till:</p>
+<ol>
+<li>Rengör markytan runt brunnen så att du ser vad du arbetar med.</li>
+<li>Använd en locköppnare eller krok i lockets lyftöppning. Dra inte i locket med händerna om det är tungt: betonglock på 1000 mm väger upp till 140-160 kg.</li>
+<li>Lossa locket med jämna rörelser. Om det sitter fast av rost eller kalk: spruta in rostlösare längs kanten och vänta 10-15 minuter.</li>
+<li>Lyft locket rakt upp och lägg det åt sidan på en stabil yta.</li>
+<li><b style="color: #111111">Kontrollera falsen och ramen:</b> rengör noggrant med borste och vatten. Kontrollera om ramen är skadad. En skadad ram måste bytas separat.</li>
+</ol>
+<p>Lämna aldrig en öppen brunn utan bevakning. Säkra öppningen med ett provisoriskt skydd om du behöver pausa.</p>
+<h2 id="steg-4-installera-det-nya">Steg 4: Installera det nya locket</h2>
+<p>Innan du lägger på det nya locket:</p>
+<ol>
+<li>Kontrollera att falsen/ramen är ren och fri från grus och skräp.</li>
+<li>Om produkten medföljer tätningslista eller tätningsmedel, applicera det enligt anvisning.</li>
+<li>Sänk ned locket rakt i öppningen. Lockets underkant ska vila jämnt mot falsen runt hela omkretsen.</li>
+<li>Kontrollera att locket ligger plant med markytan. Ett lock som sticker upp är en snubbelrisk.</li>
+<li><b style="color: #111111">Om locket har ett lås:</b> testa att låsmekanismen fungerar och att du kan öppna det med rätt verktyg.</li>
+<li>Tryck eventuell jord eller grus tillbaka längs kanten och kompaktera lätt.</li>
+</ol>
+<p>Efter installationen: öppna och stäng locket en gång för att verifiera att det sitter korrekt och inte kilar eller gnisslar.</p>
+<h2 id="nar-bor-du-byta-locket">När bör du byta locket på slambrunnens överdel?</h2>
+<p>Många fastigheter med äldre avloppslösningar har utöver trekammarbrunnen även en separat slambrunn (äldre benämning på fördelnings- eller uppsamlingsbrunn). Locket till slambrunnen byts av samma skäl och på samma sätt som för trekammarbrunnen: mätning, val av locktyp och monteringsproceduren är identiska.</p>
+<p>Notera att lock till slambrunn kan ha en annan dimension än locket på trekammarbrunnen. Mät alltid varje brunn separat.</p>
+<h2 id="fragor">Vanliga frågor</h2>
+<div class="sb-faqs" style="border-bottom: 1px solid #e2e2e0"><details class="sb-faq" style="border-top: 1px solid #e2e2e0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 12px 0; cursor: pointer; font-weight: 600; font-size: 16px; line-height: 1.4; color: #111111">Hur fungerar en trekammarbrunn?</summary><p style="margin: 0 0 16px; color: #474747; max-width: 40em">En trekammarbrunn renar avloppsvatten i tre steg: i det första kammaret sjunker tyngre partiklar till botten (slam); i det andra och tredje sker ytterligare avskiljning innan det renade vattnet leds vidare till infiltration eller markbädd. Brunnen töms av en slamsugningsbil regelbundet, vanligen vartannat år, men kommunens föreskrifter styr.</p></details><details class="sb-faq" style="border-top: 1px solid #e2e2e0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 12px 0; cursor: pointer; font-weight: 600; font-size: 16px; line-height: 1.4; color: #111111">Vad kostar ett nytt lock?</summary><p style="margin: 0 0 16px; color: #474747; max-width: 40em">Priset varierar kraftigt med dimension och material. Enklare plastlock i liten dimension startar på ett par hundra kronor; armerade komposit- eller gjutjärnslock i 1000-1200 mm kostar vanligen 1 000-5 000 kr beroende på belastningsklass och eventuellt lås.</p></details><details class="sb-faq" style="border-top: 1px solid #e2e2e0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 12px 0; cursor: pointer; font-weight: 600; font-size: 16px; line-height: 1.4; color: #111111">Behöver jag anmäla att jag byter locket?</summary><p style="margin: 0 0 16px; color: #474747; max-width: 40em">I de flesta fall nej. Ett rent lockbyte utan åtgärder på avloppssystemet i övrigt kräver normalt inte bygglov eller anmälan.</p></details></div>
+<section aria-labelledby="produkter" style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<h2 id="produkter">Hitta rätt lock till din trekammarbrunn</h2>
+<a href="SvKategori-latta.dc.html" style="font-size: 15px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Alla lätta brunnslock</a>
+</div>
+<p>Svenska Brunnslock erbjuder ett brett sortiment av brunnslock anpassade för trekammarbrunnar och slambrunnar, i material som komposit, gjutjärn och UV-skyddad plast, i de vanligaste dimensionerna från 300 till 1500 mm. Filtrera på dimension och belastningsklass för att hitta rätt produkt för din brunn.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px">
+<sc-for list="{{ prods }}" as="p" hint-placeholder-count="3">
+<article style="background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column"><a href="{{ p.href }}" tabindex="-1" aria-hidden="true" style="display: block; text-decoration: none"><div style="aspect-ratio: 4 / 3; background: #f3f3f1; overflow: hidden; display: flex; align-items: center; justify-content: center"><sc-if value="{{ p.img }}" hint-placeholder-val="{{ true }}"><img src="{{ p.img }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; mix-blend-mode: multiply"></sc-if><sc-if value="{{ p.ph }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{ p.ph }}" style="font-size: 13px; color: #474747; text-align: center; padding: 12px">{{ p.ph }}</span></sc-if></div></a><div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1"><h3 style="margin: 0; padding-top: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25; color: #111111; min-height: 42px"><a href="{{ p.href }}" style="color: inherit; text-decoration: none">{{ p.name }}</a></h3><div style="display: flex; flex-direction: column; min-height: 108px"><sc-for list="{{ p.facts }}" as="f" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #e2e2e0"><span style="font-size: 13px; color: #5c5c5c">{{ f.l }}</span><span style="font-size: 14px; font-weight: 600; color: #111111; font-variant-numeric: tabular-nums; text-align: right">{{ f.v }}</span></div></sc-for></div><div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px"><sc-if value="{{ p.buy }}" hint-placeholder-val="{{ true }}"><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; color: #111111; font-variant-numeric: tabular-nums">{{ p.price }} <span style="font-family: Inter, system-ui, sans-serif; font-weight: 400; font-size: 12px; color: #474747">{{ p.vat }}</span></span></sc-if><sc-if value="{{ p.quote }}" hint-placeholder-val="{{ false }}"><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; line-height: 1.4; color: #111111">Pris på offert</span></sc-if><a class="sb-b1" href="{{ p.href }}" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 6px; background: #111111; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap">Visa produkten<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></article>
+</sc-for>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+</article>
+
+<section class="na-sec" style="padding: 0 0 64px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
+<div class="na-cta" style="background: #f5f5f4; border-radius: 10px; padding: 32px; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 640px">
+<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111; line-height: 1.15">Osäker på mått eller klass?</h2>
+<p style="margin: 0; color: #474747">Ring oss med ringens mått och vad som kör över locket, så hjälper vi dig välja. Större mängder? Begär en offert.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; padding-top: 8px">
+<a class="sb-b1" href="SvProduktguide.dc.html?g=brunnslock" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none">Hitta rätt lock</a>
+<a class="sb-b2" href="SvOffert.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; border: 1.5px solid #111111; background: #ffffff; color: #111111; font-weight: 600; text-decoration: none">Begär offert</a>
+</div>
+</div>
+<a class="na-big" href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 34px; color: #111111; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">0920-52 00 56</a>
+</div>
+</div>
+</section>
+<section class="na-sec" aria-labelledby="rel-h" style="padding: 0 0 80px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+<h2 id="rel-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Fler guider om lätta brunnslock</h2>
+<a href="SvGuider.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Alla guider</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px 16px; align-items: stretch">
+<sc-for list="{{ more }}" as="g" hint-placeholder-count="3">
+<a class="gkb" href="{{ g.href }}" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; text-decoration: none; color: #111111; min-width: 0">
+<div class="gkb-media" style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<sc-if value="{{ g.img }}" hint-placeholder-val="{{ true }}"><img src="{{ g.img }}" alt="" style="width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; mix-blend-mode: multiply; display: block"></sc-if>
+<sc-if value="{{ g.ph }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{ g.ph }}" style="font-size: 13px; color: #474747; text-align: center; padding: 12px">{{ g.ph }}</span></sc-if>
+</div>
+<div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 6px; background: #111111; color: #ffffff; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Guide</span>{{ g.topic }}</span>
+<b class="gkb-t" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ g.title }}</b>
+<span style="font-size: 14px; line-height: 1.5; color: #474747; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ g.text }}</span>
+<span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #474747"><span style="display: inline-flex; gap: 6px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ g.meta }}</span><sc-if value="{{ g.cta }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 600; color: #111111" aria-hidden="true">{{ g.cta }} →</span></sc-if></span>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+</main>
+<dc-import name="SvFooter" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl') }; }
+  renderVals() {
+    // Texten bygger på nuvarande guide /guider/latta-brunnslock/byta-lock-pa-trekammarbrunn (svenskabrunnslock.se, uppdaterad 2026-11-23). Sakinnehållet oförändrat, tankstreck ersatta.
+    const ex = this.state.vat === 'exkl';
+    const kr = (n) => Math.round(ex ? n / 1.25 : n).toLocaleString('sv-SE').replace(/\s/g, '\u00a0') + '\u00a0kr';
+    const vatL = ex ? 'exkl. moms' : 'inkl. moms';
+    const G = (o) => Object.assign({ img: '', ph: '', cta: 'Läs guiden' }, o);
+    const P = (o) => Object.assign(o, { buy: !!o.p, quote: !o.p, price: o.p ? kr(o.p) : '', vat: o.p ? vatL : '' });
+    return {
+      cart: (typeof window !== 'undefined' && window.SBCart) ? window.SBCart.count() : 0,
+      vat: this.state.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); },
+      more: [
+        G({"href": "SvArtikel-belastningsklasser.dc.html", "topic": "Lätta brunnslock", "title": "Belastningsklasser för brunnslock", "text": "Vilken klass som gäller var, från trädgård till kommunal gata, och vad som krävs vid upphandling.", "meta": "Lästid 8 min", "img": "/_blob/8479085a39d5c7e77f931784dde2f583"}),
+        G({"href": "SvArtikel-vilket-brunnslock.dc.html", "topic": "Lätta brunnslock", "title": "Vilket brunnslock ska du välja?", "text": "Plast, betong, gjutjärn, komposit, aluminium och trä jämförda på vikt, livslängd och belastningsklass.", "meta": "Lästid 7 min", "img": "/_blob/735929cc8b794104e18adfbb8fc4fade"}),
+        G({"href": "SvArtikel-isolera-krypgrund.dc.html", "topic": "Luckor och krypgrund", "title": "Isolera krypgrund och välj rätt lucka", "text": "Kall eller varm krypgrund, fukt och ventilation, och vilken lucka som håller tätt.", "meta": "Lästid 7 min", "ph": "Bild: krypgrundslucka i grundmur"})
+      ],
+      prods: [
+        P({"name": "Lätt Brunnslock 750 Composite", "facts": [{"l": "Passar ring", "v": "551-670\u00a0mm"}, {"l": "Belastningsklass", "v": "A15"}, {"l": "Vikt", "v": "8\u00a0kg"}], "p": 1495, "href": "SvProdukt.dc.html?id=1263", "img": "/_blob/a5ce0e61689b804406691f1398e33748", "ph": ""}),
+        P({"name": "Lätt Brunnslock 1050 Composite", "facts": [{"l": "Passar ring", "v": "870-930\u00a0mm"}, {"l": "Belastningsklass", "v": "A15"}, {"l": "Vikt", "v": "10\u00a0kg"}], "p": 2645, "href": "SvProdukt.dc.html?size=1050", "img": "/_blob/8479085a39d5c7e77f931784dde2f583", "ph": ""}),
+        P({"name": "Lätt Brunnslock 1150 Composite", "facts": [{"l": "Passar ring", "v": "960-1 050\u00a0mm"}, {"l": "Belastningsklass", "v": "A15"}, {"l": "Vikt", "v": "11\u00a0kg"}], "p": 2845, "href": "SvProdukt.dc.html?size=1150", "img": "/_blob/735929cc8b794104e18adfbb8fc4fade", "ph": ""})
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

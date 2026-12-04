@@ -63,7 +63,7 @@ a{color:#111111}a:hover{color:#474747}
 <nav aria-label="Du är här" style="font-size: 14px; color: #474747; display: flex; gap: 6px; flex-wrap: wrap">
 <a href="SvStartsida.dc.html" style="text-decoration: none; padding: 10px 0">Startsida</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
 <a href="SvGuider.dc.html" style="text-decoration: none; padding: 10px 0">Guider och dokument</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
-<a href="SvGuider.dc.html#latta" style="text-decoration: none; padding: 10px 0">Lätta brunnslock</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
+<a href="SvGuider-latta-brunnslock.dc.html" style="text-decoration: none; padding: 10px 0">Lätta brunnslock</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
 <span aria-current="page" style="padding: 10px 0; color: #111111">Belastningsklasser för brunnslock</span>
 </nav>
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 860px">
@@ -72,7 +72,7 @@ a{color:#111111}a:hover{color:#474747}
 <p style="margin: 0; font-size: 19px; color: #474747; max-width: 38em">Rätt belastningsklass är en säkerhetsfråga och ofta ett krav. Med fel klass kan locket deformeras, beläggningen skadas och i värsta fall fordon eller personal skadas. Här ser du vad klasserna betyder och vilken som gäller var.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: #5c5c5c; align-items: center">
 <span>Lästid 8 min</span>
-<span>Uppdaterad <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6">[datum]</span></span>
+<span>Uppdaterad 28 september 2026</span>
 <span>Gäller SS-EN 124:2015</span>
 </div>
 </div>
@@ -275,7 +275,7 @@ a{color:#111111}a:hover{color:#474747}
 <dc-import name="SvFooter" hint-size="100%,420px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7376}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7378}}'>
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl') }; }
   renderVals() {
@@ -289,9 +289,9 @@ class Component extends DCLogic {
       cart: (typeof window !== 'undefined' && window.SBCart) ? window.SBCart.count() : 0,
       vat: this.state.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); },
       more: [
-        G({ href: null, img: 'https://www.svenskabrunnslock.se/wp-content/uploads/PLASTLOCK1150-RAK-BRUNN-ÖPPEN.jpg', topic: 'Lätta brunnslock', title: 'Vilket brunnslock ska du välja?', text: 'Plast, betong, gjutjärn och komposit jämförda på vikt, livslängd och klass.', meta: 'Lästid 7 min' }),
-        G({ href: null, img: 'https://www.svenskabrunnslock.se/wp-content/uploads/PLASTLOCK1050-RAK-BRUNN-ÖPPEN.jpg', topic: 'Steg för steg', title: 'Byta lock på trekammarbrunn och slambrunn', text: 'Mät rätt, välj locktyp och byt locket själv.', meta: 'Lästid 6 min' }),
-        G({ href: 'SvProduktguide.dc.html?g=brunnslock', ph: 'Bild: tumstock över betongringen', topic: 'Mätguide', title: 'Mät brunnen: ett mått räcker', text: 'Mät insidan eller utsidan av ringen. Bilden visar hur.', meta: 'Med mätbild', cta: 'Så mäter du' })
+        G({ href: 'SvArtikel-vilket-brunnslock.dc.html', img: 'https://www.svenskabrunnslock.se/wp-content/uploads/PLASTLOCK1150-RAK-BRUNN-ÖPPEN.jpg', topic: 'Lätta brunnslock', title: 'Vilket brunnslock ska du välja?', text: 'Plast, betong, gjutjärn och komposit jämförda på vikt, livslängd och klass.', meta: 'Lästid 7 min' }),
+        G({ href: 'SvArtikel-byta-lock-pa-trekammarbrunn.dc.html', img: 'https://www.svenskabrunnslock.se/wp-content/uploads/PLASTLOCK1050-RAK-BRUNN-ÖPPEN.jpg', topic: 'Steg för steg', title: 'Byta lock på trekammarbrunn och slambrunn', text: 'Mät rätt, välj locktyp och byt locket själv.', meta: 'Lästid 6 min' }),
+        G({ href: 'SvArtikel-mata-brunnen.dc.html', ph: 'Bild: tumstock över betongringen', topic: 'Mätguide', title: 'Mäta brunnen: ett mått räcker', text: 'Mät innermåttet, alltså hålet. Bilden visar hur.', meta: 'Lästid 3 min', cta: 'Läs guiden' })
       ],
       prods: [
         { name: 'Lätt Brunnslock 1050 Composite', facts: [{ l: 'Passar ring', v: '870-930' + nb + 'mm' }, { l: 'Belastningsklass', v: 'A15' }, { l: 'Vikt', v: '10' + nb + 'kg' }], price: kr(2645), vat: vatL, href: 'SvProdukt.dc.html?size=1050', img: 'https://www.svenskabrunnslock.se/wp-content/uploads/PLASTLOCK1050-RAK-BRUNN-STÄNGD.jpg' },

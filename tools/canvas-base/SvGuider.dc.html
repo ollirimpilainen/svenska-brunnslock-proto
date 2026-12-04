@@ -37,6 +37,7 @@ a{color:#111111}a:hover{color:#474747}
 .nh-feat{grid-template-columns:minmax(0, 1fr) !important}
 .nh-cta a.nh-big{font-size:26px !important}
 }
+.tc-card:hover{border-color:#111111}
 </style>
 </helmet>
 <div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
@@ -54,7 +55,9 @@ a{color:#111111}a:hover{color:#474747}
 <nav class="nh-chips" aria-label="Ämnen" style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px">
 <a href="#latta" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid #bdbdbb; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 600">Lätta brunnslock</a>
 <a href="#kabel" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid #bdbdbb; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 600">Kabelbrunnar och kanalisation</a>
-<a href="#planerade" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid #bdbdbb; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 600">Luckor, plintar och montering</a>
+<a href="#luckor" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid #bdbdbb; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 600">Luckor och krypgrund</a>
+<a href="#fler" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid #bdbdbb; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 600">Fler ämnen</a>
+<a href="#planerade" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid #bdbdbb; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 600">Planerade guider</a>
 <a href="#dokument" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid #bdbdbb; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 600">Dokument</a>
 <a href="#fragor" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid #bdbdbb; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 600">Frågor och svar</a>
 </nav>
@@ -102,10 +105,10 @@ a{color:#111111}a:hover{color:#474747}
 <h2 id="latta-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Lätta brunnslock</h2>
 <p style="margin: 0; color: #474747; max-width: 44em">Ett lätt brunnslock ersätter det tunga betonglocket och kan lyftas av en person. Två frågor avgör valet: vilken dimension brunnen har och vilken belastning locket ska klara.</p>
 </div>
-<a href="SvKategori-latta.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">Se lätta brunnslock</a>
+<div style="display: flex; gap: 0 24px; flex-wrap: wrap; align-self: flex-start"><a href="SvGuider-latta-brunnslock.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Alla guider i ämnet</a><a href="SvKategori-latta.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Se lätta brunnslock</a></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 24px 16px; align-items: stretch">
-<sc-for list="{{ latta }}" as="g" hint-placeholder-count="3">
+<sc-for list="{{ latta }}" as="g" hint-placeholder-count="4">
 <a class="gkb" href="{{ g.href }}" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; text-decoration: none; color: #111111; min-width: 0">
 <div class="gkb-media" style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center; overflow: hidden">
 <sc-if value="{{ g.img }}" hint-placeholder-val="{{ true }}"><img src="{{ g.img }}" alt="" style="width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; mix-blend-mode: multiply; display: block"></sc-if>
@@ -130,7 +133,7 @@ a{color:#111111}a:hover{color:#474747}
 <h2 id="kabel-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Kabelbrunnar och kanalisation</h2>
 <p style="margin: 0; color: #474747; max-width: 44em">En kabelbrunn är skarv-, kopplings- och inspektionspunkt för el, fiber och styrkablar i mark. Valet styrs av var brunnen hamnar, vilken last den ska klara, vilken innerdiameter kablarna kräver och om den ska installeras med eller utan motgjutning.</p>
 </div>
-<a href="SvSortiment.dc.html?kat=el&amp;sub=kabelbrunn" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">Se kabelbrunnar</a>
+<div style="display: flex; gap: 0 24px; flex-wrap: wrap; align-self: flex-start"><a href="SvGuider-kabelbrunnar.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Alla guider i ämnet</a><a href="SvSortiment.dc.html?kat=el&amp;sub=kabelbrunn" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Se kabelbrunnar</a></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 24px 16px; align-items: stretch">
 <sc-for list="{{ kabel }}" as="g" hint-placeholder-count="6">
@@ -151,11 +154,70 @@ a{color:#111111}a:hover{color:#474747}
 </div>
 </section>
 
+<section id="luckor" class="nh-sec" aria-labelledby="luckor-h" style="padding: 56px 0; border-top: 1px solid #e2e2e0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 32px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 id="luckor-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Luckor och krypgrund</h2>
+<p style="margin: 0; color: #474747; max-width: 44em">En lucka ger åtkomst till det som ligger under, till exempel en krypgrund, en pumpgrop eller ett installationsschakt, och ska samtidigt bära den last som passerar ovanpå. Belastning, material, hur luckan ligger i ytan och vem som ska kunna öppna den styr valet.</p>
+</div>
+<div style="display: flex; gap: 0 24px; flex-wrap: wrap; align-self: flex-start"><a href="SvGuider-luckor.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Alla guider i ämnet</a><a href="SvKategori-luckor.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Se luckor</a></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 24px 16px; align-items: stretch">
+<sc-for list="{{ luckor }}" as="g" hint-placeholder-count="1">
+<a class="gkb" href="{{ g.href }}" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; text-decoration: none; color: #111111; min-width: 0">
+<div class="gkb-media" style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<sc-if value="{{ g.img }}" hint-placeholder-val="{{ true }}"><img src="{{ g.img }}" alt="" style="width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; mix-blend-mode: multiply; display: block"></sc-if>
+<sc-if value="{{ g.ph }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{ g.ph }}" style="font-size: 13px; color: #474747; text-align: center; padding: 12px">{{ g.ph }}</span></sc-if>
+</div>
+<div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 6px; background: #111111; color: #ffffff; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Guide</span>{{ g.topic }}</span>
+<b class="gkb-t" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ g.title }}</b>
+<span style="font-size: 14px; line-height: 1.5; color: #474747; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ g.text }}</span>
+<span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #474747"><span style="display: inline-flex; gap: 6px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ g.meta }}</span><sc-if value="{{ g.cta }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 600; color: #111111" aria-hidden="true">{{ g.cta }} →</span></sc-if></span>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="fler" class="nh-sec" aria-labelledby="fler-h" style="padding: 56px 0; border-top: 1px solid #e2e2e0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 id="fler-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Fler ämnen</h2>
+<p style="margin: 0; color: #474747; max-width: 44em">Här finns ännu inga publicerade guider. Ämnessidan visar produkterna och vilka guider som planeras.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; align-items: stretch">
+<a class="tc-card" href="SvGuider-avskiljare-och-rening.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid #e2e2e0; border-radius: 10px; background: #ffffff; text-decoration: none; color: #111111; min-width: 0">
+<b style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25">Avskiljare och rening</b>
+<span style="font-size: 15px; line-height: 1.5; color: #474747">Fett- och oljeavskiljare och glasfibertankar.</span>
+<span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: #474747">Guider planeras<span style="font-weight: 600; color: #111111" aria-hidden="true">Se ämnet →</span></span>
+</a>
+<a class="tc-card" href="SvGuider-mark-och-grund.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid #e2e2e0; border-radius: 10px; background: #ffffff; text-decoration: none; color: #111111; min-width: 0">
+<b style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25">Mark, grund och fundament</b>
+<span style="font-size: 15px; line-height: 1.5; color: #474747">Betongplintar, markskruvar, geotextil och stödmurar.</span>
+<span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: #474747">Guider planeras<span style="font-weight: 600; color: #111111" aria-hidden="true">Se ämnet →</span></span>
+</a>
+<a class="tc-card" href="SvGuider-sakerhet.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid #e2e2e0; border-radius: 10px; background: #ffffff; text-decoration: none; color: #111111; min-width: 0">
+<b style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25">Säkerhet och fallskydd</b>
+<span style="font-size: 15px; line-height: 1.5; color: #474747">Fallskydd, säkerhetsluckor, stegar och stegjärn.</span>
+<span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: #474747">Guider planeras<span style="font-weight: 600; color: #111111" aria-hidden="true">Se ämnet →</span></span>
+</a>
+<a class="tc-card" href="SvGuider-vatten-och-avlopp.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid #e2e2e0; border-radius: 10px; background: #ffffff; text-decoration: none; color: #111111; min-width: 0">
+<b style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25">Vatten, avlopp och dagvatten</b>
+<span style="font-size: 15px; line-height: 1.5; color: #474747">Brunnar, PE-rör, pumpar, pumphus och sjöledningsvikter.</span>
+<span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: #474747">Guider planeras<span style="font-weight: 600; color: #111111" aria-hidden="true">Se ämnet →</span></span>
+</a>
+</div>
+</div>
+</section>
+
 <section id="planerade" class="nh-sec" aria-labelledby="pl-h" style="padding: 56px 0; border-top: 1px solid #e2e2e0">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
 <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
-<h2 id="pl-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Luckor, plintar och montering</h2>
+<h2 id="pl-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Planerade guider</h2>
 <span title="Planerade guider, Genero föreslår ämnen, Svenska Brunnslock bestämmer" style="display: inline-block; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Planerade</span>
 </div>
 <p style="margin: 0; color: #474747">Guider som utgår från situationen när behovet uppstår, och leder vidare till rätt produkt.</p>
@@ -222,11 +284,11 @@ a{color:#111111}a:hover{color:#474747}
 <dc-import name="SvFooter" hint-size="100%,420px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4947}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5992}}'>
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl') }; }
   renderVals() {
-    // Guiderna och ingresserna finns på nuvarande /guider/latta-brunnslock och /guider/kabelbrunnar. Planerade ämnen: service-design/sisaltorungot.md 7.
+    // Guiderna och ingresserna finns på nuvarande /guider/latta-brunnslock, /guider/kabelbrunnar och /guider/luckor. Alla guider är egna artboards (SvArtikel-*), ämnessidorna SvGuider-latta-brunnslock, SvGuider-kabelbrunnar och SvGuider-luckor. Fler ämnen (4.12.): SvGuider-avskiljare-och-rening, SvGuider-mark-och-grund, SvGuider-sakerhet och SvGuider-vatten-och-avlopp, utan guider. Mäta brunnen (SvArtikel-mata-brunnen) är ett utkast. Planerade ämnen: service-design/sisaltorungot.md 7.
     const G = (o) => Object.assign({ cls: (o.img || o.ph) ? 'gk' : 'gk gk-noimg', cols: (o.img || o.ph) ? '200px minmax(0, 1fr)' : 'minmax(0, 1fr)', img: '', ph: '', cta: 'Läs guiden' }, o);
     return {
       cart: (typeof window !== 'undefined' && window.SBCart) ? window.SBCart.count() : 0,
@@ -234,16 +296,20 @@ class Component extends DCLogic {
       start: [G({ href: 'SvArtikel-belastningsklasser.dc.html', img: '/_blob/8479085a39d5c7e77f931784dde2f583', cols: '132px minmax(0, 1fr)', topic: 'Lätta brunnslock', title: 'Belastningsklasser för brunnslock: A15 till D400 förklarat', text: 'Vilken klass som gäller var, och vad som krävs vid upphandling.', meta: 'Lästid 8 min' })],
       latta: [
         G({ img: '/_blob/8479085a39d5c7e77f931784dde2f583', href: 'SvArtikel-belastningsklasser.dc.html', topic: 'Lätta brunnslock', title: 'Belastningsklasser för brunnslock: A15 till D400 förklarat', text: 'Vilken klass som gäller var, från trädgård till kommunal gata, och vad som krävs vid upphandling.', meta: 'Lästid 8 min' }),
-        G({ img: '/_blob/735929cc8b794104e18adfbb8fc4fade', href: null, topic: 'Lätta brunnslock', title: 'Vilket brunnslock ska du välja?', text: 'Plast, betong, gjutjärn, komposit, aluminium och trä jämförda på vikt, livslängd och belastningsklass.', meta: 'Lästid 7 min' }),
-        G({ img: '/_blob/9442adffb3e576503bf045fd08a26beb', href: null, topic: 'Steg för steg', title: 'Byta lock på trekammarbrunn och slambrunn', text: 'Mät rätt, välj locktyp och byt locket själv.', meta: 'Lästid 6 min' })
+        G({ img: '/_blob/735929cc8b794104e18adfbb8fc4fade', href: 'SvArtikel-vilket-brunnslock.dc.html', topic: 'Lätta brunnslock', title: 'Vilket brunnslock ska du välja?', text: 'Plast, betong, gjutjärn, komposit, aluminium och trä jämförda på vikt, livslängd och belastningsklass.', meta: 'Lästid 7 min' }),
+        G({ img: '/_blob/9442adffb3e576503bf045fd08a26beb', href: 'SvArtikel-byta-lock-pa-trekammarbrunn.dc.html', topic: 'Steg för steg', title: 'Byta lock på trekammarbrunn och slambrunn', text: 'Mät rätt, välj locktyp och byt locket själv.', meta: 'Lästid 6 min' }),
+        G({ ph: 'Bild: ring sedd ovanifrån, innermått och yttermått', href: 'SvArtikel-mata-brunnen.dc.html', topic: 'Steg för steg', title: 'Mäta brunnen', text: 'Innermått, lock och ram: vad du mäter och hur, innan du beställer.', meta: 'Lästid 3 min' })
       ],
       kabel: [
-        G({ img: '/_blob/4483546242c757a374526d10701ebecb', href: null, topic: 'Kabelbrunnar', title: 'Allt du behöver veta om kabelbrunnar', text: 'Funktion, miljöer, dimensioner från 500 till 3 000 mm, säkerhet och arbetsmiljö.', meta: 'Lästid 9 min' }),
-        G({ img: '/_blob/4483546242c757a374526d10701ebecb', href: null, topic: 'Kabelbrunnar', title: 'Hur väljer du rätt kabelbrunn för olika projekt?', text: 'Placering, trafik, markförhållanden, brunnstyp och checklista för upphandling.', meta: 'Lästid 11 min' }),
-        G({ img: '/_blob/4483546242c757a374526d10701ebecb', href: null, topic: 'Kabelbrunnar', title: 'Bärighet och belastningsklasser för kabelbrunnar', text: 'EN 124-klasserna A15 till F900 och hur du läser dokumenterad lastprovning.', meta: 'Lästid 13 min' }),
-        G({ img: '/_blob/4483546242c757a374526d10701ebecb', href: null, topic: 'Jämförelse', title: 'Kabelbrunn i komposit eller betong?', text: 'Vikt, bärighet, kemisk resistens, livslängd och monteringstid jämförda.', meta: 'Lästid 11 min' }),
-        G({ img: '/_blob/4483546242c757a374526d10701ebecb', href: null, topic: 'Montering', title: 'Installera kabelbrunn utan motgjutning', text: 'Montage, återfyllning, packning och återställning i vägområde.', meta: 'Lästid 15 min' }),
-        G({ img: '/_blob/4483546242c757a374526d10701ebecb', href: null, topic: 'Kabelbrunnar', title: 'Val av kabelbrunn för infrastrukturlösningar', text: 'Vad brunnen behöver klara i infraprojekt.', meta: 'Lästid 8 min' })
+        G({ img: '/_blob/4483546242c757a374526d10701ebecb', href: 'SvArtikel-allt-om-kabelbrunnar.dc.html', topic: 'Kabelbrunnar', title: 'Allt du behöver veta om kabelbrunnar', text: 'Funktion, miljöer, dimensioner från 500 till 3 000 mm, säkerhet och arbetsmiljö.', meta: 'Lästid 9 min' }),
+        G({ img: '/_blob/4483546242c757a374526d10701ebecb', href: 'SvArtikel-valja-ratt-kabelbrunn.dc.html', topic: 'Kabelbrunnar', title: 'Hur väljer du rätt kabelbrunn för olika projekt?', text: 'Placering, trafik, markförhållanden, brunnstyp och checklista för upphandling.', meta: 'Lästid 11 min' }),
+        G({ img: '/_blob/4483546242c757a374526d10701ebecb', href: 'SvArtikel-barighet-och-vikt.dc.html', topic: 'Kabelbrunnar', title: 'Bärighet och belastningsklasser för kabelbrunnar', text: 'EN 124-klasserna A15 till F900 och hur du läser dokumenterad lastprovning.', meta: 'Lästid 13 min' }),
+        G({ img: '/_blob/4483546242c757a374526d10701ebecb', href: 'SvArtikel-komposit-eller-betong.dc.html', topic: 'Jämförelse', title: 'Kabelbrunn i komposit eller betong?', text: 'Vikt, bärighet, kemisk resistens, livslängd och monteringstid jämförda.', meta: 'Lästid 11 min' }),
+        G({ img: '/_blob/4483546242c757a374526d10701ebecb', href: 'SvArtikel-installation-utan-motgjutning.dc.html', topic: 'Montering', title: 'Installera kabelbrunn utan motgjutning', text: 'Montage, återfyllning, packning och återställning i vägområde.', meta: 'Lästid 15 min' }),
+        G({ img: '/_blob/4483546242c757a374526d10701ebecb', href: 'SvArtikel-val-av-kabelbrunn-for-infrastrukturlosningar.dc.html', topic: 'Kabelbrunnar', title: 'Val av kabelbrunn för infrastrukturlösningar', text: 'Vad brunnen behöver klara i infraprojekt.', meta: 'Lästid 8 min' })
+      ],
+      luckor: [
+        G({ ph: 'Bild: krypgrundslucka i grundmur', href: 'SvArtikel-isolera-krypgrund.dc.html', topic: 'Luckor och krypgrund', title: 'Isolera krypgrund och välj rätt lucka', text: 'Kall eller varm krypgrund, fukt och ventilation, och vilken lucka som håller tätt.', meta: 'Lästid 7 min' })
       ],
       plan: [
         G({ href: null, img: '/_blob/a884d21fb0741110f00a7067886e3ae4', topic: 'Luckor', title: 'Besiktningen anmärkte: krypgrunden saknar lucka', text: 'Vad besiktningen kräver, och vilken lucka som passar krypgrunden.', meta: 'Planerad', cta: '' }),

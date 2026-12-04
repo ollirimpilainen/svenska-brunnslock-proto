@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Bärighet och belastningsklasser för kabelbrunnar</title>
+<script src="./support.js"></script>
+<script src="/_blob/c0d6d013e75ba4a67e7b4818d7641e67"></script>
+<link rel="stylesheet" href="/_blob/3bdda651c7d56307a86f775ab5e64505">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+.na-body h3{padding-top:24px}
+.na-body ol{margin:0;padding-left:0;list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:12px}
+.na-body ol li{counter-increment:st;position:relative;padding-left:46px;min-height:32px}
+.na-body ol li::before{content:counter(st);position:absolute;left:0;top:-1px;width:32px;height:32px;border-radius:999px;background:#111111;color:#ffffff;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.na-tbl.w td:first-child{white-space:normal;min-width:150px}
+.na-toc3 a{padding-left:22px !important;font-size:14px !important;color:#474747 !important}
+@media (max-width: 760px){.na-toc3 a{padding-left:14px !important;color:#111111 !important}}
+/* Lohkokirjasto 4.12. P2: FAQ (I11), På sidan (I12) */
+.sb-faq summary{list-style:none}.sb-faq summary::-webkit-details-marker{display:none}
+.sb-faq summary::after{content:"+";flex:none;font-size:22px;line-height:1;font-weight:400;color:#474747}.sb-faq[open] summary::after{content:"\2212"}
+.np-toc a[aria-current="true"]{background:#f5f5f4;font-weight:600}
+@media (max-width: 760px){.np-toc a[aria-current="true"]{background:#111111 !important;color:#ffffff !important;border-color:#111111 !important}}
+/* Lohkokirjasto 4.12.: I01 painikkeet, I15 kentat, I18 globaali fokusrengas */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #111111;outline-offset:2px}
+.sb-b1:hover{background:#474747 !important;color:#ffffff !important}
+.sb-b2:hover{background:#f5f5f4 !important;color:#111111 !important}
+.sb-b3:hover{background:#e6e6e6 !important;color:#111111 !important}
+.sb-b1:disabled,.sb-b1[aria-disabled="true"],.sb-b2:disabled,.sb-b2[aria-disabled="true"],.sb-b3:disabled,.sb-b3[aria-disabled="true"]{background:#f5f5f4 !important;border-color:#e2e2e0 !important;color:#a3a3a1 !important;cursor:not-allowed}
+body{margin:0}
+a{color:#111111}a:hover{color:#474747}
+.gkb:hover{border-color:#8a8a88}
+.gkb:hover .gkb-t{text-decoration:underline}
+.gkb:focus-visible{outline:3px solid #111111;outline-offset:2px}
+.np-toc a:hover{background:#f5f5f4}
+.na-body h2{margin:0;padding-top:40px;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:32px;line-height:1.15;color:#111111}
+.na-body h3{margin:0;font-family:Archivo,Inter,sans-serif;font-weight:700;font-size:21px;line-height:1.25;color:#111111}
+.na-body p{margin:0}
+.na-body ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.na-tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:600px}
+.na-tbl th{text-align:left;font-size:13px;font-weight:700;color:#474747;padding:10px 12px 10px 0;border-bottom:1.5px solid #111111;vertical-align:bottom}
+.na-tbl td{padding:12px 12px 12px 0;border-bottom:1px solid #e2e2e0;vertical-align:top}
+.na-tbl td:first-child{font-family:Archivo,Inter,sans-serif;font-weight:700;color:#111111;white-space:nowrap}
+.na-swipe{display:none}
+@media (max-width: 760px){
+.na-h1{font-size:34px !important}
+.na-body h2{font-size:26px !important;padding-top:28px !important}
+.na-side{flex:1 1 100% !important;position:static !important;padding-top:20px !important}
+.np-toc ul{flex-direction:row !important;overflow-x:auto;gap:8px !important;padding-bottom:4px !important}
+.np-toc li a{white-space:nowrap;border:1px solid #bdbdbb !important;border-radius:999px !important;padding:0 14px !important;min-height:40px !important}
+.np-toc h2{display:none !important}
+.na-body{padding-top:8px !important}
+.na-swipe{display:block}
+.na-hero{aspect-ratio:4 / 3 !important}
+.na-sec{padding-top:40px !important;padding-bottom:40px !important}
+.na-sec h2{font-size:26px !important}
+.na-cta a.na-big{font-size:26px !important}
+.na-hide{display:none !important}
+}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6">
+<dc-import name="SvHeader" cart="{{ cart }}" vat="{{ vat }}" on-vat="{{ setVat }}" hint-size="100%,180px"></dc-import>
+<main>
+
+<article>
+<header style="max-width: 1240px; margin: 0 auto; padding: 24px 24px 40px; display: flex; flex-direction: column; gap: 16px">
+<nav aria-label="Du är här" style="font-size: 14px; color: #474747; display: flex; gap: 6px; flex-wrap: wrap">
+<a href="SvStartsida.dc.html" style="text-decoration: none; padding: 10px 0">Startsida</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
+<a href="SvGuider.dc.html" style="text-decoration: none; padding: 10px 0">Guider och dokument</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
+<a href="SvGuider-kabelbrunnar.dc.html" style="text-decoration: none; padding: 10px 0">Kabelbrunnar</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
+<span aria-current="page" style="padding: 10px 0; color: #111111">Bärighet och belastningsklasser för kabelbrunnar</span>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 860px">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">Guide · Kabelbrunnar</span>
+<h1 class="na-h1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; color: #111111">Bärighet och belastningsklasser för kabelbrunnar</h1>
+<p style="margin: 0; font-size: 19px; color: #474747; max-width: 38em">Belastningsklassen är en av de viktigaste tekniska uppgifterna när en kabelbrunn ska väljas. En fel vald klass ger inte bara kortare livslängd. Den kan också skapa säkerhetsrisker, deformation, instabilitet i beläggningen och merkostnader för ombyggnad.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: #5c5c5c; align-items: center">
+<span>Lästid 13 min</span>
+<span>Uppdaterad 2 oktober 2026</span>
+</div>
+</div>
+</header>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+<img class="na-hero" src="/_blob/4483546242c757a374526d10701ebecb" alt="Kompositbrunn OXPRO" style="width: 100%; aspect-ratio: 21 / 8; object-fit: cover; border-radius: 10px; background: #ececea; display: block">
+<figcaption style="font-size: 13px; color: #5c5c5c">Kompositbrunn OXPRO för kabel och fiber.</figcaption>
+</figure>
+</div>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
+
+<aside class="na-side" style="flex: 0 1 250px; min-width: 0; padding-top: 48px; position: sticky; top: 0; display: flex; flex-direction: column; gap: 24px">
+<nav class="np-toc" aria-labelledby="toc-h" style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="toc-h" style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">På sidan</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px">
+<li><a href="#en-124-belastningsklasser-med-tonvarden" aria-current="true" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">EN 124 belastningsklasser med tonvärden</a></li>
+<li><a href="#belastning-i-tunga-trafikmiljoer" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Belastning i tunga trafikmiljöer</a></li>
+<li><a href="#dokumenterad-lastprovning" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Dokumenterad lastprovning</a></li>
+<li class="na-toc3"><a href="#horisontella-krafter" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Horisontella krafter</a></li>
+<li class="na-toc3"><a href="#standarder-och-referensnormer" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Standarder och referensnormer</a></li>
+<li class="na-toc3"><a href="#oxpro-eller-nexus-belastning-per" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">OXPRO eller Nexus: belastning per produktserie</a></li>
+<li><a href="#produkter" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">OXPRO och Nexus i sortimentet</a></li>
+<li class="na-toc3"><a href="#nar-f900-ar-ratt-niva" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">När F900 är rätt nivå</a></li>
+<li class="na-toc3"><a href="#lock-sakerhet-och-drunkningsrisk" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Lock, säkerhet och drunkningsrisk</a></li>
+<li class="na-toc3"><a href="#dimensioner-tillbehor-och-bestallning" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Dimensioner, tillbehör och beställning</a></li>
+</ul>
+</nav>
+<div class="na-hide" style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<b style="font-family: Archivo, Inter, sans-serif; font-size: 17px; color: #111111">Offert på kabelbrunnar</b>
+<span style="font-size: 14px; color: #474747">Skicka ritning eller mängdförteckning, så räknar vi på brunn, lock och frakt.</span>
+<a class="sb-b1" href="SvOffert.dc.html" style="align-self: flex-start; min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none">Begär offert</a>
+</div>
+</aside>
+
+<div class="na-body" style="flex: 999 1 560px; min-width: 0; max-width: 740px; padding: 48px 0 72px; display: flex; flex-direction: column; gap: 16px; font-size: 17px">
+
+<p>Guiden samlar hela bilden: EN 124-klasserna med tonvärden, vad som gäller för tung trafik, vilka normer som styr olika delar av systemet, hur dokumenterad lastprovning ska läsas och när högsta klass är rätt nivå.</p>
+<h2 id="en-124-belastningsklasser-med-tonvarden">EN 124 belastningsklasser med tonvärden</h2>
+<p>Inom Europa används EN 124 för att klassificera lock, betäckningar och liknande produkter utifrån vilken last de ska tåla. Skalan sträcker sig från A15 till F900, där F900 är den högsta klassen i systemet.</p>
+<p>En kabelbrunn som ska ligga i grönområde har helt andra krav än en brunn i industrimiljö eller nära tung trafik. Tabellen nedan visar hur nivåerna brukar tolkas i projektarbete.</p>
+<p class="na-swipe" style="font-size: 14px; color: #5c5c5c">Svep i sidled för att se hela tabellen.</p>
+<div style="overflow-x: auto; border-radius: 6px">
+<table class="na-tbl">
+<thead><tr><th scope="col">Belastningsklass</th><th scope="col">Nivå</th><th scope="col">Typisk miljö</th></tr></thead>
+<tbody>
+<tr><td>A15</td><td>1,5 ton</td><td>Gångytor och ytor utan fordonstrafik</td></tr>
+<tr><td>B125</td><td>12,5 ton</td><td>Lättare körbara ytor, gångbanor och cykelvägar</td></tr>
+<tr><td>C250</td><td>25 ton</td><td>Kantzoner, vissa parkerings- och trafikytor</td></tr>
+<tr><td>D400</td><td>40 ton</td><td>Körbanor och tyngre trafikytor</td></tr>
+<tr><td>E600</td><td>60 ton</td><td>Mer krävande industriella ytor</td></tr>
+<tr><td>F900</td><td>90 ton</td><td>Mycket tunga laster, till exempel industri- och flygplatsområden</td></tr>
+</tbody>
+</table>
+</div>
+<p>Klassen ska väljas efter var brunnen faktiskt hamnar, inte efter var den projekterades i ett tidigt skede. En brunn som först ritas i en gräsyta kan efter några revideringar ligga i kantzon, parkeringsyta eller direkt i körbana. Ett vanligt förbiseende är snöröjning: under vinterhalvåret körs tunga fordon på gång- och cykelbanor, vilket i praktiken höjer den verkliga lastbilden.</p>
+<p>Det är också viktigt att komma ihåg att klassen beskriver lock och betäckning. Brunnskropp, ram, kringfyllnad och underbyggnad måste bedömas tillsammans med betäckningen, annars faller systemet på sin svagaste del.</p>
+<p>Tonvärdena i tabellen är provningslaster, inte tillåten fordonsvikt. En D400-betäckning är provad mot en last som motsvarar 40 ton i provuppställningen, vilket inte är detsamma som att ett 40-tonsfordon kan stå still på locket under obegränsad tid. I praktiken används klasserna som projekteringsreferens: de anger vilken nivå av last konstruktionen är verifierad mot, med de säkerhetsmarginaler som provningsmetoden innehåller.</p>
+<p>Ramens infästning och underbyggnaden avgör hur lasten förs ned i marken. En betäckning i rätt klass som vilar på otillräcklig bädd eller på en ojämnt packad kringfyllnad kommer att röra sig, och rörelsen ger sprickor i beläggningen kring brunnen långt före något brott i själva locket. Det är en av de vanligaste orsakerna till att brunnar behöver justeras i efterhand, och den har sällan med klassvalet att göra.</p>
+<h2 id="belastning-i-tunga-trafikmiljoer">Belastning i tunga trafikmiljöer</h2>
+<p>I anslutning till brunnslösningar används ofta körbara kabelkanaler och kabelrännor. Där förekommer belastningsnivåer på 57,5 kN och i vissa fall upp till 70 kN för riktigt tung trafik.</p>
+<p>De värdena är användbara som referens eftersom de visar skillnaden mellan lättare installationsmiljöer och ytor där fordon, driftmaskiner eller annan tung belastning förekommer regelbundet. När ett kabelstråk innehåller både brunnar och kanaler behöver hela stråket dimensioneras mot samma lastbild. Det är sällan meningsfullt att lägga en högklassad brunn i ett stråk där anslutande kanalisation ligger flera klasser lägre.</p>
+<h2 id="dokumenterad-lastprovning">Dokumenterad lastprovning</h2>
+<p>Kompositbrunnar omfattas inte av någon egen specifik europeisk produktstandard på samma sätt som flera mer etablerade produktgrupper. Provning byggs därför upp med referenser till flera standarder och specifikationer. Det betyder att man bör tala om en dokumenterad provningsnivå och en belastningskapacitet i samma storleksordning som en given EN 124-klass, snarare än att beskriva produkten som standardklassad utan att läsa underlaget.</p>
+<p>För beställare, projektörer och entreprenörer är skillnaden praktisk. Ett underlag som redovisar provuppställning, lastnivå, tid under last och uppmätt deformation går att jämföra. Ett produktpåstående utan provuppställning gör det inte.</p>
+<p>Detta ska begäras i underlaget innan en brunn väljs till en högt belastad yta:</p>
+<ul>
+<li>Vilken lastnivå brunnen provats till, angiven i kN, och vilken EN 124-klass nivån motsvarar</li>
+<li><b style="color: #111111">Provuppställning:</b> provades brunnen fristående utan sidostöd och utan återfyllning, eller med stöd av omgivande massor?</li>
+<li>Hur länge lasten låg på och om provningen omfattade upprepade belastningscykler</li>
+<li>Uppmätt deformation vid angiven last, angiven i mm</li>
+<li>Om provningen omfattar både vertikala och horisontella laster</li>
+<li>Vilka normer och specifikationer provningen refererar till</li>
+<li>Vilken produktserie och vilket format provningen gäller. Provning av en storlek kan inte utan vidare överföras till en annan</li>
+</ul>
+<p>Ett exempel på hur ett sådant underlag ser ut: OXPRO är provad vertikalt till 900 kN, hållet i 30 sekunder, med godkänt resultat. Provkroppen var 900 x 900 x 900 mm och provades fristående, utan sidostöd och utan återfyllning. Lastnivån motsvarar F900 i EN 124:2015, där 900 kN är provlasten för den högsta klassen. Provningen refererar till EN 124:2015, BS 5834-4:2011, ANSI/SCTE 77:2013 och NF P 98-050-1:2016, med trafiklast enligt EN 1991-2:2003 och partialkoefficienter enligt EN 1997-1. Att brunnskroppen är provad till 900 kN fristående är inte detsamma som att installationen är F900-klassad: klassbeteckningen gäller lock och betäckning, och ram, bädd och kringfyllnad avgör utfallet i mark.</p>
+<p>En provning som utförs på en fristående brunn utan sidostöd eller återfyllning säger mer om konstruktionens egen förmåga än en provning där omgivande massor bär en del av lasten. Det är en viktig distinktion när brunnen ska installeras utan motgjutning.</p>
+<p>Skillnaden mellan att en produkt är klassad och att den är provad till en nivå är avgörande i upphandling. En klassning enligt EN 124 förutsätter att produkten faller inom standardens produktomfång och att provningen följt standardens metod. Ligger produkten utanför omfånget, vilket är fallet för brunnskroppar i komposit, kan underlaget ändå visa en verifierad kapacitet i samma storleksordning som en given klass. Formuleringen i kravtexten bör spegla det: begär redovisad provningsnivå med angiven metod, inte enbart en klassbeteckning.</p>
+<p>Ett annat vanligt fel är att överföra provningsresultat mellan format. En provning utförd på ett format säger inte vad en större eller djupare variant av samma serie klarar, eftersom både väggarnas spännvidd och lockets fria öppning ändras. Vid inköp till en högt belastad yta bör provningen därför gälla det format som faktiskt ska levereras, alternativt ska tillverkaren redovisa hur resultatet är omräknat.</p>
+<h3 id="horisontella-krafter">Horisontella krafter</h3>
+<p>Många fokuserar nästan enbart på den vertikala lasten från trafik ovanifrån. Det är förståeligt, men inte tillräckligt. En nedgrävd kabelbrunn utsätts också för sidokrafter från omgivande jord, återfyllning, kompaktering och rörelser i marken. Där blir horisontell provning mycket relevant.</p>
+<p>Horisontella tester redovisar normalt uppmätta brottlaster och deformationer vid ett givet tryck per kvadratmeter. Den typen av data gör det lättare att bedöma hur brunnen beter sig när lasten inte angriper rakt uppifrån. För den som arbetar med ledningsstråk, korsningar eller installationer i varierande markmiljöer är det en viktig kvalitetsindikator, särskilt i mjuka massor och där packningen sker tätt intill brunnen.</p>
+<p>Efter granskning av både vertikala och horisontella tester blir bilden mer komplett:</p>
+<ul>
+<li><b style="color: #111111">Vertikal provning:</b> visar kapacitet mot belastning ovanifrån</li>
+<li><b style="color: #111111">Horisontell provning:</b> visar motstånd mot sidotryck och markpåverkan</li>
+<li><b style="color: #111111">Mätbara deformationer:</b> ger bättre grund för teknisk bedömning</li>
+<li><b style="color: #111111">Redovisad brottlast:</b> minskar osäkerheten i projektering och val av lösning</li>
+</ul>
+<p>De horisontella proven på OXPRO är utförda på fristående provkroppar utan sidostöd. Vid koncentrerad last på provkropp 900 x 900 x 900 mm, kontaktyta 0,066 kvadratmeter, uppmättes deformationen 0,96 mm vid 42 kN per kvadratmeter, med brottlast 40 kN vid 122 kN per kvadratmeter och maximal deformation 10,89 mm. På provkropp 1020 x 1020 x 900 mm uppmättes brottlast 44 kN. På provkropp 3000 x 600 x 900 mm, kontaktyta 0,044 kvadratmeter, uppmättes 1,41 mm vid 42 kN per kvadratmeter och brottlast 48 kN. Vid utbredd last över en lastplatta på 1 x 1 meter, kontaktyta 0,74 kvadratmeter, uppmättes 1,65 mm vid 42 kN per kvadratmeter och brottlast 147 kN. Referensnivån 42 kN per kvadratmeter är vald mot ett teoretiskt dimensionerande sidotryck på 41,6 kN per kvadratmeter, sammansatt av jordtryck 10,8 kN per kvadratmeter och trafiklast 18 kN per kvadratmeter. Motsvarande horisontella provning redovisas inte i det tillgängliga underlaget för Nexus.</p>
+<h3 id="standarder-och-referensnormer">Standarder och referensnormer</h3>
+<p>Normbilden för kabelbrunnar är sammansatt. Olika standarder reglerar olika delar av systemet, och de kan inte användas utbytbart. Tabellen nedan visar vad respektive norm faktiskt reglerar.</p>
+<p class="na-swipe" style="font-size: 14px; color: #5c5c5c">Svep i sidled för att se hela tabellen.</p>
+<div style="overflow-x: auto; border-radius: 6px">
+<table class="na-tbl">
+<thead><tr><th scope="col">Norm</th><th scope="col">Vad den reglerar</th></tr></thead>
+<tbody>
+<tr><td>EN 124:2015</td><td>Klassificering av brunnslock och betäckningar för gång- och fordonsytor, klasserna A15 till F900, med krav på provning och märkning</td></tr>
+<tr><td>EN 124-6</td><td>Brunnslock och galler av PP, PE och PVC-U för gång- och fordonstrafik i klasserna A15 och B125, för öppningar upp till och med 1 000 mm</td></tr>
+<tr><td>EN 1917</td><td>Brunnar och inspektionskammare i oarmerad, stålfiberarmerad och armerad betong. Gäller inte kompositbrunnar</td></tr>
+<tr><td>BS 5834-4:2011</td><td>Brittisk specifikation för brunnslock och ramar, används som referens vid provning av lösningar utanför EN 124-systemets produktomfång</td></tr>
+<tr><td>ANSI/SCTE 77 2013</td><td>Amerikansk specifikation för underjordiska kapslingar för kabelnät, med lastklasser för brunnar och kapslingar i icke-metalliska material</td></tr>
+<tr><td>NF P 98-050-1:2016</td><td>Fransk specifikation för brunnar och kapslingar i vägmiljö, används som kompletterande provningsreferens</td></tr>
+<tr><td>EN 1991-2:2003</td><td>Eurokod för trafiklast på broar, används som referens för lastmodeller vid dimensionering mot fordonslast</td></tr>
+</tbody>
+</table>
+</div>
+<p>Den praktiska slutsatsen är att en kompositbrunn ska bedömas på sin egen provningsdokumentation, med tydlig redovisning av vilka normer provningen refererar till. En referens till EN 1917 säger inget om en GRP-brunns bärighet, och EN 124-6 täcker bara lock i vissa plastmaterial i de två lägsta klasserna.</p>
+<p>Normerna täcker dessutom olika delar av systemet. EN 124 och EN 124-6 reglerar locket och betäckningen, EN 1917 reglerar brunnskroppen i betong, och EN 1991-2 används för att bestämma vilken fordonslast som ska läggas på i dimensioneringen. De utländska specifikationerna används när produkten ligger utanför EN 124-systemets omfång och en jämförbar provningsmetod behövs. Ingen av dem ersätter en annan, och en produkt som refererar till flera normer är inte automatiskt bättre dokumenterad.</p>
+<p>Vid kravställning i förfrågningsunderlag är det därför tydligare att formulera kraven i tre led: vilken klass betäckningen ska uppfylla enligt EN 124, vilken provad kapacitet brunnskroppen ska ha och med vilken metod den är verifierad, samt vilka krav som gäller för ram, infästning och underbyggnad. Ett underlag som bara anger en klass lämnar de två sista leden öppna.</p>
+<h3 id="oxpro-eller-nexus-belastning-per">OXPRO eller Nexus: belastning per produktserie</h3>
+<p>I samma sortiment kan olika brunnsserier ha tydligt skilda belastningsnivåer. Två serier täcker huvuddelen av behovet: Nexus för normala trafikmiljöer och OXPRO för hög belastning. Skillnaden mellan dem är inte materialkategori utan provad lastnivå och redovisad provuppställning. Slutsatsen för projekteringen är densamma i båda fallen: välj utifrån faktisk belastningsklass, installationsmiljö, åtkomstbehov och tillhörande systemkomponenter, inte utifrån produktnamn.</p>
+<p>OXPRO är en brunn i glasfiberarmerad polyester, GRP, byggd av sammanfogningsbara lager om 150 mm och levererad flat-pack eller färdigmonterad. Serien finns i format från 600 x 600 mm till 2250 x 750 mm och kombineras med luckor i klass A15 till F900. Brunnskroppen är provad vertikalt till 900 kN i 30 sekunder, fristående utan sidostöd och utan återfyllning, och horisontellt med redovisad brottlast och deformation. Motgjutning krävs inte. Nexus är en dubbelväggig modulbrunn i plast som byggs av hörndelar och raka väggdelar i sektioner om 150 mm utan angiven maximal djupbegränsning. Serien finns i format från 600 x 600 mm till 600 x 1800 mm, ytterdimensionen är invändigt mått plus 100 mm, genomföringar tas upp med hålsåg för dimensioner mellan 32 och 160 mm, och luckor finns i klass A15 till D400. Produktsidan för Nexus 600 x 900 anger C250, 25 ton, utan förstärkning, medan tillverkarens produktblad anger vertikal provning till D400. Motgjutning krävs inte heller här. Valet mellan serierna följer belastningsbilden: Nexus räcker i grönytor, trottoarer, gång- och cykelvägar samt vägar med normal fordonstrafik, medan OXPRO är alternativet i körbanor, industriytor och lägen med höga punktlaster eller krav på dokumenterad provning utan motgjutning.</p>
+<section aria-labelledby="produkter" style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<h2 id="produkter">OXPRO och Nexus i sortimentet</h2>
+<a href="SvSortiment.dc.html?kat=el&sub=kabelbrunn" style="font-size: 15px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Alla kabelbrunnar</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px">
+<sc-for list="{{ prods }}" as="p" hint-placeholder-count="3">
+<article style="background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column"><a href="{{ p.href }}" tabindex="-1" aria-hidden="true" style="display: block; text-decoration: none"><div style="aspect-ratio: 4 / 3; background: #f3f3f1; overflow: hidden; display: flex; align-items: center; justify-content: center"><sc-if value="{{ p.img }}" hint-placeholder-val="{{ true }}"><img src="{{ p.img }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; mix-blend-mode: multiply"></sc-if><sc-if value="{{ p.ph }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{ p.ph }}" style="font-size: 13px; color: #474747; text-align: center; padding: 12px">{{ p.ph }}</span></sc-if></div></a><div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1"><h3 style="margin: 0; padding-top: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25; color: #111111; min-height: 42px"><a href="{{ p.href }}" style="color: inherit; text-decoration: none">{{ p.name }}</a></h3><div style="display: flex; flex-direction: column; min-height: 108px"><sc-for list="{{ p.facts }}" as="f" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #e2e2e0"><span style="font-size: 13px; color: #5c5c5c">{{ f.l }}</span><span style="font-size: 14px; font-weight: 600; color: #111111; font-variant-numeric: tabular-nums; text-align: right">{{ f.v }}</span></div></sc-for></div><div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px"><sc-if value="{{ p.buy }}" hint-placeholder-val="{{ true }}"><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; color: #111111; font-variant-numeric: tabular-nums">{{ p.price }} <span style="font-family: Inter, system-ui, sans-serif; font-weight: 400; font-size: 12px; color: #474747">{{ p.vat }}</span></span></sc-if><sc-if value="{{ p.quote }}" hint-placeholder-val="{{ false }}"><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; line-height: 1.4; color: #111111">Pris på offert</span></sc-if><a class="sb-b1" href="{{ p.href }}" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 6px; background: #111111; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap">Visa produkten<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></article>
+</sc-for>
+</div>
+</section>
+<h3 id="nar-f900-ar-ratt-niva">När F900 är rätt nivå</h3>
+<p>F900 är inte en överdriven marginal för alla projekt. I vissa miljöer är det precis rätt nivå. Det gäller särskilt där tunga fordon passerar regelbundet, där punktlaster kan bli höga eller där driftsäkerheten måste vara mycket hög under lång tid.</p>
+<p>Det handlar ofta om infrastruktur där avbrott blir dyra, både ekonomiskt och operativt. En brunn som fungerar i sådana lägen behöver inte bara bära lasten en gång, utan under upprepade belastningscykler och i ett marksystem som påverkas av vatten, temperaturväxlingar och vibrationer.</p>
+<p>Miljöer där högsta belastningsklass ofta blir relevant:</p>
+<ul>
+<li>Industriytor med tung intern trafik och hög frekvens av överkörning</li>
+<li>Flygplatsnära ytor där mycket höga laster kan förekomma</li>
+<li>Ställverk och energianläggningar där åtkomst och skydd måste fungera utan avbrott</li>
+<li>Järnvägsrelaterade installationer med höga krav på robusthet och lång livslängd</li>
+<li>Vindkraftsparker med markförlagd infrastruktur i utsatta lägen</li>
+</ul>
+<p>Frekvensen väger lika tungt som toppnivån. En yta som passeras av tunga fordon flera gånger per dag utsätter konstruktionen för upprepade belastningscykler, medan en yta med enstaka tunga transporter per år har en helt annan kravbild även om maxlasten är densamma. Vid hög frekvens är det ofta ramens infästning och beläggningen kring brunnen som slits först, inte locket.</p>
+<p>Kombinationen av last och åtkomstbehov styr också valet. I anläggningar där brunnen öppnas ofta behöver locket vara både högklassat och hanterbart, vilket i praktiken innebär att lockets vikt och öppningsmetod ska bedömas tillsammans med klassen. Ett lock som kräver två personer och lyfthjälpmedel vid varje öppning blir en driftkostnad som återkommer under hela livslängden.</p>
+<p>För många andra projekt är D400 fullt tillräckligt. En väl vald D400-brunn kan vara ett starkt och ekonomiskt val i körbara ytor, vägområden och anläggningar där lasten är tung men inte på absolut högsta nivå. Överdimensionering kostar både i inköp och i hantering, och den ger sällan mätbar nytta i drift.</p>
+<h3 id="lock-sakerhet-och-drunkningsrisk">Lock, säkerhet och drunkningsrisk</h3>
+<p>En kabelbrunn är aldrig bättre än den lösning som väljs för lock och betäckning. Belastningsklassen måste passa den yta där brunnen placeras, och locket måste dessutom uppfylla säkerhetskraven för miljön.</p>
+<p>Boverket anger att fasta brunnar och fasta behållare på tomt som inte är slutna och där vätska förvaras ska ha skydd som begränsar risken för drunkning. Samma vägledning lyfter att lock och galler ska ha betryggande hållfasthet och utformas så att risken för olyckor för yngre barn begränsas, där yngre barn avser barn under 6 år. Det gör lockvalet till en säkerhetsfråga och inte bara en driftfråga, särskilt i bostadsnära miljöer, på skolgårdar och i parkstråk.</p>
+<p>Punkter att kontrollera i locklösningen:</p>
+<ul>
+<li><b style="color: #111111">Hållfasthet:</b> lock och galler ska tåla den last som platsen kräver</li>
+<li><b style="color: #111111">Barnsäker utformning:</b> lösningen ska begränsa risken för olyckor för yngre barn</li>
+<li><b style="color: #111111">Låsning eller säkring:</b> relevant där obehörig öppning behöver motverkas</li>
+<li><b style="color: #111111">Passform:</b> ram, lock och brunn måste fungera som ett system</li>
+<li><b style="color: #111111">Serviceåtkomst:</b> driftpersonal ska kunna öppna och arbeta säkert, utan lyft över de ergonomiska riktvärdena</li>
+</ul>
+<p>På gång- och cykelvägar används ofta lättare lock i klass A15. I miljöer med fordonstrafik krävs kraftigare betäckningar, ofta från B125 och uppåt. För körbanor och andra tungt belastade ytor är D400 och högre aktuellt, beroende på projekterade laster och lokala krav.</p>
+<h3 id="dimensioner-tillbehor-och-bestallning">Dimensioner, tillbehör och beställning</h3>
+<p>När produktvalet är gjort kommer nästa nivå av precision: rätt storlek, rätt lock och rätt tillbehör. Dimensionen påverkar både montaget och hur lätt det blir att genomföra felsökning, skarvning och framtida uppgraderingar. En för liten brunn kan snabbt bli en begränsning i drift, även om den klarar lasten ovan mark.</p>
+<p>Tillbehören spelar större roll än man först kan tro. Täta och väl anpassade genomföringar, passande locklösningar och rätt intern layout bidrar till att anläggningen fungerar lika bra efter tio år som vid första installationen. För projekt med hög belastning blir samspelet mellan brunn, lock och omgivande konstruktion extra viktigt.</p>
+<p>För exakta mått och lastdata ska aktuellt produktblad användas. Sortimentet finns i produktkategorin <a href="SvSortiment.dc.html?kat=el&sub=kabelbrunn" style="font-weight: 600">Kabelbrunnar</a>. Materialens egenskaper jämförs i guiden <a href="SvArtikel-komposit-eller-betong.dc.html" style="font-weight: 600">Kabelbrunn i komposit eller betong</a> , och grunderna om kabelbrunnens funktion och dimensioner finns i guiden <a href="SvArtikel-allt-om-kabelbrunnar.dc.html" style="font-weight: 600">Allt du behöver veta om kabelbrunnar</a>.</p>
+
+</div>
+</div>
+</div>
+</article>
+
+<section class="na-sec" style="padding: 0 0 64px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
+<div class="na-cta" style="background: #f5f5f4; border-radius: 10px; padding: 32px; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 640px">
+<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111; line-height: 1.15">Planerar du ett kabelstråk?</h2>
+<p style="margin: 0; color: #474747">Skicka ritningen eller mängdförteckningen med en offertförfrågan. Visa oss underlaget tidigt, så hjälper vi till med format, lock och klass innan brunnarna är specificerade.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; padding-top: 8px">
+<a class="sb-b1" href="SvOffert.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none">Begär offert</a>
+</div>
+</div>
+<a class="na-big" href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 34px; color: #111111; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">0920-52 00 56</a>
+</div>
+</div>
+</section>
+<section class="na-sec" aria-labelledby="rel-h" style="padding: 0 0 80px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+<h2 id="rel-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Fler guider om kabelbrunnar</h2>
+<a href="SvGuider.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Alla guider</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px 16px; align-items: stretch">
+<sc-for list="{{ more }}" as="g" hint-placeholder-count="3">
+<a class="gkb" href="{{ g.href }}" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; text-decoration: none; color: #111111; min-width: 0">
+<div class="gkb-media" style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<sc-if value="{{ g.img }}" hint-placeholder-val="{{ true }}"><img src="{{ g.img }}" alt="" style="width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; mix-blend-mode: multiply; display: block"></sc-if>
+<sc-if value="{{ g.ph }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{ g.ph }}" style="font-size: 13px; color: #474747; text-align: center; padding: 12px">{{ g.ph }}</span></sc-if>
+</div>
+<div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 6px; background: #111111; color: #ffffff; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Guide</span>{{ g.topic }}</span>
+<b class="gkb-t" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ g.title }}</b>
+<span style="font-size: 14px; line-height: 1.5; color: #474747; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ g.text }}</span>
+<span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #474747"><span style="display: inline-flex; gap: 6px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ g.meta }}</span><sc-if value="{{ g.cta }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 600; color: #111111" aria-hidden="true">{{ g.cta }} →</span></sc-if></span>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+</main>
+<dc-import name="SvFooter" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl') }; }
+  renderVals() {
+    // Texten bygger på nuvarande guide /guider/kabelbrunnar/barighet-och-vikt (svenskabrunnslock.se, uppdaterad 2026-10-02). Sakinnehållet oförändrat, tankstreck ersatta.
+    const ex = this.state.vat === 'exkl';
+    const kr = (n) => Math.round(ex ? n / 1.25 : n).toLocaleString('sv-SE').replace(/\s/g, '\u00a0') + '\u00a0kr';
+    const vatL = ex ? 'exkl. moms' : 'inkl. moms';
+    const G = (o) => Object.assign({ img: '', ph: '', cta: 'Läs guiden' }, o);
+    const P = (o) => Object.assign(o, { buy: !!o.p, quote: !o.p, price: o.p ? kr(o.p) : '', vat: o.p ? vatL : '' });
+    return {
+      cart: (typeof window !== 'undefined' && window.SBCart) ? window.SBCart.count() : 0,
+      vat: this.state.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); },
+      more: [
+        G({"href": "SvArtikel-allt-om-kabelbrunnar.dc.html", "topic": "Kabelbrunnar", "title": "Allt du behöver veta om kabelbrunnar", "text": "Funktion, miljöer, dimensioner från 500 till 3 000 mm, säkerhet och arbetsmiljö.", "meta": "Lästid 9 min", "img": "/_blob/4483546242c757a374526d10701ebecb"}),
+        G({"href": "SvArtikel-valja-ratt-kabelbrunn.dc.html", "topic": "Kabelbrunnar", "title": "Hur väljer du rätt kabelbrunn för olika projekt?", "text": "Placering, trafik, markförhållanden, brunnstyp och checklista för upphandling.", "meta": "Lästid 11 min", "img": "/_blob/4483546242c757a374526d10701ebecb"}),
+        G({"href": "SvArtikel-komposit-eller-betong.dc.html", "topic": "Kabelbrunnar", "title": "Kabelbrunn i komposit eller betong?", "text": "Vikt, bärighet, kemisk resistens, livslängd och monteringstid jämförda.", "meta": "Lästid 11 min", "img": "/_blob/4483546242c757a374526d10701ebecb"})
+      ],
+      prods: [
+        P({"name": "Kompositbrunn OXPRO 900×900", "facts": [{"l": "Format", "v": "900×900\u00a0mm"}, {"l": "Lock upp till", "v": "F900"}, {"l": "Material", "v": "GRP"}], "p": null, "href": "SvProdukt.dc.html?id=14907", "img": "/_blob/4483546242c757a374526d10701ebecb", "ph": ""}),
+        P({"name": "Kompositbrunn OXPRO 1200×1200", "facts": [{"l": "Format", "v": "1 200×1 200\u00a0mm"}, {"l": "Lock upp till", "v": "F900"}, {"l": "Material", "v": "GRP"}], "p": null, "href": "SvProdukt.dc.html?id=14909", "img": "/_blob/4483546242c757a374526d10701ebecb", "ph": ""}),
+        P({"name": "Kabelbrunn Nexus 600×900", "facts": [{"l": "Format", "v": "600×900\u00a0mm"}, {"l": "Belastningsklass", "v": "C250"}, {"l": "Material", "v": "Plast, dubbelväggig"}], "p": null, "href": "SvProdukt.dc.html?id=9176", "img": "", "ph": "Produktbild: Kabelbrunn Nexus"})
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

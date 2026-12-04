@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Avskiljare och rening: guider</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./mobile.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+/* Lohkokirjasto 4.12. P2: FAQ (I11), På sidan (I12) */
+.sb-faq summary{list-style:none}.sb-faq summary::-webkit-details-marker{display:none}
+.sb-faq summary::after{content:"+";flex:none;font-size:22px;line-height:1;font-weight:400;color:#474747}.sb-faq[open] summary::after{content:"\2212"}
+.np-toc a[aria-current="true"]{background:#f5f5f4;font-weight:600}
+@media (max-width: 760px){.np-toc a[aria-current="true"]{background:#111111 !important;color:#ffffff !important;border-color:#111111 !important}}
+/* Lohkokirjasto 4.12.: I01 painikkeet, I15 kentat, I18 globaali fokusrengas */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #111111;outline-offset:2px}
+.sb-b1:hover{background:#474747 !important;color:#ffffff !important}
+.sb-b2:hover{background:#f5f5f4 !important;color:#111111 !important}
+.sb-b3:hover{background:#e6e6e6 !important;color:#111111 !important}
+.sb-b1:disabled,.sb-b1[aria-disabled="true"],.sb-b2:disabled,.sb-b2[aria-disabled="true"],.sb-b3:disabled,.sb-b3[aria-disabled="true"]{background:#f5f5f4 !important;border-color:#e2e2e0 !important;color:#a3a3a1 !important;cursor:not-allowed}
+body{margin:0}
+a{color:#111111}a:hover{color:#474747}
+.gkb:hover{border-color:#8a8a88}
+.gkb:hover .gkb-t{text-decoration:underline}
+.gkb:focus-visible{outline:3px solid #111111;outline-offset:2px}
+.np-toc a:hover{background:#f5f5f4}
+.na-body h2{margin:0;padding-top:40px;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:32px;line-height:1.15;color:#111111}
+.na-body h3{margin:0;font-family:Archivo,Inter,sans-serif;font-weight:700;font-size:21px;line-height:1.25;color:#111111}
+.na-body p{margin:0}
+.na-body ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.na-tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:600px}
+.na-tbl th{text-align:left;font-size:13px;font-weight:700;color:#474747;padding:10px 12px 10px 0;border-bottom:1.5px solid #111111;vertical-align:bottom}
+.na-tbl td{padding:12px 12px 12px 0;border-bottom:1px solid #e2e2e0;vertical-align:top}
+.na-tbl td:first-child{font-family:Archivo,Inter,sans-serif;font-weight:700;color:#111111;white-space:nowrap}
+.na-swipe{display:none}
+@media (max-width: 760px){
+.na-h1{font-size:34px !important}
+.na-body h2{font-size:26px !important;padding-top:28px !important}
+.na-side{flex:1 1 100% !important;position:static !important;padding-top:20px !important}
+.np-toc ul{flex-direction:row !important;overflow-x:auto;gap:8px !important;padding-bottom:4px !important}
+.np-toc li a{white-space:nowrap;border:1px solid #bdbdbb !important;border-radius:999px !important;padding:0 14px !important;min-height:40px !important}
+.np-toc h2{display:none !important}
+.na-body{padding-top:8px !important}
+.na-swipe{display:block}
+.na-hero{aspect-ratio:4 / 3 !important}
+.na-sec{padding-top:40px !important;padding-bottom:40px !important}
+.na-sec h2{font-size:26px !important}
+.na-cta a.na-big{font-size:26px !important}
+.na-hide{display:none !important}
+}
+.ga-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:24px 16px;align-items:stretch}
+.tc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;align-items:stretch}
+.tc-card:hover{border-color:#111111}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6">
+<dc-import name="SvHeader" cart="{{ cart }}" vat="{{ vat }}" on-vat="{{ setVat }}" hint-size="100%,180px"></dc-import>
+<main>
+
+<header style="max-width: 1240px; margin: 0 auto; padding: 24px 24px 40px; display: flex; flex-direction: column; gap: 16px">
+<nav aria-label="Du är här" style="font-size: 14px; color: #474747; display: flex; gap: 6px; flex-wrap: wrap">
+<a href="SvStartsida.dc.html" style="text-decoration: none; padding: 10px 0">Startsida</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
+<a href="SvGuider.dc.html" style="text-decoration: none; padding: 10px 0">Guider och dokument</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
+<span aria-current="page" style="padding: 10px 0; color: #111111">Avskiljare och rening</span>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 860px">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">Guider · 2 produktkategorier</span>
+<h1 class="na-h1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; color: #111111">Avskiljare och rening</h1>
+<p style="margin: 0; font-size: 19px; color: #474747; max-width: 38em">Avskiljare och tankar används där avloppsvatten eller dagvatten innehåller ämnen som inte får släppas vidare till ledningsnätet eller recipienten. En fettavskiljare fångar upp fett från storkök, restauranger och livsmedelsindustri innan det sätter igen ledningarna. En oljeavskiljare skiljer ut olja och bränsle från dagvatten på parkeringar, verkstäder, tvätthallar och drivmedelsanläggningar. Glasfibertankar används för uppsamling och lagring av vatten, avloppsvatten och processvätskor, i mark eller i korrosiv miljö.</p>
+<p style="margin: 0; color: #474747; max-width: 44em">Tre frågor avgör valet: vilken förorening som ska avskiljas, hur stort flöde anläggningen ska klara och vilka krav kommunen ställer på utsläppet. Fettavskiljare dimensioneras enligt SS-EN 1825 och oljeavskiljare enligt SS-EN 858. Kommunens VA-huvudman avgör ofta vilken avskiljarklass som krävs.</p>
+<p style="margin: 0; color: #474747; max-width: 44em">Guiderna i den här kategorin går igenom dimensionering, placering, tömning och underhåll av avskiljare, för fastighetsägare, entreprenörer och verksamheter som ska uppfylla kommunens krav.</p>
+<p style="margin: 0; color: #474747; max-width: 44em">Sortimentet finns i produktkategorierna <a href="SvSortiment.dc.html?kat=ent&sub=avskiljare" style="font-weight: 600">Fettavskiljare och oljeavskiljare</a> och <a href="SvSortiment.dc.html?kat=ent&sub=tankar" style="font-weight: 600">Glasfibertankar</a>.</p>
+</div>
+</header>
+
+<section class="na-sec" aria-labelledby="p-h" style="padding: 0 0 56px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 24px">
+<h2 id="p-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Produkter i ämnet</h2>
+<div class="tc-grid">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="2">
+<a class="tc-card" href="{{ c.href }}" style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid #e2e2e0; border-radius: 10px; background: #ffffff; text-decoration: none; color: #111111; min-width: 0">
+<b style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25">{{ c.name }}</b>
+<span style="font-size: 14px; color: #474747">{{ c.count }}</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: #1a1a1a">
+<sc-for list="{{ c.ex }}" as="e" hint-placeholder-count="3"><li style="display: flex; gap: 8px"><span aria-hidden="true" style="color: #8a8a88">·</span>{{ e }}</li></sc-for>
+</ul>
+<span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; font-weight: 600; font-size: 15px">Se produkterna →</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="na-sec" aria-labelledby="pl-h" style="padding: 0 0 56px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+<h2 id="pl-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Planerade guider</h2>
+<span title="Planerade guider, Genero föreslår ämnen, Svenska Brunnslock bestämmer" style="display: inline-block; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Planerade</span>
+</div>
+</div>
+<div style="border: 1.5px dashed #bdbdbb; border-radius: 10px; background: #f5f5f4; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; max-width: 760px">
+<b style="font-size: 17px; color: #111111">Inga guider publicerade ännu</b>
+<span style="color: #474747">Guiderna i ämnet är under arbete. Har du en fråga redan nu? Ring oss eller se produkterna ovan.</span>
+</div>
+<div class="ga-grid">
+<sc-for list="{{ plan }}" as="g" hint-placeholder-count="3">
+<div class="gkb" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; color: #111111; min-width: 0">
+<div style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<sc-if value="{{ g.img }}" hint-placeholder-val="{{ false }}"><img src="{{ g.img }}" alt="" style="width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; mix-blend-mode: multiply; display: block"></sc-if>
+<sc-if value="{{ g.ph }}" hint-placeholder-val="{{ true }}"><span role="img" aria-label="{{ g.ph }}" style="font-size: 13px; color: #474747; text-align: center; padding: 12px">{{ g.ph }}</span></sc-if>
+</div>
+<div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 6px; background: #111111; color: #ffffff; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Guide</span>{{ g.topic }}</span>
+<b style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ g.title }}</b>
+<span style="font-size: 14px; line-height: 1.5; color: #474747">{{ g.text }}</span>
+<span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; font-size: 14px; color: #474747">Planerad</span>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="na-sec" style="padding: 0 0 80px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
+<div class="na-cta" style="background: #f5f5f4; border-radius: 10px; padding: 32px; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 640px">
+<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111; line-height: 1.15">Osäker på vilken avskiljare som behövs?</h2>
+<p style="margin: 0; color: #474747">Berätta vad som ska avskiljas, hur stort flödet är och vad kommunen kräver, så hjälper vi dig välja.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; padding-top: 8px">
+<a class="sb-b1" href="SvOffert.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none">Begär offert</a>
+</div>
+</div>
+<a class="na-big" href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 34px; color: #111111; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">0920-52 00 56</a>
+</div>
+</div>
+</section>
+
+</main>
+<dc-import name="SvFooter" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2674}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl') }; }
+  renderVals() {
+    // Ämnessida utan guider, nuvarande URL /guider/avskiljare-och-rening (svenskabrunnslock.se). Ingressen från nuvarande sida, tankstreck ersatta.
+    // Produktkategorierna länkar till SvSortiment (kat och sub), exempel och antal från proto/catalog.js. Planerade guider utgår från nuvarande sidas text "Guiderna här går igenom".
+    return {
+      cart: (typeof window !== 'undefined' && window.SBCart) ? window.SBCart.count() : 0,
+      vat: this.state.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); },
+      cats: [{"name": "Fettavskiljare och oljeavskiljare", "href": "SvSortiment.dc.html?kat=ent&sub=avskiljare", "count": "4 produkter", "ex": ["Fettavskiljare Easycelan Direct", "Fettavskiljare Under Sink", "Oljeavskiljare Easyoil compact klass 1"]}, {"name": "Glasfibertankar", "href": "SvSortiment.dc.html?kat=ent&sub=tankar", "count": "4 produkter", "ex": ["Minireningsverk GRAF", "Minireningsverk Kemik", "Sluten glasfibertank"]}],
+      plan: [{"topic": "Avskiljare och rening", "title": "Dimensionera fettavskiljare enligt SS-EN 1825", "text": "Flöde, verksamhet och vad kommunen kräver.", "img": "", "ph": "Bild: fettavskiljare"}, {"topic": "Avskiljare och rening", "title": "Välj oljeavskiljare enligt SS-EN 858", "text": "Avskiljarklass, flöde och placering.", "img": "", "ph": "Bild: oljeavskiljare"}, {"topic": "Avskiljare och rening", "title": "Tömning och underhåll av avskiljare", "text": "Vad fastighetsägaren ansvarar för.", "img": "", "ph": "Bild: tömning av avskiljare"}]
+    };
+  }
+}
+</script>
+</body>
+</html>

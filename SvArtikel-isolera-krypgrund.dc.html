@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Isolera krypgrund och välj rätt lucka</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./mobile.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+.na-body h3{padding-top:24px}
+.na-body ol{margin:0;padding-left:0;list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:12px}
+.na-body ol li{counter-increment:st;position:relative;padding-left:46px;min-height:32px}
+.na-body ol li::before{content:counter(st);position:absolute;left:0;top:-1px;width:32px;height:32px;border-radius:999px;background:#111111;color:#ffffff;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.na-tbl.w td:first-child{white-space:normal;min-width:150px}
+.na-toc3 a{padding-left:22px !important;font-size:14px !important;color:#474747 !important}
+@media (max-width: 760px){.na-toc3 a{padding-left:14px !important;color:#111111 !important}}
+/* Lohkokirjasto 4.12. P2: FAQ (I11), På sidan (I12) */
+.sb-faq summary{list-style:none}.sb-faq summary::-webkit-details-marker{display:none}
+.sb-faq summary::after{content:"+";flex:none;font-size:22px;line-height:1;font-weight:400;color:#474747}.sb-faq[open] summary::after{content:"\2212"}
+.np-toc a[aria-current="true"]{background:#f5f5f4;font-weight:600}
+@media (max-width: 760px){.np-toc a[aria-current="true"]{background:#111111 !important;color:#ffffff !important;border-color:#111111 !important}}
+/* Lohkokirjasto 4.12.: I01 painikkeet, I15 kentat, I18 globaali fokusrengas */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #111111;outline-offset:2px}
+.sb-b1:hover{background:#474747 !important;color:#ffffff !important}
+.sb-b2:hover{background:#f5f5f4 !important;color:#111111 !important}
+.sb-b3:hover{background:#e6e6e6 !important;color:#111111 !important}
+.sb-b1:disabled,.sb-b1[aria-disabled="true"],.sb-b2:disabled,.sb-b2[aria-disabled="true"],.sb-b3:disabled,.sb-b3[aria-disabled="true"]{background:#f5f5f4 !important;border-color:#e2e2e0 !important;color:#a3a3a1 !important;cursor:not-allowed}
+body{margin:0}
+a{color:#111111}a:hover{color:#474747}
+.gkb:hover{border-color:#8a8a88}
+.gkb:hover .gkb-t{text-decoration:underline}
+.gkb:focus-visible{outline:3px solid #111111;outline-offset:2px}
+.np-toc a:hover{background:#f5f5f4}
+.na-body h2{margin:0;padding-top:40px;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:32px;line-height:1.15;color:#111111}
+.na-body h3{margin:0;font-family:Archivo,Inter,sans-serif;font-weight:700;font-size:21px;line-height:1.25;color:#111111}
+.na-body p{margin:0}
+.na-body ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.na-tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:600px}
+.na-tbl th{text-align:left;font-size:13px;font-weight:700;color:#474747;padding:10px 12px 10px 0;border-bottom:1.5px solid #111111;vertical-align:bottom}
+.na-tbl td{padding:12px 12px 12px 0;border-bottom:1px solid #e2e2e0;vertical-align:top}
+.na-tbl td:first-child{font-family:Archivo,Inter,sans-serif;font-weight:700;color:#111111;white-space:nowrap}
+.na-swipe{display:none}
+@media (max-width: 760px){
+.na-h1{font-size:34px !important}
+.na-body h2{font-size:26px !important;padding-top:28px !important}
+.na-side{flex:1 1 100% !important;position:static !important;padding-top:20px !important}
+.np-toc ul{flex-direction:row !important;overflow-x:auto;gap:8px !important;padding-bottom:4px !important}
+.np-toc li a{white-space:nowrap;border:1px solid #bdbdbb !important;border-radius:999px !important;padding:0 14px !important;min-height:40px !important}
+.np-toc h2{display:none !important}
+.na-body{padding-top:8px !important}
+.na-swipe{display:block}
+.na-hero{aspect-ratio:4 / 3 !important}
+.na-sec{padding-top:40px !important;padding-bottom:40px !important}
+.na-sec h2{font-size:26px !important}
+.na-cta a.na-big{font-size:26px !important}
+.na-hide{display:none !important}
+}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6">
+<dc-import name="SvHeader" cart="{{ cart }}" vat="{{ vat }}" on-vat="{{ setVat }}" hint-size="100%,180px"></dc-import>
+<main>
+
+<article>
+<header style="max-width: 1240px; margin: 0 auto; padding: 24px 24px 40px; display: flex; flex-direction: column; gap: 16px">
+<nav aria-label="Du är här" style="font-size: 14px; color: #474747; display: flex; gap: 6px; flex-wrap: wrap">
+<a href="SvStartsida.dc.html" style="text-decoration: none; padding: 10px 0">Startsida</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
+<a href="SvGuider.dc.html" style="text-decoration: none; padding: 10px 0">Guider och dokument</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
+<a href="SvGuider-luckor.dc.html" style="text-decoration: none; padding: 10px 0">Luckor och krypgrund</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
+<span aria-current="page" style="padding: 10px 0; color: #111111">Isolera krypgrund och välj rätt lucka</span>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 860px">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">Guide · Luckor och krypgrund</span>
+<h1 class="na-h1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; color: #111111">Isolera krypgrund: så väljer du rätt lucka för krypgrunden</h1>
+<p style="margin: 0; font-size: 19px; color: #474747; max-width: 38em">En torr och välisolerad krypgrund håller golvet varmt, minskar energiförlusten och skyddar konstruktionen mot fuktskador. Men för att kunna kontrollera, ventilera och serva utrymmet behöver du rätt öppning. Den här guiden hjälper dig förstå hur isolering av krypgrund fungerar och vilken typ av lucka som passar just ditt hus, oavsett om du ska byta ut en gammal lucka, komplettera med fuktskydd eller bygga nytt.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: #5c5c5c; align-items: center">
+<span>Lästid 7 min</span>
+<span>Uppdaterad 23 november 2026</span>
+</div>
+</div>
+</header>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+<div class="na-hero" role="img" aria-label="Bild: krypgrundslucka i grundmur" style="width: 100%; aspect-ratio: 21 / 8; border-radius: 10px; background: #ececea; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #474747">Bild: krypgrundslucka i grundmur</div>
+</figure>
+</div>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
+
+<aside class="na-side" style="flex: 0 1 250px; min-width: 0; padding-top: 48px; position: sticky; top: 0; display: flex; flex-direction: column; gap: 24px">
+<nav class="np-toc" aria-labelledby="toc-h" style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="toc-h" style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">På sidan</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px">
+<li><a href="#varfor-spelar-krypgrunden-roll-for" aria-current="true" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Varför spelar krypgrunden roll för hela huset?</a></li>
+<li><a href="#hur-isoleras-en-krypgrund-tva" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Hur isoleras en krypgrund? Två principer</a></li>
+<li><a href="#fukt-och-ventilation-de-avgorande" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Fukt och ventilation: de avgörande faktorerna</a></li>
+<li><a href="#vilken-lucka-passar-din-krypgrund" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Vilken lucka passar din krypgrund?</a></li>
+<li><a href="#lucka-till-krypgrund-utomhus-vad" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Lucka till krypgrund utomhus: vad ska du tänka på?</a></li>
+<li><a href="#inspektionslucka-i-golvet-nar-ar" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Inspektionslucka i golvet: när är det rätt lösning?</a></li>
+<li><a href="#tillaggsisolera-krypgrund-typiska-scenar" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Tilläggsisolera krypgrund: typiska scenarier</a></li>
+<li><a href="#produkter" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Krypgrunds- och inspektionsluckor</a></li>
+<li><a href="#fragor" style="display: flex; align-items: center; min-height: 40px; padding: 6px 10px; box-sizing: border-box; border-radius: 6px; text-decoration: none; font-size: 15px; line-height: 1.3">Vanliga frågor</a></li>
+</ul>
+</nav>
+<div class="na-hide" style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<b style="font-family: Archivo, Inter, sans-serif; font-size: 17px; color: #111111">Vilken lucka passar?</b>
+<span style="font-size: 14px; color: #474747">Tre frågor: var luckan sitter, vad som passerar och öppningens mått.</span>
+<a class="sb-b1" href="SvProduktguide.dc.html?g=luckor" style="align-self: flex-start; min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none">Hitta rätt lucka</a>
+</div>
+</aside>
+
+<div class="na-body" style="flex: 999 1 560px; min-width: 0; max-width: 740px; padding: 48px 0 72px; display: flex; flex-direction: column; gap: 16px; font-size: 17px">
+
+<h2 id="varfor-spelar-krypgrunden-roll-for">Varför spelar krypgrunden roll för hela huset?</h2>
+<p>Krypgrunden är ett oisolerat eller delvis isolerat utrymme under bottenbjälklaget i äldre och nyare trähus. Problemet uppstår när fuktig utomhusluft tar sig in under sommaren och kondenserar mot de kalla ytorna. Resultatet kan bli mögel i bjälklaget, ruttnande träkonstruktioner och höga energikostnader, utan att du märker det inomhus förrän skadorna redan är ett faktum.</p>
+<p>Nyckeltal att ha i minnet:</p>
+<ul>
+<li>Upp till 15-20 % av ett hus energiförlust kan härröra från en bristfälligt isolerad krypgrund.</li>
+<li>Relativ luftfuktighet över 75 % under längre tid skapar grogrund för mögelsvamp.</li>
+<li>En ordentligt tätad och isolerad krypgrund kan höja golvtemperaturen i ytterzoner och minska värmekostnaden.</li>
+</ul>
+<h2 id="hur-isoleras-en-krypgrund-tva">Hur isoleras en krypgrund? Två principer</h2>
+<p>Det finns två principiellt olika sätt att isolera en krypgrund: kall krypgrund, där isoleringen sitter i golvbjälklaget, och varm krypgrund, där grundmur och mark isoleras. Vilken princip som passar beror på husets ålder, grundläggning, ventilation och fuktförhållanden. Det är en bedömning som bör göras av fuktsakkunnig eller hantverkare med erfarenhet av krypgrunder. Här beskriver vi skillnaderna och vad de betyder för valet av lucka.</p>
+<h3 id="kall-krypgrund-isolering-i-golvbjalklage">Kall krypgrund: isolering i golvbjälklaget</h3>
+<p>Den vanligaste lösningen i äldre hus. Isoleringen sitter i golvbjälklaget och krypgrunden ventileras mot uteluften. Eftersom utrymmet under isoleringen förblir kallt är fuktsäkringen avgörande. Hur den utförs beror på det enskilda huset.</p>
+<p>Det här innebär för luckan:</p>
+<ul>
+<li>Krypgrunden ventileras mot uteluften, så kraven på luckans isolering är lägre än vid varm krypgrund.</li>
+<li>Luckan ska sluta tätt och gå att låsa, så att den inte blåser upp eller lämnas öppen.</li>
+<li>Välj väderbeständigt material som klarar regn, frost och snö.</li>
+<li>Luckan är vägen in för regelbunden kontroll av fukt och konstruktion. Placera den där åtkomsten är enkel.</li>
+<li>Finns avfuktare eller fläkt i krypgrunden behöver luckan ge plats för service av utrustningen.</li>
+<li>Planeras en framtida ombyggnad till varm krypgrund kan en isolerad lucka vara rätt val redan nu.</li>
+</ul>
+<h3 id="varm-krypgrund-isolering-i-grundmuren">Varm krypgrund: isolering i grundmuren</h3>
+<p>En modernare princip där krypgrunden blir en del av husets tempererade volym. Grundmur och mark isoleras i stället för bjälklaget, och krypgrunden stängs mot uteluften. Lösningen kräver projektering och utförs normalt av fackman. Fel utförande kan ge allvarliga fuktskador.</p>
+<p>Det här innebär för luckan:</p>
+<ul>
+<li>Luckan ingår i husets klimatskärm och behöver isolerad kärna.</li>
+<li>Tätningslister runt hela karmen är avgörande. En otät lucka släpper in fuktig uteluft.</li>
+<li>Luckan behöver vara lufttät för att inte störa krypgrundens kontrollerade ventilation.</li>
+<li>Varm krypgrund väljs främst vid nybyggnation eller totalrenovering, när lucka och grund kan planeras tillsammans.</li>
+<li>Rådgör med fuktsakkunnig innan beslut om varm krypgrund.</li>
+</ul>
+<h2 id="fukt-och-ventilation-de-avgorande">Fukt och ventilation: de avgörande faktorerna</h2>
+<p>Oavsett isoleringsmetod är fuktkontrollen avgörande. Vanliga åtgärder:</p>
+<ul>
+<li>Krypgrundsmatta täcker hela markytan och stoppar markfukt från att stiga upp.</li>
+<li>Sorptionsavfuktare för krypgrund arbetar effektivt även vid låga temperaturer och lämpar sig väl i svenska klimat.</li>
+<li>Fläkt för krypgrund (frånluftssystem) skapar undertryck som hindrar fuktig luft från att stagnera.</li>
+<li>Fuktvärden bör kontrolleras med givare och loggas. Håll relativ luftfuktighet under 75 % RH.</li>
+<li>Ventilationsgaller i grundmuren ska vara fria från löv, snö och växtlighet året runt.</li>
+</ul>
+<h2 id="vilken-lucka-passar-din-krypgrund">Vilken lucka passar din krypgrund?</h2>
+<p>Luckan är mer än en öppning: den är en del av husets klimatskärm. En otät eller oisolerad lucka kan ta ut hela effekten av en välisolerad krypgrund. Det finns tre huvudtyper beroende på placering och krav.</p>
+<h3 id="jamforelse-lucktyper-for-krypgrund">Jämförelse: lucktyper för krypgrund</h3>
+<p class="na-swipe" style="font-size: 14px; color: #5c5c5c">Svep i sidled för att se hela tabellen.</p>
+<div style="overflow-x: auto; border-radius: 6px">
+<table class="na-tbl w">
+<thead><tr><th scope="col">Typ</th><th scope="col">Placering</th><th scope="col">Material</th><th scope="col">Isolering</th><th scope="col">Passar när…</th></tr></thead>
+<tbody>
+<tr><td>Utvändig grundlucka</td><td>Grundmur, utvändigt</td><td>Plast, galvad stål, aluminium</td><td>Ofta isolerad kärna</td><td>Du vill komma åt krypgrunden utan att gå in i huset; standardval för de flesta villor</td></tr>
+<tr><td>Invändig golvlucka (inspektionslucka)</td><td>Golvbjälklag, inifrån</td><td>Stål, trä, plast</td><td>Isolerad kärna krävs i uppvärmt hus</td><td>Du behöver nå VA-ledningar eller el under golvet; diskret i bottenbjälklag</td></tr>
+<tr><td>Kombinationslucka (varm krypgrund)</td><td>Grundmur med tätning</td><td>Stål med tätningslister</td><td>Hög isoleringsgrad, tät</td><td>Krypgrunden ingår i klimatskärmen (varm krypgrund); kräver lufttäthet</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="lucka-till-krypgrund-utomhus-vad">Lucka till krypgrund utomhus: vad ska du tänka på?</h2>
+<p>En utvändig lucka utsätts för regn, snö, frost och mekanisk påverkan. Välj en modell med:</p>
+<ul>
+<li>Täta tätningslister runt hela karmen. Kontrollera att inget gap finns vid installationen.</li>
+<li>UV-beständigt och frostbeständigt material; plast av hög kvalitet eller galvaniserat/pulverlackat stål håller länge utan underhåll.</li>
+<li>Isolerad kärna om krypgrunden ska vara varm, minst 50 mm isolering rekommenderas.</li>
+<li>Låsmöjlighet; obehörig tillgång till krypgrunden kan ge både säkerhetsrisker och fuktproblem om luckan lämnas öppen.</li>
+<li>Mått som passar öppningen i grundmuren. Mät noggrant före köp, inklusive tjockleken på grundmuren.</li>
+</ul>
+<p>Ett vanligt misstag är att montera en oisolerad standardlucka i en krypgrund som sedan tilläggsisoleras eller drivs som varm krypgrund. Det skapar en köldbrygga och fuktfälla i just den punkten.</p>
+<h2 id="inspektionslucka-i-golvet-nar-ar">Inspektionslucka i golvet: när är det rätt lösning?</h2>
+<p>En invändig inspektionslucka monteras i golvbjälklaget och ger åtkomst underifrån utan att du behöver ta dig ut. Det är praktiskt om:</p>
+<ul>
+<li>Du har rörledningar, vattenmätare eller elbetjäning under golvet som kräver regelbunden inspektion.</li>
+<li>Huset saknar tillgång via grundmur (t.ex. platt mark eller tät trädgård runt grunden).</li>
+<li>Du vill ha diskret åtkomst i ett källarlöst hus.</li>
+</ul>
+<p>Tänk på isolering: en inspektionslucka i ett uppvärmt rum ska ha isolerad kärna och täta lister, annars skapar den en tydlig köldbrygga som syns som en kall yta vintertid. Välj en modell som vägs in i golvets isoleringsuppbyggnad.</p>
+<h2 id="tillaggsisolera-krypgrund-typiska-scenar">Tilläggsisolera krypgrund: typiska scenarier</h2>
+<p>Tilläggsisolering av krypgrund är vanligast i hus byggda före 1980 där grundisoleringen antingen saknas eller inte uppfyller dagens krav.</p>
+<p class="na-swipe" style="font-size: 14px; color: #5c5c5c">Svep i sidled för att se hela tabellen.</p>
+<div style="overflow-x: auto; border-radius: 6px">
+<table class="na-tbl w">
+<thead><tr><th scope="col">Scenario</th><th scope="col">Åtgärd</th><th scope="col">Prioritet</th></tr></thead>
+<tbody>
+<tr><td>Kallt golv trots befintlig isolering</td><td>Kontrollera luftläckage via luckor och skarvar; tilläggsisolera bjälklaget</td><td>Hög</td></tr>
+<tr><td>Hög luftfuktighet i krypgrunden (&gt;75 % RH)</td><td>Montera krypgrundsmatta, installera avfuktare, se över ventilation</td><td>Hög</td></tr>
+<tr><td>Oisolerad eller otät krypgrundslucka</td><td>Byt lucka till isolerad modell med tätningslister</td><td>Hög</td></tr>
+<tr><td>Mögel eller fuktfläckar i bjälklag</td><td>Anlita fuktsakkunnig; sanera innan isoleringsarbete påbörjas</td><td>Kritisk</td></tr>
+<tr><td>Befintlig isolering otillräcklig (&lt; 200 mm)</td><td>Komplettera isolering underifrån i bjälklaget</td><td>Medel</td></tr>
+</tbody>
+</table>
+</div>
+<section aria-labelledby="produkter" style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<h2 id="produkter">Krypgrunds- och inspektionsluckor</h2>
+<a href="SvSortiment.dc.html?kat=lock&sub=luckor" style="font-size: 15px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Alla luckor</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px">
+<sc-for list="{{ prods }}" as="p" hint-placeholder-count="3">
+<article style="background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column"><a href="{{ p.href }}" tabindex="-1" aria-hidden="true" style="display: block; text-decoration: none"><div style="position: relative; aspect-ratio: 4 / 3; background: #f3f3f1; overflow: hidden; display: flex; align-items: center; justify-content: center"><sc-if value="{{ p.img }}" hint-placeholder-val="{{ true }}"><img src="{{ p.img }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; mix-blend-mode: multiply"></sc-if><sc-if value="{{ p.ph }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{ p.ph }}" style="font-size: 13px; color: #474747; text-align: center; padding: 12px">{{ p.ph }}</span></sc-if><sc-if value="{{ p.src }}" hint-placeholder-val="{{ false }}"><span title="Tillverkarens bild, Svenska Brunnslock har inte tillstånd ännu" style="position: absolute; left: 8px; bottom: 8px; display: inline-block; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6; background: #ffffff">{{ p.src }}</span></sc-if></div></a><div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1"><h3 style="margin: 0; padding-top: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25; color: #111111; min-height: 42px"><a href="{{ p.href }}" style="color: inherit; text-decoration: none">{{ p.name }}</a></h3><div style="display: flex; flex-direction: column; min-height: 108px"><sc-for list="{{ p.facts }}" as="f" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #e2e2e0"><span style="font-size: 13px; color: #5c5c5c">{{ f.l }}</span><span style="font-size: 14px; font-weight: 600; color: #111111; font-variant-numeric: tabular-nums; text-align: right">{{ f.v }}</span></div></sc-for></div><div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px"><sc-if value="{{ p.buy }}" hint-placeholder-val="{{ true }}"><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; color: #111111; font-variant-numeric: tabular-nums">{{ p.price }} <span style="font-family: Inter, system-ui, sans-serif; font-weight: 400; font-size: 12px; color: #474747">{{ p.vat }}</span></span></sc-if><sc-if value="{{ p.quote }}" hint-placeholder-val="{{ false }}"><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; line-height: 1.4; color: #111111">Pris på offert</span></sc-if><a class="sb-b1" href="{{ p.href }}" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 6px; background: #111111; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap">Visa produkten<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></article>
+</sc-for>
+</div>
+</section>
+<h2 id="fragor">Vanliga frågor</h2>
+<div class="sb-faqs" style="border-bottom: 1px solid #e2e2e0"><details class="sb-faq" style="border-top: 1px solid #e2e2e0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 12px 0; cursor: pointer; font-weight: 600; font-size: 16px; line-height: 1.4; color: #111111">Hur vet jag om min krypgrund är för fuktig?</summary><p style="margin: 0 0 16px; color: #474747; max-width: 40em">Mät relativ luftfuktighet med en digital hygrometer placerad i mitten av krypgrunden. Ta avläsningar under sommarhalvåret (juni till september) då risken är störst. Ligger värdena regelbundet över 75 % RH bör du vidta åtgärder. Lukt av mögel, synliga mögelsporer eller missfärgningar på trä är tydliga varningstecken.</p></details><details class="sb-faq" style="border-top: 1px solid #e2e2e0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 12px 0; cursor: pointer; font-weight: 600; font-size: 16px; line-height: 1.4; color: #111111">Kan jag isolera krypgrunden själv?</summary><p style="margin: 0 0 16px; color: #474747; max-width: 40em">Byte av en otät krypgrundslucka är en avgränsad åtgärd som många gör själva. Isolering av bjälklag, åtgärder mot fukt och ombyggnad till varm krypgrund bör däremot föregås av en bedömning från fuktsakkunnig och utföras av hantverkare med erfarenhet av krypgrunder. Felaktigt utförd isolering kan förvärra fuktproblemen.</p></details><details class="sb-faq" style="border-top: 1px solid #e2e2e0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 12px 0; cursor: pointer; font-weight: 600; font-size: 16px; line-height: 1.4; color: #111111">Vilken tjocklek ska isoleringen ha i krypgrundens bjälklag?</summary><p style="margin: 0 0 16px; color: #474747; max-width: 40em">Det beror på husets konstruktion, befintlig isolering och om krypgrunden är kall eller varm. Boverkets byggregler (BBR) ställer krav på husets energiprestanda snarare än en fast isolertjocklek. Låt hantverkare eller energirådgivare bedöma vad som är rimligt för ditt hus. Kommunens energi- och klimatrådgivning är ett kostnadsfritt första steg.</p></details><details class="sb-faq" style="border-top: 1px solid #e2e2e0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 12px 0; cursor: pointer; font-weight: 600; font-size: 16px; line-height: 1.4; color: #111111">Hur ofta ska jag kontrollera krypgrunden?</summary><p style="margin: 0 0 16px; color: #474747; max-width: 40em">Minst en gång per år, lämpligen på senhösten. Kontrollera luckans tätning och lister, mät luftfuktigheten och inspektera synliga träkonstruktioner visuellt. En sorptionsavfuktare med inbyggd hygrostat och larm förenklar övervakningen avsevärt. Guiden ger en översikt och ersätter inte en bedömning av fackman på plats.</p></details></div>
+
+</div>
+</div>
+</div>
+</article>
+
+<section class="na-sec" style="padding: 0 0 64px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
+<div class="na-cta" style="background: #f5f5f4; border-radius: 10px; padding: 32px; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 640px">
+<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111; line-height: 1.15">Osäker på vilken lucka som passar?</h2>
+<p style="margin: 0; color: #474747">Ring oss med öppningens mått och vad som ska passera, så hjälper vi dig välja. Kundanpassad lucka? Begär en offert.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; padding-top: 8px">
+<a class="sb-b1" href="SvProduktguide.dc.html?g=luckor" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none">Hitta rätt lucka</a>
+<a class="sb-b2" href="SvOffert.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; border: 1.5px solid #111111; background: #ffffff; color: #111111; font-weight: 600; text-decoration: none">Begär offert</a>
+</div>
+</div>
+<a class="na-big" href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 34px; color: #111111; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">0920-52 00 56</a>
+</div>
+</div>
+</section>
+<section class="na-sec" aria-labelledby="rel-h" style="padding: 0 0 80px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+<h2 id="rel-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Fler guider</h2>
+<a href="SvGuider.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Alla guider</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px 16px; align-items: stretch">
+<sc-for list="{{ more }}" as="g" hint-placeholder-count="3">
+<a class="gkb" href="{{ g.href }}" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; text-decoration: none; color: #111111; min-width: 0">
+<div class="gkb-media" style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<sc-if value="{{ g.img }}" hint-placeholder-val="{{ true }}"><img src="{{ g.img }}" alt="" style="width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; mix-blend-mode: multiply; display: block"></sc-if>
+<sc-if value="{{ g.ph }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{ g.ph }}" style="font-size: 13px; color: #474747; text-align: center; padding: 12px">{{ g.ph }}</span></sc-if>
+</div>
+<div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 6px; background: #111111; color: #ffffff; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Guide</span>{{ g.topic }}</span>
+<b class="gkb-t" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ g.title }}</b>
+<span style="font-size: 14px; line-height: 1.5; color: #474747; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ g.text }}</span>
+<span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #474747"><span style="display: inline-flex; gap: 6px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ g.meta }}</span><sc-if value="{{ g.cta }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 600; color: #111111" aria-hidden="true">{{ g.cta }} →</span></sc-if></span>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+</main>
+<dc-import name="SvFooter" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7891}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl') }; }
+  renderVals() {
+    // Texten bygger på nuvarande guide /guider/luckor/isolera-krypgrund (svenskabrunnslock.se, uppdaterad 2026-11-23). Sakinnehållet oförändrat, tankstreck ersatta.
+    const ex = this.state.vat === 'exkl';
+    const kr = (n) => Math.round(ex ? n / 1.25 : n).toLocaleString('sv-SE').replace(/\s/g, '\u00a0') + '\u00a0kr';
+    const vatL = ex ? 'exkl. moms' : 'inkl. moms';
+    const G = (o) => Object.assign({ img: '', ph: '', cta: 'Läs guiden' }, o);
+    const P = (o) => Object.assign(o, { buy: !!o.p, quote: !o.p, price: o.p ? kr(o.p) : '', vat: o.p ? vatL : '' });
+    return {
+      cart: (typeof window !== 'undefined' && window.SBCart) ? window.SBCart.count() : 0,
+      vat: this.state.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); },
+      more: [
+        G({"href": "SvArtikel-belastningsklasser.dc.html", "topic": "Lätta brunnslock", "title": "Belastningsklasser för brunnslock", "text": "Vilken klass som gäller var, från trädgård till kommunal gata, och vad som krävs vid upphandling.", "meta": "Lästid 8 min", "img": "https://www.svenskabrunnslock.se/wp-content/uploads/PLASTLOCK1050-RAK-BRUNN-STÄNGD.jpg"}),
+        G({"href": "SvArtikel-vilket-brunnslock.dc.html", "topic": "Lätta brunnslock", "title": "Vilket brunnslock ska du välja?", "text": "Plast, betong, gjutjärn, komposit, aluminium och trä jämförda på vikt, livslängd och belastningsklass.", "meta": "Lästid 7 min", "img": "https://www.svenskabrunnslock.se/wp-content/uploads/PLASTLOCK1150-RAK-BRUNN-ÖPPEN.jpg"}),
+        G({"href": "SvArtikel-byta-lock-pa-trekammarbrunn.dc.html", "topic": "Lätta brunnslock", "title": "Byta lock på trekammarbrunn och slambrunn", "text": "Mät öppningen, välj locktyp, säkerhet vid avloppsarbete och bytet steg för steg.", "meta": "Lästid 6 min", "img": "https://www.svenskabrunnslock.se/wp-content/uploads/PLASTLOCK1050-RAK-BRUNN-ÖPPEN.jpg"})
+      ],
+      prods: [
+        P({"name": "Krypgrundslucka 600×500", "facts": [{"l": "Mått", "v": "600×500\u00a0mm"}], "p": 2120, "href": "SvProdukt.dc.html?id=9419", "img": "https://www.svenskabrunnslock.se/wp-content/uploads/lucka1.jpg", "ph": "", "src": ""}),
+        P({"name": "Krypgrundslucka 700×600", "facts": [{"l": "Mått", "v": "700×600\u00a0mm"}], "p": 2440, "href": "SvProdukt.dc.html?id=9426", "img": "https://www.svenskabrunnslock.se/wp-content/uploads/lucka1.jpg", "ph": "", "src": ""}),
+        P({"name": "Inspektionslucka 600×600 Brandklass EI30 med lås", "facts": [{"l": "Mått", "v": "600×600\u00a0mm"}, {"l": "Brandklass", "v": "EI30"}, {"l": "Lås", "v": "Ja"}], "p": 2648, "href": "SvProdukt.dc.html?id=15532", "img": "https://www.svenskabrunnslock.se/wp-content/uploads/4886130.jpg", "ph": "", "src": ""})
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
