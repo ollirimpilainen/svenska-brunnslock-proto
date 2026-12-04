@@ -6,13 +6,12 @@
 <title>Sidan hittades inte</title>
 <script>
 // GitHub Pages näyttää tämän sivun, kun osoitetta ei löydy. Tuotesivujen osoitteet ovat nykyisen kaupan slugeja (/butik/...),
-// ohjataan takaisin tuotesivulle oikealla koolla, ja sivu vaihtaa osoiteriville saman slugin. /fi/butik/... avaa suomenkielisen sivun.
+// ohjataan takaisin tuotesivulle oikealla koolla, ja sivu vaihtaa osoiteriville saman slugin. Proto on vain ruotsiksi (Olli 4.12.).
 (function () {
   var p = location.pathname, i = p.indexOf('/butik/');
   if (i < 0) return;
-  var pre = p.slice(0, i), fi = /\/fi$/.test(pre);
-  if (fi) pre = pre.slice(0, -3);
-  location.replace(pre + '/' + (fi ? 'FiTuote' : 'SvProdukt') + '.dc.html?u=' + encodeURIComponent(p.slice(i).replace(/\/$/, '')) + location.hash);
+  var pre = p.slice(0, i).replace(/\/fi$/, '');
+  location.replace(pre + '/SvProdukt.dc.html?u=' + encodeURIComponent(p.slice(i).replace(/\/$/, '')) + location.hash);
 })();
 </script>
 <style>

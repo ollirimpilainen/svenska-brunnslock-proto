@@ -1,14 +1,14 @@
 # Svenska Brunnslock, klikattava prototyyppi (P4a)
 
-Kevyiden kaivonkansien ostopolku: etusivu, kategoria, tuote, ostoskori, kassa ja kiitos, sekä ruotsinkieliset sisältösivut (kundservice, frakt, returer, om oss ja muut). Oletuskieli suomi, ruotsi kielivalinnasta.
+Kevyiden kaivonkansien ostopolku: etusivu, kategoria, tuote, ostoskori, kassa ja kiitos, sekä sisältösivut (kundservice, frakt, returer, om oss ja muut). Proto on vain ruotsiksi: suomenkieliset Fi-sivut poistettiin 4.12.2026 (Olli), ja ne jäävät vain canvakselle.
 
 - Sivut ovat Claude Design -canvaksen artboardeja (`*.dc.html`).
 - `support.js` ajaa ne selaimessa: `{{ }}`-reiät, `sc-for`, `sc-if`, `dc-import`, komponenttien tila, kaupan logiikka (ostoskori, rahti) ja canvaksen apufunktiot.
-- Paikallisesti: `python3 -m http.server 4377` tässä kansiossa, avaa `http://localhost:4377/FiEtusivu.dc.html`.
+- Paikallisesti: `python3 -m http.server 4377` tässä kansiossa, avaa `http://localhost:4377/` (ohjaa sivulle `SvStartsida.dc.html`).
 
 ## Päivitys canvakselta
 
-`tools/sync-from-canvas.sh <canvaksen project-kansio>` (tai `--dry`). Jokainen sivu yhdistetään kolmisuuntaisesti: pohja on canvaksen tila edellisessä synkassa (`tools/canvas-base/`, skripti päivittää sen), joten canvaksen muutokset tulevat protoon ja proton omat muutokset (esim. D24-kassa) säilyvät. Canvaksen `/_blob/`-osoitteet muutetaan paikallisiksi tiedostoiksi ja kaupan kuviksi. Pelkät kääreartboardit ja `SvEpost` (tulee `tools/build-epost.js`:stä) jätetään pois. Ratkaise mahdolliset ristiriitamerkit käsin ja kopioi ristiriitasivujen canvas-versio `tools/canvas-base/`-kansioon, sitten commit ja push.
+`tools/sync-from-canvas.sh <canvaksen project-kansio>` (tai `--dry`). Jokainen sivu yhdistetään kolmisuuntaisesti: pohja on canvaksen tila edellisessä synkassa (`tools/canvas-base/`, skripti päivittää sen), joten canvaksen muutokset tulevat protoon ja proton omat muutokset (esim. D24-kassa) säilyvät. Canvaksen `/_blob/`-osoitteet muutetaan paikallisiksi tiedostoiksi ja kaupan kuviksi. Fi-artboardit, pelkät kääreartboardit ja `SvEpost` (tulee `tools/build-epost.js`:stä) jätetään pois. Ratkaise mahdolliset ristiriitamerkit käsin ja kopioi ristiriitasivujen canvas-versio `tools/canvas-base/`-kansioon, sitten commit ja push.
 
 ## Tuotedata
 

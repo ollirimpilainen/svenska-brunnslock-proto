@@ -11,6 +11,7 @@
 # sb-shop.js-rivi poistetaan, koska proton support.js sisältää kaupan logiikan ja canvas-apufunktiot.
 # Pelkät canvas-kääreet (dc-import esiasetuksella, esim. SvKategori-latta, SvSok-mobil) jätetään pois.
 # Sähköpostisivu SvEpost tulee build-epost.js:stä (proto-emails), joten sitä ei tuoda.
+# Proto on vain ruotsiksi (Olli 4.12.): Fi*-artboardit jäävät canvakselle eikä niitä tuoda.
 import json, os, re, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -33,7 +34,6 @@ ASSET = {
     '8a8b4c3f2bfd83fde4bac416055d7645': './catalog-product.js',
     '816bfe8b91c6d992996a056d0108c284': './category-texts.js',
     '3bdda651c7d56307a86f775ab5e64505': './mobile.css',
-    'de75361a1a1193b5e05ae09d84e5d438': 'img/ring-matt-fi.svg',
     '84a36a8cdc44394eba6d41958ed6d14b': 'img/ring-matt-sv.svg',
     'e43e04a998d517567fdbb2bd03534f9a': 'img/mattskiss-ring.jpg',
 }
@@ -72,14 +72,13 @@ def localize(txt):
     # Linkit canvaksen kääreartboardeihin (esiasetettu kategoria) protossa kyselyllä
     WRAP = {'brunnslock': 'kat=lock', 'latta': 'kat=lock&sub=latta', 'luckor': 'kat=lock&sub=luckor', 'plintar': 'kat=bygg&sub=plintar'}
     txt = re.sub(r'\bSvKategori-(brunnslock|latta|luckor|plintar)\.dc\.html', lambda m: 'SvSortiment.dc.html?' + WRAP[m.group(1)], txt)
-    txt = re.sub(r'\bFiKategori-(brunnslock|latta|luckor|plintar)\.dc\.html', lambda m: 'FiValikoima.dc.html?' + WRAP[m.group(1)], txt)
     return txt
 
 
 def main():
     report = {'merged': [], 'new': [], 'same': [], 'conflict': [], 'skipped': []}
     for name in sorted(os.listdir(SRC)):
-        if not re.match(r'^(Sv|Fi)[A-Za-z0-9-]*\.dc\.html$', name):
+        if not re.match(r'^Sv[A-Za-z0-9-]*\.dc\.html$', name):
             continue
         theirs = open(os.path.join(SRC, name), encoding='utf-8').read()
         if name in SKIP or is_wrapper(theirs):
