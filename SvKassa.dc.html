@@ -13,6 +13,12 @@
 <style>
 body{margin:0}
 a{color:#111111}a:hover{color:#474747}
+
+/* Toteutuslista I01 ja I18 (4.12.2026): fokus 3 px, hover ja ei käytössä kaikille napeille */
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #111111 !important;outline-offset:2px}
+:is(a,button)[style*="background: #111111"][style*="min-height"]:hover{background:#333333 !important;color:#ffffff !important}
+:is(a,button)[style*="border: 1.5px solid #111111"][style*="background: #ffffff"][style*="min-height"]:hover{background:#f5f5f4 !important}
+:is(a,button)[aria-disabled="true"],button:disabled{background:#ececea !important;color:#5c5c5c !important;border-color:#ececea !important;cursor:not-allowed}
 </style>
 </helmet>
 <div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
@@ -31,6 +37,7 @@ a{color:#111111}a:hover{color:#474747}
 <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
 
 <form onSubmit="{{ submit }}" novalidate style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<sc-if value="{{ errTop }}" hint-placeholder-val="{{ false }}"><div role="alert" style="border: 1.5px solid #b3261e; border-radius: 10px; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px"><b style="display: flex; gap: 8px; align-items: center; color: #b3261e"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>{{ errTitle }}</b><ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px; font-size: 15px"><sc-for list="{{ errList }}" as="e" hint-placeholder-count="2"><li><a href="{{ e.href }}" style="color: #b3261e; font-weight: 600">{{ e.label }}</a></li></sc-for></ul></div></sc-if>
 
 <section aria-labelledby="k1" style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
@@ -45,26 +52,26 @@ a{color:#111111}a:hover{color:#474747}
 <sc-if value="{{ isForetag }}" hint-placeholder-val="{{ false }}">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Företagsnamn
-<input value="{{ f.company }}" onInput="{{ inp.company }}" autocomplete="organization" style="{{ st.company }}">
-<sc-if value="{{ er.company }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px">Fyll i företagsnamn.</span></sc-if>
+<input id="f-company" value="{{ f.company }}" onInput="{{ inp.company }}" autocomplete="organization" style="{{ st.company }}" aria-invalid="{{ er.company }}" aria-describedby="err-company">
+<sc-if value="{{ er.company }}" hint-placeholder-val="{{ false }}"><span id="err-company" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Fyll i företagsnamn.</span></sc-if>
 </label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Organisationsnummer
-<input value="{{ f.orgnr }}" onInput="{{ inp.orgnr }}" inputmode="numeric" placeholder="556677-8899" style="{{ st.orgnr }}">
-<sc-if value="{{ er.orgnr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px">Fyll i organisationsnummer.</span></sc-if>
+<input id="f-orgnr" value="{{ f.orgnr }}" onInput="{{ inp.orgnr }}" inputmode="numeric" placeholder="556677-8899" style="{{ st.orgnr }}" aria-invalid="{{ er.orgnr }}" aria-describedby="err-orgnr">
+<sc-if value="{{ er.orgnr }}" hint-placeholder-val="{{ false }}"><span id="err-orgnr" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Fyll i organisationsnummer.</span></sc-if>
 </label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; grid-column: 1 / -1">Er referens eller projektnummer <span style="font-weight: 400; font-size: 13px; color: #5c5c5c">valfritt, syns på fakturan</span>
-<input value="{{ f.ref }}" onInput="{{ inp.ref }}" style="min-height: 48px; border: 1.5px solid #bdbdbb; border-radius: 6px; padding: 0 12px; font: inherit">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; grid-column: 1 / -1">Er referens eller projektnummer (valfritt) <span style="font-weight: 400; font-size: 13px; color: #5c5c5c">syns på fakturan</span>
+<input value="{{ f.ref }}" onInput="{{ inp.ref }}" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit">
 </label>
 </div>
 </sc-if>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">E-post <span style="font-weight: 400; font-size: 13px; color: #5c5c5c">för orderbekräftelsen</span>
-<input value="{{ f.email }}" onInput="{{ inp.email }}" type="email" autocomplete="email" style="{{ st.email }}">
-<sc-if value="{{ er.email }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px">Fyll i en e-postadress.</span></sc-if>
+<input id="f-email" value="{{ f.email }}" onInput="{{ inp.email }}" type="email" autocomplete="email" style="{{ st.email }}" aria-invalid="{{ er.email }}" aria-describedby="err-email">
+<sc-if value="{{ er.email }}" hint-placeholder-val="{{ false }}"><span id="err-email" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Fyll i en e-postadress.</span></sc-if>
 </label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Mobilnummer <span style="font-weight: 400; font-size: 13px; color: #5c5c5c">för leveransen</span>
-<input value="{{ f.phone }}" onInput="{{ inp.phone }}" type="tel" autocomplete="tel" style="{{ st.phone }}">
-<sc-if value="{{ er.phone }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px">Fyll i ett mobilnummer.</span></sc-if>
+<input id="f-phone" value="{{ f.phone }}" onInput="{{ inp.phone }}" type="tel" autocomplete="tel" style="{{ st.phone }}" aria-invalid="{{ er.phone }}" aria-describedby="err-phone">
+<sc-if value="{{ er.phone }}" hint-placeholder-val="{{ false }}"><span id="err-phone" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Fyll i ett mobilnummer.</span></sc-if>
 </label>
 </div>
 </section>
@@ -73,20 +80,20 @@ a{color:#111111}a:hover{color:#474747}
 <h2 id="k2" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 22px; color: #111111">2. Leverans</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Namn
-<input value="{{ f.name }}" onInput="{{ inp.name }}" autocomplete="name" style="{{ st.name }}">
-<sc-if value="{{ er.name }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px">Fyll i namn.</span></sc-if>
+<input id="f-name" value="{{ f.name }}" onInput="{{ inp.name }}" autocomplete="name" style="{{ st.name }}" aria-invalid="{{ er.name }}" aria-describedby="err-name">
+<sc-if value="{{ er.name }}" hint-placeholder-val="{{ false }}"><span id="err-name" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Fyll i namn.</span></sc-if>
 </label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Adress
-<input value="{{ f.street }}" onInput="{{ inp.street }}" autocomplete="street-address" style="{{ st.street }}">
-<sc-if value="{{ er.street }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px">Fyll i adress.</span></sc-if>
+<input id="f-street" value="{{ f.street }}" onInput="{{ inp.street }}" autocomplete="street-address" style="{{ st.street }}" aria-invalid="{{ er.street }}" aria-describedby="err-street">
+<sc-if value="{{ er.street }}" hint-placeholder-val="{{ false }}"><span id="err-street" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Fyll i adress.</span></sc-if>
 </label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Postnummer
-<input value="{{ f.zip }}" onInput="{{ inp.zip }}" inputmode="numeric" autocomplete="postal-code" style="{{ st.zip }}">
-<sc-if value="{{ er.zip }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px">Skriv ett postnummer med fem siffror.</span></sc-if>
+<input id="f-zip" value="{{ f.zip }}" onInput="{{ inp.zip }}" inputmode="numeric" autocomplete="postal-code" style="{{ st.zip }}" aria-invalid="{{ er.zip }}" aria-describedby="err-zip">
+<sc-if value="{{ er.zip }}" hint-placeholder-val="{{ false }}"><span id="err-zip" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Skriv ett postnummer med fem siffror.</span></sc-if>
 </label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Ort
-<input value="{{ f.city }}" onInput="{{ inp.city }}" autocomplete="address-level2" style="{{ st.city }}">
-<sc-if value="{{ er.city }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px">Fyll i ort.</span></sc-if>
+<input id="f-city" value="{{ f.city }}" onInput="{{ inp.city }}" autocomplete="address-level2" style="{{ st.city }}" aria-invalid="{{ er.city }}" aria-describedby="err-city">
+<sc-if value="{{ er.city }}" hint-placeholder-val="{{ false }}"><span id="err-city" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Fyll i ort.</span></sc-if>
 </label>
 </div>
 <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
@@ -99,8 +106,8 @@ a{color:#111111}a:hover{color:#474747}
 </sc-for>
 </fieldset>
 <!-- Leverans utan kvittens (KAS6) piilotettu: ei vielä päätetty (P19) -->
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Meddelande om leveransen <span style="font-weight: 400; font-size: 13px; color: #5c5c5c">valfritt, till exempel en vecka då ni inte är hemma</span>
-<textarea onInput="{{ inp.msg }}" style="min-height: 88px; border: 1.5px solid #bdbdbb; border-radius: 6px; padding: 12px; font: inherit; resize: vertical">{{ f.msg }}</textarea>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Meddelande om leveransen (valfritt) <span style="font-weight: 400; font-size: 13px; color: #5c5c5c">till exempel en vecka då ni inte är hemma</span>
+<textarea onInput="{{ inp.msg }}" style="min-height: 88px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 12px; font: inherit; resize: vertical">{{ f.msg }}</textarea>
 </label>
 </section>
 
@@ -116,19 +123,18 @@ a{color:#111111}a:hover{color:#474747}
 </sc-for>
 </sc-if>
 <label style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 15px; cursor: pointer">
-<input type="checkbox" checked="{{ f.terms }}" onChange="{{ toggleTerms }}" style="width: 18px; height: 18px; margin: 3px 0 0; accent-color: #111111">
-<span>Jag har läst och godkänner <a href="#" style="font-weight: 600">köpvillkoren</a>.<sc-if value="{{ er.terms }}" hint-placeholder-val="{{ false }}"><span role="alert" style="display: block; font-size: 13px; font-weight: 600">Godkänn köpvillkoren för att slutföra beställningen.</span></sc-if></span>
+<input id="f-terms" type="checkbox" checked="{{ f.terms }}" onChange="{{ toggleTerms }}" aria-invalid="{{ er.terms }}" aria-describedby="err-terms" style="width: 18px; height: 18px; margin: 3px 0 0; accent-color: #111111">
+<span>Jag har läst och godkänner <a href="SvKopvillkor.dc.html" style="font-weight: 600">köpvillkoren</a>.<sc-if value="{{ er.terms }}" hint-placeholder-val="{{ false }}"><span id="err-terms" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e; margin-top: 4px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Godkänn köpvillkoren för att slutföra beställningen.</span></sc-if></span>
 </label>
 <sc-if value="{{ valid }}" hint-placeholder-val="{{ true }}">
-<a href="SvTack.dc.html" onClick="{{ finish }}" style="min-height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 18px; text-decoration: none">{{ btnTxt }}</a>
+<a href="SvTack.dc.html" onClick="{{ finish }}" style="min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none">{{ btnTxt }}</a>
 </sc-if>
 <sc-if value="{{ invalid }}" hint-placeholder-val="{{ false }}">
-<button type="submit" style="min-height: 56px; border: 0; border-radius: 6px; background: #111111; color: #ffffff; font: inherit; font-weight: 600; font-size: 18px; cursor: pointer">{{ btnTxt }}</button>
-<sc-if value="{{ showErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 15px; font-weight: 600">Några uppgifter saknas. Se de markerade fälten ovan.</p></sc-if>
+<button type="submit" style="min-height: 48px; border: 0; border-radius: 6px; background: #111111; color: #ffffff; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">{{ btnTxt }}</button>
 </sc-if>
 <sc-if value="{{ frQuote }}" hint-placeholder-val="{{ false }}">
 <p style="margin: 0; font-size: 15px; color: #1a1a1a; background: #f5f5f4; border-radius: 8px; padding: 12px">{{ frNote }}</p>
-<a href="SvOffert.dc.html" style="min-height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 18px; text-decoration: none">Skicka som offertförfrågan</a>
+<a href="SvOffert.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none">Skicka som offertförfrågan</a>
 </sc-if>
 </section>
 </form>
@@ -187,7 +193,7 @@ class Component extends DCLogic {
     const valid = need.every((k) => String(F[k]).trim()) && /^\d{5}$/.test(String(F.zip).replace(/\s/g, '')) && F.terms;
     const base = 'min-height: 48px; border-radius: 6px; padding: 0 12px; font: inherit; ';
     const st = {};
-    ['company', 'orgnr', 'email', 'phone', 'name', 'street', 'zip', 'city'].forEach((k) => { st[k] = base + (er[k] ? 'border: 2px solid #111111; background: #f5f5f4' : 'border: 1.5px solid #bdbdbb'); });
+    ['company', 'orgnr', 'email', 'phone', 'name', 'street', 'zip', 'city'].forEach((k) => { st[k] = base + (er[k] ? 'border: 2px solid #b3261e' : 'border: 1.5px solid #8a8a88'); });
     const seg = (on) => 'border: 0; font: inherit; font-weight: 600; font-size: 15px; padding: 0 18px; min-height: 40px; border-radius: 999px; cursor: pointer; ' + (on ? 'background: #111111; color: #ffffff' : 'background: transparent; color: #111111');
     const opt = (on) => 'display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 15px; ' + (on ? 'border: 2px solid #111111; background: #f5f5f4' : 'border: 1px solid #e2e2e0; background: #ffffff');
     const pays = fo
@@ -214,6 +220,8 @@ class Component extends DCLogic {
     const inp = {};
     ['company', 'orgnr', 'ref', 'email', 'phone', 'name', 'street', 'zip', 'city', 'msg'].forEach((k) => { inp[k] = set(k); });
     return {
+      errTop: S.showErr && !valid, errTitle: 'Några uppgifter saknas eller behöver rättas',
+      errList: Object.keys({ company: 'Företagsnamn', orgnr: 'Organisationsnummer', email: 'E-post', phone: 'Mobilnummer', name: 'Namn', street: 'Adress', zip: 'Postnummer', city: 'Ort', terms: 'Köpvillkor' }).filter((k) => er[k]).map((k) => ({ href: '#f-' + k, label: { company: 'Företagsnamn', orgnr: 'Organisationsnummer', email: 'E-post', phone: 'Mobilnummer', name: 'Namn', street: 'Adress', zip: 'Postnummer', city: 'Ort', terms: 'Köpvillkor' }[k] })),
       f: F, inp: inp, st: st, er: er,
       isForetag: fo,
       privatPressed: String(!fo), foretagPressed: String(fo), privatStyle: seg(!fo), foretagStyle: seg(fo),
@@ -230,7 +238,7 @@ class Component extends DCLogic {
       toggleTerms: () => this.setState({ f: { ...F, terms: !F.terms } }),
       valid: valid && (!fq || !!fr.later) && pricedN > 0 && !quoteOnly, invalid: !valid && (!fq || !!fr.later) && pricedN > 0, showErr: S.showErr,
       submit: (e) => { e.preventDefault(); this.setState({ showErr: true }); },
-      sumLines: cl.map((l) => ({ name: l.name, qtyLabel: l.qty + ' st', sum: l.price == null ? 'På offert' : fmt(l.price * l.qty) })),
+      sumLines: cl.map((l) => ({ name: l.name, qtyLabel: l.qty + ' st', sum: l.price == null ? 'Pris på offert' : fmt(l.price * l.qty) })),
       vatSum: fo ? kr(Math.round(gross) - net) : kr(gross - gross / 1.25),
       vatNote: fo ? 'Priserna visas exkl. moms för företag.' : 'Priserna visas inkl. moms.'
     };

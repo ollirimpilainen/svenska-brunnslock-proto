@@ -13,6 +13,12 @@
 <style>
 body{margin:0}
 a{color:#111111}a:hover{color:#474747}
+
+/* Toteutuslista I01 ja I18 (4.12.2026): fokus 3 px, hover ja ei käytössä kaikille napeille */
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #111111 !important;outline-offset:2px}
+:is(a,button)[style*="background: #111111"][style*="min-height"]:hover{background:#333333 !important;color:#ffffff !important}
+:is(a,button)[style*="border: 1.5px solid #111111"][style*="background: #ffffff"][style*="min-height"]:hover{background:#f5f5f4 !important}
+:is(a,button)[aria-disabled="true"],button:disabled{background:#ececea !important;color:#5c5c5c !important;border-color:#ececea !important;cursor:not-allowed}
 </style>
 </helmet>
 <div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
@@ -40,14 +46,14 @@ a{color:#111111}a:hover{color:#474747}
 <h2 id="li-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 26px; color: #111111">Logga in</h2>
 <sc-if value="{{ fromKassa }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; color: #474747">Du kommer tillbaka till kassan när du har loggat in. Varukorgen sparas.</p></sc-if>
 <form onSubmit="{{ doLogin }}" novalidate style="display: flex; flex-direction: column; gap: 14px">
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Användarnamn eller e-postadress *
-<input value="{{ lg.user }}" onInput="{{ lgInp.user }}" type="text" autocomplete="username" style="min-height: 48px; border: 1.5px solid #bdbdbb; border-radius: 6px; padding: 0 12px; font: inherit">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Användarnamn eller e-postadress
+<input value="{{ lg.user }}" onInput="{{ lgInp.user }}" type="text" autocomplete="username" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit">
 </label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Lösenord *
-<input value="{{ lg.pw }}" onInput="{{ lgInp.pw }}" type="password" autocomplete="current-password" style="min-height: 48px; border: 1.5px solid #bdbdbb; border-radius: 6px; padding: 0 12px; font: inherit">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Lösenord
+<input value="{{ lg.pw }}" onInput="{{ lgInp.pw }}" type="password" autocomplete="current-password" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit">
 </label>
 <label style="display: inline-flex; gap: 10px; align-items: center; font-size: 15px; min-height: 44px"><input type="checkbox" style="width: 18px; height: 18px; margin: 0; accent-color: #111111">Kom ihåg mig</label>
-<button type="submit" style="min-height: 52px; border: 0; border-radius: 6px; background: #111111; color: #ffffff; font: inherit; font-weight: 600; font-size: 17px; cursor: pointer">Logga in</button>
+<button type="submit" style="min-height: 48px; border: 0; border-radius: 6px; background: #111111; color: #ffffff; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">Logga in</button>
 <a href="SvKonto.dc.html?e=lost-password" style="align-self: flex-start; font-size: 15px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Glömt ditt lösenord?</a>
 </form>
 <div style="background: #f5f5f4; border-radius: 10px; padding: 14px 16px; font-size: 14px; color: #474747; display: flex; flex-direction: column; gap: 6px">
@@ -67,22 +73,22 @@ a{color:#111111}a:hover{color:#474747}
 <button type="button" onClick="{{ regForetag }}" aria-pressed="{{ regForetagPressed }}" style="{{ regForetagStyle }}">Företag</button>
 </div>
 <sc-if value="{{ isRegForetag }}" hint-placeholder-val="{{ false }}">
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Företagsnamn *
-<input value="{{ rg.company }}" onInput="{{ rgInp.company }}" autocomplete="organization" style="{{ rgSt.company }}">
-<sc-if value="{{ rgEr.company }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px">Fyll i företagsnamn.</span></sc-if>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Företagsnamn
+<input id="f-company" value="{{ rg.company }}" onInput="{{ rgInp.company }}" autocomplete="organization" style="{{ rgSt.company }}" aria-invalid="{{ rgEr.company }}" aria-describedby="err-company">
+<sc-if value="{{ rgEr.company }}" hint-placeholder-val="{{ false }}"><span id="err-company" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Fyll i företagsnamn.</span></sc-if>
 </label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Organisationsnummer *
-<input value="{{ rg.orgnr }}" onInput="{{ rgInp.orgnr }}" inputmode="numeric" placeholder="556677-8899" style="{{ rgSt.orgnr }}">
-<sc-if value="{{ rgEr.orgnr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px">Fyll i organisationsnummer.</span></sc-if>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Organisationsnummer
+<input id="f-orgnr" value="{{ rg.orgnr }}" onInput="{{ rgInp.orgnr }}" inputmode="numeric" placeholder="556677-8899" style="{{ rgSt.orgnr }}" aria-invalid="{{ rgEr.orgnr }}" aria-describedby="err-orgnr">
+<sc-if value="{{ rgEr.orgnr }}" hint-placeholder-val="{{ false }}"><span id="err-orgnr" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Fyll i organisationsnummer.</span></sc-if>
 </label>
 </sc-if>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">E-postadress *
-<input value="{{ rg.email }}" onInput="{{ rgInp.email }}" type="email" autocomplete="email" style="{{ rgSt.email }}">
-<sc-if value="{{ rgEr.email }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px">Fyll i en e-postadress.</span></sc-if>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">E-postadress
+<input id="f-email" value="{{ rg.email }}" onInput="{{ rgInp.email }}" type="email" autocomplete="email" style="{{ rgSt.email }}" aria-invalid="{{ rgEr.email }}" aria-describedby="err-email">
+<sc-if value="{{ rgEr.email }}" hint-placeholder-val="{{ false }}"><span id="err-email" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Fyll i en e-postadress.</span></sc-if>
 </label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Lösenord *
-<input value="{{ rg.pw }}" onInput="{{ rgInp.pw }}" type="password" autocomplete="new-password" style="{{ rgSt.pw }}">
-<sc-if value="{{ rgEr.pw }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px">Välj ett lösenord.</span></sc-if>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Lösenord
+<input id="f-pw" value="{{ rg.pw }}" onInput="{{ rgInp.pw }}" type="password" autocomplete="new-password" style="{{ rgSt.pw }}" aria-invalid="{{ rgEr.pw }}" aria-describedby="err-pw">
+<sc-if value="{{ rgEr.pw }}" hint-placeholder-val="{{ false }}"><span id="err-pw" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Välj ett lösenord.</span></sc-if>
 </label>
 <sc-if value="{{ isRegForetag }}" hint-placeholder-val="{{ false }}">
 <div style="border: 1.5px solid #111111; border-radius: 10px; padding: 14px 16px; font-size: 15px; display: flex; flex-direction: column; gap: 4px">
@@ -90,8 +96,8 @@ a{color:#111111}a:hover{color:#474747}
 <span style="color: #474747">Vill ni handla mot faktura gör vi en kreditprövning av företaget. En fakturaorder som väntar på godkännande syns som Pausad under Beställningar.</span>
 </div>
 </sc-if>
-<p style="margin: 0; font-size: 13px; color: #5c5c5c">Dina personuppgifter används för att hantera ditt konto och dina beställningar, enligt vår <a href="#">integritetspolicy</a>.</p>
-<button type="submit" style="min-height: 52px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; color: #111111; font: inherit; font-weight: 600; font-size: 17px; cursor: pointer">Skapa konto</button>
+<p style="margin: 0; font-size: 13px; color: #5c5c5c">Dina personuppgifter används för att hantera ditt konto och dina beställningar, enligt vår <a href="SvIntegritet.dc.html">integritetspolicy</a>.</p>
+<button type="submit" style="min-height: 48px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; color: #111111; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">Skapa konto</button>
 </form>
 </section>
 
@@ -106,9 +112,9 @@ a{color:#111111}a:hover{color:#474747}
 <p style="margin: 0; font-size: 15px; color: #474747">Ange ditt användarnamn eller din e-postadress. Du får en länk via e-post för att skapa ett nytt lösenord.</p>
 <form onSubmit="{{ doLost }}" novalidate style="display: flex; flex-direction: column; gap: 14px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Användarnamn eller e-postadress
-<input type="text" autocomplete="username" style="min-height: 48px; border: 1.5px solid #bdbdbb; border-radius: 6px; padding: 0 12px; font: inherit">
+<input type="text" autocomplete="username" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit">
 </label>
-<button type="submit" style="min-height: 52px; border: 0; border-radius: 6px; background: #111111; color: #ffffff; font: inherit; font-weight: 600; font-size: 17px; cursor: pointer">Återställ lösenord</button>
+<button type="submit" style="min-height: 48px; border: 0; border-radius: 6px; background: #111111; color: #ffffff; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">Återställ lösenord</button>
 </form>
 <a href="SvKonto.dc.html" style="align-self: flex-start; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Tillbaka till inloggningen</a>
 </section>
@@ -179,7 +185,7 @@ a{color:#111111}a:hover{color:#474747}
 </div>
 <sc-for list="{{ tOrders.rows }}" as="r">
 <div role="row" style="{{ tOrders.grid }}; border-bottom: 1px solid #e2e2e0; padding: 12px 0; align-items: center">
-<sc-for list="{{ r.cells }}" as="c"><span role="cell" data-title="{{ c.t }}" style="{{ c.st }}"><sc-if value="{{ c.a }}"><a href="{{ c.a }}" style="font-weight: 700">{{ c.v }}</a></sc-if><sc-if value="{{ c.b }}"><span style="{{ c.b }}">{{ c.v }}</span></sc-if><sc-if value="{{ c.p }}">{{ c.v }}</sc-if><sc-if value="{{ c.btn }}"><a href="{{ c.btn }}" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none; font-size: 14px">{{ c.v }}</a></sc-if></span></sc-for>
+<sc-for list="{{ r.cells }}" as="c"><span role="cell" data-title="{{ c.t }}" style="{{ c.st }}"><sc-if value="{{ c.a }}"><a href="{{ c.a }}" style="font-weight: 700">{{ c.v }}</a></sc-if><sc-if value="{{ c.b }}"><span style="{{ c.b }}">{{ c.v }}</span></sc-if><sc-if value="{{ c.p }}">{{ c.v }}</sc-if><sc-if value="{{ c.btn }}"><a href="{{ c.btn }}" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none; font-size: 14px">{{ c.v }}</a></sc-if></span></sc-for>
 </div>
 </sc-for>
 </div>
@@ -266,7 +272,7 @@ a{color:#111111}a:hover{color:#474747}
 </div>
 <sc-for list="{{ tInv.rows }}" as="r">
 <div role="row" id="{{ r.id }}" style="{{ r.rowSt }}">
-<sc-for list="{{ r.cells }}" as="c"><span role="cell" data-title="{{ c.t }}" style="{{ c.st }}"><sc-if value="{{ c.a }}"><a href="{{ c.a }}" style="font-weight: 600">{{ c.v }}</a></sc-if><sc-if value="{{ c.b }}"><span style="{{ c.b }}">{{ c.v }}</span></sc-if><sc-if value="{{ c.p }}">{{ c.v }}</sc-if><sc-if value="{{ c.btn }}"><a href="#" style="min-height: 40px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 6px; border: 1.5px solid #111111; font-weight: 600; text-decoration: none; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>{{ c.v }}</a></sc-if></span></sc-for>
+<sc-for list="{{ r.cells }}" as="c"><span role="cell" data-title="{{ c.t }}" style="{{ c.st }}"><sc-if value="{{ c.a }}"><a href="{{ c.a }}" style="font-weight: 600">{{ c.v }}</a></sc-if><sc-if value="{{ c.b }}"><span style="{{ c.b }}">{{ c.v }}</span></sc-if><sc-if value="{{ c.p }}">{{ c.v }}</sc-if><sc-if value="{{ c.btn }}"><a href="#" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 6px; border: 1.5px solid #111111; font-weight: 600; text-decoration: none; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>{{ c.v }}</a></sc-if></span></sc-for>
 </div>
 </sc-for>
 </div>
@@ -293,11 +299,11 @@ a{color:#111111}a:hover{color:#474747}
 <form onSubmit="{{ saveAddr }}" novalidate style="max-width: 640px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
 <sc-for list="{{ addrFields }}" as="fl" hint-placeholder-count="4">
 <label style="{{ fl.lst }}">{{ fl.label }}
-<input value="{{ fl.v }}" onInput="{{ fl.on }}" autocomplete="{{ fl.ac }}" style="min-height: 48px; border: 1.5px solid #bdbdbb; border-radius: 6px; padding: 0 12px; font: inherit">
+<input value="{{ fl.v }}" onInput="{{ fl.on }}" autocomplete="{{ fl.ac }}" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit">
 </label>
 </sc-for>
 <div style="grid-column: 1 / -1; display: flex; gap: 16px; flex-wrap: wrap; align-items: center">
-<button type="submit" style="min-height: 52px; padding: 0 28px; border: 0; border-radius: 6px; background: #111111; color: #ffffff; font: inherit; font-weight: 600; font-size: 17px; cursor: pointer">Spara adress</button>
+<button type="submit" style="min-height: 48px; padding: 0 28px; border: 0; border-radius: 6px; background: #111111; color: #ffffff; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">Spara adress</button>
 <a href="{{ href.addr }}" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Avbryt</a>
 </div>
 </form>
@@ -310,8 +316,8 @@ a{color:#111111}a:hover{color:#474747}
 <sc-if value="{{ isForetag }}" hint-placeholder-val="{{ false }}">
 <fieldset style="border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
 <legend style="padding: 0 0 10px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 20px; color: #111111">Företag</legend>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; grid-column: 1 / -1">Företagsnamn *
-<input value="{{ ac.company }}" onInput="{{ acInp.company }}" autocomplete="organization" style="min-height: 48px; border: 1.5px solid #bdbdbb; border-radius: 6px; padding: 0 12px; font: inherit">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; grid-column: 1 / -1">Företagsnamn
+<input value="{{ ac.company }}" onInput="{{ acInp.company }}" autocomplete="organization" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit">
 </label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Organisationsnummer
 <input value="{{ me.orgnr }}" readonly style="min-height: 48px; border: 1.5px solid #e2e2e0; background: #f5f5f4; border-radius: 6px; padding: 0 12px; font: inherit">
@@ -325,29 +331,29 @@ a{color:#111111}a:hover{color:#474747}
 </sc-if>
 <fieldset style="border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
 <legend style="padding: 0 0 10px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 20px; color: #111111">{{ personLegend }}</legend>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Förnamn *
-<input value="{{ ac.first }}" onInput="{{ acInp.first }}" autocomplete="given-name" style="min-height: 48px; border: 1.5px solid #bdbdbb; border-radius: 6px; padding: 0 12px; font: inherit">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Förnamn
+<input value="{{ ac.first }}" onInput="{{ acInp.first }}" autocomplete="given-name" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit">
 </label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Efternamn *
-<input value="{{ ac.last }}" onInput="{{ acInp.last }}" autocomplete="family-name" style="min-height: 48px; border: 1.5px solid #bdbdbb; border-radius: 6px; padding: 0 12px; font: inherit">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Efternamn
+<input value="{{ ac.last }}" onInput="{{ acInp.last }}" autocomplete="family-name" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit">
 </label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; grid-column: 1 / -1">E-postadress *
-<input value="{{ ac.email }}" onInput="{{ acInp.email }}" type="email" autocomplete="email" style="min-height: 48px; border: 1.5px solid #bdbdbb; border-radius: 6px; padding: 0 12px; font: inherit">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; grid-column: 1 / -1">E-postadress
+<input value="{{ ac.email }}" onInput="{{ acInp.email }}" type="email" autocomplete="email" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit">
 </label>
 </fieldset>
 <fieldset style="border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
 <legend style="padding: 0 0 10px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 20px; color: #111111">Byt lösenord</legend>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; grid-column: 1 / -1">Nuvarande lösenord <span style="font-weight: 400; font-size: 13px; color: #5c5c5c">lämna tomt om du inte vill byta</span>
-<input type="password" autocomplete="current-password" style="min-height: 48px; border: 1.5px solid #bdbdbb; border-radius: 6px; padding: 0 12px; font: inherit">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; grid-column: 1 / -1">Nuvarande lösenord (valfritt) <span style="font-weight: 400; font-size: 13px; color: #5c5c5c">lämna tomt om du inte vill byta</span>
+<input type="password" autocomplete="current-password" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit">
 </label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Nytt lösenord
-<input type="password" autocomplete="new-password" style="min-height: 48px; border: 1.5px solid #bdbdbb; border-radius: 6px; padding: 0 12px; font: inherit">
+<input type="password" autocomplete="new-password" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit">
 </label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Bekräfta nytt lösenord
-<input type="password" autocomplete="new-password" style="min-height: 48px; border: 1.5px solid #bdbdbb; border-radius: 6px; padding: 0 12px; font: inherit">
+<input type="password" autocomplete="new-password" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit">
 </label>
 </fieldset>
-<button type="submit" style="align-self: flex-start; min-height: 52px; padding: 0 28px; border: 0; border-radius: 6px; background: #111111; color: #ffffff; font: inherit; font-weight: 600; font-size: 17px; cursor: pointer">Spara ändringar</button>
+<button type="submit" style="align-self: flex-start; min-height: 48px; padding: 0 28px; border: 0; border-radius: 6px; background: #111111; color: #ffffff; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">Spara ändringar</button>
 </form>
 </sc-if>
 
@@ -500,7 +506,7 @@ class Component extends DCLogic {
       go(target(k));
     };
     const rgF = S.rgType === 'foretag';
-    const tOn = 'border: 0; background: #111111; color: #ffffff; font: inherit; font-weight: 600; font-size: 15px; padding: 0 18px; min-height: 40px; border-radius: 999px; cursor: pointer';
+    const tOn = 'border: 0; background: #111111; color: #ffffff; font: inherit; font-weight: 600; font-size: 15px; padding: 0 18px; min-height: 44px; border-radius: 999px; cursor: pointer';
     const tOff = 'border: 0; background: transparent; color: #111111; font: inherit; font-weight: 600; font-size: 15px; padding: 0 18px; min-height: 40px; border-radius: 999px; cursor: pointer';
     vals.isRegForetag = rgF;
     vals.regPrivat = () => this.setState({ rgType: 'privat' }); vals.regForetag = () => this.setState({ rgType: 'foretag' });
@@ -512,7 +518,7 @@ class Component extends DCLogic {
     ['company', 'orgnr', 'email', 'pw'].forEach((k) => {
       const bad = S.rgErr && rgNeed.indexOf(k) >= 0 && !String(S.rg[k]).trim();
       vals.rgEr[k] = bad;
-      vals.rgSt[k] = 'min-height: 48px; border-radius: 6px; padding: 0 12px; font: inherit; ' + (bad ? 'border: 2px solid #111111; background: #f5f5f4' : 'border: 1.5px solid #bdbdbb');
+      vals.rgSt[k] = 'min-height: 48px; border-radius: 6px; padding: 0 12px; font: inherit; ' + (bad ? 'border: 2px solid #b3261e' : 'border: 1.5px solid #8a8a88');
       vals.rgInp[k] = (e) => this.setState({ rg: { ...this.state.rg, [k]: e.target.value } });
     });
     vals.doRegister = () => {
@@ -636,7 +642,7 @@ class Component extends DCLogic {
     ];
     vals.addrEditTitle = this.addrKind === 'shipping' ? 'Leveransadress' : 'Faktureringsadress';
     const lbl = 'display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600';
-    const AF = [['name', fo ? 'Namn eller företag *' : 'Namn *', 'name', true], ['street', 'Gatuadress *', 'street-address', true], ['zip', 'Postnummer *', 'postal-code', false], ['city', 'Ort *', 'address-level2', false]];
+    const AF = [['name', fo ? 'Namn eller företag' : 'Namn', 'name', true], ['street', 'Gatuadress', 'street-address', true], ['zip', 'Postnummer', 'postal-code', false], ['city', 'Ort', 'address-level2', false]];
     vals.addrFields = AF.map((a) => ({ label: a[1], v: S.ad[a[0]] || '', ac: a[2], lst: lbl + (a[3] ? '; grid-column: 1 / -1' : ''), on: (e) => this.setState({ ad: { ...this.state.ad, [a[0]]: e.target.value } }) }));
     vals.saveAddr = () => { if (SA) SA.save(t, { [this.addrKind]: this.state.ad }); go(href.addr + '&ok=addr'); };
 

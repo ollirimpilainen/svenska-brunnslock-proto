@@ -3,9 +3,8 @@
 # Käyttö: python3 tools/sync_from_canvas.py <canvaksen project-kansio> [--base <kansio>] [--dry]
 #
 # Canvas ja proto muuttuvat molemmat, joten sivuja ei kopioida sokeasti. Jokainen sivu yhdistetään
-# kolmisuuntaisesti (git merge-file): base = canvaksen tila, josta proto ja canvas erkanivat
-# (oletus ../canvas-paivitys-2026-11-30/claude-canvas/project, canvas 30.11.2026), ours = proto nyt,
-# theirs = canvas nyt. Canvaksen muutokset tulevat protoon, proton omat muutokset (esim. D24-kassa) säilyvät.
+# kolmisuuntaisesti (git merge-file): base = canvaksen tila edellisessä synkassa (tools/canvas-base,
+# päivittyy jokaisen onnistuneen synkan jälkeen), ours = proto nyt, theirs = canvas nyt. Canvaksen muutokset tulevat protoon, proton omat muutokset (esim. D24-kassa) säilyvät.
 # Ristiriidat jätetään merkeiksi tiedostoon ja listataan; ne ratkaistaan käsin ennen committia.
 #
 # Canvaksen omat osoitteet muutetaan proton osoitteiksi: /_blob/... -> paikallinen tiedosto tai kaupan kuva.
@@ -20,7 +19,7 @@ args = sys.argv[1:]
 if not args:
     sys.exit(__doc__ or 'Anna canvaksen project-kansio')
 SRC = args[0]
-BASE = os.path.join(PROTO, '../canvas-paivitys-2026-11-30/claude-canvas/project')
+BASE = os.path.join(HERE, 'canvas-base')
 if '--base' in args:
     BASE = args[args.index('--base') + 1]
 DRY = '--dry' in args
@@ -97,13 +96,14 @@ def main():
             ours = open(dst, encoding='utf-8').read()
             with tempfile.TemporaryDirectory() as td:
                 paths = []
-                for lbl, t in (('proto', ours), ('base', open(base_p, encoding='utf-8').read()), ('canvas', theirs)):
+                # base ja canvas paikallisiksi ennen yhdistämistä, jotta canvaksen omat rivit (sb-shop, blobit) eivät riitele
+                for lbl, t in (('proto', ours), ('base', localize(open(base_p, encoding='utf-8').read())), ('canvas', localize(theirs))):
                     p = os.path.join(td, lbl)
                     open(p, 'w', encoding='utf-8').write(t)
                     paths.append(p)
                 r = subprocess.run(['git', 'merge-file', '-p', '-L', 'proto', '-L', 'base 30.11.', '-L', 'canvas'] + paths,
                                    capture_output=True, text=True)
-                out = localize(r.stdout)
+                out = r.stdout
                 # Ristiriita pelkästä canvaksen kehyksen korkeudesta ($preview): canvas voittaa
                 out = re.sub(r'<<<<<<< proto\n(<script type="text/x-dc"[^\n]*"\$preview"[^\n]*)\n=======\n(<script type="text/x-dc"[^\n]*"\$preview"[^\n]*)\n>>>>>>> canvas\n',
                              lambda m: m.group(2) + '\n', out)
@@ -113,6 +113,10 @@ def main():
         report[kind].append(name)
         if not DRY and kind != 'same':
             open(dst, 'w', encoding='utf-8').write(out)
+        if not DRY and kind != 'conflict':
+            # seuraavan synkan pohja = tämä canvaksen versio
+            os.makedirs(BASE, exist_ok=True)
+            open(os.path.join(BASE, name), 'w', encoding='utf-8').write(theirs)
     for k, v in report.items():
         print(k, len(v), ' '.join(v))
     if unknown:

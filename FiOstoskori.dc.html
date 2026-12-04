@@ -14,6 +14,12 @@
 <style>
 body{margin:0}
 a{color:#111111}a:hover{color:#474747}
+
+/* Toteutuslista I01 ja I18 (4.12.2026): fokus 3 px, hover ja ei käytössä kaikille napeille */
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #111111 !important;outline-offset:2px}
+:is(a,button)[style*="background: #111111"][style*="min-height"]:hover{background:#333333 !important;color:#ffffff !important}
+:is(a,button)[style*="border: 1.5px solid #111111"][style*="background: #ffffff"][style*="min-height"]:hover{background:#f5f5f4 !important}
+:is(a,button)[aria-disabled="true"],button:disabled{background:#ececea !important;color:#5c5c5c !important;border-color:#ececea !important;cursor:not-allowed}
 </style>
 </helmet>
 <div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
@@ -30,7 +36,7 @@ a{color:#111111}a:hover{color:#474747}
 <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
 <div style="border: 1.5px dashed #bdbdbb; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
 <b style="font-size: 18px; color: #111111">Ostoskori on tyhjä.</b>
-<a href="FiValikoima.dc.html?kat=lock&amp;sub=latta" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 6px; border: 1.5px solid #bdbdbb; font-weight: 600; text-decoration: none">Kevyisiin kaivonkansiin</a>
+<a href="FiValikoima.dc.html?kat=lock&amp;sub=latta" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 6px; border: 1.5px solid #111111; font-weight: 600; text-decoration: none; color: #111111; background: #ffffff">Kevyisiin kaivonkansiin</a>
 </div>
 </sc-if>
 <sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
@@ -60,7 +66,7 @@ a{color:#111111}a:hover{color:#474747}
 <sc-if value="{{ g.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ g.img }}" alt="" style="width: 64px; height: 64px; object-fit: contain; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 8px; display: block"></sc-if>
 <sc-if value="{{ g.noImg }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 8px; background: #f5f5f4; border: 1px solid #e2e2e0; display: flex; align-items: center; justify-content: center"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#5c5c5c" stroke-width="1.8" aria-hidden="true"><circle cx="20" cy="20" r="15"/><circle cx="20" cy="20" r="11" stroke-dasharray="2 3"/><circle cx="26" cy="15" r="3.2" fill="#ffffff"/></svg></span></sc-if>
 <span style="min-width: 0"><b style="display: block">{{ g.name }}</b><span style="font-size: 13px; color: #5c5c5c">{{ g.text }} {{ g.price }}</span></span>
-<button type="button" onClick="{{ g.add }}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #bdbdbb; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; cursor: pointer">Lisää</button>
+<button type="button" onClick="{{ g.add }}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; cursor: pointer; color: #111111">Lisää</button>
 </div>
 </sc-for>
 </div>
@@ -82,20 +88,20 @@ a{color:#111111}a:hover{color:#474747}
 <div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-weight: 700; font-size: 18px; color: #111111"><span>{{ payTitle }}</span><span>{{ payLabel }}</span></div>
 </sc-if>
 <sc-if value="{{ noQuote }}" hint-placeholder-val="{{ true }}">
-<a href="{{ checkoutHref }}" style="min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 17px; text-decoration: none">Kassalle</a>
+<a href="{{ checkoutHref }}" style="min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none">Kassalle</a>
 <!-- Rajan (esimerkkiarvo 5 000 kr) ylittävä kori: selvä toissijainen painike tarjouspyyntöön -->
 <sc-if value="{{ overLimit }}" hint-placeholder-val="{{ false }}">
-<a href="FiTarjous.dc.html" style="min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 6px; border: 1.5px solid #111111; background: #ffffff; color: #111111; font-weight: 600; font-size: 17px; text-decoration: none">Lähetä tarjouspyyntönä</a>
+<a href="FiTarjous.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 6px; border: 1.5px solid #111111; background: #ffffff; color: #111111; font-weight: 600; font-size: 16px; text-decoration: none">Lähetä tarjouspyyntönä</a>
 <p style="margin: -6px 0 0; font-size: 13px; color: #5c5c5c; text-align: center">Tarjouksessa on rahti ja purku</p>
 </sc-if>
 </sc-if>
 <!-- Yli 5 lavaa: rahti offeroidaan, joten kassan tilalla on tarjouspyyntö -->
 <sc-if value="{{ frQuoteOnly }}" hint-placeholder-val="{{ false }}">
-<a href="FiTarjous.dc.html" style="min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 17px; text-decoration: none">Lähetä tarjouspyyntönä</a>
+<a href="FiTarjous.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none">Lähetä tarjouspyyntönä</a>
 </sc-if>
 <sc-if value="{{ hasQuote }}" hint-placeholder-val="{{ false }}">
 <p style="margin: 0; font-size: 14px; color: #1a1a1a; background: #f5f5f4; border-radius: 8px; padding: 12px">Korissa on tuotteita, joiden hinta annetaan tarjouksella. Lähetämme koko korin tarjouspyyntönä, ja tarjouksessa on myös rahti ja purku.</p>
-<a href="FiTarjous.dc.html" style="min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 17px; text-decoration: none">Lähetä tarjouspyyntö</a>
+<a href="FiTarjous.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none">Lähetä tarjouspyyntö</a>
 <sc-if value="{{ hasPriced }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ stripQuote }}" style="border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer; min-height: 44px; padding: 0">Poista tarjoustuotteet ja maksa loput nyt</button></sc-if>
 </sc-if>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #474747">

@@ -13,6 +13,17 @@
 <style>
 body{margin:0}
 a{color:#111111}a:hover{color:#474747}
+
+/* Toteutuslista I01 ja I18 (4.12.2026): fokus 3 px, hover ja ei käytössä kaikille napeille */
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #111111 !important;outline-offset:2px}
+:is(a,button)[style*="background: #111111"][style*="min-height"]:hover{background:#333333 !important;color:#ffffff !important}
+:is(a,button)[style*="border: 1.5px solid #111111"][style*="background: #ffffff"][style*="min-height"]:hover{background:#f5f5f4 !important}
+:is(a,button)[aria-disabled="true"],button:disabled{background:#ececea !important;color:#5c5c5c !important;border-color:#ececea !important;cursor:not-allowed}
+
+/* B43 dropzone */
+.sb-dz:hover{border-color:#111111 !important}
+.sb-dz:focus-within{outline:3px solid #111111;outline-offset:2px}
+@media (max-width: 760px){.sb-dz-d{display:none !important}.sb-dz-m{display:inline !important}}
 </style>
 </helmet>
 <div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
@@ -35,27 +46,28 @@ a{color:#111111}a:hover{color:#474747}
 <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
 
 <form onSubmit="{{ submit }}" novalidate style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<sc-if value="{{ errTop }}" hint-placeholder-val="{{ false }}"><div role="alert" style="border: 1.5px solid #b3261e; border-radius: 10px; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px"><b style="display: flex; gap: 8px; align-items: center; color: #b3261e"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>{{ errTitle }}</b><ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px; font-size: 15px"><sc-for list="{{ errList }}" as="e" hint-placeholder-count="2"><li><a href="{{ e.href }}" style="color: #b3261e; font-weight: 600">{{ e.label }}</a></li></sc-for></ul></div></sc-if>
 <section aria-labelledby="t1" style="display: flex; flex-direction: column; gap: 16px">
 <h2 id="t1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 22px; color: #111111">1. Yritys ja yhteyshenkilö</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Yritys tai organisaatio
-<input value="{{ f.company }}" onInput="{{ inp.company }}" autocomplete="organization" style="{{ st.company }}">
-<sc-if value="{{ er.company }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px">Täytä yrityksen nimi.</span></sc-if>
+<input id="f-company" value="{{ f.company }}" onInput="{{ inp.company }}" autocomplete="organization" style="{{ st.company }}" aria-invalid="{{ er.company }}" aria-describedby="err-company">
+<sc-if value="{{ er.company }}" hint-placeholder-val="{{ false }}"><span id="err-company" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Täytä yrityksen nimi.</span></sc-if>
 </label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Y-tunnus <span style="font-weight: 400; font-size: 13px; color: #5c5c5c">yksityiselle ei tarvita</span>
-<input value="{{ f.orgnr }}" onInput="{{ inp.orgnr }}" inputmode="numeric" style="min-height: 48px; border: 1.5px solid #bdbdbb; border-radius: 6px; padding: 0 12px; font: inherit">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Y-tunnus (vapaaehtoinen) <span style="font-weight: 400; font-size: 13px; color: #5c5c5c">yksityiselle ei tarvita</span>
+<input value="{{ f.orgnr }}" onInput="{{ inp.orgnr }}" inputmode="numeric" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit">
 </label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Yhteyshenkilö
-<input value="{{ f.name }}" onInput="{{ inp.name }}" autocomplete="name" style="{{ st.name }}">
-<sc-if value="{{ er.name }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px">Täytä nimi.</span></sc-if>
+<input id="f-name" value="{{ f.name }}" onInput="{{ inp.name }}" autocomplete="name" style="{{ st.name }}" aria-invalid="{{ er.name }}" aria-describedby="err-name">
+<sc-if value="{{ er.name }}" hint-placeholder-val="{{ false }}"><span id="err-name" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Täytä nimi.</span></sc-if>
 </label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Puhelin
-<input value="{{ f.phone }}" onInput="{{ inp.phone }}" type="tel" autocomplete="tel" style="{{ st.phone }}">
-<sc-if value="{{ er.phone }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px">Täytä puhelinnumero.</span></sc-if>
+<input id="f-phone" value="{{ f.phone }}" onInput="{{ inp.phone }}" type="tel" autocomplete="tel" style="{{ st.phone }}" aria-invalid="{{ er.phone }}" aria-describedby="err-phone">
+<sc-if value="{{ er.phone }}" hint-placeholder-val="{{ false }}"><span id="err-phone" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Täytä puhelinnumero.</span></sc-if>
 </label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; grid-column: 1 / -1">Sähköposti <span style="font-weight: 400; font-size: 13px; color: #5c5c5c">tarjous lähetetään tähän</span>
-<input value="{{ f.email }}" onInput="{{ inp.email }}" type="email" autocomplete="email" style="{{ st.email }}">
-<sc-if value="{{ er.email }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px">Täytä sähköpostiosoite.</span></sc-if>
+<input id="f-email" value="{{ f.email }}" onInput="{{ inp.email }}" type="email" autocomplete="email" style="{{ st.email }}" aria-invalid="{{ er.email }}" aria-describedby="err-email">
+<sc-if value="{{ er.email }}" hint-placeholder-val="{{ false }}"><span id="err-email" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Täytä sähköpostiosoite.</span></sc-if>
 </label>
 </div>
 </section>
@@ -63,15 +75,15 @@ a{color:#111111}a:hover{color:#474747}
 <section aria-labelledby="t2" style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid #e2e2e0; padding-top: 28px">
 <h2 id="t2" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 22px; color: #111111">2. Toimitus</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; grid-column: 1 / -1">Toimitusosoite tai työmaa
-<input value="{{ f.street }}" onInput="{{ inp.street }}" autocomplete="street-address" style="min-height: 48px; border: 1.5px solid #bdbdbb; border-radius: 6px; padding: 0 12px; font: inherit">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; grid-column: 1 / -1">Toimitusosoite tai työmaa (vapaaehtoinen)
+<input value="{{ f.street }}" onInput="{{ inp.street }}" autocomplete="street-address" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit">
 </label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Postinumero <span style="font-weight: 400; font-size: 13px; color: #5c5c5c">minne toimitus tulee</span>
-<input value="{{ f.zip }}" onInput="{{ inp.zip }}" inputmode="numeric" autocomplete="postal-code" style="{{ st.zip }}">
-<sc-if value="{{ er.zip }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px">Kirjoita viisinumeroinen postinumero.</span></sc-if>
+<input id="f-zip" value="{{ f.zip }}" onInput="{{ inp.zip }}" inputmode="numeric" autocomplete="postal-code" style="{{ st.zip }}" aria-invalid="{{ er.zip }}" aria-describedby="err-zip">
+<sc-if value="{{ er.zip }}" hint-placeholder-val="{{ false }}"><span id="err-zip" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Kirjoita viisinumeroinen postinumero.</span></sc-if>
 </label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Toivottu toimitusviikko
-<select value="{{ week }}" onChange="{{ pickWeek }}" style="min-height: 48px; border: 1.5px solid #bdbdbb; border-radius: 6px; padding: 0 12px; font: inherit; background: #ffffff">
+<select value="{{ week }}" onChange="{{ pickWeek }}" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit; background: #ffffff">
 <option value="asap">Mahdollisimman pian</option>
 <option value="w50">Viikko 50</option>
 <option value="w51">Viikko 51</option>
@@ -90,19 +102,19 @@ a{color:#111111}a:hover{color:#474747}
 
 <section aria-labelledby="t3" style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid #e2e2e0; padding-top: 28px">
 <h2 id="t3" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 22px; color: #111111">3. Lisätiedot</h2>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Projektiviite <span style="font-weight: 400; font-size: 13px; color: #5c5c5c">näkyy tarjouksessa ja laskussa</span>
-<input value="{{ f.ref }}" onInput="{{ inp.ref }}" style="min-height: 48px; border: 1.5px solid #bdbdbb; border-radius: 6px; padding: 0 12px; font: inherit">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Projektiviite (vapaaehtoinen) <span style="font-weight: 400; font-size: 13px; color: #5c5c5c">näkyy tarjouksessa ja laskussa</span>
+<input value="{{ f.ref }}" onInput="{{ inp.ref }}" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit">
 </label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Viesti <span style="font-weight: 400; font-size: 13px; color: #5c5c5c">esimerkiksi renkaan mitat tai erityistoiveet</span>
-<textarea onInput="{{ inp.msg }}" style="min-height: 96px; border: 1.5px solid #bdbdbb; border-radius: 6px; padding: 12px; font: inherit; resize: vertical">{{ f.msg }}</textarea>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Viesti (vapaaehtoinen) <span style="font-weight: 400; font-size: 13px; color: #5c5c5c">esimerkiksi renkaan mitat tai erityistoiveet</span>
+<textarea onInput="{{ inp.msg }}" style="min-height: 96px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 12px; font: inherit; resize: vertical">{{ f.msg }}</textarea>
 </label>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-size: 14px; font-weight: 600">Liite <span style="font-weight: 400; font-size: 13px; color: #5c5c5c">piirustus, määräluettelo tai kuva kaivosta</span></span>
-<sc-if value="{{ noAttach }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ attach }}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1.5px dashed #bdbdbb; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; cursor: pointer">Liitä tiedosto</button></sc-if>
-<sc-if value="{{ hasAttach }}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px; border: 1px solid #bdbdbb; border-radius: 6px; font-size: 14px">maaraluettelo.pdf, 240 kt<button type="button" onClick="{{ detach }}" style="border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer; padding: 0">Poista</button></span></sc-if>
+<span style="font-size: 14px; font-weight: 600">Liite (vapaaehtoinen) <span style="font-weight: 400; font-size: 13px; color: #5c5c5c">piirustus, määräluettelo tai kuva kaivosta</span></span>
+<label class="sb-dz" onClick="{{ attach }}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 120px; padding: 20px 16px; border: 1.5px dashed #8a8a88; border-radius: 6px; background: #ffffff; text-align: center; font-size: 15px; font-weight: 400; color: #111111; cursor: pointer"><input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.dwg" aria-label="Liite" style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg><span class="sb-dz-d">Vedä ja pudota tiedostot tähän tai <span style="font-weight: 600; text-decoration: underline">valitse tiedosto</span></span><span class="sb-dz-m" style="display: none; font-weight: 600; text-decoration: underline">Valitse tiedosto tai ota kuva</span><span style="font-size: 13px; color: #5c5c5c">PDF, JPG, PNG, DWG. Enintään 10 Mt tiedostoa kohden.</span></label>
+<sc-if value="{{ hasAttach }}" hint-placeholder-val="{{ false }}"><ul aria-label="Liitetyt tiedostot" style="list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px"><li style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 4px 4px 4px 12px; border: 1px solid #e2e2e0; border-radius: 6px; font-size: 14px; color: #111111"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span style="flex: 1; min-width: 0; overflow-wrap: anywhere"><b style="font-weight: 600">maaraluettelo.pdf</b> <span style="color: #5c5c5c">240 kt</span></span><button type="button" onClick="{{ detach }}" aria-label="Poista maaraluettelo.pdf" style="display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: #111111; cursor: pointer; min-height: 44px; min-width: 44px; padding: 0 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg><span style="text-decoration: underline">Poista</span></button></li></ul></sc-if>
 </div>
-<button type="submit" style="min-height: 56px; border: 0; border-radius: 6px; background: #111111; color: #ffffff; font: inherit; font-weight: 600; font-size: 18px; cursor: pointer">Lähetä tarjouspyyntö</button>
-<sc-if value="{{ showErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 15px; font-weight: 600">Joitakin tietoja puuttuu. Katso merkityt kentät yllä.</p></sc-if>
+<button type="submit" style="min-height: 48px; border: 0; border-radius: 6px; background: #111111; color: #ffffff; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">Lähetä tarjouspyyntö</button>
+
 <p style="margin: 0; font-size: 14px; color: #5c5c5c">Tarjouspyyntö ei sido sinua mihinkään.</p>
 </section>
 </form>
@@ -133,7 +145,7 @@ a{color:#111111}a:hover{color:#474747}
 <li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid #e2e2e0"><span style="width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid #111111; display: flex; align-items: center; justify-content: center; font-family: Archivo, Inter, sans-serif; font-weight: 700">2</span><span><b style="display: block; color: #111111">Tarjous sähköpostiin [X] arkipäivässä</b><span style="color: #474747">Siinä ovat hinnat, rahti, purku ja toimitusviikko.</span></span></li>
 <li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid #e2e2e0"><span style="width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid #111111; display: flex; align-items: center; justify-content: center; font-family: Archivo, Inter, sans-serif; font-weight: 700">3</span><span><b style="display: block; color: #111111">Hyväksyt yhdellä klikkauksella</b><span style="color: #474747">Tilaus siirtyy kassalle sovituin hinnoin. Yrityksenä voit maksaa laskulla.</span></span></li>
 </ol>
-<a href="FiEtusivu.dc.html" style="align-self: flex-start; min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; border: 1.5px solid #bdbdbb; font-weight: 600; text-decoration: none">Etusivulle</a>
+<a href="FiEtusivu.dc.html" style="align-self: flex-start; min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; border: 1.5px solid #111111; font-weight: 600; text-decoration: none; color: #111111; background: #ffffff">Etusivulle</a>
 </div>
 
 <aside aria-labelledby="demo-h" style="flex: 1 1 380px; min-width: 0; max-width: 460px; display: flex; flex-direction: column; gap: 8px">
@@ -145,7 +157,7 @@ a{color:#111111}a:hover{color:#474747}
 </sc-for>
 <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; border-top: 1px solid #e2e2e0; padding-top: 12px"><span>Rahti ja purku, {{ unloadShort }}<span style="display: block; font-size: 13px; color: #5c5c5c">postinumeroon {{ f.zip }}, {{ weekLabel }}</span></span><b>[X] kr</b></div>
 <div style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-weight: 700; font-size: 18px; color: #111111"><span>Tuotteet yhteensä</span><span>{{ offerTotal }}</span></div>
-<a href="FiKassa.dc.html" onClick="{{ accept }}" style="min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 17px; text-decoration: none">Hyväksy ja tilaa</a>
+<a href="FiKassa.dc.html" onClick="{{ accept }}" style="min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none">Hyväksy ja tilaa</a>
 <a href="tel:+46920520056" style="align-self: center; font-size: 14px; font-weight: 600">Pyydä muutosta</a>
 </div>
 </aside>
@@ -184,7 +196,7 @@ class Component extends DCLogic {
     const valid = need.every((k) => String(F[k]).trim()) && zipOk;
     const base = 'min-height: 48px; border-radius: 6px; padding: 0 12px; font: inherit; ';
     const st = {};
-    ['company', 'name', 'phone', 'email', 'zip'].forEach((k) => { st[k] = base + (er[k] ? 'border: 2px solid #111111; background: #f5f5f4' : 'border: 1.5px solid #bdbdbb'); });
+    ['company', 'name', 'phone', 'email', 'zip'].forEach((k) => { st[k] = base + (er[k] ? 'border: 2px solid #b3261e' : 'border: 1.5px solid #8a8a88'); });
     const opt = (on) => 'display: flex; gap: 10px; align-items: center; min-height: 56px; padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 15px; ' + (on ? 'border: 2px solid #111111; background: #f5f5f4' : 'border: 1px solid #e2e2e0; background: #ffffff');
     const unloadDefs = [
       { id: 'crane', label: 'Tarvitsemme nosturiauton', text: 'Valitsemme kuljetuksen, jossa on nosturi tai nostolaita.', short: 'nosturiauto' },
@@ -195,13 +207,15 @@ class Component extends DCLogic {
     const agreedPrice = (l) => l.price == null ? 4900 : Math.round(l.price * 0.92 / 5) * 5;
     const offer = lines.map((l) => ({ ...l, agreedP: agreedPrice(l) }));
     return {
+      errTop: S.showErr && !valid, errTitle: 'Joitakin tietoja puuttuu tai ne pitää korjata',
+      errList: Object.keys({ company: 'Yritys tai organisaatio', name: 'Yhteyshenkilö', phone: 'Puhelin', email: 'Sähköposti', zip: 'Postinumero' }).filter((k) => er[k]).map((k) => ({ href: '#f-' + k, label: { company: 'Yritys tai organisaatio', name: 'Yhteyshenkilö', phone: 'Puhelin', email: 'Sähköposti', zip: 'Postinumero' }[k] })),
       isForm: S.view === 'form', isSent: S.view === 'sent',
       f: F, inp: inp, er: er, st: st, showErr: S.showErr,
       week: S.week, pickWeek: (e) => this.setState({ week: e.target.value }), weekLabel: weekLabels[S.week],
       unloads: unloadDefs.map((u) => ({ ...u, on: S.unload === u.id, style: opt(S.unload === u.id), pick: () => this.setState({ unload: u.id }) })),
       unloadShort: unloadDefs.find((u) => u.id === S.unload).short,
-      noAttach: !S.attached, hasAttach: S.attached, attach: () => this.setState({ attached: true }), detach: () => this.setState({ attached: false }),
-      rows: lines.map((l) => ({ name: l.name, qtyLabel: l.qty + ' kpl', price: l.price == null ? 'Tarjouksella' : fmt(l.price * l.qty) })),
+      noAttach: !S.attached, hasAttach: S.attached, attach: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ attached: true }); }, detach: () => this.setState({ attached: false }),
+      rows: lines.map((l) => ({ name: l.name, qtyLabel: l.qty + ' kpl', price: l.price == null ? 'Hinta tarjouksella' : fmt(l.price * l.qty) })),
       submit: (e) => { e.preventDefault(); if (valid) { if (SB) SB.setZip(F.zip); this.setState({ view: 'sent', showErr: false }); if (typeof window !== 'undefined') window.scrollTo(0, 0); } else this.setState({ showErr: true }); },
       offer: offer.map((o) => ({ name: o.name, qtyLabel: o.qty + ' kpl à ' + fmt(o.agreedP), sum: fmt(o.agreedP * o.qty) })),
       offerTotal: fmt(offer.reduce((t, o) => t + o.agreedP * o.qty, 0)),

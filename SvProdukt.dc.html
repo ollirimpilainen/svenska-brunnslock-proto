@@ -15,6 +15,12 @@
 body{margin:0}
 a{color:#111111}a:hover{color:#474747}
 .tp-sec{scroll-margin-top:16px}
+
+/* Toteutuslista I01 ja I18 (4.12.2026): fokus 3 px, hover ja ei käytössä kaikille napeille */
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #111111 !important;outline-offset:2px}
+:is(a,button)[style*="background: #111111"][style*="min-height"]:hover{background:#333333 !important;color:#ffffff !important}
+:is(a,button)[style*="border: 1.5px solid #111111"][style*="background: #ffffff"][style*="min-height"]:hover{background:#f5f5f4 !important}
+:is(a,button)[aria-disabled="true"],button:disabled{background:#ececea !important;color:#5c5c5c !important;border-color:#ececea !important;cursor:not-allowed}
 </style>
 </helmet>
 <div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
@@ -126,12 +132,12 @@ a{color:#111111}a:hover{color:#474747}
 <button type="button" onClick="{{ more }}" aria-label="{{ t.more }}" style="width: 44px; min-height: 48px; border: 0; background: transparent; font: inherit; font-size: 20px; cursor: pointer">+</button>
 </div>
 <sc-if value="{{ isBuy }}" hint-placeholder-val="{{ true }}">
-<a href="{{ cartHref }}" onClick="{{ addToCart }}" style="min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 17px; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.5 11h10l2-7H7"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>{{ t.addCart }}</a>
+<a href="{{ cartHref }}" onClick="{{ addToCart }}" style="min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.5 11h10l2-7H7"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>{{ t.addCart }}</a>
 </sc-if>
 </div>
 <sc-if value="{{ isQuote }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<a href="{{ offertHref }}" onClick="{{ addQuote }}" style="min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 17px; text-decoration: none">{{ t.qCta }}</a>
+<a href="{{ offertHref }}" onClick="{{ addQuote }}" style="min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none">{{ t.qCta }}</a>
 <button type="button" onClick="{{ addQuoteStay }}" style="min-height: 48px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; font-size: 16px; color: #111111; cursor: pointer">{{ t.qAdd }}</button>
 </div>
 </sc-if>
@@ -140,7 +146,7 @@ a{color:#111111}a:hover{color:#474747}
 <div style="background: #f5f5f4; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
 <div style="display: flex; justify-content: space-between; gap: 10px"><span>{{ prodLabel }}</span><b>{{ prodSum }}</b></div>
 <div style="display: flex; justify-content: space-between; gap: 10px"><span>{{ frLabel }}<small style="display: block; font-size: 13px; color: #5c5c5c">{{ t.frSame }}</small></span><b>{{ frSum }}</b></div>
-<div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 10px; font-weight: 700; color: #111111"><span>{{ t.total }}</span><span>{{ totalSum }}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 10px; font-weight: 700; color: #111111"><span>{{ totalLbl }}</span><span>{{ totalSum }}</span></div>
 </div>
 </sc-if>
 <sc-if value="{{ isQuote }}" hint-placeholder-val="{{ false }}">
@@ -151,9 +157,11 @@ a{color:#111111}a:hover{color:#474747}
 </div>
 </sc-if>
 <!-- 11 Yhteinen: ångerrätt, maksutavat, projekti (Y) -->
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; color: #474747">
-<li>{{ t.usp1 }}</li>
-<li>{{ t.usp2 }}</li>
+<ul aria-label="{{ t.uspAria }}" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px 20px; font-size: 13px; line-height: 1.45; color: #474747">
+<li style="display: flex; gap: 10px; align-items: flex-start"><span style="display: flex; color: #111111"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5"/><path d="M12 22V12"/><path d="M7.5 4.2l9 5.2"/></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px; color: #111111">{{ t.usp1h }}</b><span>{{ t.usp1t }}</span></span></li>
+<li style="display: flex; gap: 10px; align-items: flex-start"><span style="display: flex; color: #111111"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="5" r="3"/><path d="M6.5 8a2 2 0 0 0-1.9 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.93-2.54L19.4 9.5A2 2 0 0 0 17.5 8z"/></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px; color: #111111">{{ t.usp2h }}</b><span>{{ t.usp2t }}</span></span></li>
+<li style="display: flex; gap: 10px; align-items: flex-start"><span style="display: flex; color: #111111"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px; color: #111111">{{ t.usp3h }}</b><span>{{ t.usp3t }}</span></span></li>
+<li style="display: flex; gap: 10px; align-items: flex-start"><span style="display: flex; color: #111111"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px; color: #111111">{{ t.usp4h }}</b><span>{{ t.usp4t }}</span></span></li>
 </ul>
 <sc-if value="{{ isBuy }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 15px; color: #474747">{{ t.project }} <a href="{{ offertHref }}" style="font-weight: 600">{{ t.qCta }}</a></p></sc-if>
 </div>
@@ -231,10 +239,10 @@ a{color:#111111}a:hover{color:#474747}
 <sc-if value="{{ notRing }}" hint-placeholder-val="{{ false }}">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px">
 <sc-for list="{{ checkFields }}" as="x" hint-placeholder-count="1">
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">{{ x.label }}<input value="{{ x.value }}" onInput="{{ x.onInput }}" inputmode="numeric" placeholder="{{ x.ph }}" style="min-height: 48px; border: 1.5px solid #bdbdbb; border-radius: 6px; padding: 0 12px; font: inherit; background: #ffffff"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">{{ x.label }}<input value="{{ x.value }}" onInput="{{ x.onInput }}" inputmode="numeric" placeholder="{{ x.ph }}" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit; background: #ffffff"></label>
 </sc-for>
 </div>
-<button type="submit" style="align-self: flex-start; min-height: 44px; padding: 0 18px; border: 1.5px solid #bdbdbb; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; cursor: pointer">{{ t.checkBtn }}</button>
+<button type="submit" style="align-self: flex-start; min-height: 44px; padding: 0 18px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; cursor: pointer; color: #111111">{{ t.checkBtn }}</button>
 </sc-if>
 <sc-if value="{{ notRing }}" hint-placeholder-val="{{ false }}">
 <p role="status" aria-live="polite" style="margin: 0; font-size: 15px; font-weight: 600; color: #111111">{{ checkMsg }}</p>
@@ -268,7 +276,7 @@ a{color:#111111}a:hover{color:#474747}
 <div style="font-size: 15px; color: #474747; display: flex; flex-direction: column; gap: 4px">
 <b style="color: #111111">{{ t.clsH }}</b>
 <sc-for list="{{ clsInfo }}" as="k" hint-placeholder-count="1"><span>{{ k }}</span></sc-for>
-<a href="#" style="font-weight: 600">{{ t.clsLink }}</a>
+<a href="{{ clsHref }}" style="font-weight: 600">{{ t.clsLink }}</a>
 </div>
 </sc-if>
 </div>
@@ -328,11 +336,11 @@ a{color:#111111}a:hover{color:#474747}
 <section aria-labelledby="guides-h" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 64px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap">
 <h2 id="guides-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 30px; color: #111111">{{ t.guidesH }}</h2>
-<a href="#" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">{{ t.allGuides }}</a>
+<a href="{{ guidesHref }}" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">{{ t.allGuides }}</a>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px 16px; align-items: stretch">
 <sc-for list="{{ guides }}" as="g" hint-placeholder-count="3">
-<a href="{{ g.href }}" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; text-decoration: none; color: #111111; min-width: 0"><div role="img" aria-label="{{ g.imgAlt }}" style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #474747">{{ g.img }}</div><div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1"><span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 4px; background: #111111; color: #fafaf9; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">{{ g.tag }}</span>{{ g.k }}</span><b style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ g.t }}</b><sc-if value="{{ g.lead }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; line-height: 1.5; color: #474747; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ g.lead }}</span></sc-if><span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #474747"><span>{{ g.time }}</span><span style="font-weight: 600; color: #111111" aria-hidden="true">{{ g.cta }} →</span></span></div></a>
+<a href="{{ g.href }}" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; text-decoration: none; color: #111111; min-width: 0"><div role="img" aria-label="{{ g.imgAlt }}" style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #474747">{{ g.img }}</div><div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1"><span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 4px; background: #111111; color: #ffffff; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">{{ g.tag }}</span>{{ g.k }}</span><b style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ g.t }}</b><sc-if value="{{ g.lead }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; line-height: 1.5; color: #474747; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ g.lead }}</span></sc-if><span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #474747"><span>{{ g.time }}</span><span style="font-weight: 600; color: #111111" aria-hidden="true">{{ g.cta }} →</span></span></div></a>
 </sc-for>
 </div>
 </section>
@@ -376,26 +384,26 @@ const URL_PREFIX = L2('', 'fi/');
 // ---------- Y: yhteinen sisältö ----------
 const TXT = {
   sv: { crumbAria: 'Du är här', home: 'Startsida', size: 'Storlek', howMeasure: 'Så mäter du', compare: 'Jämför storlekar', less: 'Minska antal', more: 'Öka antal', addCart: 'Lägg i varukorgen', add: 'Lägg till',
-    qCta: 'Begär offert', qAdd: 'Lägg till i offertförfrågan', qAdded: 'Tillagd i offertförfrågan.', qView: 'Visa förfrågan', qPrice: 'Pris enligt offert', qAlt: 'Den här produkten säljer vi på offert. Du får pris och leveranstid i offerten.',
+    qCta: 'Begär offert', qAdd: 'Lägg till i offertförfrågan', qAdded: 'Tillagd i offertförfrågan.', qView: 'Visa förfrågan', qPrice: 'Pris på offert', qAlt: 'Den här produkten säljer vi på offert. Du får pris och leveranstid i offerten.',
     frQ: 'Frakt ingår i offerten', frQn: 'Vi räknar frakten när du skickar förfrågan. Samma pris i hela Sverige.', fr: 'Frakt', frSame: 'Samma pris i hela Sverige.', total: 'Totalt med frakt', prod: (n) => 'Produkter, ' + n + ' st',
-    usp1: '14 dagars ångerrätt', usp2: 'Klarna eller Qliro, faktura för företag', project: 'Köper du fler eller till ett projekt?', phoneH: 'Osäker? Ring oss innan du beställer.', phoneT: 'Vi hjälper dig välja.', hours: 'Ring oss på vardagar',
+    usp1h: 'Direkt från leverantören', usp1t: 'Leveranstiden är 3 till 6 arbetsdagar för lagervaror.', usp2h: 'Fråga oss om lossning', usp2t: 'Ring oss om du behöver hjälp att lossa tungt gods.', usp3h: 'Frakt före kassan', usp3t: 'Du ser frakten redan på produktsidan. Samma pris i hela Sverige.', usp4h: 'Hjälp att välja', usp4t: 'Ring 0920-52 00 56. Du pratar med någon som kan produkterna.', uspAria: 'Därför Svenska Brunnslock', project: 'Köper du fler eller till ett projekt?', phoneH: 'Osäker? Ring oss innan du beställer.', phoneT: 'Vi hjälper dig välja.', hours: 'Ring oss på vardagar',
     incl: 'inkl. moms', exkl: 'exkl. moms', copy: 'Kopiera', copied: 'Kopierat', art: 'Art.nr ', imgPh: 'Produktbild', img: 'Produktbild', imgN: (n) => 'Bild ' + n,
     leadMore: 'Visa mer', leadLess: 'Visa mindre', about: (n) => 'Om ' + n, aboutMore: 'Läs hela beskrivningen', aboutLess: 'Visa mindre', moreAria: 'Mer om produkten',
     checkH: 'Kontrollera dina mått', figAlt: 'Ring ovanifrån. Innermått mäts rakt över hålet. Yttermått är ringens hela bredd.', checkBtn: 'Kontrollera', checkNone: 'Skriv minst ett mått i millimeter.', clsH: 'Belastningsklass', clsLink: 'Belastningsklasser förklarade',
     techH: 'Teknisk data', docsH: 'Dokument', delH: 'Leverans och retur', faqH: 'Vanliga frågor', guidesH: 'Guider', allGuides: 'Alla guider', relH: 'Passar ihop med', fitDefault: 'Belastningsklass', altH: 'Andra alternativ',
     docs: { datablad: 'Datablad', ritning: 'Måttritning', montering: 'Monteringsanvisning', certifikat: 'Certifikat', epd: 'EPD, miljövarudeklaration' },
-    del: { time: ['Leveranstid', 'Leveranstiden är 3 till 6 arbetsdagar för lagervaror, ibland längre. För större beställningar får du tiden i offerten.'], ret: ['Ångra köpet inom 14 dagar', 'Som privatperson har du 14 dagars ångerrätt.'], fr: 'Frakt', same: ', samma pris i hela Sverige.' },
+    del: { time: ['Leveranstid', 'Leveranstiden är 3 till 6 arbetsdagar för lagervaror.'], ret: ['Ångra köpet inom 14 dagar', 'Som privatperson har du 14 dagars ångerrätt.'], fr: 'Frakt', same: ', samma pris i hela Sverige.' },
     range: (a, b) => (a === b ? a : a + ' till ' + b) + ' mm', mm: ' mm', kg: ' kg' },
   fi: { crumbAria: 'Olet tässä', home: 'Etusivu', size: 'Koko', howMeasure: 'Näin mittaat', compare: 'Vertaa kokoja', less: 'Vähennä määrää', more: 'Lisää määrää', addCart: 'Lisää ostoskoriin', add: 'Lisää',
-    qCta: 'Pyydä tarjous', qAdd: 'Lisää tarjouspyyntöön', qAdded: 'Lisätty tarjouspyyntöön.', qView: 'Näytä pyyntö', qPrice: 'Hinta tarjouksen mukaan', qAlt: 'Tätä tuotetta myydään tarjouksella. Saat hinnan ja toimitusajan tarjouksessa.',
+    qCta: 'Pyydä tarjous', qAdd: 'Lisää tarjouspyyntöön', qAdded: 'Lisätty tarjouspyyntöön.', qView: 'Näytä pyyntö', qPrice: 'Hinta tarjouksella', qAlt: 'Tätä tuotetta myydään tarjouksella. Saat hinnan ja toimitusajan tarjouksessa.',
     frQ: 'Rahti sisältyy tarjoukseen', frQn: 'Laskemme rahdin, kun lähetät pyynnön. Sama hinta koko Ruotsiin.', fr: 'Rahti', frSame: 'Sama hinta koko Ruotsiin.', total: 'Yhteensä rahteineen', prod: (n) => 'Tuotteet, ' + n + ' kpl',
-    usp1: '14 päivän peruutusoikeus', usp2: 'Klarna tai Qliro, lasku yrityksille', project: 'Ostatko useamman tai projektiin?', phoneH: 'Epävarma? Soita ennen kuin tilaat.', phoneT: 'Autamme valitsemaan.', hours: 'Soita meille arkisin',
+    usp1h: 'Suoraan toimittajalta', usp1t: 'Toimitusaika on varastotuotteille 3-6 arkipäivää.', usp2h: 'Kysy meiltä purusta', usp2t: 'Soita meille, jos tarvitset apua raskaan tavaran purkuun.', usp3h: 'Rahti ennen kassaa', usp3t: 'Näet rahdin jo tuotesivulla. Sama hinta koko Ruotsiin.', usp4h: 'Apua valintaan', usp4t: 'Soita 0920-52 00 56. Puhut jonkun kanssa, joka tuntee tuotteet.', uspAria: 'Miksi Svenska Brunnslock', project: 'Ostatko useamman tai projektiin?', phoneH: 'Epävarma? Soita ennen kuin tilaat.', phoneT: 'Autamme valitsemaan.', hours: 'Soita meille arkisin',
     incl: 'sis. alv', exkl: 'alv 0', copy: 'Kopioi', copied: 'Kopioitu', art: 'Tuotenro ', imgPh: 'Tuotekuva', img: 'Tuotekuva', imgN: (n) => 'Kuva ' + n,
     leadMore: 'Näytä lisää', leadLess: 'Näytä vähemmän', about: (n) => 'Tietoa tuotteesta ' + n, aboutMore: 'Lue koko kuvaus', aboutLess: 'Näytä vähemmän', moreAria: 'Lisää tuotteesta',
     checkH: 'Tarkista mittasi', figAlt: 'Rengas ylhäältä. Sisämitta mitataan suoraan aukon yli. Ulkomitta on renkaan koko leveys.', checkBtn: 'Tarkista', checkNone: 'Kirjoita vähintään yksi mitta millimetreinä.', clsH: 'Kuormitusluokka', clsLink: 'Kuormitusluokat selitettynä',
     techH: 'Tekniset tiedot', docsH: 'Dokumentit', delH: 'Toimitus ja palautus', faqH: 'Usein kysytyt', guidesH: 'Oppaat', allGuides: 'Kaikki oppaat', relH: 'Sopii yhteen', fitDefault: 'Kuormitusluokka', altH: 'Muut vaihtoehdot',
     docs: { datablad: 'Tuote-esite', ritning: 'Mittapiirustus', montering: 'Asennusohje', certifikat: 'Sertifikaatti', epd: 'EPD, ympäristöseloste' },
-    del: { time: ['Toimitusaika', 'Toimitusaika on varastotuotteille 3-6 arkipäivää, joskus pidempään. Isommissa tilauksissa aika kerrotaan tarjouksessa.'], ret: ['Peru ostos 14 päivän sisällä', 'Yksityisenä sinulla on 14 päivän peruutusoikeus.'], fr: 'Rahti', same: ', sama hinta koko Ruotsiin.' },
+    del: { time: ['Toimitusaika', 'Toimitusaika on varastotuotteille 3-6 arkipäivää.'], ret: ['Peru ostos 14 päivän sisällä', 'Yksityisenä sinulla on 14 päivän peruutusoikeus.'], fr: 'Rahti', same: ', sama hinta koko Ruotsiin.' },
     range: (a, b) => (a === b ? a : a + '-' + b) + ' mm', mm: ' mm', kg: ' kg' }
 };
 // EN 124 -kuormitusluokat, kerran per luokka (Y)
@@ -552,9 +560,9 @@ class Component extends DCLogic {
     const pick = (z) => (e) => { if (e && e.preventDefault) e.preventDefault(); if (z.id === it.id) return; syncUrl(z, 'push'); this.setState({ id: z.id, img: 0, addons: {}, checkMsg: '', quoteAdded: false }); };
     const cellH = 'padding: 8px 10px; font-weight: 600; color: #474747; border-bottom: 1px solid #e2e2e0;';
     const sizes = fam.map((z) => { const on = z.id === it.id, cell = 'padding: 8px 10px; border-bottom: 1px solid #e2e2e0;' + (on ? ' background: #f5f5f4; font-weight: 600;' : '');
-      return { label: z.sz || z.n, href: PAGE + '?id=' + z.id, cur: on ? 'page' : 'false', pick: pick(z), price: z.price == null ? L2('Offert', 'Tarjous') : fmt(z.price),
+      return { label: z.sz || z.n, href: PAGE + '?id=' + z.id, cur: on ? 'page' : 'false', pick: pick(z), price: z.price == null ? L2('Pris på offert', 'Hinta tarjouksella') : fmt(z.price),
         v1: fv[P.cmp[0]](z), v2: fv[P.cmp[1]](z), c0: cell + ' padding-left: 0;', c1: cell, c3: cell + ' padding-right: 0; text-align: right;',
-        style: 'min-height: 44px; min-width: 64px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none; ' + (on ? 'border: 1.5px solid #111111; background: #111111; color: #ffffff' : 'border: 1.5px solid #bdbdbb; color: #111111') }; });
+        style: 'min-height: 44px; min-width: 64px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none; ' + (on ? 'border: 1.5px solid #111111; background: #111111; color: #ffffff' : 'border: 1.5px solid #8a8a88; color: #111111; background: #ffffff') }; });
     const cmpHead = [T.size, FACT[P.cmp[0]], FACT[P.cmp[1]], L2('Pris', 'Hinta')].map((l, i) => ({ label: l, style: cellH + (i === 0 ? ' padding-left: 0;' : '') + (i === 3 ? ' padding-right: 0; text-align: right;' : '') }));
     // kuvat (T)
     const imgs = D.img || [], cur = imgs[Math.min(St.img, imgs.length - 1)];
@@ -593,7 +601,7 @@ class Component extends DCLogic {
     const ringHi = it.rhi != null ? it.rhi : it.rlo;
     const ringDef = isRing ? RING_STD.filter((x) => x >= it.rlo && x <= ringHi)[0] || null : null;
     const ringSel = St.chk.a != null && St.chk.a !== '' ? Number(St.chk.a) : ringDef;
-    const ringBtn = (onB) => 'min-height: 40px; min-width: 56px; padding: 0 10px; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; ' + (onB ? 'border: 1.5px solid #111111; background: #111111; color: #ffffff;' : 'border: 1.5px solid #bdbdbb; background: #ffffff; color: #111111;');
+    const ringBtn = (onB) => 'min-height: 44px; min-width: 56px; padding: 0 10px; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; ' + (onB ? 'border: 1.5px solid #111111; background: #111111; color: #ffffff;' : 'border: 1.5px solid #8a8a88; background: #ffffff; color: #111111;');
     // Passar det här locket? (P): rengas, mitä yli ajetaan, millainen kaivo. Sama tieto kuin tuoteapurissa (MUST-attribuutit).
     const FIT_USE = [['A15', L2('Bara gående', 'Vain kävelijöitä')], ['B125', L2('Personbil', 'Henkilöauto')], ['D400', L2('Lastbil eller tung trafik', 'Kuorma-auto tai raskas liikenne')]];
     const FIT_WELL = [['betong', L2('Betongbrunn', 'Betonikaivo')], ['plast', L2('Plastbrunn', 'Muovikaivo')]];
@@ -665,6 +673,7 @@ class Component extends DCLogic {
       hasAddons: addonDefs.length > 0, addonsTitle: P.addonsTitle || L2('Lägg till tillbehör', 'Lisää lisävaruste'), addons: addonDefs.map((a) => ({ label: a.label, price: '+ ' + fmt(a.price), on: !!St.addons[a.key], toggle: () => this.setState({ addons: Object.assign({}, St.addons, { [a.key]: !St.addons[a.key] }) }) })),
       qty: St.qty, less: () => this.setState({ qty: Math.max(1, St.qty - 1) }), more: () => this.setState({ qty: St.qty + 1 }),
       isBuy: !q, isQuote: q, cartHref: CART, offertHref: OFFERT, addToCart: addCart, addQuote: addQ, addQuoteStay: () => { addQ(); this.setState({ quoteAdded: true }); }, quoteAdded: St.quoteAdded,
+      totalLbl: St.vat === 'exkl' ? L2('Totalt exkl. moms', 'Yhteensä alv 0') : L2('Totalt inkl. moms', 'Yhteensä sis. alv'),
       prodLabel: T.prod(St.qty), prodSum: q ? '' : fmt(unit * St.qty), frLabel: T.fr + (f.label ? ', ' + f.label.toLowerCase() : ''), frSum: f.quote ? f.priceTxt : fmt(f.price), totalSum: q ? '' : fmt(unit * St.qty + (f.quote ? 0 : f.price)),
       hasAbout: about.length > 0, aboutH: T.about(it.n), about: about, aboutLong: len(about) > 600, aboutOpen: String(St.aboutOpen), aboutStyle: len(about) > 600 ? mask(St.aboutOpen) : 'max-width: 68ch', aboutLabel: St.aboutOpen ? T.aboutLess : T.aboutMore, toggleAbout: () => this.setState({ aboutOpen: !St.aboutOpen }),
       hasFitSec: !!(chkOk || alt.length || clsInfo.length), fitH: chkOk ? P.fitH : clsInfo.length ? T.fitDefault : T.altH,
@@ -677,7 +686,8 @@ class Component extends DCLogic {
       hasTech: tech.length > 0, tech: tech, hasDocs: docs.length > 0, docs: docs, delivery: delivery,
       hasFaq: (P.faq || []).length > 0, faq: (P.faq || []).map((x) => ({ q: x[0], a: x[1] })),
       hasGuides: (P.guides || []).length > 0, // Oppaskortti B (Lohkokirjasto B16, Olli 4.12.2026): oma pinta, kuva 4:3, GUIDE-merkki ja aihe, otsikko, ingressi enintään 2 riviä, lukuaika, koko kortti linkki. Suunnitelluilla oppailla ei vielä ole ingressiä eikä lukuaikaa.
-      guides: (P.guides || []).map((g) => ({ k: g[0], t: g[1], href: '#', img: L2('Bild', 'Kuva'), imgAlt: L2('Bild: ', 'Kuva: ') + g[1], tag: L2('Guide', 'Opas'), lead: g[2] || '', time: g[3] || '', cta: L2('Läs guiden', 'Lue opas') })),
+      clsHref: L2('SvArtikel-belastningsklasser.dc.html', '#'), guidesHref: L2('SvGuider.dc.html', '#'),
+      guides: (P.guides || []).map((g) => ({ k: g[0], t: g[1], href: L2(/belastningsklass/i.test(g[1]) ? 'SvArtikel-belastningsklasser.dc.html' : 'SvGuider.dc.html', '#'), img: L2('Bild', 'Kuva'), imgAlt: L2('Bild: ', 'Kuva: ') + g[1], tag: L2('Guide', 'Opas'), lead: g[2] || '', time: g[3] || '', cta: L2('Läs guiden', 'Lue opas') })),
       // Passar ihop med poistettu 26.11.: samat lisävarusteet näkyvät jo lisävalinnoissa (osa 9), turhaa toistoa
       hasRelated: false, related: related
     };

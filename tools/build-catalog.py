@@ -321,6 +321,8 @@ pout = 'window.SB_PRODUCT = ' + json.dumps(prod, ensure_ascii=False, separators=
 open(os.path.join(_HERE, '../catalog-product.js'), 'w').write('// Tuotesivun data: lyhyt kuvaus ja kuvaus (nykyinen kauppa, Store API 25.11.2026), kuvat, dokumentit (tuotedata-master) ja tekninen data.\n// Generoitu: python3 tools/build-catalog.py. Älä muokkaa käsin.\n' + pout)
 print('product data', round(len(pout) / 1024), 'kB, store matches', sum(1 for r in P if g(r, 0) in store))
 out = 'window.SB_CATALOG = ' + json.dumps(dict(cats=cats, fams=fam_out, items=items), ensure_ascii=False, separators=(',', ':')) + ';\n'
+# Tuotekorttien kuva (canvaksen sb-shop: window.SB_IMG, tuote-id -> kuva): protossa kaupan ensimmäinen tuotekuva
+out += 'window.SB_IMG = ' + json.dumps({i['id']: prod[i['id']]['img'][0] for i in items if prod.get(i['id'], {}).get('img')}, ensure_ascii=False, separators=(',', ':')) + ';\n'
 hdr = '// Yleisen kategoriasivun data: data/tuotedata-master.xlsx (Products) ja sen päällä Google Sheet SB granskning (tools/sheet/, haettu ' + ', '.join(sorted(set(m['fetched'] or '' for m in SHEET_META.values()))) + ').\n// Siirrettävät: masterin sarake 216 (Yes tai Check), Sheetin Flytta eller inte -päätös voittaa.\n// Generoitu: python3 tools/build-catalog.py. Älä muokkaa käsin.\n'
 open(__import__('os').path.join(__import__('os').path.dirname(__file__), '../catalog.js'), 'w').write(hdr + out)
 print(len(items), 'items', len(fam_out), 'families', round(len(out)/1024), 'kB')

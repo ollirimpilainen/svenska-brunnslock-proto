@@ -13,6 +13,12 @@
 <style>
 body{margin:0}
 a{color:#111111}a:hover{color:#474747}
+
+/* Toteutuslista I01 ja I18 (4.12.2026): fokus 3 px, hover ja ei käytössä kaikille napeille */
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #111111 !important;outline-offset:2px}
+:is(a,button)[style*="background: #111111"][style*="min-height"]:hover{background:#333333 !important;color:#ffffff !important}
+:is(a,button)[style*="border: 1.5px solid #111111"][style*="background: #ffffff"][style*="min-height"]:hover{background:#f5f5f4 !important}
+:is(a,button)[aria-disabled="true"],button:disabled{background:#ececea !important;color:#5c5c5c !important;border-color:#ececea !important;cursor:not-allowed}
 </style>
 </helmet>
 <div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
@@ -123,8 +129,8 @@ class Component extends DCLogic {
     return {
       zero: 0,
       isCalc: isCalc, notCalc: !isCalc, calcSteps: calcSteps,
-      lines: this.lines.map((l) => ({ label: l.name + ', ' + l.qty + ' kpl', sum: l.price == null ? 'Tarjouksella' : f(l.price * l.qty) })),
-      frLabel: isCalc ? 'Rahti' : 'Rahti, ' + String((ship.id === 'pall' || ship.id === 'offert' ? this.fr.label : ship.label) || '').toLowerCase(), frSum: isCalc ? 'Lasketaan erikseen' : fq ? 'Tarjouksella' : f(ship.price),
+      lines: this.lines.map((l) => ({ label: l.name + ', ' + l.qty + ' kpl', sum: l.price == null ? 'Hinta tarjouksella' : f(l.price * l.qty) })),
+      frLabel: isCalc ? 'Rahti' : 'Rahti, ' + String((ship.id === 'pall' || ship.id === 'offert' ? this.fr.label : ship.label) || '').toLowerCase(), frSum: isCalc ? 'Lasketaan erikseen' : fq ? 'Sisältyy tarjoukseen' : f(ship.price),
       total: f(sum + (fq ? 0 : ship.price)) + (fq ? ' + rahti' : ''),
       step4: (STEP4[ship.id] || STEP4.skrym)(n),
       payTxt: isCalc ? 'Maksu: ei vielä maksettu. Maksulinkki koko tilaukselle 1 arkipäivässä.' : this.meta.pay ? 'Maksu: ' + this.meta.pay : 'Maksutapa kassalla tekemäsi valinnan mukaan'

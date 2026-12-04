@@ -1,0 +1,1496 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<title>Löydä oikea tuote</title>
+<script src="./support.js"></script>
+<script src="/_blob/99d9543d72c497dbb66d07887b8940c5"></script>
+<link rel="stylesheet" href="/_blob/3bdda651c7d56307a86f775ab5e64505">
+<script src="/_blob/391790ace09e29cba5831521bc176af7"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#111111}a:hover{color:#474747}
+.pg-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+.pg-side{position:sticky;top:16px}
+.pg-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.pg-opt:hover{border-color:#111111 !important}
+.pg-opt:focus-visible,.pg-btn:focus-visible{outline:3px solid #111111;outline-offset:2px}
+.pg-mrow{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start}
+.pg-mrow[data-ill="false"]{grid-template-columns:minmax(0,1fr)}
+.pg-bar{display:none}
+.pg-recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.pg-hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.pg-hubcard:hover,.pg-tile:hover{border-color:#111111 !important}
+.pg-tile:focus-visible,.pg-hubcard:focus-visible{outline:3px solid #111111;outline-offset:2px}
+.hb-page{display:flex;flex-direction:column;gap:80px;padding-top:8px}
+.hb-hero{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:32px;align-items:end}
+.hb-call{display:flex;flex-direction:column;gap:2px;justify-self:end;text-align:right}
+.hb-feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start;margin-top:-24px}
+.hb-photo{width:100%;aspect-ratio:1 / 1;border-radius:14px;background-blend-mode:multiply}
+.hb-wells{display:flex;flex-direction:column;border:1px solid #d4d4d2;border-radius:12px;overflow:hidden;background:#ffffff}
+.hb-well{display:grid;grid-template-columns:52px minmax(0,1fr) 18px;gap:16px;align-items:center;min-height:72px;padding:12px 20px;text-decoration:none;color:#111111;border-top:1px solid #e2e2e0;transition:background-color 160ms cubic-bezier(.25,1,.5,1)}
+.hb-well:first-child{border-top:0}
+.hb-well:hover{background:#f5f5f4}
+.hb-well:focus-visible,.hb-guide:focus-visible,.hb-row:focus-visible{outline:3px solid #111111;outline-offset:-3px}
+.hb-guides{display:flex;flex-direction:column;border-top:1.5px solid #111111}
+.hb-guide{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:32px;align-items:center;padding:24px 0;border-bottom:1px solid #e2e2e0;text-decoration:none;color:#111111}
+.hb-thumb{width:100%;aspect-ratio:4 / 3;border-radius:10px;background-blend-mode:multiply}
+.hb-go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid #111111;font-weight:600;font-size:15px;white-space:nowrap;transition:background-color 160ms cubic-bezier(.25,1,.5,1),color 160ms cubic-bezier(.25,1,.5,1)}
+.hb-guide:hover .hb-go{background:#111111;color:#ffffff}
+.hb-mat{display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px;align-items:center;padding:40px 48px;border-radius:16px;background:#f5f5f4}
+.hb-steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;max-width:62ch}
+.hb-end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start;border-top:1px solid #e2e2e0;padding-top:48px}
+.hb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #e2e2e0;text-decoration:none;color:#111111}
+.hb-row:hover b{text-decoration:underline}
+@media (max-width:760px){
+  .hb-page{gap:56px}
+  .hb-hero{grid-template-columns:minmax(0,1fr);gap:16px}
+  .hb-call{justify-self:start;text-align:left}
+  .hb-feat{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:-16px}
+  .hb-photo{aspect-ratio:16 / 9;border-radius:12px}
+  .hb-well{min-height:68px;padding:10px 14px;gap:12px;grid-template-columns:44px minmax(0,1fr) 16px}
+  .hb-guide{grid-template-columns:104px minmax(0,1fr);gap:16px;padding:16px 0;align-items:start}
+  .hb-go{display:none}
+  .hb-mat{grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 20px}
+  .hb-mat svg{max-width:220px}
+  .hb-end{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:32px}
+  .pg-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .pg-side{position:static}
+  .pg-mrow{grid-template-columns:minmax(0,1fr);gap:16px}
+  .pg-mrow svg{max-width:260px}
+  .pg-h1{font-size:32px !important}
+  .pg-card{padding:20px 16px !important}
+  .pg-bar{display:flex;position:sticky;bottom:0;z-index:20;background:#ffffff;border-top:1px solid #e2e2e0;padding:10px 16px;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 -6px 16px rgba(0,0,0,0.06)}
+  .pg-bar[data-show="false"]{display:none}
+  .pg-tabs{flex-wrap:nowrap !important;overflow-x:auto}
+  .pg-feat{grid-template-columns:minmax(0,1fr) !important;padding:20px 16px !important;gap:20px !important}
+  .pg-tiles{grid-template-columns:minmax(0,1fr) !important;gap:8px !important}
+  .pg-tile{flex-direction:row !important;align-items:center !important;min-height:64px !important;gap:12px !important}
+  .pg-tile > span:first-child{width:48px !important;height:44px !important;flex:none}
+  .pg-tile > span:first-child svg{width:44px;height:40px}
+  section.pg-mrow{padding:20px 16px !important}
+  .pg-opts{grid-template-columns:minmax(0,1fr);gap:8px}
+  .pg-img{aspect-ratio:16 / 7 !important}
+  .pg-opt{flex-direction:row !important;align-items:center !important;min-height:64px !important;padding:12px 14px !important;gap:12px !important}
+  .pg-opt > span:first-child[aria-hidden]{width:44px !important;height:44px !important;flex:none}
+  .pg-opt > span:first-child[aria-hidden] svg{width:44px;height:40px}
+  .pg-opt > span:nth-last-child(2){flex:1}
+  .pg-opt > span:last-child{margin:0 !important;padding:0 !important;flex-direction:column;align-items:flex-end !important;text-align:right;max-width:38%}
+}
+
+/* Toteutuslista I01 ja I18 (4.12.2026): fokus 3 px, hover ja ei käytössä kaikille napeille */
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #111111 !important;outline-offset:2px}
+:is(a,button)[style*="background: #111111"][style*="min-height"]:hover{background:#333333 !important;color:#ffffff !important}
+:is(a,button)[style*="border: 1.5px solid #111111"][style*="background: #ffffff"][style*="min-height"]:hover{background:#f5f5f4 !important}
+:is(a,button)[aria-disabled="true"],button:disabled{background:#ececea !important;color:#5c5c5c !important;border-color:#ececea !important;cursor:not-allowed}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+<dc-import name="FiHeader" cart="{{ cart }}" vat="{{ vat }}" on-vat="{{ setVat }}" hint-size="100%,180px"></dc-import>
+<main style="max-width: 1240px; margin: 0 auto; padding: 16px 24px 72px; display: flex; flex-direction: column; gap: 28px">
+
+<nav aria-label="{{ t.crumbLabel }}" style="font-size: 14px; color: #474747; display: flex; gap: 6px; flex-wrap: wrap">
+<a href="{{ homeHref }}" style="text-decoration: none; padding: 10px 0">{{ t.crumbHome }}</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
+<sc-if value="{{ isHub }}" hint-placeholder-val="{{ false }}"><span aria-current="page" style="padding: 10px 0; color: #111111; font-weight: 600">{{ t.crumbSection }}</span></sc-if>
+<sc-if value="{{ isGuide }}" hint-placeholder-val="{{ true }}"><a href="{{ hubHref }}" style="text-decoration: none; padding: 10px 0">{{ t.crumbSection }}</a><span style="padding: 10px 0; color: #bdbdbb">/</span><span aria-current="page" style="padding: 10px 0; color: #111111; font-weight: 600">{{ g.crumb }}</span></sc-if>
+</nav>
+
+<sc-if value="{{ isHub }}" hint-placeholder-val="{{ false }}">
+<div class="hb-page">
+
+<header class="hb-hero">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 640px">
+<h1 class="pg-h1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.04; letter-spacing: -0.02em; color: #111111">{{ h.h1 }}</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #474747">{{ h.lead }}</p>
+</div>
+<div class="hb-call">
+<span style="font-size: 14px; color: #5c5c5c">{{ h.callPre }}</span>
+<a href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.2; text-decoration: none; color: #111111">0920-52 00 56</a>
+</div>
+</header>
+
+<section aria-labelledby="hb-feat" class="hb-feat">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<div role="img" aria-label="{{ h.featAlt }}" class="hb-photo" style="{{ h.featImgStyle }}"></div>
+</figure>
+<div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5c5c5c">{{ h.featEyebrow }}</span>
+<h2 id="hb-feat" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; color: #111111; margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -0.01em">{{ h.featTitle }}</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #474747; max-width: 56ch">{{ h.featText }}</p>
+</div>
+<nav aria-label="{{ h.featTitle }}" class="hb-wells">
+<sc-for list="{{ h.tiles }}" as="c" hint-placeholder-count="5">
+<a href="{{ c.href }}" class="hb-well">
+<span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; color: #111111"><sc-if value="{{ c.i_betong }}"><svg width="48" height="44" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="30" cy="14" rx="24" ry="8" fill="#ececea"/><ellipse cx="30" cy="14" rx="14" ry="4.5" fill="#ffffff"/><path d="M6 14v26c0 4.4 10.7 8 24 8s24-3.6 24-8V14"/><path d="M6 27c0 4.4 10.7 8 24 8s24-3.6 24-8" stroke-dasharray="3 3"/></svg></sc-if><sc-if value="{{ c.i_slat }}"><svg width="48" height="44" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="30" cy="10" rx="13" ry="4.5" fill="#ececea"/><ellipse cx="30" cy="10" rx="9" ry="2.8" fill="#ffffff"/><path d="M17 10v34c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5V10"/></svg></sc-if><sc-if value="{{ c.i_korr }}"><svg width="48" height="44" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="30" cy="10" rx="13" ry="4.5" fill="#ececea"/><ellipse cx="30" cy="10" rx="9" ry="2.8" fill="#ffffff"/><path d="M17 10v34c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5V10"/><path d="M17 18c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5M17 25c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5M17 32c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5M17 39c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5"/></svg></sc-if><sc-if value="{{ c.i_hal }}"><svg width="48" height="44" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="30" cy="22" rx="27" ry="10" fill="#ececea"/><ellipse cx="30" cy="21" rx="9" ry="3.4" fill="#ffffff"/><path d="M3 22v8c0 5.5 12 10 27 10s27-4.5 27-10v-8"/></svg></sc-if><sc-if value="{{ c.i_vet }}"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M9.2 9.3a2.9 2.9 0 0 1 5.6 1c0 2-2.8 2.4-2.8 4.2"/><circle cx="12" cy="17.6" r="0.6" fill="currentColor"/></svg></sc-if></span>
+<span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><b style="font-size: 16px; line-height: 1.3">{{ c.title }}</b><span style="font-size: 14px; color: #5c5c5c">{{ c.sub }}</span></span>
+<span aria-hidden="true" style="color: #5c5c5c; display: flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+</a>
+</sc-for>
+</nav>
+<a href="{{ h.featHref }}" style="align-self: flex-start; font-size: 15px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">{{ h.featCta }}</a>
+</div>
+</section>
+
+<section aria-labelledby="hb-other" style="display: flex; flex-direction: column; gap: 20px">
+<h2 id="hb-other" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; color: #111111; margin: 0; font-size: 28px">{{ h.otherTitle }}</h2>
+<div class="hb-guides">
+<sc-for list="{{ h.guides }}" as="c" hint-placeholder-count="3">
+<a href="{{ c.href }}" class="hb-guide">
+<div role="img" aria-label="{{ c.alt }}" class="hb-thumb" style="{{ c.thumbStyle }}"></div>
+<span style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<b style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.2">{{ c.title }}</b>
+<span style="font-size: 15px; line-height: 1.5; color: #474747; max-width: 60ch">{{ c.text }}</span>
+<span style="font-size: 14px; color: #5c5c5c">{{ c.meta }}</span>
+</span>
+<span class="hb-go">{{ c.go }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="hb-mat" class="hb-mat">
+<svg viewBox="0 0 300 220" width="100%" role="img" aria-label="{{ h.matSvg }}" style="display: block">
+<circle cx="150" cy="96" r="84" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<circle cx="150" cy="96" r="56" fill="#f5f5f4" stroke="#111111" stroke-width="2"/>
+<path d="M98 96h104" stroke="#111111" stroke-width="2"/><path d="M98 96l9-5v10zM202 96l-9-5v10z" fill="#111111"/>
+<text x="150" y="86" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#111111">{{ h.matInner }}</text>
+<path d="M66 196h168M66 188v16M234 188v16" stroke="#474747" stroke-width="1.6"/>
+<path d="M66 180v-84M234 180v-84" stroke="#474747" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="150" y="216" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#474747">{{ h.matOuter }}</text>
+</svg>
+<div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<h2 id="hb-mat" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; color: #111111; margin: 0; font-size: 28px">{{ h.matTitle }}</h2>
+<ol class="hb-steps">
+<sc-for list="{{ h.matSteps }}" as="s" hint-placeholder-count="3"><li>{{ s }}</li></sc-for>
+</ol>
+<p style="margin: 0; font-size: 15px; color: #474747; max-width: 60ch">{{ h.matNote }}</p>
+<a href="{{ h.featHref }}" style="align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600">{{ h.matCta }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</section>
+
+<div class="hb-end">
+<div style="display: flex; flex-direction: column; gap: 32px">
+<section aria-labelledby="hb-none" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="hb-none" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; color: #111111; margin: 0; font-size: 22px">{{ h.noneTitle }}</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid #e2e2e0">
+<sc-for list="{{ h.none }}" as="x" hint-placeholder-count="3">
+<li><a href="{{ x.href }}" class="hb-row"><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><b>{{ x.title }}</b><span style="font-size: 14px; color: #474747">{{ x.text }}</span></span><span style="font-size: 14px; font-weight: 600; white-space: nowrap">{{ x.cta }}</span></a></li>
+</sc-for>
+</ul>
+</section>
+<section aria-labelledby="hb-help" style="display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 12px; background: #f5f5f4">
+<h2 id="hb-help" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; color: #111111; margin: 0; font-size: 22px">{{ h.helpTitle }}</h2>
+<p style="margin: 0; color: #474747; max-width: 56ch">{{ h.helpText }}</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<a href="tel:+46920520056" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none">{{ t.call }}</a>
+<a href="{{ h.featHref }}" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 6px; border: 1.5px solid #111111; background: #ffffff; font-weight: 600; text-decoration: none">{{ h.helpPhoto }}</a>
+</div>
+</section>
+</div>
+<section aria-labelledby="hb-faq" style="display: flex; flex-direction: column; gap: 4px">
+<h2 id="hb-faq" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; color: #111111; margin: 0; font-size: 22px; margin-bottom: 8px">{{ h.faqTitle }}</h2>
+<sc-for list="{{ h.faq }}" as="f" hint-placeholder-count="4">
+<details open style="border-bottom: 1px solid #e2e2e0"><summary style="cursor: pointer; min-height: 52px; display: flex; align-items: center; font-weight: 600">{{ f.q }}</summary><p style="margin: 0 0 16px; color: #474747; max-width: 60ch">{{ f.a }}</p></details>
+</sc-for>
+</section>
+</div>
+
+</div>
+</sc-if>
+
+<sc-if value="{{ isGuide }}" hint-placeholder-val="{{ true }}">
+<header style="display: flex; flex-direction: column; gap: 18px">
+<div role="group" aria-label="{{ t.tabsLabel }}" class="pg-tabs" style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{ tabs }}" as="b" hint-placeholder-count="4">
+<a href="{{ b.href }}" aria-current="{{ b.current }}" style="{{ b.style }}">{{ b.label }}</a>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px">
+<h1 class="pg-h1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.08; letter-spacing: -0.015em; color: #111111">{{ g.h1 }}</h1>
+<p style="margin: 0; font-size: 18px; color: #474747">{{ g.lead }}</p>
+</div>
+<a href="{{ catHref }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 600; font-size: 15px">{{ g.proSkip }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</header>
+
+<div class="pg-grid">
+
+<section id="pg-q" aria-live="polite" style="min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<sc-if value="{{ inQuestion }}" hint-placeholder-val="{{ true }}">
+<div class="pg-card" style="border: 1px solid #e2e2e0; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 24px; background: #ffffff">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; color: #474747">
+<span style="font-weight: 600">{{ progressLabel }}</span>
+<span>{{ optionalLabel }}</span>
+</div>
+<div role="progressbar" aria-label="{{ progressLabel }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progressPct }}" style="height: 6px; border-radius: 3px; background: #ececea; overflow: hidden"><div style="{{ progressStyle }}"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 id="pg-qh" tabindex="-1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 28px; line-height: 1.15; color: #111111; outline: none">{{ q.title }}</h2>
+<p style="margin: 0; color: #474747">{{ q.help }}</p>
+</div>
+
+<sc-if value="{{ q.hasOpts }}" hint-placeholder-val="{{ true }}">
+<div class="pg-opts" role="group" aria-label="{{ q.title }}">
+<sc-for list="{{ q.opts }}" as="o" hint-placeholder-count="6">
+<button type="button" class="pg-opt" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" aria-label="{{ o.aria }}" style="{{ o.style }}">
+<sc-if value="{{ o.hasIcon }}" hint-placeholder-val="{{ false }}">
+<span aria-hidden="true" style="width: 64px; height: 56px; display: flex; align-items: center; justify-content: center; color: #111111">
+<sc-if value="{{ o.iBetong }}"><svg width="60" height="54" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="30" cy="14" rx="24" ry="8" fill="#ececea"/><ellipse cx="30" cy="14" rx="14" ry="4.5" fill="#ffffff"/><path d="M6 14v26c0 4.4 10.7 8 24 8s24-3.6 24-8V14"/><path d="M6 27c0 4.4 10.7 8 24 8s24-3.6 24-8" stroke-dasharray="3 3"/></svg></sc-if>
+<sc-if value="{{ o.iSlat }}"><svg width="60" height="54" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="30" cy="10" rx="13" ry="4.5" fill="#ececea"/><ellipse cx="30" cy="10" rx="9" ry="2.8" fill="#ffffff"/><path d="M17 10v34c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5V10"/></svg></sc-if>
+<sc-if value="{{ o.iKorr }}"><svg width="60" height="54" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="30" cy="10" rx="13" ry="4.5" fill="#ececea"/><ellipse cx="30" cy="10" rx="9" ry="2.8" fill="#ffffff"/><path d="M17 10v34c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5V10"/><path d="M17 18c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5M17 25c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5M17 32c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5M17 39c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5"/></svg></sc-if>
+<sc-if value="{{ o.iMuff }}"><svg width="60" height="54" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="30" cy="9" rx="16" ry="5" fill="#ececea"/><ellipse cx="30" cy="9" rx="10" ry="3" fill="#ffffff"/><path d="M14 9v10c0 2 3 3.5 6 4.2M46 9v10c0 2-3 3.5-6 4.2"/><path d="M20 23v22c0 2 4.5 3.5 10 3.5s10-1.5 10-3.5V23"/></svg></sc-if>
+<sc-if value="{{ o.iHal }}"><svg width="60" height="54" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="30" cy="22" rx="27" ry="10" fill="#ececea"/><ellipse cx="30" cy="21" rx="9" ry="3.4" fill="#ffffff"/><path d="M3 22v8c0 5.5 12 10 27 10s27-4.5 27-10v-8"/></svg></sc-if>
+<sc-if value="{{ o.iRor }}"><svg width="60" height="54" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="30" cy="12" rx="7" ry="2.6" fill="#ececea"/><ellipse cx="30" cy="12" rx="4.5" ry="1.5" fill="#ffffff"/><path d="M23 12v32c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V12"/><path d="M8 47h44" stroke-dasharray="2 3"/></svg></sc-if>
+<sc-if value="{{ o.iPlan }}"><svg width="60" height="54" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 24h16M42 24h16"/><path d="M18 24v14h24V24" /><rect x="18" y="21" width="24" height="3" fill="#111111"/><path d="M2 28l4-4M8 28l4-4M48 28l4-4M54 28l4-4" stroke-width="1"/></svg></sc-if>
+<sc-if value="{{ o.iOver }}"><svg width="60" height="54" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 28h16M42 28h16"/><path d="M18 28v12h24V28" /><path d="M13 22h34l-2 4H15z" fill="#111111"/><path d="M8 18q-3 4 0 6M52 18q3 4 0 6" stroke-width="1.2"/></svg></sc-if>
+<sc-if value="{{ o.iInfill }}"><svg width="60" height="54" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 24h16M42 24h16"/><path d="M18 18v20h24V18"/><rect x="20" y="18" width="6" height="6" fill="#ececea"/><rect x="27" y="18" width="6" height="6" fill="#ececea"/><rect x="34" y="18" width="6" height="6" fill="#ececea"/><path d="M4 24h12M44 24h12" stroke-dasharray="3 3"/></svg></sc-if>
+<sc-if value="{{ o.iVet }}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M9.2 9.3a2.9 2.9 0 0 1 5.6 1c0 2-2.8 2.4-2.8 4.2"/><circle cx="12" cy="17.6" r="0.6" fill="currentColor"/></svg></sc-if>
+</span>
+</sc-if>
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<b style="font-size: 16px; line-height: 1.3; color: #111111">{{ o.title }}</b>
+<span style="font-size: 14px; color: #474747">{{ o.sub }}</span>
+</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: auto; padding-top: 4px">
+<span style="font-size: 13px; color: #5c5c5c">{{ o.count }}</span>
+<sc-if value="{{ o.badge }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: #111111; color: #ffffff">{{ o.badge }}</span></sc-if>
+</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ q.optInput }}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">{{ q.optInput.label }}
+<input value="{{ q.optInput.value }}" onInput="{{ q.optInput.onInput }}" inputmode="numeric" placeholder="{{ q.optInput.ph }}" style="min-height: 48px; max-width: 240px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit; font-weight: 400; font-size: 17px; background: #ffffff">
+<span style="font-size: 14px; font-weight: 400; color: #474747">{{ q.optInput.note }}</span>
+</label>
+</sc-if>
+
+<sc-if value="{{ q.isMeasure }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ m.hasShapes }}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="{{ m.shapeLabel }}" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="font-weight: 600; font-size: 15px; margin-right: 4px">{{ m.shapeLabel }}</span>
+<sc-for list="{{ m.shapes }}" as="s" hint-placeholder-count="3">
+<button type="button" onClick="{{ s.pick }}" aria-pressed="{{ s.pressed }}" style="{{ s.style }}">{{ s.label }}</button>
+</sc-for>
+</div>
+</sc-if>
+<div class="pg-mrow" data-ill="{{ m.hasIll }}">
+<sc-if value="{{ m.illRing }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 300 220" width="100%" role="img" aria-label="{{ m.illLabel }}" style="display: block">
+<circle cx="150" cy="96" r="84" fill="#ececea" stroke="#111111" stroke-width="2"/>
+<circle cx="150" cy="96" r="56" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<path d="M98 96h104" stroke="#111111" stroke-width="2"/><path d="M98 96l9-5v10zM202 96l-9-5v10z" fill="#111111"/>
+<text x="150" y="86" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#111111">{{ m.ill1 }}</text>
+<path d="M66 196h168M66 188v16M234 188v16" stroke="#474747" stroke-width="1.6"/>
+<path d="M66 180v-84M234 180v-84" stroke="#474747" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="150" y="216" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#474747">{{ m.ill2 }}</text>
+</svg>
+</sc-if>
+<sc-if value="{{ m.illRect }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 300 220" width="100%" role="img" aria-label="{{ m.illLabel }}" style="display: block">
+<rect x="40" y="20" width="220" height="160" rx="4" fill="#ececea" stroke="#111111" stroke-width="2"/>
+<rect x="70" y="44" width="160" height="112" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<path d="M76 100h148" stroke="#111111" stroke-width="2"/><path d="M76 100l9-5v10zM224 100l-9-5v10z" fill="#111111"/>
+<text x="150" y="90" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#111111">{{ m.ill1 }}</text>
+<path d="M150 50v40M150 110v40" stroke="#474747" stroke-width="1.6"/><path d="M150 50l-5 9h10zM150 150l-5-9h10z" fill="#474747"/>
+<text x="158" y="138" text-anchor="start" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#474747">{{ m.ill2 }}</text>
+</svg>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<sc-for list="{{ m.fields }}" as="fd" hint-placeholder-count="2">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">{{ fd.label }}
+<input value="{{ fd.value }}" onInput="{{ fd.onInput }}" inputmode="numeric" placeholder="{{ fd.ph }}" style="min-height: 48px; max-width: 240px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit; font-weight: 400; font-size: 17px; background: #ffffff">
+</label>
+</sc-for>
+<sc-if value="{{ m.hasQuick }}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="{{ t.mQuick }}" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ m.quick }}" as="b" hint-placeholder-count="4">
+<button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.pressed }}" style="{{ b.style }}">{{ b.label }}</button>
+</sc-for>
+</div>
+</sc-if>
+<span style="{{ m.noteStyle }}">{{ m.note }}</span>
+</div>
+</div>
+<sc-if value="{{ m.guideOpen }}" hint-placeholder-val="{{ false }}">
+<div style="border: 1.5px solid #111111; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: #f5f5f4">
+<h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 22px; color: #111111">{{ g.mg.title }}</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; align-items: start">
+<div role="img" aria-label="{{ g.mg.img }}" style="aspect-ratio: 4 / 3; border: 1.5px dashed #b9b9b7; background: #ececea; border-radius: 10px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; font-size: 14px; color: #474747">{{ g.mg.img }}</div>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ g.mg.steps }}" as="s" hint-placeholder-count="3"><li>{{ s }}</li></sc-for>
+</ol>
+</div>
+<p style="margin: 0; font-size: 15px; color: #474747">{{ g.mg.note }}</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button type="button" class="pg-btn" onClick="{{ m.closeGuide }}" style="min-height: 48px; padding: 0 20px; border: 0; border-radius: 6px; background: #111111; color: #ffffff; font: inherit; font-weight: 600; cursor: pointer">{{ t.gDone }}</button>
+<button type="button" class="pg-btn" onClick="{{ m.skipMeasure }}" style="min-height: 48px; padding: 0 20px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; cursor: pointer; color: #111111">{{ t.gSkip }}</button>
+</div>
+</div>
+</sc-if>
+</sc-if>
+
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid #e2e2e0; padding-top: 20px">
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+<sc-if value="{{ canBack }}" hint-placeholder-val="{{ true }}"><button type="button" class="pg-btn" onClick="{{ back }}" style="min-height: 48px; padding: 0 16px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; color: #111111"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>{{ t.back }}</button></sc-if>
+<sc-if value="{{ q.vetLabel }}" hint-placeholder-val="{{ true }}"><button type="button" class="pg-btn" onClick="{{ q.vet }}" aria-pressed="{{ q.vetPressed }}" style="min-height: 48px; padding: 0 12px; border: 0; background: none; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer">{{ q.vetLabel }}</button></sc-if>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+<sc-if value="{{ q.skipLabel }}" hint-placeholder-val="{{ false }}"><button type="button" class="pg-btn" onClick="{{ q.skip }}" style="min-height: 48px; padding: 0 16px; border: 0; background: none; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer">{{ q.skipLabel }}</button></sc-if>
+<sc-if value="{{ q.nextLabel }}" hint-placeholder-val="{{ true }}"><button type="button" class="pg-btn" onClick="{{ q.next }}" disabled="{{ q.nextDisabled }}" style="{{ q.nextStyle }}">{{ q.nextLabel }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isResult }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 id="pg-rh" tabindex="-1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.15; color: #111111; outline: none">{{ r.title }}</h2>
+<p style="margin: 0; color: #474747">{{ r.lead }}</p>
+</div>
+
+<sc-if value="{{ r.exit }}" hint-placeholder-val="{{ false }}">
+<div style="border: 1.5px solid #111111; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; background: #f5f5f4">
+<b style="font-family: Archivo, Inter, sans-serif; font-size: 22px; color: #111111">{{ r.exit.title }}</b>
+<span style="color: #474747; max-width: 620px">{{ r.exit.text }}</span>
+<a href="#" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none">{{ r.exit.link }}</a>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.none }}" hint-placeholder-val="{{ false }}">
+<div style="border: 1.5px dashed #111111; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+<b style="font-family: Archivo, Inter, sans-serif; font-size: 22px; color: #111111">{{ g.none.title }}</b>
+<span style="color: #474747; max-width: 620px">{{ g.none.text }}</span>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<sc-if value="{{ r.noneOffert }}" hint-placeholder-val="{{ false }}"><button type="button" class="pg-btn" onClick="{{ r.openOffert }}" style="min-height: 48px; padding: 0 20px; border: 0; border-radius: 6px; background: #111111; color: #ffffff; font: inherit; font-weight: 600; cursor: pointer">{{ g.none.cta }}</button></sc-if>
+<button type="button" class="pg-btn" onClick="{{ r.openKontakt }}" style="min-height: 48px; padding: 0 20px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; cursor: pointer">{{ t.noneContact }}</button>
+</div>
+<span style="font-size: 14px; color: #474747">{{ t.noneRelax }}</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{ r.relax }}" as="x" hint-placeholder-count="2">
+<button type="button" class="pg-btn" onClick="{{ x.go }}" style="min-height: 40px; padding: 0 14px; border: 1px solid #bdbdbb; border-radius: 999px; background: #ffffff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ x.label }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.hasRecs }}" hint-placeholder-val="{{ true }}">
+<div class="pg-recs">
+<sc-for list="{{ r.recs }}" as="p" hint-placeholder-count="3">
+<sc-if value="{{ p.priced }}" hint-placeholder-val="{{ true }}">
+<article style="border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; background: #ffffff"><a href="{{ p.href }}" tabindex="-1" aria-hidden="true" style="display: block; text-decoration: none"><sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center"><img src="{{ p.img }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; mix-blend-mode: multiply"></div></sc-if><sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ p.imgAlt }}" style="aspect-ratio: 4 / 3; background: #ececea; border-bottom: 1.5px dashed #b9b9b7; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #474747; position: relative">{{ t.imgPh }}</div></sc-if></a><div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1"><h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25; min-height: 43px"><a href="{{ p.href }}" style="color: #111111; text-decoration: none">{{ p.name }}</a></h3><sc-if value="{{ p.reason }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 6px; background: #f3f3f1; font-size: 13px; line-height: 1.4; color: #111111"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>{{ p.reason }}</span></div></sc-if><div style="display: flex; flex-direction: column; min-height: 108px"><sc-for list="{{ p.facts }}" as="f" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #e2e2e0"><span style="font-size: 13px; color: #5c5c5c">{{ f.l }}</span><span style="font-size: 14px; font-weight: 600; color: #111111; font-variant-numeric: tabular-nums; text-align: right">{{ f.v }}</span></div></sc-for></div><sc-if value="{{ p.hasSizes }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #5c5c5c">{{ p.sizesLabel }}</span><div role="group" aria-label="{{ p.sizesAria }}" style="display: flex; flex-wrap: wrap; column-gap: 5px; row-gap: 0"><sc-for list="{{ p.chips }}" as="z" hint-placeholder-count="4"><button type="button" onClick="{{ z.pick }}" aria-pressed="{{ z.on }}" style="min-height: 44px; padding: 0; border: 0; background: transparent; font: inherit; cursor: pointer; display: inline-flex; align-items: center"><span style="{{ z.style }}">{{ z.label }}</span></button></sc-for><sc-if value="{{ p.hasMore }}" hint-placeholder-val="{{ false }}"><a href="{{ p.href }}" style="min-height: 44px; padding: 0 6px; display: inline-flex; align-items: center; font-size: 13px; color: #474747; text-decoration: underline; text-underline-offset: 3px">{{ p.moreTxt }}</a></sc-if></div></div></sc-if><div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; color: #111111; font-variant-numeric: tabular-nums">{{ p.priceTxt }} <span style="font-family: Inter, sans-serif; font-weight: 400; font-size: 12px; color: #474747">{{ p.vat }}</span></span><span style="font-size: 13px; color: #5c5c5c; text-decoration: line-through">{{ p.wasTxt }}</span></div><a href="{{ p.href }}" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 6px; background: #111111; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap">{{ p.viewTxt }}<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></article>
+</sc-if>
+<sc-if value="{{ p.quote }}" hint-placeholder-val="{{ false }}">
+<article style="border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; background: #ffffff"><a href="{{ p.href }}" tabindex="-1" aria-hidden="true" style="display: block; text-decoration: none"><sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center"><img src="{{ p.img }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; mix-blend-mode: multiply"></div></sc-if><sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ p.imgAlt }}" style="aspect-ratio: 4 / 3; background: #ececea; border-bottom: 1.5px dashed #b9b9b7; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #474747; position: relative">{{ t.imgPh }}</div></sc-if></a><div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1"><h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25; min-height: 43px"><a href="{{ p.href }}" style="color: #111111; text-decoration: none">{{ p.name }}</a></h3><sc-if value="{{ p.reason }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 6px; background: #f3f3f1; font-size: 13px; line-height: 1.4; color: #111111"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>{{ p.reason }}</span></div></sc-if><div style="display: flex; flex-direction: column; min-height: 108px"><sc-for list="{{ p.facts }}" as="f" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #e2e2e0"><span style="font-size: 13px; color: #5c5c5c">{{ f.l }}</span><span style="font-size: 14px; font-weight: 600; color: #111111; font-variant-numeric: tabular-nums; text-align: right">{{ f.v }}</span></div></sc-for></div><sc-if value="{{ p.hasSizes }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #5c5c5c">{{ p.sizesLabel }}</span><div role="group" aria-label="{{ p.sizesAria }}" style="display: flex; flex-wrap: wrap; column-gap: 5px; row-gap: 0"><sc-for list="{{ p.chips }}" as="z" hint-placeholder-count="4"><button type="button" onClick="{{ z.pick }}" aria-pressed="{{ z.on }}" style="min-height: 44px; padding: 0; border: 0; background: transparent; font: inherit; cursor: pointer; display: inline-flex; align-items: center"><span style="{{ z.style }}">{{ z.label }}</span></button></sc-for><sc-if value="{{ p.hasMore }}" hint-placeholder-val="{{ false }}"><a href="{{ p.href }}" style="min-height: 44px; padding: 0 6px; display: inline-flex; align-items: center; font-size: 13px; color: #474747; text-decoration: underline; text-underline-offset: 3px">{{ p.moreTxt }}</a></sc-if></div></div></sc-if><div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; color: #111111; font-variant-numeric: tabular-nums">{{ p.priceTxt }} <span style="font-family: Inter, sans-serif; font-weight: 400; font-size: 12px; color: #474747">{{ p.vat }}</span></span></div><button type="button" class="pg-btn" onClick="{{ r.openOffert }}" style="min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; font-size: 15px; color: #111111; cursor: pointer">{{ t.quoteAdd }}</button></div></div></article>
+</sc-if>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.note }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 16px 20px; border-left: 4px solid #111111; background: #f5f5f4; border-radius: 0 10px 10px 0; color: #1a1a1a">{{ r.note }}</p>
+</sc-if>
+
+<sc-if value="{{ r.help }}" hint-placeholder-val="{{ false }}">
+<div style="border: 1.5px solid #111111; border-radius: 12px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; background: #f5f5f4">
+<div style="display: flex; flex-direction: column; gap: 4px; max-width: 560px">
+<b style="font-size: 18px; color: #111111">{{ t.helpTitle }}</b>
+<span style="font-size: 15px; color: #474747">{{ r.helpText }}</span>
+</div>
+<button type="button" class="pg-btn" onClick="{{ r.openFoto }}" style="min-height: 48px; padding: 0 20px; border: 0; border-radius: 6px; background: #111111; color: #ffffff; font: inherit; font-weight: 600; cursor: pointer">{{ t.helpBtn }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.offert }}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px solid #e2e2e0; border-radius: 12px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 4px; max-width: 560px">
+<b style="font-size: 18px; color: #111111">{{ g.off.title }}</b>
+<span style="font-size: 15px; color: #474747">{{ g.off.text }}</span>
+</div>
+<button type="button" class="pg-btn" onClick="{{ r.openOffert }}" style="min-height: 48px; padding: 0 20px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; cursor: pointer">{{ g.off.btn }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ formOpen }}" hint-placeholder-val="{{ false }}">
+<div id="pg-form" class="pg-card" style="border: 1.5px solid #111111; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 18px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 22px; line-height: 1.2; color: #111111">{{ f.title }}</h3>
+<button type="button" class="pg-btn" onClick="{{ f.close }}" style="min-height: 44px; padding: 0 12px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; cursor: pointer; color: #111111">{{ t.fClose }}</button>
+</div>
+<sc-if value="{{ f.sent }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 16px; border-radius: 10px; background: #f5f5f4">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>
+<div style="display: flex; flex-direction: column; gap: 4px"><b style="color: #111111">{{ t.fSentTitle }}</b><span style="color: #474747">{{ f.sentText }}</span></div>
+</div>
+</sc-if>
+<sc-if value="{{ f.editing }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ f.submit }}" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 10px; background: #f5f5f4">
+<b style="font-size: 14px; color: #111111">{{ t.fCarry }}</b>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+<sc-for list="{{ f.summary }}" as="s" hint-placeholder-count="4"><li><span style="color: #474747">{{ s.group }}:</span> <b style="color: #111111; font-weight: 600">{{ s.value }}</b></li></sc-for>
+</ul>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">{{ t.fName }}<input value="{{ f.name }}" onInput="{{ f.typeName }}" autocomplete="name" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit; font-weight: 400; background: #ffffff"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">{{ t.fContact }}<input value="{{ f.contact }}" onInput="{{ f.typeContact }}" required="{{ true }}" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit; font-weight: 400; background: #ffffff"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">{{ t.fZip }}<input value="{{ f.zip }}" onInput="{{ f.typeZip }}" inputmode="numeric" autocomplete="postal-code" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit; font-weight: 400; background: #ffffff"></label>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-weight: 600; font-size: 15px">{{ t.fPhoto }}</span>
+<label style="align-self: flex-start; min-height: 48px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border: 1.5px dashed #111111; border-radius: 6px; font-weight: 600; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>{{ f.photoLabel }}<input type="file" accept="image/*,application/pdf" onChange="{{ f.pickPhoto }}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">{{ t.fMsg }}<textarea onInput="{{ f.typeMsg }}" rows="3" placeholder="{{ t.fMsgPh }}" style="border: 1.5px solid #8a8a88; border-radius: 6px; padding: 10px 12px; font: inherit; font-weight: 400; background: #ffffff; resize: vertical">{{ f.msg }}</textarea></label>
+<button type="submit" class="pg-btn" style="align-self: flex-start; min-height: 48px; padding: 0 28px; border: 0; border-radius: 6px; background: #111111; color: #ffffff; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer">{{ f.submitLabel }}</button>
+</form>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ r.hasAcc }}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="pg-acc" style="display: flex; flex-direction: column; gap: 12px">
+<h3 id="pg-acc" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 20px; color: #111111">{{ g.accTitle }}</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid #e2e2e0">
+<sc-for list="{{ r.acc }}" as="a" hint-placeholder-count="2">
+<li style="display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #e2e2e0">
+<div role="img" aria-label="{{ a.name }}" style="width: 56px; height: 56px; border-radius: 8px; background: #ececea; border: 1px dashed #b9b9b7"></div>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><b style="color: #111111; font-size: 15px">{{ a.name }}</b><span style="font-size: 14px; color: #474747">{{ a.why }}</span></div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><b style="white-space: nowrap; color: #111111">{{ a.price }}</b><a href="#" style="font-size: 14px; font-weight: 600; min-height: 32px; display: inline-flex; align-items: center">{{ t.view }}</a></div>
+</li>
+</sc-for>
+</ul>
+</section>
+</sc-if>
+
+<sc-if value="{{ r.hasAll }}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="pg-all" style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid #e2e2e0; padding-top: 24px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<h3 id="pg-all" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 20px; color: #111111">{{ r.allTitle }}</h3>
+<a href="{{ catHref }}" style="font-weight: 600; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center">{{ t.openCat }}</a>
+</div>
+<div role="group" aria-label="{{ t.chipsLabel }}" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="3">
+<button type="button" onClick="{{ c.remove }}" aria-label="{{ c.aria }}" style="min-height: 36px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid #111111; border-radius: 999px; background: #ffffff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ c.label }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</sc-for>
+</div>
+<div class="pg-recs">
+<sc-for list="{{ r.all }}" as="p" hint-placeholder-count="3">
+<sc-if value="{{ p.priced }}" hint-placeholder-val="{{ true }}">
+<article style="border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; background: #ffffff"><a href="{{ p.href }}" tabindex="-1" aria-hidden="true" style="display: block; text-decoration: none"><sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center"><img src="{{ p.img }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; mix-blend-mode: multiply"></div></sc-if><sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ p.imgAlt }}" style="aspect-ratio: 4 / 3; background: #ececea; border-bottom: 1.5px dashed #b9b9b7; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #474747; position: relative">{{ t.imgPh }}</div></sc-if></a><div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1"><h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25; min-height: 43px"><a href="{{ p.href }}" style="color: #111111; text-decoration: none">{{ p.name }}</a></h3><sc-if value="{{ p.reason }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 6px; background: #f3f3f1; font-size: 13px; line-height: 1.4; color: #111111"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>{{ p.reason }}</span></div></sc-if><div style="display: flex; flex-direction: column; min-height: 108px"><sc-for list="{{ p.facts }}" as="f" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #e2e2e0"><span style="font-size: 13px; color: #5c5c5c">{{ f.l }}</span><span style="font-size: 14px; font-weight: 600; color: #111111; font-variant-numeric: tabular-nums; text-align: right">{{ f.v }}</span></div></sc-for></div><sc-if value="{{ p.hasSizes }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #5c5c5c">{{ p.sizesLabel }}</span><div role="group" aria-label="{{ p.sizesAria }}" style="display: flex; flex-wrap: wrap; column-gap: 5px; row-gap: 0"><sc-for list="{{ p.chips }}" as="z" hint-placeholder-count="4"><button type="button" onClick="{{ z.pick }}" aria-pressed="{{ z.on }}" style="min-height: 44px; padding: 0; border: 0; background: transparent; font: inherit; cursor: pointer; display: inline-flex; align-items: center"><span style="{{ z.style }}">{{ z.label }}</span></button></sc-for><sc-if value="{{ p.hasMore }}" hint-placeholder-val="{{ false }}"><a href="{{ p.href }}" style="min-height: 44px; padding: 0 6px; display: inline-flex; align-items: center; font-size: 13px; color: #474747; text-decoration: underline; text-underline-offset: 3px">{{ p.moreTxt }}</a></sc-if></div></div></sc-if><div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; color: #111111; font-variant-numeric: tabular-nums">{{ p.priceTxt }} <span style="font-family: Inter, sans-serif; font-weight: 400; font-size: 12px; color: #474747">{{ p.vat }}</span></span><span style="font-size: 13px; color: #5c5c5c; text-decoration: line-through">{{ p.wasTxt }}</span></div><a href="{{ p.href }}" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 6px; background: #111111; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap">{{ p.viewTxt }}<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></article>
+</sc-if>
+<sc-if value="{{ p.quote }}" hint-placeholder-val="{{ false }}">
+<article style="border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; background: #ffffff"><a href="{{ p.href }}" tabindex="-1" aria-hidden="true" style="display: block; text-decoration: none"><sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center"><img src="{{ p.img }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; mix-blend-mode: multiply"></div></sc-if><sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ p.imgAlt }}" style="aspect-ratio: 4 / 3; background: #ececea; border-bottom: 1.5px dashed #b9b9b7; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #474747; position: relative">{{ t.imgPh }}</div></sc-if></a><div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1"><h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25; min-height: 43px"><a href="{{ p.href }}" style="color: #111111; text-decoration: none">{{ p.name }}</a></h3><sc-if value="{{ p.reason }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 6px; background: #f3f3f1; font-size: 13px; line-height: 1.4; color: #111111"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>{{ p.reason }}</span></div></sc-if><div style="display: flex; flex-direction: column; min-height: 108px"><sc-for list="{{ p.facts }}" as="f" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #e2e2e0"><span style="font-size: 13px; color: #5c5c5c">{{ f.l }}</span><span style="font-size: 14px; font-weight: 600; color: #111111; font-variant-numeric: tabular-nums; text-align: right">{{ f.v }}</span></div></sc-for></div><sc-if value="{{ p.hasSizes }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #5c5c5c">{{ p.sizesLabel }}</span><div role="group" aria-label="{{ p.sizesAria }}" style="display: flex; flex-wrap: wrap; column-gap: 5px; row-gap: 0"><sc-for list="{{ p.chips }}" as="z" hint-placeholder-count="4"><button type="button" onClick="{{ z.pick }}" aria-pressed="{{ z.on }}" style="min-height: 44px; padding: 0; border: 0; background: transparent; font: inherit; cursor: pointer; display: inline-flex; align-items: center"><span style="{{ z.style }}">{{ z.label }}</span></button></sc-for><sc-if value="{{ p.hasMore }}" hint-placeholder-val="{{ false }}"><a href="{{ p.href }}" style="min-height: 44px; padding: 0 6px; display: inline-flex; align-items: center; font-size: 13px; color: #474747; text-decoration: underline; text-underline-offset: 3px">{{ p.moreTxt }}</a></sc-if></div></div></sc-if><div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; color: #111111; font-variant-numeric: tabular-nums">{{ p.priceTxt }} <span style="font-family: Inter, sans-serif; font-weight: 400; font-size: 12px; color: #474747">{{ p.vat }}</span></span></div><button type="button" class="pg-btn" onClick="{{ r.openOffert }}" style="min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; font-size: 15px; color: #111111; cursor: pointer">{{ t.quoteAdd }}</button></div></div></article>
+</sc-if>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<div style="display: flex; gap: 12px 24px; flex-wrap: wrap; align-items: center; border-top: 1px solid #e2e2e0; padding-top: 20px">
+<button type="button" class="pg-btn" onClick="{{ backFromResult }}" style="min-height: 48px; padding: 0 16px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; cursor: pointer; color: #111111">{{ t.changeAnswers }}</button>
+<button type="button" class="pg-btn" onClick="{{ restart }}" style="min-height: 48px; padding: 0 4px; border: 0; background: none; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer">{{ t.restart }}</button>
+<sc-if value="{{ r.showFotoLink }}" hint-placeholder-val="{{ true }}"><button type="button" class="pg-btn" onClick="{{ r.openFoto }}" style="min-height: 48px; padding: 0 4px; border: 0; background: none; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer">{{ t.fotoLink }}</button></sc-if>
+<a href="{{ hubHref }}" style="min-height: 48px; display: inline-flex; align-items: center; font-weight: 600">{{ t.otherGuides }}</a>
+</div>
+
+</div>
+</sc-if>
+</section>
+
+<aside class="pg-side" aria-labelledby="pg-sh" style="display: flex; flex-direction: column; gap: 16px">
+<div style="border: 1px solid #e2e2e0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: #ffffff">
+<div aria-live="polite" style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 34px; line-height: 1.1; color: #111111">{{ countBig }}</span>
+<span style="font-size: 14px; color: #474747">{{ countSub }}</span>
+</div>
+<div style="height: 6px; border-radius: 3px; background: #ececea; overflow: hidden"><div style="{{ countBarStyle }}"></div></div>
+<h2 id="pg-sh" style="margin: 8px 0 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #111111">{{ t.yourAnswers }}</h2>
+<sc-if value="{{ noAnswers }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #474747">{{ t.noAnswers }}</p></sc-if>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<sc-for list="{{ answers }}" as="a" hint-placeholder-count="3">
+<li style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #ececea">
+<span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">{{ a.group }}</span><span style="font-size: 15px; color: #111111">{{ a.value }}</span></span>
+<button type="button" onClick="{{ a.edit }}" aria-label="{{ a.aria }}" style="min-height: 36px; padding: 0 6px; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer">{{ t.edit }}</button>
+</li>
+</sc-for>
+</ul>
+<a href="{{ catHref }}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; border: 1.5px solid #111111; border-radius: 6px; font-weight: 600; text-decoration: none; text-align: center">{{ showInList }}</a>
+</div>
+<div style="border-radius: 12px; padding: 20px 24px; background: #ececea; display: flex; flex-direction: column; gap: 6px">
+<b style="color: #111111">{{ t.stuckTitle }}</b>
+<span style="font-size: 14px; color: #474747">{{ t.stuckText }}</span>
+<a href="tel:+46920520056" style="font-weight: 600; min-height: 40px; display: inline-flex; align-items: center">{{ t.call }}</a>
+</div>
+</aside>
+
+</div>
+</sc-if>
+</main>
+<div class="pg-bar" data-show="{{ barShow }}">
+<span style="display: flex; flex-direction: column; line-height: 1.25"><b style="font-family: Archivo, Inter, sans-serif; font-size: 18px; color: #111111">{{ countBig }}</b><span style="font-size: 13px; color: #474747">{{ countSub }}</span></span>
+<a href="{{ catHref }}" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none; white-space: nowrap">{{ t.barShow }}</a>
+</div>
+<dc-import name="FiFooter" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"preset":{"editor":null},"$preview":{"width":1440,"height":3422}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: null, ans: {}, m: {}, skipM: {}, done: {}, extra: {}, guideOpen: true, vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl'), form: null, sent: false, fName: '', fContact: '', fZip: '', fMsg: '', fPhoto: '' };
+  }
+  renderVals() {
+    const LANG = 'fi';
+    const L = (sv, fi) => (LANG === 'fi' ? fi : sv);
+    const PAGES = { sv: { self: 'SvProduktguide.dc.html', home: 'SvStartsida.dc.html', cat: 'SvSortiment.dc.html', product: 'SvProdukt.dc.html', cart: 'SvVarukorg.dc.html', locale: 'sv-SE' }, fi: { self: 'FiTuoteapuri.dc.html', home: 'FiEtusivu.dc.html', cat: 'FiValikoima.dc.html', product: 'FiTuote.dc.html', cart: 'FiOstoskori.dc.html', locale: 'fi-FI' } };
+    const P = PAGES[LANG];
+    const S = this.state;
+    const loc = P.locale;
+    const fmtN = (n) => (n == null ? '' : Number(n).toLocaleString(loc));
+    const fmt = (n) => (n == null ? '' : Math.round(S.vat === 'exkl' ? n / 1.25 : n).toLocaleString(loc) + ' kr');
+    const num = (v, lo, hi) => { const n = parseInt(String(v == null ? '' : v).replace(/\s/g, ''), 10); return n >= (lo || 1) && n <= (hi || 3000) ? n : null; };
+    const LOADS = ['A15', 'B125', 'C250', 'D400', 'E600', 'F900'];
+    const rank = (c) => LOADS.indexOf(c);
+    const TONS = { A15: '1,5', B125: '12,5', C250: '25', D400: '40', E600: '60', F900: '90' };
+
+    // ---------- yhteiset tekstit ----------
+    const T = LANG === 'fi' ? {
+      crumbLabel: 'Olet tässä', crumbHome: 'Etusivu', crumbSection: 'Löydä oikea tuote', tabsLabel: 'Tuoteapurit',
+      hubH1: 'Löydä oikea tuote', hubLead: 'Valitse, mitä etsit. Vastaa muutamaan kysymykseen, samoihin kuin kysymme puhelimessa, niin näet heti, mikä sopii.', hubStart: 'Aloita apuri',
+      hubMeasureTitle: 'Mittaa kaivo: yksi mitta riittää', hubMeasureText: 'Kuva näyttää, mistä mitataan. Kevyen kannen valintaan riittää yleensä renkaan sisämitta.', hubMeasureLink: 'Näin mittaat', hubCallText: 'Kerro kohteesta puhelimessa, niin autamme valitsemaan.',
+      progress: (i, n) => 'Kysymys ' + i + ' / ' + n, optional: 'Vapaaehtoinen', back: 'Takaisin', next: 'Seuraava', toResult: 'Näytä ehdotukset', skip: 'Ohita', vet: 'En tiedä', skipped: 'Ohitettu',
+      count: (n) => n + (n === 1 ? ' tuote sopii' : ' tuotetta sopii'), countSub: (n, noun) => 'valikoiman ' + n + ' ' + noun, barShow: 'Näytä listana', showInList: (n) => 'Näytä ' + n + ' tuotelistassa',
+      yourAnswers: 'Vastauksesi', noAnswers: 'Ei vielä vastauksia. Jokaisesta vastauksesta tulee suodatin tuotelistaan.', edit: 'Muuta', editAria: (g) => 'Muuta: ' + g,
+      stuckTitle: 'Jumissa?', stuckText: 'Soita meille, tai vastaa En tiedä ja lähetä kuva lopussa.', call: 'Soita 0920-52 00 56',
+      optCount: (n) => n + (n === 1 ? ' tuote' : ' tuotetta'),
+      mQuick: 'Yleiset mitat', mEmpty: 'Kirjoita mitta, niin näet heti, montako tuotetta sopii.', mBad: 'Kirjoita mitta millimetreinä, esimerkiksi 600.', mFit: (n, v) => n + (n === 1 ? ' tuote sopii: ' : ' tuotetta sopii: ') + v + '.', mNone: (v) => 'Mikään valikoiman tuote ei sovi: ' + v + '. Jatka silti, niin katsomme, mitä voidaan tehdä.',
+      gDone: 'Olen mitannut', gSkip: 'En pysty mittaamaan nyt',
+      resTitle: 'Nämä sopivat vastauksiisi', resLead: (n) => (n === 1 ? '1 tuote sopii vastauksiisi.' : n + ' tuotetta sopii vastauksiisi. Nämä ehdotamme ensin.'), resNoneTitle: 'Valmista tuotetta ei löytynyt', resNoneLead: 'Mikään valikoiman tuote ei sovi kaikkiin vastauksiisi. Tässä vaihtoehdot eteenpäin.', resExitTitle: 'Tähän on oma polkunsa',
+      best: 'Paras vastine', quoteAdd: 'Lisää tarjouspyyntöön', was: 'Norm. ', noCls: 'Luokka vahvistetaan', viewProduct: 'Näytä tuote', imgPh: 'Tuotekuva', view: 'Näytä', quotePrice: 'Hinta tarjouksella', quoteCta: 'Pyydä tarjous tästä',
+      helpTitle: 'Epävarma jostain? Lähetä kuva ja mitat, autamme', helpText: (k) => 'Vastasit En tiedä ' + k + ' kysymykseen. Ehdotukset perustuvat siihen, mitä tiesit. Vastauksesi kulkevat mukana, joten mitään ei tarvitse kirjoittaa kahdesti.', helpBtn: 'Lähetä kuva ja mitat',
+      noneContact: 'Ota yhteyttä vastauksillasi', noneRelax: 'Tai muuta yhtä vastausta:', relax: (g) => 'Poista: ' + g,
+      allTitle: (n) => 'Muut ' + n + ' sopivaa', openCat: 'Avaa kategoriassa samoilla suodattimilla', chipsLabel: 'Valitut suodattimet', removeAria: (l) => 'Poista suodatin ' + l,
+      changeAnswers: 'Muuta vastauksia', restart: 'Aloita alusta', fotoLink: 'Epävarma? Lähetä kuva ja mitat', otherGuides: 'Muut tuoteapurit',
+      fTitle: { foto: 'Lähetä kuva ja mitat, autamme', offert: 'Pyydä tarjous', kontakt: 'Ota yhteyttä vastauksillasi' }, fClose: 'Sulje', fCarry: 'Vastauksesi kulkevat mukana',
+      fName: 'Nimi', fContact: 'Puhelin tai sähköposti', fZip: 'Postinumero', fPhoto: 'Kuva tai piirros (vapaaehtoinen)', fPhotoBtn: 'Valitse tiedosto', fPhotoPicked: (n) => 'Valittu: ' + n, fMsg: 'Viesti (vapaaehtoinen)', fMsgPh: 'Esimerkiksi määrä, toimitusaika tai miltä kohde näyttää',
+      fSend: { foto: 'Lähetä kuva ja mitat', offert: 'Lähetä tarjouspyyntö', kontakt: 'Lähetä' }, fSentTitle: 'Kiitos, saimme tietosi.', fSentText: (c) => 'Otamme yhteyttä (' + c + ') niin pian kuin voimme.'
+    } : {
+      crumbLabel: 'Du är här', crumbHome: 'Startsida', crumbSection: 'Hitta rätt produkt', tabsLabel: 'Produktguider',
+      hubH1: 'Hitta rätt produkt', hubLead: 'Välj vad du letar efter. Svara på några frågor, samma som vi ställer i telefon, så ser du direkt vad som passar.', hubStart: 'Starta guiden',
+      hubMeasureTitle: 'Mäta brunnen: ett mått räcker', hubMeasureText: 'Bilden visar var du mäter. För ett lätt lock räcker oftast ringens innermått.', hubMeasureLink: 'Så mäter du', hubCallText: 'Berätta om projektet i telefon så hjälper vi dig välja.',
+      progress: (i, n) => 'Fråga ' + i + ' av ' + n, optional: 'Frivillig', back: 'Tillbaka', next: 'Nästa', toResult: 'Visa förslag', skip: 'Hoppa över', vet: 'Vet inte', skipped: 'Hoppade över',
+      count: (n) => n + (n === 1 ? ' produkt passar' : ' produkter passar'), countSub: (n, noun) => 'av ' + n + ' ' + noun + ' i sortimentet', barShow: 'Visa i listan', showInList: (n) => 'Visa ' + n + ' i produktlistan',
+      yourAnswers: 'Dina svar', noAnswers: 'Inga svar än. Varje svar blir ett filter i produktlistan.', edit: 'Ändra', editAria: (g) => 'Ändra ' + g,
+      stuckTitle: 'Fastnat?', stuckText: 'Ring oss, eller svara Vet inte och skicka ett foto i slutet.', call: 'Ring 0920-52 00 56',
+      optCount: (n) => n + (n === 1 ? ' produkt' : ' produkter'),
+      mQuick: 'Vanliga mått', mEmpty: 'Skriv måttet, så ser du direkt hur många produkter som passar.', mBad: 'Skriv måttet i millimeter, till exempel 600.', mFit: (n, v) => n + (n === 1 ? ' produkt passar ' : ' produkter passar ') + v + '.', mNone: (v) => 'Ingen produkt i sortimentet passar ' + v + '. Fortsätt ändå, så ser vi vad som går att göra.',
+      gDone: 'Jag har mätt', gSkip: 'Jag kan inte mäta nu',
+      resTitle: 'Det här passar dina svar', resLead: (n) => (n === 1 ? '1 produkt passar dina svar.' : n + ' produkter passar dina svar. Här är de vi föreslår först.'), resNoneTitle: 'Vi hittar ingen färdig produkt', resNoneLead: 'Ingen produkt i sortimentet passar alla dina svar. Här är vägarna vidare.', resExitTitle: 'Det här har en egen väg',
+      best: 'Bäst match', quoteAdd: 'Lägg till i offertförfrågan', was: 'Ord. ', noCls: 'Klass bekräftas', viewProduct: 'Visa produkten', imgPh: 'Produktbild', view: 'Visa', quotePrice: 'Pris på offert', quoteCta: 'Begär offert på den här',
+      helpTitle: 'Osäker på något? Skicka foto och mått, vi hjälper dig', helpText: (k) => 'Du svarade Vet inte på ' + k + (k === 1 ? ' fråga' : ' frågor') + '. Förslagen bygger på det du visste. Dina svar följer med, så du skriver ingenting två gånger.', helpBtn: 'Skicka foto och mått',
+      noneContact: 'Kontakta oss med dina svar', noneRelax: 'Eller ändra ett svar:', relax: (g) => 'Ta bort: ' + g,
+      allTitle: (n) => 'Övriga ' + n + ' som också passar', openCat: 'Öppna i kategorin med samma filter', chipsLabel: 'Valda filter', removeAria: (l) => 'Ta bort filter ' + l,
+      changeAnswers: 'Ändra svaren', restart: 'Börja om', fotoLink: 'Osäker? Skicka foto och mått', otherGuides: 'Andra produktguider',
+      fTitle: { foto: 'Skicka foto och mått, vi hjälper dig', offert: 'Begär offert', kontakt: 'Kontakta oss med dina svar' }, fClose: 'Stäng', fCarry: 'Dina svar följer med',
+      fName: 'Namn', fContact: 'Telefon eller e-post', fZip: 'Postnummer', fPhoto: 'Foto eller ritning (valfritt)', fPhotoBtn: 'Välj fil', fPhotoPicked: (n) => 'Vald fil: ' + n, fMsg: 'Meddelande (valfritt)', fMsgPh: 'Till exempel antal, leveranstid eller hur platsen ser ut',
+      fSend: { foto: 'Skicka foto och mått', offert: 'Skicka offertförfrågan', kontakt: 'Skicka' }, fSentTitle: 'Tack, vi har fått dina uppgifter.', fSentText: (c) => 'Vi hör av oss till ' + c + ' så snart vi kan.'
+    };
+
+    // =====================================================================
+    // Apurien asetukset. Sama komponentti, vain kysymykset, tuotteet,
+    // perustelut ja lisätarvikkeet vaihtuvat. Tuotteet: oikea otos
+    // Store API:sta 25.11.2026. Painot ja luokat osin arvioita (merkitty "arvio").
+    // =====================================================================
+    const known = (v) => v != null && v !== 'vet' && v !== '__skip';
+
+    // ---------- 1. brunnslock ----------
+    const BL_CONCRETE = ['betong', 'muff', 'hal600'];
+    const blKind = (A) => (A.typ === 'ror' ? 'ror' : A.typ === 'hal600' ? 'hal600' : ['slat', 'korr', 'muff'].indexOf(A.typ) >= 0 ? 'plast' : 'betong');
+    // Kevyet betonikaivon kannet tulevat yhteisestä datasta window.SB_LIDS (support.js, tuotedata-master.xlsx),
+    // jotta apuri, kategoria ja tuotesivu näyttävät samat nimet, hinnat, mitat, painot ja luokat.
+    // Apurin omat kentät: w (kaivotyypit), f ja opt (ominaisuudet), pop (suosio myynnin mukaan).
+    // Kun masterissa arvo puuttuu (null), käytetään arviota ja merkitään se (kgEst).
+    const SBL = typeof window !== 'undefined' && window.SB_LIDS ? window.SB_LIDS : null;
+    const BL_OWN = {
+      p99770: { f: ['las', 'tat'], hal: true }, p99780: { f: ['las', 'tat'], hal: true }, p125050030085: { w: ['slat', 'korr'], f: ['las', 'tat'], hal: true },
+      p1019700: { w: ['slat', 'korr'], f: ['las', 'tat'] }, p1019250: { w: ['slat', 'korr'] }, p1019600: { w: ['slat', 'korr'] },
+      p7015067: { w: ['slat'], f: ['las', 'tat'], hal: true }, 'comp-750': { hal: true }, 'pe-800': { hal: true }
+    };
+    const BL_MAT = { comp: 'komposit', pe: 'pe', iron: 'gjutjarn' };
+    const BL_KG_EST = { pe: 7, gap: 8 }; // arvio: PE- ja GAP-kansien paino puuttuu masterista
+    const BL_SB = !SBL ? [] : SBL.items.slice().sort((x, y) => (y.sold || 0) - (x.sold || 0)).map((it, i) => {
+      const own = BL_OWN[it.id] || {};
+      const mat = BL_MAT[it.mat] || (it.fam === 'gap' ? 'gap' : 'pe');
+      const kgEst = it.kg == null;
+      // Composite: venttiili esiporatulla reiällä (SB_LIDS.acc 'hal') ja oma tiiviste; PE ja GAP: venttiili ja tiiviste lisävarusteena
+      const opt = it.fam === 'comp' ? ['vent', 'tat'] : (it.fam === 'pe' || it.fam === 'gap') ? ['vent', 'tat'] : [];
+      return { id: it.id, sku: it.sku, n: [it.sv, it.fi], w: ['betong'].concat(own.w || []).concat(own.hal || (it.lo <= 600 && it.hi >= 600 && it.fam) ? ['hal600'] : []),
+        cls: it.cls, mat: mat, kg: kgEst ? (BL_KG_EST[it.fam] || BL_KG_EST[it.mat] || 8) : it.kg, kgEst: kgEst, price: it.price, reg: it.reg,
+        lo: it.lo, hi: it.hi, olo: it.olo, ohi: it.ohi, f: own.f || ['las'], opt: opt.filter((x) => (own.f || []).indexOf(x) < 0), seal: it.seal, sealName: it.sealName, d: it.d,
+        href: it.fam === 'comp' && SBL.families.comp.page ? P.product + '?size=' + it.d : null, pop: i + 1 };
+    });
+    const ACC_SB = {}; (SBL ? SBL.acc : []).forEach((a) => { ACC_SB[a.id] = a; });
+    const brunnslock = {
+      id: 'brunnslock', tab: L('Brunnslock', 'Kaivonkansi'), crumb: L('Brunnslock', 'Kaivonkansi'),
+      h1: L('Hitta rätt brunnslock', 'Löydä oikea kaivonkansi'),
+      lead: L('Svara på några frågor om din brunn. Varje svar filtrerar sortimentet, så du ser direkt hur många lock som passar. Mätningen kommer sist, och vi visar hur du gör.', 'Vastaa muutamaan kysymykseen kaivostasi. Jokainen vastaus rajaa valikoimaa, joten näet heti, montako kantta sopii. Mittaus tulee viimeisenä, ja näytämme, miten se tehdään.'),
+      proSkip: L('Vet du redan mått och klass? Gå direkt till filtren', 'Tiedätkö jo mitat ja luokan? Siirry suoraan suodattimiin'),
+      hub: [L('Brunnslock', 'Kaivonkansi'), L('Brunnstyp, mått och vad som går över locket. Lätta lock som du lyfter själv.', 'Kaivotyyppi, mitat ja mitä kannen yli kulkee. Kevyet kannet, jotka nostat itse.'), L('Högst 5 frågor', 'Enintään 5 kysymystä')],
+      noun: L('brunnslock', 'kaivonkannesta'), cat: 'kat=lock&sub=latta',
+      mg: { title: L('Så mäter du brunnen', 'Näin mittaat kaivon'), img: L('Bild: tumstock över betongringen, innermått och yttermått', 'Kuva: mittakeppi betonirenkaan päällä, sisämitta ja ulkomitta'),
+        steps: L(['Lyft av det gamla locket och borsta rent kanten.', 'Lägg tumstocken över hålet, rakt genom mitten. Det är innermåttet.', 'Mät från ytterkant till ytterkant på ringen. Det är yttermåttet.'], ['Nosta vanha kansi pois ja harjaa reuna puhtaaksi.', 'Aseta mittakeppi aukon yli, suoraan keskeltä. Se on sisämitta.', 'Mittaa renkaan ulkoreunasta ulkoreunaan. Se on ulkomitta.']),
+        note: L('Ett mått räcker för att börja. Med båda blir förslaget säkrare.', 'Yksi mitta riittää alkuun. Kahdella mitalla ehdotus on varmempi.'), later: L('Mäter senare', 'Mittaan myöhemmin') },
+      zero: L('Inget lock, vi gör ett på mått', 'Ei kantta, teemme mittatilauksena'),
+      none: { action: 'offert', title: L('Inget lock i sortimentet passar exakt', 'Mikään valikoiman kansi ei sovi täsmälleen'), text: L('Vi tillverkar lätta lock på mått, eller hjälper dig hitta en lösning. Dina svar är redan ifyllda.', 'Valmistamme kevyitä kansia mittatilauksena tai autamme löytämään ratkaisun. Vastauksesi on jo täytetty.'), cta: L('Beställ lock på mått', 'Tilaa kansi mittatilauksena') },
+      off: { title: L('Körbart lock för tung trafik? Begär offert', 'Ajettava kansi raskaalle liikenteelle? Pyydä tarjous'), text: L('Vi räknar frakt och lossning för tunga lock och kan föreslå alternativ. Dina svar följer med i förfrågan.', 'Laskemme raskaiden kansien rahdin ja purun ja voimme ehdottaa vaihtoehtoja. Vastauksesi kulkevat pyynnön mukana.'), btn: L('Begär offert', 'Pyydä tarjous') },
+      accTitle: L('Behöver du också?', 'Tarvitsetko myös?'),
+      products: BL_SB.concat([
+        { id: 14355, n: ['Brunnslock 600 till släta rör', 'Kaivonkansi 600 sileään putkeen'], w: ['slat'], cls: 'A15', mat: 'plast', kg: 4, price: 1995, lo: 574, hi: 604, f: ['las'], pop: 2 },
+        { id: 14413, n: ['Brunnslock 400 till släta rör', 'Kaivonkansi 400 sileään putkeen'], w: ['slat'], cls: 'A15', mat: 'plast', kg: 2, price: 419, lo: 395, hi: 405, f: ['las'], pop: 3 },
+        { id: 16491, n: ['Brunnslock 600 till korrugerat rör', 'Kaivonkansi 600 korrugoituun putkeen'], w: ['korr'], cls: 'A15', mat: 'plast', kg: 4, price: 986, lo: 560, hi: 620, f: ['las'], pop: 2 },
+        { id: 14332, n: ['Brunnslock 400 till korrugerat rör', 'Kaivonkansi 400 korrugoituun putkeen'], w: ['korr'], cls: 'A15', mat: 'plast', kg: 2, price: 389, lo: 390, hi: 410, f: ['las'], pop: 3 },
+        { id: 7615, n: ['Lock D600 HD-PE', 'Kansi D600 HD-PE'], w: ['slat', 'korr'], cls: 'A15', mat: 'pe', kg: 10, price: 1785, lo: 600, hi: 640, f: [], pop: 1 },
+        { id: 12011, n: ['Lock D600 HD-PE isolerat', 'Kansi D600 HD-PE, eristetty'], w: ['slat', 'korr'], cls: 'A15', mat: 'pe', kg: 11, price: 2685, lo: 600, hi: 640, f: ['iso'], pop: 4 },
+        { id: 8334, n: ['Lock 110 HD-PE', 'Kansi 110 HD-PE'], w: ['ror'], cls: 'A15', mat: 'pe', kg: 1, price: 96, olo: 105, ohi: 115, nomO: 110, f: [], pop: 3 },
+        { id: 1249, n: ['Lock/Botten 200 HD-PE', 'Kansi tai pohja 200 HD-PE'], w: ['ror'], cls: 'A15', mat: 'pe', kg: 1, price: 147, olo: 190, ohi: 210, nomO: 200, f: ['las'], pop: 1 },
+        { id: 1248, n: ['Lock/Botten 250 HD-PE', 'Kansi tai pohja 250 HD-PE'], w: ['ror'], cls: 'A15', mat: 'pe', kg: 1, price: 207, olo: 240, ohi: 260, nomO: 250, f: ['las'], pop: 2 },
+        { id: 2560, n: ['Betonglock 600 till brunnsring', 'Betonikansi 600 kaivonrenkaaseen'], w: ['betong'], cls: 'A15', mat: 'betong', kg: 80, price: 1590, lo: 585, hi: 615, nom: 600, f: [], pop: 40 },
+        { id: 2562, n: ['Betonglock 900 till brunnsring', 'Betonikansi 900 kaivonrenkaaseen'], w: ['betong'], cls: 'A15', mat: 'betong', kg: 155, price: 2990, lo: 885, hi: 915, nom: 900, f: [], pop: 40 },
+        { id: 2565, n: ['Betonglock 900 körbart', 'Betonikansi 900, ajettava'], w: ['betong'], cls: 'D400', mat: 'betong', kg: 260, price: 5695, lo: 885, hi: 915, nom: 900, f: [], pop: 41 },
+        { id: 7356, n: ['Betonglock 900 med luftningsventil', 'Betonikansi 900 tuuletusventtiilillä'], w: ['betong'], cls: 'A15', mat: 'betong', kg: 160, price: 3290, lo: 885, hi: 915, nom: 900, f: ['vent'], pop: 41 },
+        { id: 7158, n: ['Betonglock 900 till gårdspump', 'Betonikansi 900 pihapumpulle'], w: ['betong'], cls: 'A15', mat: 'betong', kg: 160, price: 2990, lo: 885, hi: 915, nom: 900, f: ['pump'], pop: 41 },
+        { id: 2570, n: ['Betonglock 900 med manhål', 'Betonikansi 900 huoltoaukolla'], w: ['betong'], cls: 'A15', mat: 'betong', kg: 120, price: 4295, lo: 885, hi: 915, nom: 900, f: ['manhal'], pop: 41 },
+        { id: 2559, n: ['Betonglock 600 till muffrör', 'Betonikansi 600 muhviputkeen'], w: ['muff'], cls: 'A15', mat: 'betong', kg: 81, price: 1590, lo: 585, hi: 615, nom: 600, f: [], pop: 40 },
+        { id: 2558, n: ['Betonglock 500 till muffrör', 'Betonikansi 500 muhviputkeen'], w: ['muff'], cls: 'A15', mat: 'betong', kg: 52, price: 1050, lo: 485, hi: 515, nom: 500, f: [], pop: 40 }
+     
+      ]),
+      mats: { komposit: L('Komposit', 'Komposiitti'), pe: L('PE-plast', 'PE-muovi'), gap: L('GAP-plast', 'GAP-muovi'), plast: L('Plast', 'Muovi'), gjutjarn: L('Segjärn', 'Valurauta'), betong: L('Betong', 'Betoni') },
+      questions: [
+        { id: 'typ', kind: 'single', vetCard: true, group: L('Typ av brunn', 'Kaivotyyppi'), title: L('Vilken typ av brunn har du?', 'Millainen kaivo sinulla on?'), help: L('Titta på brunnen ovanifrån och på sidan. Bilderna hjälper dig.', 'Katso kaivoa ylhäältä ja sivulta. Kuvat auttavat.'),
+          vetSub: L('Vi hoppar över frågan. I slutet kan du skicka ett foto.', 'Ohitamme kysymyksen. Lopussa voit lähettää kuvan.'),
+          opts: [
+            { id: 'betong', icon: 'betong', t: L(['Betongbrunn', 'Betongring eller kona'], ['Betonikaivo', 'Betonirengas tai kartio']) },
+            { id: 'slat', icon: 'slat', t: L(['Plastbrunn med släta rör', 'Slät yta på utsidan'], ['Muovikaivo, sileä putki', 'Ulkopinta on sileä']) },
+            { id: 'korr', icon: 'korr', t: L(['Plastbrunn med korrugerade rör', 'Räfflad yta på utsidan'], ['Muovikaivo, korrugoitu putki', 'Ulkopinta on uritettu']) },
+            { id: 'muff', icon: 'muff', t: L(['Betongbrunn med muffrör', 'Smalt betongrör med vidgad ände'], ['Betonikaivo, muhviputki', 'Kapea betoniputki, jonka pää on levennetty']) },
+            { id: 'hal600', icon: 'hal600', t: L(['Stort betonglock med hål 600 mm', 'Du byter bara det lilla locket'], ['Iso betonikansi, jossa 600 mm:n aukko', 'Vaihdat vain pienen kannen']), patch: (St) => ({ m: Object.assign({}, St.m, { matt: Object.assign({}, St.m.matt, { a: (St.m.matt && St.m.matt.a) || '600' }) }) }) },
+            { id: 'ror', icon: 'ror', t: L(['Litet rör, Ø 110-250 mm', 'Till exempel inspektionsrör'], ['Pieni putki, Ø 110-250 mm', 'Esimerkiksi tarkastusputki']) }
+          ].map((o) => Object.assign(o, { test: (p) => p.w.indexOf(o.id) >= 0 })) },
+        { id: 'last', kind: 'single', vet: true, group: L('Belastningsklass', 'Kuormitusluokka'), title: L('Vad finns på eller runt brunnen?', 'Mitä kaivon päällä tai ympärillä on?'), help: L('Det avgör hur mycket locket måste tåla.', 'Se ratkaisee, kuinka paljon kannen pitää kestää.'),
+          opts: [
+            { id: 'A15', t: L(['Gräs, rabatt, ingen trafik', 'A15, klarar 1,5 ton'], ['Nurmikko, kukkapenkki, ei liikennettä', 'A15, kestää 1,5 tonnia']) },
+            { id: 'B125', t: L(['Gångväg, garageuppfart, personbil', 'B125, klarar 12,5 ton'], ['Kävelytie, autotallin edusta, henkilöauto', 'B125, kestää 12,5 tonnia']) },
+            { id: 'C250', t: L(['Parkering, lätt lastbil', 'C250, klarar 25 ton'], ['Pysäköintialue, kevyt kuorma-auto', 'C250, kestää 25 tonnia']) },
+            { id: 'D400', t: L(['Väg, tung trafik', 'D400, klarar 40 ton'], ['Tie, raskas liikenne', 'D400, kestää 40 tonnia']) }
+          ].map((o) => Object.assign(o, { chip: o.id, test: (p) => rank(p.cls || 'A15') >= rank(o.id) })) },
+        { id: 'mat', kind: 'single', vet: true, hideZero: true, group: L('Material och vikt', 'Materiaali ja paino'), title: L('Vilket lock vill du ha?', 'Millaisen kannen haluat?'), help: L('Tänk på vem som lyfter locket när brunnen töms.', 'Mieti, kuka nostaa kannen, kun kaivo tyhjennetään.'),
+          opts: [
+            { id: 'latt', badge: L('Vanligaste valet', 'Yleisin valinta'), t: L(['Lätt lock som en person lyfter', 'Plast eller komposit, under 25 kg'], ['Kevyt kansi, jonka yksi ihminen nostaa', 'Muovia tai komposiittia, alle 25 kg']), test: (p) => p.kg <= 25 && p.mat !== 'betong' },
+            { id: 'betong', t: L(['Betonglock', 'Tungt och permanent, lyfts med maskin'], ['Betonikansi', 'Raskas ja pysyvä, nostetaan koneella']), test: (p) => p.mat === 'betong' },
+            { id: 'gjut', t: L(['Gjutjärn', 'Klassiskt material, finns i lätt utförande'], ['Valurauta', 'Perinteinen materiaali, myös kevyenä mallina']), test: (p) => p.mat === 'gjutjarn' },
+            { id: 'any', t: L(['Spelar ingen roll', 'Visa alla material'], ['Ei väliä', 'Näytä kaikki materiaalit']), noChip: true }
+          ] },
+        { id: 'matt', kind: 'measure', vet: true, ill: 'ring', group: L('Passar din brunn', 'Sopii kaivoosi'), title: L('Mät brunnen', 'Mittaa kaivo'),
+          help: (A) => ({ betong: L('Mät innermåttet, alltså hålet, från kant till kant. Mät gärna yttermåttet också, ringens ytterkant.', 'Mittaa sisämitta eli aukko reunasta reunaan. Mittaa myös ulkomitta, renkaan ulkoreuna, jos voit.'), plast: L('Mät rörets innermått, från insida till insida.', 'Mittaa putken sisämitta, sisäpinnasta sisäpintaan.'), hal600: L('Hålet i ett stort betonglock är oftast 600 mm. Vi har fyllt i det. Ändra om ditt mått är ett annat.', 'Ison betonikannen aukko on yleensä 600 mm. Täytimme sen valmiiksi. Muuta, jos mittasi on eri.'), ror: L('Mät rörets yttermått, från utsida till utsida.', 'Mittaa putken ulkomitta, ulkopinnasta ulkopintaan.') })[blKind(A)],
+          illText: [L('Innermått', 'Sisämitta'), L('Yttermått', 'Ulkomitta'), L('Ring sedd ovanifrån: innermåttet är hålet, yttermåttet är ringens ytterkant', 'Rengas ylhäältä: sisämitta on aukko, ulkomitta on renkaan ulkoreuna')],
+          fields: (A) => { const k = blKind(A); if (k === 'ror') return [{ k: 'a', label: L('Rörets yttermått, mm', 'Putken ulkomitta, mm'), ph: L('t.ex. 200', 'esim. 200') }]; const f = [{ k: 'a', label: L('Innermått (hålet), mm', 'Sisämitta (aukko), mm'), ph: L('t.ex. 600', 'esim. 600') }]; if (k === 'betong') f.push({ k: 'b', label: L('Yttermått (ringens ytterkant), mm (valfritt)', 'Ulkomitta (renkaan ulkoreuna), mm (vapaaehtoinen)'), ph: L('t.ex. 800', 'esim. 800') }); return f; },
+          quick: (A) => ({ betong: [600, 800, 900, 1000], plast: [315, 400, 600], hal600: [600], ror: [110, 200, 250] })[blKind(A)],
+          match: (p, v, A) => {
+            if (A.typ === 'ror') return p.olo != null && v.a >= p.olo && v.a <= p.ohi;
+            if (v.a != null && !(p.lo != null && v.a >= p.lo && v.a <= p.hi)) return false;
+            if (v.b != null && p.olo != null && !(v.b >= p.olo && v.b <= p.ohi)) return false;
+            if (v.a == null && v.b != null && p.olo == null) return false;
+            return true;
+          },
+          display: (v, A) => (A.typ === 'ror' ? L('Ytter ', 'Ulko ') + fmtN(v.a) + ' mm' : [v.a != null ? L('Inner ', 'Sisä ') + fmtN(v.a) + ' mm' : '', v.b != null ? L('ytter ', 'ulko ') + fmtN(v.b) + ' mm' : ''].filter(Boolean).join(', ')) },
+        { id: 'extras', kind: 'multi', optional: true, group: L('Egenskaper', 'Ominaisuudet'), title: L('Behöver locket något extra?', 'Tarvitseeko kansi jotain lisää?'), help: L('Välj allt som gäller, eller hoppa över frågan.', 'Valitse kaikki sopivat, tai ohita kysymys.'), empty: L('Inga extra', 'Ei lisäominaisuuksia'),
+          opts: [
+            { id: 'las', t: L(['Låsbart och barnsäkert', 'Barn kan inte öppna locket'], ['Lukittava ja lapsiturvallinen', 'Lapset eivät saa kantta auki']) },
+            { id: 'iso', t: L(['Isolerat mot frost', 'För vattenbrunnar som inte får frysa'], ['Eristetty pakkasta vastaan', 'Vesikaivoon, joka ei saa jäätyä']) },
+            { id: 'vent', t: L(['Avluftningsventil', 'Luftar brunnen, till exempel vattenbrunn'], ['Tuuletusventtiili', 'Tuulettaa kaivon, esimerkiksi vesikaivon']) },
+            { id: 'pump', t: L(['Hål för gårdspump', 'Förborrat hål 160 mm'], ['Reikä pihapumpulle', 'Valmiiksi porattu 160 mm:n reikä']) },
+            { id: 'manhal', t: L(['Manhål för nedstigning', 'Öppning 646 mm i locket'], ['Huoltoaukko kaivoon laskeutumiseen', 'Kannessa 646 mm:n aukko']) },
+            { id: 'tat', t: L(['Tätt mot lukt', 'Packning eller tätningsring'], ['Tiivis hajuja vastaan', 'Tiiviste tai tiivisterengas']) }
+          ].map((o) => Object.assign(o, { test: (p) => p.f.indexOf(o.id) >= 0 || (p.opt || []).indexOf(o.id) >= 0 })) }
+      ],
+      // Kortti: sama kuin kategoriasivulla. Sopivuusrivi kertoo mitan ja oman mittauksen, ominaisuusrivi materiaalin, painon ja valitut lisät.
+      fit: (p, c) => {
+        const v = c.mv.matt || {}, you = v.a != null ? L(', du mätte ', ', mittasit ') + fmtN(v.a) + ' mm' : '';
+        const ring = p.w.indexOf('betong') >= 0 || p.w.indexOf('muff') >= 0;
+        if (p.nomO) return L('Passar rör med yttermått ' + p.nomO + ' mm', 'Sopii putkeen, ulkomitta ' + p.nomO + ' mm') + you;
+        const r = p.nom ? p.nom + ' mm' : (LANG === 'fi' ? fmtN(p.lo) + ' ja ' + fmtN(p.hi) + ' mm:n välillä' : fmtN(p.lo) + ' till ' + fmtN(p.hi) + ' mm');
+        return (ring ? L('Passar ring med innermått ', 'Sopii renkaaseen, sisämitta ') : L('Passar rör med innermått ', 'Sopii putkeen, sisämitta ')) + r + you;
+      },
+      meta: (p, c) => {
+        const A = c.A, out = [c.g.mats[p.mat] + ', ' + (p.kgEst ? L('cirka ', 'noin ') : '') + String(p.kg).replace('.', ',') + ' kg'];
+        out.push(p.kg <= 15 ? L('du lyfter det själv', 'nostat itse') : p.kg <= 25 ? L('en person lyfter det', 'yksi ihminen nostaa') : L('lyfts med maskin', 'nostetaan koneella'));
+        const FW = { las: L('låsbart', 'lukittava'), iso: L('isolerat', 'eristetty'), vent: L('med ventil', 'venttiili valmiina'), ventOpt: L('ventil som tillval', 'venttiili lisävarusteena'), pump: L('hål för gårdspump', 'reikä pihapumpulle'), manhal: L('manhål', 'huoltoaukko'), tat: L('tätt med packning', 'tiivis'), tatOpt: L('tätningsring som tillval', 'tiivisterengas lisävarusteena') };
+        const ex = c.asked.indexOf('extras') >= 0 && (A.extras || []).length ? A.extras : p.f.filter((x) => x === 'las');
+        ex.forEach((x) => { if (p.f.indexOf(x) >= 0) out.push(FW[x]); else if ((p.opt || []).indexOf(x) >= 0) out.push(FW[x + 'Opt']); });
+        return out.join(', ');
+      },
+      cls: (p) => p.cls,
+      acc: (top, c) => {
+        const A = c.A, v = c.mv.matt || {}, out = [];
+        const add = (n, why, price) => out.push({ name: n, why: why, price: price });
+        const concreteWell = BL_CONCRETE.indexOf(A.typ) >= 0 || (!known(A.typ) && top.w.indexOf('betong') >= 0);
+        if (concreteWell && top.mat !== 'betong' && top.f.indexOf('tat') < 0) {
+          if (top.seal) add(L('Tätningsring ', 'Tiivisterengas ') + (top.sealName || top.d), L('Tätar mellan ring och lock, mot lukt och smådjur. Passar ' + top.d + ' Composite.', 'Tiivistää renkaan ja kannen välin hajuja ja pieneläimiä vastaan. Sopii kanteen ' + top.d + ' Composite.'), top.seal);
+          else if (top.lo && top.hi <= 700) add(L('Tätningsring 600/750', 'Tiivisterengas 600/750'), L('Tätar mellan ring och lock, mot lukt och smådjur. Passar innermått 570 till 640 mm.', 'Tiivistää renkaan ja kannen välin hajuja ja pieneläimiä vastaan. Sisämitta 570-640 mm.'), 595);
+          else if (top.lo && top.lo >= 850 && top.hi <= 940) add(L('Tätningsring 900/1100', 'Tiivisterengas 900/1100'), L('Tätar mellan ring och lock, mot lukt och smådjur. Passar innermått 880 till 920 mm.', 'Tiivistää renkaan ja kannen välin hajuja ja pieneläimiä vastaan. Sisämitta 880-920 mm.'), 875);
+        }
+        const ex = A.extras || [], asked = c.asked.indexOf('extras') >= 0;
+        // Lisäominaisuuskysymys ohitetaan, kun se ei rajaa. Silloin tilattavat lisät näytetään tässä, jotta niistä ei jää paitsi.
+        if (!asked && (top.opt || []).indexOf('vent') >= 0) ex.push('vent');
+        if (!asked && top.mat === 'pe' && top.w.indexOf('betong') >= 0) ex.push('las');
+        if (ex.indexOf('vent') >= 0 && top.f.indexOf('vent') < 0) add(L('Avluftningsventil', 'Ilmanpoistoventtiili'), L('Monteras ovanpå locket. Justerbar höjd 100 till 700 mm.', 'Asennetaan kannen päälle. Korkeus säädettävissä 100-700 mm.'), ACC_SB.ventil ? ACC_SB.ventil.price : 569);
+        if (ex.indexOf('vent') >= 0 && top.seal && ACC_SB.hal) add(L('Förborrat hål för avluftningsventil', 'Esiporattu reikä ilmanpoistoventtiilille'), L('Vi borrar hålet i locket innan leverans.', 'Poraamme reiän kanteen ennen toimitusta.'), ACC_SB.hal.price);
+        if (ex.indexOf('las') >= 0 && top.mat === 'pe' && top.w.indexOf('betong') >= 0) add(L('Hänglåsadapter', 'Riippulukkosovitin'), L('Lås locket med hänglås i stället för säkerhetsmutter.', 'Kannen voi lukita riippulukolla turvamutterin sijaan.'), ACC_SB.hanglas ? ACC_SB.hanglas.price : 279);
+        if (concreteWell && top.w.indexOf('ror') < 0) add(v.a && v.a >= 630 && v.a <= 660 ? L('Förhöjningsring B6 800/640x100 mm', 'Korotusrengas B6 800/640x100 mm') : L('Förhöjningsring B6 800/600x100 mm', 'Korotusrengas B6 800/600x100 mm'), L('Om locket hamnar under marknivå. Finns också i 50, 75 och 150 mm.', 'Jos kansi jää maanpinnan alle. Myös 50, 75 ja 150 mm.'), 895);
+        return out;
+      },
+      offer: (c) => known(c.A.last) && rank(c.A.last) > rank('B125'),
+      catParams: (c) => { const A = c.A, v = c.mv.matt || {}, o = []; if (known(A.typ)) o.push('typ=' + A.typ); if (known(A.last)) o.push('klass=' + A.last); if (known(A.mat) && A.mat !== 'any') o.push('lock=' + A.mat); if (v.a != null) o.push('mm=' + v.a); if ((A.extras || []).length) o.push('egenskaper=' + A.extras.join(',')); return o; }
+    };
+
+    // ---------- 2. luckor ----------
+    const LU_INDOOR_WALL = ['vagg', 'kryp'];
+    const luFit = (ow, ol, a, b) => (Math.abs(ow - a) <= 60 && Math.abs(ol - b) <= 60) || (Math.abs(ow - b) <= 60 && Math.abs(ol - a) <= 60);
+    const luckor = {
+      id: 'luckor', cat: 'kat=lock&sub=luckor', tab: L('Luckor', 'Luukut'), crumb: L('Luckor', 'Luukut'),
+      h1: L('Hitta rätt lucka', 'Löydä oikea luukku'),
+      lead: L('Berätta var luckan ska sitta, vad som ska passera över den och hur stor öppningen är. Vi visar luckorna som passar och tar fram en lucka på mått om ingen standardlucka räcker.', 'Kerro, mihin luukku tulee, mitä sen yli kulkee ja kuinka suuri aukko on. Näytämme sopivat luukut ja teemme mittatilausluukun, jos vakiomalli ei riitä.'),
+      proSkip: L('Vet du redan klass och mått? Gå direkt till filtren', 'Tiedätkö jo luokan ja mitat? Siirry suoraan suodattimiin'),
+      hub: [L('Luckor', 'Luukku'), L('Var luckan sitter, vad som passerar över den och öppningens mått.', 'Mihin luukku tulee, mitä sen yli kulkee ja aukon mitat.'), L('Högst 6 frågor', 'Enintään 6 kysymystä')],
+      noun: L('luckor', 'luukusta'),
+      mg: { title: L('Så mäter du öppningen', 'Näin mittaat aukon'), img: L('Bild: tumstock över öppningen, bredd och längd', 'Kuva: mittakeppi aukon päällä, leveys ja pituus'),
+        steps: L(['Mät öppningens insida, från kant till kant, där luckan ska ligga.', 'Mät både bredd och längd. Är öppningen rund, mät diametern.', 'Ska luckan gjutas in, mät också hur djupt den kan ligga.'], ['Mittaa aukon sisäpuoli reunasta reunaan siitä kohdasta, johon luukku tulee.', 'Mittaa sekä leveys että pituus. Jos aukko on pyöreä, mittaa halkaisija.', 'Jos luukku valetaan paikalleen, mittaa myös, kuinka syvälle se mahtuu.']),
+        note: L('Udda mått är vanliga. Vi tillverkar luckor efter mått.', 'Epätavalliset mitat ovat yleisiä. Valmistamme luukkuja mittojen mukaan.'), later: L('Mäter senare', 'Mittaan myöhemmin') },
+      zero: L('Ingen standardlucka, vi gör en på mått', 'Ei vakioluukkua, teemme mittatilauksena'),
+      none: { action: 'offert', title: L('Ingen standardlucka passar', 'Mikään vakioluukku ei sovi'), text: L('Vi tillverkar kundanpassade luckor i klass A15 till F900. Dina svar följer med i förfrågan.', 'Valmistamme asiakaskohtaisia luukkuja luokissa A15-F900. Vastauksesi kulkevat pyynnön mukana.'), cta: L('Begär offert på lucka efter mått', 'Pyydä tarjous mittatilausluukusta') },
+      off: { title: L('Tung trafik eller udda mått? Begär offert', 'Raskas liikenne tai erikoismitta? Pyydä tarjous'), text: L('Körbara luckor och luckor efter mått offererar vi med frakt och lossning. Dina svar följer med.', 'Ajettavat luukut ja mittatilausluukut tarjoamme rahteineen ja purkuineen. Vastauksesi kulkevat mukana.'), btn: L('Begär offert', 'Pyydä tarjous') },
+      accTitle: L('Behöver du också?', 'Tarvitsetko myös?'),
+      mats: { stal: L('Varmförzinkat stål', 'Kuumasinkitty teräs'), rostfri: L('Rostfritt, syrafast', 'Haponkestävä teräs'), alu: L('Aluminium', 'Alumiini'), komposit: L('Komposit', 'Komposiitti'), gjut: L('Segjärn', 'Valurauta') },
+      products: [
+        { id: 15532, n: ['Inspektionslucka 600×600 Brandklass EI30 med lås', 'Tarkastusluukku 600×600, paloluokka EI30, lukolla'], loc: ['vagg'], cls: null, mat: 'stal', mont: 'plan', shape: 'sq', ow: 600, ol: 600, kg: 8, price: 2648, f: ['las', 'brand'], pop: 1 },
+        { id: 15530, n: ['Inspektionslucka 400×400 Brandklass EI30 med lås', 'Tarkastusluukku 400×400, paloluokka EI30, lukolla'], loc: ['vagg'], cls: null, mat: 'stal', mont: 'plan', shape: 'sq', ow: 400, ol: 400, kg: 5, price: 1725, f: ['las', 'brand'], pop: 2 },
+        { id: 15528, n: ['Inspektionslucka 300×300 Brandklass EI60 med lås', 'Tarkastusluukku 300×300, paloluokka EI60, lukolla'], loc: ['vagg'], cls: null, mat: 'stal', mont: 'plan', shape: 'sq', ow: 300, ol: 300, kg: 4, price: 1475, f: ['las', 'brand'], pop: 3 },
+        { id: 9426, n: ['Krypgrundslucka 700×600', 'Ryömintätilan luukku 700×600'], loc: ['kryp'], cls: null, mat: 'stal', mont: 'plan', shape: 'rect', ow: 700, ol: 600, kg: 6, price: 2440, f: ['las'], pop: 1 },
+        { id: 9419, n: ['Krypgrundslucka 600×500', 'Ryömintätilan luukku 600×500'], loc: ['kryp'], cls: null, mat: 'stal', mont: 'plan', shape: 'rect', ow: 500, ol: 600, kg: 5, price: 2120, f: ['las'], pop: 2 },
+        { id: 9407, n: ['Durkplåtslucka 600×600 Golv/vägg', 'Kyynellevyluukku 600×600, lattia tai seinä'], loc: ['golv', 'vagg'], cls: 'A15', mat: 'stal', mont: 'plan', shape: 'sq', ow: 600, ol: 600, kg: 20, price: 3976, f: ['las'], pop: 3 },
+        { id: 9544, n: ['Plan lucka 600×600 Varmförzinkad', 'Tasoluukku 600×600, kuumasinkitty'], loc: ['mark', 'golv', 'vagg'], cls: 'A15', mat: 'stal', mont: 'plan', shape: 'sq', ow: 600, ol: 600, kg: 25, price: 3295, f: [], pop: 2 },
+        { id: 12673, n: ['Golvlucka Aluminium 600×600 för ingjutning', 'Lattialuukku alumiini 600×600 valuun'], loc: ['golv', 'mark', 'tank'], cls: 'A15', mat: 'alu', mont: 'infill', shape: 'sq', ow: 600, ol: 600, kg: 18, price: 6225, f: ['las', 'tat'], pop: 2 },
+        { id: 16958, n: ['Lucka Infill MD 600×600 Varmförzinkad', 'Infill-luukku MD 600×600, kuumasinkitty'], loc: ['golv', 'mark'], cls: 'D400', mat: 'stal', mont: 'infill', shape: 'sq', ow: 600, ol: 600, kg: 45, price: 8351, f: ['las', 'tat'], pop: 4 },
+        { id: 16453, n: ['Plan lucka MD 600×600 Rostfri', 'Tasoluukku MD 600×600, ruostumaton'], loc: ['golv', 'mark', 'tank'], cls: 'A15', mat: 'rostfri', mont: 'plan', shape: 'sq', ow: 600, ol: 600, kg: 24, price: 7410, f: ['las', 'lyft'], pop: 3 },
+        { id: 17267, n: ['Överfalsad lucka 600×600 Varmförzinkad', 'Limiluukku 600×600, kuumasinkitty'], loc: ['mark', 'tank'], cls: 'A15', mat: 'stal', mont: 'over', shape: 'sq', ow: 600, ol: 600, kg: 22, price: 4762, f: ['las', 'lyft'], pop: 1 },
+        { id: 17301, n: ['Överfalsad lucka 800×800 Varmförzinkad', 'Limiluukku 800×800, kuumasinkitty'], loc: ['mark', 'tank'], cls: 'A15', mat: 'stal', mont: 'over', shape: 'sq', ow: 800, ol: 800, kg: 35, price: 7219, f: ['las', 'lyft'], pop: 2 },
+        { id: 4448, n: ['Aluminiumlucka 800×800 mm', 'Alumiiniluukku 800×800 mm'], loc: ['mark', 'tank'], cls: 'A15', mat: 'alu', mont: 'over', shape: 'sq', ow: 800, ol: 800, kg: 18, price: 9482, f: ['las', 'lyft', 'tat'], pop: 3 },
+        { id: 6683, n: ['Lucka 500×500 Composite A15 (1500 kg)', 'Luukku 500×500 komposiitti A15'], loc: ['mark', 'tank'], cls: 'A15', mat: 'komposit', mont: 'plan', shape: 'sq', ow: 500, ol: 500, kg: 10, price: 1469, f: ['las'], pop: 2 },
+        { id: 6687, n: ['Lucka 690×690 Composite B125 Körbar 12,5 ton', 'Luukku 690×690 komposiitti B125, ajettava'], loc: ['mark'], cls: 'B125', mat: 'komposit', mont: 'plan', shape: 'sq', ow: 690, ol: 690, kg: 20, price: 2695, f: ['las'], pop: 1 },
+        { id: 13605, n: ['Kompositlucka IDS Elite 600×600 B125', 'Komposiittiluukku IDS Elite 600×600 B125'], loc: ['mark'], cls: 'B125', mat: 'komposit', mont: 'plan', shape: 'sq', ow: 600, ol: 600, kg: 9, price: 5328, f: ['las'], pop: 3 },
+        { id: 5483, n: ['Lucka 860×860 Composite B125 Körbar 12,5 ton', 'Luukku 860×860 komposiitti B125, ajettava'], loc: ['mark'], cls: 'B125', mat: 'komposit', mont: 'plan', shape: 'sq', ow: 860, ol: 860, kg: 25, price: 4250, f: ['las'], pop: 2 },
+        { id: 16560, n: ['Lucka 600×600 Körbar modell M0174', 'Ajettava luukku 600×600, malli M0174'], loc: ['mark'], cls: 'D400', mat: 'gjut', mont: 'plan', shape: 'sq', ow: 561, ol: 561, kg: 56, price: 3024, f: [], pop: 4 },
+        { id: 9030, n: ['Lucka 600×600 Körbar modell Truck', 'Ajettava luukku 600×600, malli Truck'], loc: ['mark'], cls: 'E600', mat: 'gjut', mont: 'plan', shape: 'sq', ow: 600, ol: 600, kg: 66, price: 6593, f: [], pop: 5 },
+        { id: 9038, n: ['Lucka 900×900 Körbar modell TI4S', 'Ajettava luukku 900×900, malli TI4S'], loc: ['mark'], cls: 'D400', mat: 'gjut', mont: 'plan', shape: 'sq', ow: 900, ol: 900, kg: 207, price: 16900, f: ['las'], pop: 6 },
+        { id: 16466, n: ['Plan lucka MD 600-R Varmförzinkad, D400', 'Tasoluukku MD 600-R, kuumasinkitty, D400'], loc: ['mark', 'tank'], cls: 'D400', mat: 'stal', mont: 'plan', shape: 'round', od: 600, kg: 60, price: 14420, f: ['las', 'lyft', 'tat'], pop: 5 },
+        { id: 17412, n: ['Lucka Ø800 Körbar modell D400, M2600', 'Ajettava luukku Ø800, D400, M2600'], loc: ['mark'], cls: 'D400', mat: 'gjut', mont: 'plan', shape: 'round', od: 800, kg: 81, price: 4374, f: [], pop: 3 },
+        { id: 17349, n: ['Lucka Ø800 Körbar modell F900, M0931', 'Ajettava luukku Ø800, F900, M0931'], loc: ['mark'], cls: 'F900', mat: 'gjut', mont: 'plan', shape: 'round', od: 800, kg: 160, price: 8640, f: [], pop: 6 },
+        { id: 1226, n: ['Rund Lucka 800 Varmförzinkad', 'Pyöreä luukku 800, kuumasinkitty'], loc: ['mark', 'tank'], cls: 'A15', mat: 'stal', mont: 'over', shape: 'round', od: 780, kg: 18, price: 4054, f: ['las'], pop: 2 },
+        { id: 7011, n: ['Rostfri lucka 800×800 mm isolerad', 'Ruostumaton luukku 800×800 mm, eristetty'], loc: ['mark', 'tank'], cls: 'A15', mat: 'rostfri', mont: 'over', shape: 'sq', ow: 800, ol: 800, kg: 40, price: 16903, f: ['las', 'lyft', 'iso', 'tat', 'fall'], pop: 4 },
+        { id: 4802, n: ['Lucka Klassisk typ LT C250 med fallskyddsgaller', 'Luukku Klassisk LT C250, putoamissuojalla'], loc: ['mark', 'tank'], cls: 'C250', mat: 'gjut', mont: 'plan', shape: null, kg: null, price: null, f: ['las', 'fall'], pop: 8, sizes: true },
+        { id: 4519, n: ['Säkerhetslucka klass 4 (RC4)', 'Turvaluukku luokka 4 (RC4)'], loc: ['mark', 'tank', 'golv'], cls: 'A15', mat: 'alu', mont: 'over', shape: null, kg: null, price: null, f: ['las', 'inbrott', 'lyft'], pop: 8, sizes: true, req: 'inbrott' },
+        { id: 8975, n: ['Evakueringslucka efter mått', 'Evakuointiluukku mittojen mukaan'], loc: ['mark', 'golv', 'tank'], cls: 'F900', mat: 'stal', mont: 'plan', shape: null, kg: null, price: null, f: ['utrym', 'lyft', 'las'], pop: 9, sizes: true, req: 'utrym' },
+        { id: 8574, n: ['Kundanpassad lucka efter mått', 'Asiakaskohtainen luukku mittojen mukaan'], loc: ['mark', 'golv', 'tank', 'vagg', 'kryp'], cls: 'F900', mat: 'any', mont: 'any', shape: null, kg: null, price: null, f: ['las', 'lyft', 'iso', 'tat', 'fall', 'brand', 'inbrott', 'utrym'], pop: 20, sizes: true, custom: true }
+      ],
+      questions: [
+        { id: 'plats', kind: 'single', group: L('Placering', 'Sijainti'), title: L('Var ska luckan sitta?', 'Mihin luukku tulee?'), help: L('Platsen avgör vilka luckor som är aktuella.', 'Paikka ratkaisee, mitkä luukut tulevat kyseeseen.'),
+          opts: [
+            { id: 'mark', t: L(['I mark utomhus', 'Brunn, gård, väg eller grönyta'], ['Maahan ulkona', 'Kaivo, piha, tie tai viheralue']) },
+            { id: 'golv', t: L(['I golv inomhus', 'Teknikrum, garage, industri'], ['Lattiaan sisällä', 'Tekninen tila, autotalli, teollisuus']) },
+            { id: 'vagg', t: L(['I vägg eller tak inomhus', 'Inspektionslucka för installationer'], ['Seinään tai kattoon sisällä', 'Tarkastusluukku asennuksille']) },
+            { id: 'kryp', t: L(['Krypgrund eller torpargrund', 'Lucka i sockeln'], ['Ryömintätila tai torppaperustus', 'Luukku sokkeliin']) },
+            { id: 'tank', t: L(['På pumpstation, tank eller betonglock', 'Lucka på befintlig konstruktion'], ['Pumppaamoon, säiliöön tai betonikanteen', 'Luukku olemassa olevaan rakenteeseen']) }
+          ].map((o) => Object.assign(o, { test: (p) => p.loc.indexOf(o.id) >= 0 })) },
+        { id: 'last', kind: 'single', vet: true, show: (A) => LU_INDOOR_WALL.indexOf(A.plats) < 0, group: L('Belastningsklass', 'Kuormitusluokka'), title: L('Vad ska passera över luckan?', 'Mitä luukun yli kulkee?'), help: L('Välj det tyngsta som kan hamna på luckan.', 'Valitse raskain, mitä luukun päälle voi tulla.'),
+          opts: [
+            { id: 'A15', t: L(['Bara personer', 'A15, klarar 1,5 ton'], ['Vain ihmisiä', 'A15, kestää 1,5 tonnia']) },
+            { id: 'B125', t: L(['Personbil', 'B125, klarar 12,5 ton'], ['Henkilöauto', 'B125, kestää 12,5 tonnia']) },
+            { id: 'C250', t: L(['Lastbil, gata', 'C250 eller D400, 25 till 40 ton'], ['Kuorma-auto, katu', 'C250 tai D400, 25-40 tonnia']), chip: 'C250+' },
+            { id: 'E600', t: L(['Truck, industri', 'E600, klarar 60 ton'], ['Trukki, teollisuus', 'E600, kestää 60 tonnia']) },
+            { id: 'F900', t: L(['Hamn, flygplats', 'F900, klarar 90 ton'], ['Satama, lentokenttä', 'F900, kestää 90 tonnia']) }
+          ].map((o) => Object.assign({ chip: o.id }, o, { test: (p) => p.cls != null && rank(p.cls) >= rank(o.id) })) },
+        { id: 'storlek', kind: 'measure', vet: true, ill: 'rect', group: L('Öppningens mått', 'Aukon mitat'), title: L('Hur stor är öppningen?', 'Kuinka suuri aukko on?'),
+          help: () => L('Mät öppningens insida, alltså hålet som luckan ska täcka. Välj form först.', 'Mittaa aukon sisäpuoli eli reikä, jonka luukku peittää. Valitse ensin muoto.'),
+          illText: [L('Bredd', 'Leveys'), L('Längd', 'Pituus'), L('Öppning sedd ovanifrån: mät bredd och längd på insidan', 'Aukko ylhäältä: mittaa leveys ja pituus sisäpuolelta')],
+          shapes: [{ id: 'sq', label: L('Fyrkantig', 'Neliö') }, { id: 'rect', label: L('Rektangulär', 'Suorakaide') }, { id: 'round', label: L('Rund', 'Pyöreä') }], shapeLabel: L('Form', 'Muoto'),
+          fields: (A, raw) => { const s = raw.shape || 'sq'; if (s === 'round') return [{ k: 'a', label: L('Diameter, mm', 'Halkaisija, mm'), ph: L('t.ex. 800', 'esim. 800') }]; if (s === 'rect') return [{ k: 'a', label: L('Bredd, mm', 'Leveys, mm'), ph: L('t.ex. 600', 'esim. 600') }, { k: 'b', label: L('Längd, mm', 'Pituus, mm'), ph: L('t.ex. 900', 'esim. 900') }]; return [{ k: 'a', label: L('Sida, mm', 'Sivu, mm'), ph: L('t.ex. 600', 'esim. 600') }]; },
+          quick: (A, raw) => ((raw.shape || 'sq') === 'round' ? [600, 800] : (raw.shape || 'sq') === 'sq' ? [400, 500, 600, 800, 900] : []),
+          match: (p, v) => {
+            if (p.sizes) return true;
+            const s = v.shape || 'sq';
+            if (s === 'round') return p.shape === 'round' && Math.abs(p.od - v.a) <= 60;
+            if (p.shape === 'round' || v.a == null) return false;
+            return luFit(p.ow, p.ol, v.a, s === 'rect' ? (v.b == null ? v.a : v.b) : v.a);
+          },
+          display: (v) => ((v.shape || 'sq') === 'round' ? 'Ø ' + fmtN(v.a) + ' mm' : (v.shape === 'rect' && v.b != null ? fmtN(v.a) + ' × ' + fmtN(v.b) + ' mm' : fmtN(v.a) + ' × ' + fmtN(v.a) + ' mm')) },
+        { id: 'mont', kind: 'single', optional: true, show: (A) => LU_INDOOR_WALL.indexOf(A.plats) < 0, group: L('Montering', 'Asennus'), title: L('Hur ska luckan ligga mot ytan?', 'Miten luukku asettuu pintaan?'), help: L('Bilderna visar skillnaden i genomskärning.', 'Kuvat näyttävät eron poikkileikkauksena.'),
+          opts: [
+            { id: 'plan', icon: 'plan', t: L(['Plan, i nivå med ytan', 'Golv eller mark fortsätter jämnt'], ['Tasainen, pinnan tasossa', 'Lattia tai maa jatkuu tasaisena']) },
+            { id: 'over', icon: 'over', t: L(['Överfalsad', 'Locket täcker ramen och leder bort regnvatten'], ['Limiluukku', 'Kansi peittää kehyksen ja ohjaa sadeveden pois']) },
+            { id: 'infill', icon: 'infill', t: L(['Infill', 'Fylls med plattor eller sten och smälter in'], ['Infill', 'Täytetään laatoilla tai kivellä, sulautuu pintaan']) },
+            { id: 'any', t: L(['Spelar ingen roll', 'Visa alla'], ['Ei väliä', 'Näytä kaikki']), noChip: true }
+          ].map((o) => Object.assign(o, o.id === 'any' ? {} : { test: (p) => p.mont === o.id || p.mont === 'any' })) },
+        { id: 'miljo', kind: 'single', optional: true, vet: true, group: L('Miljö och material', 'Ympäristö ja materiaali'), title: L('Vad ska materialet klara?', 'Mitä materiaalin pitää kestää?'), help: L('Vi väljer material efter miljön, så du behöver inte veta vad som tål vad.', 'Valitsemme materiaalin ympäristön mukaan, joten sinun ei tarvitse tietää, mikä kestää mitäkin.'),
+          opts: [
+            { id: 'vanlig', t: L(['Vanlig utomhusmiljö', 'Varmförzinkat stål räcker'], ['Tavallinen ulkoympäristö', 'Kuumasinkitty teräs riittää']), noChip: true },
+            { id: 'fukt', t: L(['Fukt, avlopp, kemikalier eller havsnära', 'Rostfritt, syrafast eller aluminium'], ['Kosteus, viemäri, kemikaalit tai meren läheisyys', 'Haponkestävä teräs tai alumiini']), test: (p) => ['rostfri', 'alu', 'komposit', 'any'].indexOf(p.mat) >= 0 },
+            { id: 'latt', t: L(['Luckan ska vara lätt att lyfta', 'Aluminium eller komposit'], ['Luukun pitää olla kevyt nostaa', 'Alumiini tai komposiitti']), test: (p) => ['alu', 'komposit', 'any'].indexOf(p.mat) >= 0 }
+          ] },
+        { id: 'krav', kind: 'multi', optional: true, group: L('Särskilda krav', 'Erityisvaatimukset'), title: L('Har du särskilda krav?', 'Onko erityisvaatimuksia?'), help: L('Välj allt som gäller, eller hoppa över frågan.', 'Valitse kaikki sopivat, tai ohita kysymys.'), empty: L('Inga särskilda krav', 'Ei erityisvaatimuksia'),
+          opts: [
+            { id: 'las', t: L(['Låsbar', 'Med nyckel eller hänglås'], ['Lukittava', 'Avaimella tai riippulukolla']) },
+            { id: 'lyft', t: L(['Lyfthjälp', 'Gasfjäder eller uppställningsstag'], ['Nostoapu', 'Kaasujousi tai tukitanko']) },
+            { id: 'iso', t: L(['Isolerad', 'Mot kyla och kondens'], ['Eristetty', 'Kylmää ja kondenssia vastaan']) },
+            { id: 'tat', t: L(['Vatten- och gastät', 'Tätningslist mot ram'], ['Vesi- ja kaasutiivis', 'Tiivistelista kehystä vasten']) },
+            { id: 'fall', t: L(['Fallskyddsgaller', 'Skyddar när luckan står öppen'], ['Putoamissuoja', 'Suojaa, kun luukku on auki']) },
+            { id: 'brand', t: L(['Brandklassad EI30 eller EI60', 'För vägg och tak inomhus'], ['Paloluokiteltu EI30 tai EI60', 'Seinään ja kattoon sisällä']) },
+            { id: 'inbrott', t: L(['Inbrottsskydd', 'Säkerhetsklass, till exempel RC4'], ['Murtosuoja', 'Turvaluokka, esimerkiksi RC4']) },
+            { id: 'utrym', t: L(['Utrymning', 'Evakueringslucka'], ['Hätäpoistuminen', 'Evakuointiluukku']) }
+          ].map((o) => Object.assign(o, { test: (p) => p.f.indexOf(o.id) >= 0 })) }
+      ],
+      gate: (p, A) => !p.req || (A.krav || []).indexOf(p.req) >= 0,
+      sort: (a, b) => (a.custom ? 1 : 0) - (b.custom ? 1 : 0) || (a.sizes ? 1 : 0) - (b.sizes ? 1 : 0) || a.pop - b.pop || (a.price || 1e9) - (b.price || 1e9),
+      fit: (p, c) => {
+        const v = c.mv.storlek || {}, you = v.a != null ? L(', du mätte ', ', mittasit ') + c.mDisplay.storlek : '';
+        if (p.custom) return L('Tillverkas efter dina mått', 'Valmistetaan mittojesi mukaan');
+        if (p.sizes) return L('Flera storlekar, vi offererar ditt mått', 'Useita kokoja, tarjoamme mittasi mukaan');
+        return L('Fri öppning ', 'Vapaa aukko ') + (p.shape === 'round' ? 'Ø ' + fmtN(p.od) : fmtN(p.ow) + ' × ' + fmtN(p.ol)) + ' mm' + you;
+      },
+      meta: (p, c) => {
+        const A = c.A, out = [];
+        out.push((c.g.mats[p.mat] || L('Valfritt material', 'Vapaa materiaali')) + (p.kg ? ', ' + L('locket ', 'kansi ') + String(p.kg).replace('.', ',') + ' kg' : ''));
+        const MW = { plan: L('plan', 'tasainen'), over: L('överfalsad', 'limiluukku'), infill: 'infill' };
+        if (MW[p.mont]) out.push(MW[p.mont]);
+        const KW = { las: L('låsbar', 'lukittava'), lyft: L('lyfthjälp', 'nostoapu'), iso: L('isolerad', 'eristetty'), tat: L('vatten- och gastät', 'vesi- ja kaasutiivis'), fall: L('fallskyddsgaller', 'putoamissuoja'), brand: L('brandklassad', 'paloluokiteltu'), inbrott: L('inbrottsskydd RC4', 'murtosuoja RC4'), utrym: L('utrymning', 'evakuointi') };
+        (A.krav || []).forEach((x) => { if (p.f.indexOf(x) >= 0) out.push(KW[x]); });
+        return out.join(', ');
+      },
+      cls: (p) => p.cls || L('Inomhus', 'Sisätilat'),
+      acc: (top, c) => {
+        const A = c.A, out = [];
+        if (top.mat === 'gjut' || (known(A.last) && rank(A.last) >= rank('C250'))) out.push({ name: L('TK-nyckel', 'TK-avain'), why: L('Öppnar körbara luckor med TK-lås.', 'Avaa ajettavat luukut, joissa on TK-lukko.'), price: 1195 });
+        if (top.kg && top.kg > 40) out.push({ name: L('Universalok locköppnare', 'Universalok-kannennostin'), why: L('Lyfter tunga lock utan att belasta ryggen.', 'Nostaa raskaat kannet selkää kuormittamatta.'), price: 2775 });
+        if ((A.krav || []).indexOf('fall') >= 0 && top.f.indexOf('fall') < 0) out.push({ name: L('Fallskyddsgaller', 'Putoamissuoja'), why: L('Tillverkas efter luckans mått, pris på offert.', 'Valmistetaan luukun mittojen mukaan, hinta tarjouksella.'), price: null });
+        return out;
+      },
+      offer: (c, matches) => (known(c.A.last) && rank(c.A.last) >= rank('C250')) || matches.every((p) => p.price == null)
+    };
+
+    // ---------- 3. kabelbrunnar ----------
+    const KB_SIZES = ['600x600', '900x600', '900x900', '1200x600', '1200x1200', '1500x750', '2250x750'];
+    const kabel = {
+      id: 'kabel', cat: 'kat=el&sub=kabelbrunn', tab: L('Kabelbrunnar', 'Kaapelikaivot'), crumb: L('Kabelbrunnar', 'Kaapelikaivot'),
+      h1: L('Hitta rätt kabelbrunn', 'Löydä oikea kaapelikaivo'),
+      lead: L('Svara på användning, placering och mått. Kabelbrunnar offererar vi, så resultatet blir en ifylld offertförfrågan med rätt modell, och du skriver ingenting två gånger.', 'Vastaa käytöstä, sijainnista ja mitoista. Kaapelikaivot myydään tarjouksella, joten tulos on valmiiksi täytetty tarjouspyyntö oikealla mallilla, eikä mitään tarvitse kirjoittaa kahdesti.'),
+      proSkip: L('Vet du redan modell och mått? Gå direkt till listan', 'Tiedätkö jo mallin ja mitat? Siirry suoraan listaan'),
+      hub: [L('Kabelbrunn', 'Kaapelikaivo'), L('Användning, belastning, innermått och djup. Resultatet blir en ifylld offertförfrågan.', 'Käyttö, kuormitus, sisämitta ja syvyys. Tuloksena valmis tarjouspyyntö.'), L('Högst 5 frågor', 'Enintään 5 kysymystä')],
+      noun: L('kabelbrunnar', 'kaapelikaivosta'), allQuote: true,
+      mg: { title: '', img: '', steps: [], note: '', later: '' },
+      zero: L('Ingen standardbrunn, vi offererar ditt mått', 'Ei vakiokaivoa, tarjoamme mittasi mukaan'),
+      none: { action: 'offert', title: L('Ingen standardbrunn passar', 'Mikään vakiokaivo ei sovi'), text: L('UC och OXPRO byggs i moduler, så de flesta mått går att lösa. Skicka förfrågan med dina svar.', 'UC ja OXPRO rakennetaan moduuleista, joten useimmat mitat onnistuvat. Lähetä pyyntö vastauksillasi.'), cta: L('Skicka offertförfrågan', 'Lähetä tarjouspyyntö') },
+      off: { title: L('Skicka offertförfrågan med dessa uppgifter', 'Lähetä tarjouspyyntö näillä tiedoilla'), text: L('Modell, mått och dina svar är redan ifyllda. Vi återkommer med pris, leveranstid och dokument.', 'Malli, mitat ja vastauksesi on jo täytetty. Palaamme hinnan, toimitusajan ja dokumenttien kanssa.'), btn: L('Skicka offertförfrågan', 'Lähetä tarjouspyyntö') },
+      accTitle: L('Dokument och tillbehör', 'Dokumentit ja lisävarusteet'),
+      resLead: (n) => L(n + (n === 1 ? ' modell passar' : ' modeller passar') + ' dina svar. Kabelbrunnar offererar vi, så pris och leveranstid får du i offerten.', n + (n === 1 ? ' malli sopii' : ' mallia sopii') + ' vastauksiisi. Kaapelikaivot myydään tarjouksella, joten hinta ja toimitusaika tulevat tarjouksessa.'),
+      mats: { komposit: L('Komposit', 'Komposiitti'), pe: L('PE-plast', 'PE-muovi'), betong: L('Betong', 'Betoni') },
+      products: [
+        { id: 7581, n: ['Kabelbrunn UC 600 × 600 mm', 'Kaapelikaivo UC 600 × 600 mm'], series: 'UC', use: ['el', 'fiber'], cls: 'E600', size: '600x600', hs: [750, 900, 1050], mat: 'komposit', kg: 80, price: null, expand: true, pop: 1 },
+        { id: 7662, n: ['Kabelbrunn UC 900 × 600 mm', 'Kaapelikaivo UC 900 × 600 mm'], series: 'UC', use: ['el', 'fiber'], cls: 'E600', size: '900x600', hs: [750, 900, 1050], mat: 'komposit', kg: 117, price: null, expand: true, pop: 1 },
+        { id: 7670, n: ['Kabelbrunn UC 1200 × 1200 mm', 'Kaapelikaivo UC 1200 × 1200 mm'], series: 'UC', use: ['el', 'fiber'], cls: 'E600', size: '1200x1200', hs: [750, 900, 1050], mat: 'komposit', kg: 198, price: null, expand: true, pop: 2 },
+        { id: 7672, n: ['Kabelbrunn UC 1500 × 750 mm', 'Kaapelikaivo UC 1500 × 750 mm'], series: 'UC', use: ['el', 'fiber'], cls: 'E600', size: '1500x750', hs: [750, 900, 1050], mat: 'komposit', kg: 158, price: null, expand: true, pop: 2 },
+        { id: 7686, n: ['Kabelbrunn UC 2250 × 750 mm', 'Kaapelikaivo UC 2250 × 750 mm'], series: 'UC', use: ['el', 'fiber'], cls: 'E600', size: '2250x750', hs: [750, 900, 1050], mat: 'komposit', kg: 262, price: null, expand: true, pop: 3 },
+        { id: 14901, n: ['Kompositbrunn OXPRO 600 × 600', 'Komposiittikaivo OXPRO 600 × 600'], series: 'OXPRO', use: ['el', 'fiber'], cls: 'F900', size: '600x600', modular: true, mat: 'komposit', kg: null, price: null, expand: true, pop: 4 },
+        { id: 14907, n: ['Kompositbrunn OXPRO 900 × 900', 'Komposiittikaivo OXPRO 900 × 900'], series: 'OXPRO', use: ['el', 'fiber'], cls: 'F900', size: '900x900', modular: true, mat: 'komposit', kg: null, price: null, expand: true, pop: 4 },
+        { id: 14910, n: ['Kompositbrunn OXPRO 1500 × 750', 'Komposiittikaivo OXPRO 1500 × 750'], series: 'OXPRO', use: ['el', 'fiber'], cls: 'F900', size: '1500x750', modular: true, mat: 'komposit', kg: null, price: null, expand: true, pop: 4 },
+        { id: 14912, n: ['Kompositbrunn OXPRO 2250 × 750', 'Komposiittikaivo OXPRO 2250 × 750'], series: 'OXPRO', use: ['el', 'fiber'], cls: 'F900', size: '2250x750', modular: true, mat: 'komposit', kg: null, price: null, expand: true, pop: 5 },
+        { id: 9173, n: ['Kabelbrunn NEXUS 600 × 600', 'Kaapelikaivo NEXUS 600 × 600'], series: 'NEXUS', use: ['el', 'fiber'], cls: 'C250', size: '600x600', modular: true, mat: 'komposit', kg: null, price: null, pop: 3 },
+        { id: 9181, n: ['Kabelbrunn NEXUS 600 × 1200', 'Kaapelikaivo NEXUS 600 × 1200'], series: 'NEXUS', use: ['el', 'fiber'], cls: 'C250', size: '1200x600', modular: true, mat: 'komposit', kg: null, price: null, pop: 3 },
+        { id: 9180, n: ['Kabelbrunn NEXUS 900 × 900', 'Kaapelikaivo NEXUS 900 × 900'], series: 'NEXUS', use: ['el', 'fiber'], cls: 'C250', size: '900x900', modular: true, mat: 'komposit', kg: null, price: null, pop: 3 },
+        { id: 10621, n: ['Kabelbrunn dragbrunn/skarvbrunn i betong', 'Betoninen veto- ja jatkokaivo'], series: 'Skarvlåda', use: ['el'], cls: 'D400', size: null, hs: [], mat: 'betong', kg: null, price: null, pop: 6 },
+        { id: 12308, n: ['Optobrunn/slingbrunn 900 × 900, höjd 450', 'Optokaivo 900 × 900, korkeus 450'], series: 'Opto', use: ['fiber'], cls: 'A15', size: '900x900', hs: [450], mat: 'pe', kg: null, price: 4119, pop: 2 },
+        { id: 8424, n: ['Inspektions- och kopplingsbrunn för jordning och åskledare', 'Tarkastus- ja kytkentäkaivo maadoitukseen ja ukkosenjohtimeen'], series: 'PE', use: ['jord'], cls: 'A15', size: '600x600', round: true, hs: [450], mat: 'pe', kg: null, price: 2495, pop: 1 },
+        { id: 2840, n: ['Kabelbrunn UC kundanpassad', 'Kaapelikaivo UC asiakaskohtainen'], series: 'UC', use: ['el', 'fiber'], cls: 'F900', size: null, mat: 'komposit', kg: null, price: null, custom: true, expand: true, pop: 20 }
+      ],
+      questions: [
+        { id: 'anv', kind: 'single', group: L('Användning', 'Käyttö'), title: L('Vad ska brunnen användas till?', 'Mihin kaivoa käytetään?'), help: L('Användningen avgör modell och hur brunnen förbereds för rör.', 'Käyttö ratkaisee mallin ja sen, miten kaivo valmistellaan putkille.'),
+          opts: [
+            { id: 'el', t: L(['Drag- eller skarvbrunn för elkabel', 'Elnät, belysning, laddinfrastruktur'], ['Veto- tai jatkokaivo sähkökaapelille', 'Sähköverkko, valaistus, latausinfra']) },
+            { id: 'fiber', t: L(['Koppling eller slinga för fiber', 'Optobrunn och slingbrunn'], ['Kytkentä tai lenkki kuidulle', 'Opto- ja lenkkikaivo']) },
+            { id: 'jord', t: L(['Jordning eller åskledare', 'Inspektionsbrunn för jordtag'], ['Maadoitus tai ukkosenjohdin', 'Tarkastuskaivo maadoitukselle']) },
+            { id: 'jvg', t: L(['Järnväg eller ställverk', 'Trafikverkets krav'], ['Rautatie tai sähköasema', 'Trafikverketin vaatimukset']), exit: { title: L('Järnväg och ställverk har en egen kategori', 'Rautateillä ja sähköasemilla on oma kategoriansa'), text: L('Där hittar du kabelbrunnar, lock, stolprör och profiler som uppfyller Trafikverkets krav. Vet du vad du behöver, filtrera på modell. Annars hjälper vi dig i telefon.', 'Sieltä löydät Trafikverketin vaatimukset täyttävät kaapelikaivot, kannet, pylväsputket ja profiilit. Jos tiedät tarpeesi, suodata mallin mukaan. Muuten autamme puhelimessa.'), link: L('Till Järnväg', 'Rautatie-kategoriaan') } }
+          ].map((o) => Object.assign(o, { test: (p) => p.use.indexOf(o.id) >= 0 })) },
+        { id: 'plac', kind: 'single', vet: true, group: L('Placering och last', 'Sijainti ja kuorma'), title: L('Var placeras brunnen?', 'Mihin kaivo sijoitetaan?'), help: L('Lasten avgör om brunnen behöver motgjutning.', 'Kuorma ratkaisee, tarvitseeko kaivo vastavalun.'),
+          opts: [
+            { id: 'gron', t: L(['Grönområde, gångbana', 'A15 till B125'], ['Viheralue, kävelytie', 'A15-B125']), noChip: true },
+            { id: 'park', t: L(['Parkering, trottoar, lätt trafik', 'C250, 25 ton'], ['Pysäköinti, jalkakäytävä, kevyt liikenne', 'C250, 25 tonnia']), chip: 'C250', test: (p) => rank(p.cls) >= rank('C250') },
+            { id: 'vag', t: L(['Väg, tung trafik', 'D400, 40 ton'], ['Tie, raskas liikenne', 'D400, 40 tonnia']), chip: 'D400', test: (p) => rank(p.cls) >= rank('D400') },
+            { id: 'hamn', t: L(['Hamn, industri, flygplats', 'F900, 90 ton'], ['Satama, teollisuus, lentokenttä', 'F900, 90 tonnia']), chip: 'F900', test: (p) => rank(p.cls) >= rank('F900') }
+          ] },
+        { id: 'matt', kind: 'single', vet: true, group: L('Invändigt mått', 'Sisämitta'), title: L('Vilket invändigt mått behövs?', 'Mikä sisämitta tarvitaan?'), help: L('Längd × bredd på insidan. UC och OXPRO kan byggas ut till andra mått.', 'Pituus × leveys sisäpuolelta. UC ja OXPRO voidaan laajentaa muihin mittoihin.'),
+          vetSub: L('Beskriv antal kablar och rör i nästa steg, så räknar vi.', 'Kerro kaapelien ja putkien määrä seuraavassa vaiheessa, niin laskemme.'),
+          opts: KB_SIZES.map((s) => { const [a, b] = s.split('x'); return { id: s, t: [a + ' × ' + b + ' mm', ''], test: (p) => p.size === s || !!p.custom }; }).concat([{ id: 'annat', t: L(['Annat mått', 'Kundanpassad, byggs i moduler'], ['Muu mitta', 'Asiakaskohtainen, rakennetaan moduuleista']), chip: L('Annat mått', 'Muu mitta'), test: (p) => !!p.expand }]) },
+        { id: 'djup', kind: 'single', vet: true, ask: true, group: L('Djup', 'Syvyys'), title: L('Hur djup ska brunnen vara?', 'Kuinka syvä kaivon pitää olla?'), help: L('Djupet följer med i förfrågan, så att vi offererar rätt höjd. UC finns i 750, 900 och 1050 mm, NEXUS och OXPRO byggs i varv om 150 mm.', 'Syvyys kulkee pyynnön mukana, jotta tarjoamme oikean korkeuden. UC:tä on 750, 900 ja 1050 mm, NEXUS ja OXPRO rakennetaan 150 mm:n kerroksista.'),
+          opts: [750, 900, 1050].map((h) => ({ id: String(h), t: [h + ' mm', ''], test: (p) => !!p.modular || !!p.custom || (p.hs || []).indexOf(h) >= 0 })).concat([{ id: 'annat', t: L(['Annat djup', 'Vi anpassar höjden'], ['Muu syvyys', 'Sovitamme korkeuden']), noChip: true }]) },
+        { id: 'ror', kind: 'info', optional: true, group: L('Rör', 'Putket'), title: L('Hur många rör ansluts, och vilken dimension?', 'Montako putkea liitetään, ja minkä kokoisia?'), help: L('Påverkar inte urvalet, men följer med i förfrågan så att vi förbereder genomföringarna.', 'Ei rajaa valikoimaa, mutta kulkee pyynnön mukana, jotta valmistelemme läpiviennit.'),
+          fields: () => [{ k: 'a', label: L('Antal rör', 'Putkien määrä'), ph: L('t.ex. 4', 'esim. 4'), min: 1, max: 60 }, { k: 'b', label: L('Diameter, mm (32 till 160)', 'Halkaisija, mm (32-160)'), ph: L('t.ex. 110', 'esim. 110'), min: 20, max: 200 }],
+          display: (v) => [v.a != null ? v.a + L(' st', ' kpl') : '', v.b != null ? 'Ø ' + v.b + ' mm' : ''].filter(Boolean).join(', ') }
+      ],
+      sort: (a, b) => (a.custom ? 1 : 0) - (b.custom ? 1 : 0) || a.pop - b.pop,
+      fit: (p) => {
+        if (p.custom) return L('Byggs i moduler efter ditt mått', 'Rakennetaan moduuleista mittasi mukaan');
+        if (!p.size) return L('Mått enligt förfrågan', 'Mitat pyynnön mukaan');
+        const [a, b] = p.size.split('x');
+        const size = p.round ? L('Invändig diameter 600 mm', 'Sisähalkaisija 600 mm') : L('Invändigt ', 'Sisämitta ') + a + ' × ' + b + ' mm';
+        return size + (p.modular ? L(', valfritt djup', ', vapaa syvyys') : (p.hs || []).length ? L(', höjd ', ', korkeus ') + p.hs.join(', ') + ' mm' : '');
+      },
+      meta: (p, c) => {
+        const out = [c.g.mats[p.mat]];
+        if (p.series === 'OXPRO') out.push(L('90 ton utan motgjutning', '90 tonnia ilman vastavalua'));
+        else if (p.series === 'UC') out.push(L('90 ton med motgjutning', '90 tonnia vastavalulla'));
+        out.push(p.mat === 'betong' ? L('kräver kran', 'vaatii nosturin') : L('ingen kran behövs', 'nosturia ei tarvita'));
+        return out.join(', ');
+      },
+      cls: (p) => p.cls,
+      acc: (top, c) => {
+        const out = [{ name: L('Monteringsanvisning (PDF)', 'Asennusohje (PDF)'), why: L('Skickas med offerten och finns på produktsidan.', 'Lähetetään tarjouksen mukana ja löytyy tuotesivulta.'), price: null }, { name: L('Produktblad (PDF)', 'Tuote-esite (PDF)'), why: L('Mått, laster och material.', 'Mitat, kuormat ja materiaalit.'), price: null }];
+        out.push({ name: L('Betäckning med låsgaller', 'Kansi ja lukkoritilä'), why: L('Vi offererar betäckning i samma klass som brunnen.', 'Tarjoamme kannen samassa luokassa kuin kaivon.'), price: null });
+        if (rank(top.cls) >= rank('C250')) out.push({ name: L('TK-nyckel', 'TK-avain'), why: L('Öppnar lock med TK-lås.', 'Avaa kannet, joissa on TK-lukko.'), price: 1195 });
+        return out;
+      },
+      offer: () => true,
+      note: (c) => { const v = c.mv.ror || {}; return v.a != null || v.b != null ? L('Rör: ', 'Putket: ') + c.mDisplay.ror + L('. Uppgiften följer med i förfrågan.', '. Tieto kulkee pyynnön mukana.') : ''; }
+    };
+
+    // ---------- 4. fundament ----------
+    const FU_BANDS = { nara: [200, 300], mid: [400, 600], hog: [700, 1000] };
+    const fundament = {
+      id: 'fundament', cat: 'kat=bygg&sub=plintar', tab: L('Fundament', 'Perustukset'), crumb: L('Fundament', 'Perustukset'),
+      h1: L('Hitta rätt fundament', 'Löydä oikea perustus'),
+      lead: L('Berätta vad du ska bygga, hur tungt det blir och hur högt det ska stå. Vi visar plintar och markskruvar som passar, med rätt beslag.', 'Kerro, mitä rakennat, kuinka raskas siitä tulee ja kuinka korkealle se nousee. Näytämme sopivat plintit ja maaruuvit oikeine kiinnikkeineen.'),
+      proSkip: L('Vet du redan modell och höjd? Gå direkt till listan', 'Tiedätkö jo mallin ja korkeuden? Siirry suoraan listaan'),
+      hub: [L('Plintar och fundament', 'Plintit ja perustukset'), L('Vad du bygger, hur tungt det blir och hur högt det ska stå.', 'Mitä rakennat, kuinka raskas se on ja kuinka korkealle se nousee.'), L('Högst 5 frågor', 'Enintään 5 kysymystä')],
+      noun: L('fundament', 'perustuksesta'),
+      mg: { title: '', img: '', steps: [], note: '', later: '' },
+      zero: L('Inget fundament, vi hjälper dig', 'Ei perustusta, autamme'),
+      none: { action: 'offert', title: L('Inget fundament passar alla svar', 'Mikään perustus ei sovi kaikkiin vastauksiin'), text: L('Skicka en skiss eller ritning, så föreslår vi fundament och antal.', 'Lähetä luonnos tai piirustus, niin ehdotamme perustukset ja määrän.'), cta: L('Skicka ritning, vi räknar', 'Lähetä piirustus, laskemme') },
+      off: { title: '', text: '', btn: '' },
+      accTitle: L('Beslag som passar', 'Sopivat kiinnikkeet'),
+      mats: { betong: L('Betong', 'Betoni'), stal: L('Varmförzinkat stål', 'Kuumasinkitty teräs') },
+      products: [
+        { id: 16517, n: ['Betongplint AP 200', 'Betoniplintti AP 200'], series: 'AP', uses: ['altan', 'friggebod'], cap: 900, h: 200, band: 'nara', dig: true, fix: 'm20', mat: 'betong', kg: 20, price: 578, pop: 1 },
+        { id: 16520, n: ['Betongplint AP 300', 'Betoniplintti AP 300'], series: 'AP', uses: ['altan', 'friggebod'], cap: 900, h: 300, band: 'nara', dig: true, fix: 'm20', mat: 'betong', kg: 25, price: 605, pop: 1 },
+        { id: 16523, n: ['Betongplint AP 400', 'Betoniplintti AP 400'], series: 'AP', uses: ['altan', 'friggebod'], cap: 900, h: 400, band: 'mid', dig: true, fix: 'm20', mat: 'betong', kg: 30, price: 633, pop: 1 },
+        { id: 12787, n: ['Betongplint TP 200', 'Betoniplintti TP 200'], series: 'TP', uses: ['altan', 'friggebod', 'brygga'], cap: 1600, h: 200, band: 'nara', dig: true, fix: 'm20', mat: 'betong', kg: 45, price: 810, pop: 2 },
+        { id: 12802, n: ['Betongplint TP 400', 'Betoniplintti TP 400'], series: 'TP', uses: ['altan', 'friggebod', 'brygga'], cap: 1600, h: 400, band: 'mid', dig: true, fix: 'm20', mat: 'betong', kg: 56, price: 874, pop: 2 },
+        { id: 12808, n: ['Betongplint TP 600', 'Betoniplintti TP 600'], series: 'TP', uses: ['altan', 'friggebod', 'brygga'], cap: 1600, h: 600, band: 'mid', dig: true, fix: 'm20', mat: 'betong', kg: 67, price: 921, pop: 2 },
+        { id: 12812, n: ['Betongplint KP 400', 'Betoniplintti KP 400'], series: 'KP', uses: ['carport', 'teknik', 'friggebod'], cap: 7000, h: 400, band: 'mid', dig: true, fix: 'm20', mat: 'betong', kg: 126, price: 1524, pop: 3 },
+        { id: 12826, n: ['Betongplint KP 600', 'Betoniplintti KP 600'], series: 'KP', uses: ['carport', 'teknik', 'brygga'], cap: 7000, h: 600, band: 'mid', dig: true, fix: 'm20', mat: 'betong', kg: 144, price: 1607, pop: 3 },
+        { id: 12833, n: ['Betongplint KP 800', 'Betoniplintti KP 800'], series: 'KP', uses: ['carport', 'teknik', 'brygga'], cap: 7000, h: 800, band: 'hog', dig: true, fix: 'm20', mat: 'betong', kg: 165, price: 1677, pop: 3 },
+        { id: 12839, n: ['Betongplint KP 1000', 'Betoniplintti KP 1000'], series: 'KP', uses: ['carport', 'brygga'], cap: 7000, h: 1000, band: 'hog', dig: true, fix: 'm20', mat: 'betong', kg: 187, price: 1760, pop: 3 },
+        { id: 16009, n: ['Betongplint KP+ 1000 (M20)', 'Betoniplintti KP+ 1000 (M20)'], series: 'KP+', uses: ['teknik', 'carport'], cap: 10000, h: 1000, band: 'hog', dig: true, fix: 'm20', mat: 'betong', kg: 350, price: 4441, pop: 4 },
+        { id: 16012, n: ['Betongplint KP+ 1001 (svetsplatta)', 'Betoniplintti KP+ 1001 (hitsauslevy)'], series: 'KP+', uses: ['teknik'], cap: 10000, h: 1000, band: 'hog', dig: true, fix: 'svets', mat: 'betong', kg: 350, price: 5278, pop: 4 },
+        { id: 15288, n: ['Arctic markskruv med fast platta L800, Ø 76', 'Arctic-maaruuvi kiinteällä levyllä L800, Ø 76'], series: L('Markskruv', 'Maaruuvi'), uses: ['altan', 'friggebod', 'staket'], cap: 900, h: null, band: 'nara', dig: false, fix: 'platta', mat: 'stal', kg: 5, price: 423, pop: 2 },
+        { id: 15290, n: ['Arctic markskruv med fast platta L1250, Ø 76', 'Arctic-maaruuvi kiinteällä levyllä L1250, Ø 76'], series: L('Markskruv', 'Maaruuvi'), uses: ['altan', 'friggebod', 'staket'], cap: 900, h: null, band: 'nara', dig: false, fix: 'platta', mat: 'stal', kg: 7, price: 648, pop: 3 },
+        { id: 15281, n: ['Aurora markskruv V-76 förlängningsbar L800', 'Aurora-maaruuvi V-76, jatkettava L800'], series: L('Markskruv', 'Maaruuvi'), uses: ['altan', 'staket'], cap: 900, h: null, band: 'nara', dig: false, fix: 'topp', mat: 'stal', kg: 5, price: 423, pop: 3 },
+        { id: 15286, n: ['Polar rörskruv G3 L800, Ø 76', 'Polar-putkiruuvi G3 L800, Ø 76'], series: L('Markskruv', 'Maaruuvi'), uses: ['skylt', 'staket'], cap: null, h: null, band: null, dig: false, fix: 'ror', mat: 'stal', kg: 5, price: 396, pop: 2 },
+        { id: 14940, n: ['Stolpfundament PP 600', 'Pylväsperustus PP 600'], series: 'PP', uses: ['skylt', 'staket'], cap: null, h: null, band: null, dig: true, fix: 'ror', mat: 'betong', kg: 78, price: 924, pop: 1 },
+        { id: 15111, n: ['Betongfundament med stolprör 60 mm', 'Betoniperustus ja pylväsputki 60 mm'], series: 'PP', uses: ['skylt'], cap: null, h: null, band: null, dig: true, fix: 'ror', mat: 'betong', kg: 78, price: 1876, pop: 1 }
+      ],
+      questions: [
+        { id: 'bygg', kind: 'single', group: L('Du bygger', 'Rakennat'), title: L('Vad ska du bygga?', 'Mitä rakennat?'), help: L('Vi frågar om bygget, inte om produkten. Det avgör vilken plintserie som passar.', 'Kysymme rakennelmasta, emme tuotteesta. Se ratkaisee, mikä plinttisarja sopii.'),
+          opts: [
+            { id: 'altan', t: L(['Altan eller trädäck', 'AP eller TP räcker oftast'], ['Terassi tai puukansi', 'AP tai TP riittää yleensä']) },
+            { id: 'friggebod', t: L(['Friggebod, bastu, förråd', 'Lätt byggnad på plintar'], ['Vaja, sauna, varasto', 'Kevyt rakennus plinttien päällä']) },
+            { id: 'carport', t: L(['Carport, garage, attefallshus', 'Tyngre last per stödpunkt'], ['Autokatos, autotalli, piharakennus', 'Suurempi kuorma tukipistettä kohti']) },
+            { id: 'teknik', t: L(['Teknikhus, modulhus, stålkonstruktion', 'KP och KP+'], ['Tekninen rakennus, moduulitalo, teräsrakenne', 'KP ja KP+']) },
+            { id: 'brygga', t: L(['Bullerplank eller brygga', 'Högre fundament'], ['Meluaita tai laituri', 'Korkeampi perustus']) },
+            { id: 'staket', t: L(['Staket eller plank', 'Markskruv eller plint'], ['Aita', 'Maaruuvi tai plintti']) },
+            { id: 'skylt', t: L(['Skylt, stolpe, laddstolpe, belysning', 'Stolpfundament'], ['Kyltti, pylväs, latauspylväs, valaistus', 'Pylväsperustus']) }
+          ].map((o) => Object.assign(o, { test: (p) => p.uses.indexOf(o.id) >= 0 })) },
+        { id: 'tyngd', kind: 'single', show: (A) => ['skylt', 'staket'].indexOf(A.bygg) < 0, group: L('Last per stödpunkt', 'Kuorma tukipistettä kohti'), title: L('Hur tungt blir det per stödpunkt?', 'Kuinka raskas kuorma tukipistettä kohti on?'), help: L('Ungefär räcker. Tak och snölast gör konstruktionen tyngre.', 'Suunnilleen riittää. Katto ja lumikuorma lisäävät painoa.'),
+          opts: [
+            { id: '900', t: L(['Lätt, upp till 900 kg', 'Betongplint AP'], ['Kevyt, enintään 900 kg', 'Betoniplintti AP']), chip: L('Upp till 900 kg', 'Enint. 900 kg') },
+            { id: '1600', t: L(['Medel, upp till 1 600 kg', 'Betongplint TP'], ['Keskiraskas, enintään 1 600 kg', 'Betoniplintti TP']), chip: L('Upp till 1 600 kg', 'Enint. 1 600 kg') },
+            { id: '7000', t: L(['Tungt, upp till 7 000 kg', 'Betongplint KP'], ['Raskas, enintään 7 000 kg', 'Betoniplintti KP']), chip: L('Upp till 7 000 kg', 'Enint. 7 000 kg') },
+            { id: '10000', t: L(['Mycket tungt, upp till 10 000 kg', 'Betongplint KP+'], ['Erittäin raskas, enintään 10 000 kg', 'Betoniplintti KP+']), chip: L('Upp till 10 000 kg', 'Enint. 10 000 kg') },
+            { id: 'rakna', t: L(['Räkna åt mig', 'Skicka ytan och om det blir tak, så räknar vi'], ['Laske puolestani', 'Kerro pinta-ala ja tuleeko katto, niin laskemme']), vetLike: true, noChip: true }
+          ].map((o) => (o.id === 'rakna' ? o : Object.assign(o, { test: (p) => p.cap == null || p.cap >= Number(o.id) }))) },
+        { id: 'hojd', kind: 'single', show: (A) => ['skylt', 'staket'].indexOf(A.bygg) < 0, group: L('Höjd över mark', 'Korkeus maasta'), title: L('Hur högt ska konstruktionen stå över marken?', 'Kuinka korkealla rakennelma on maasta?'), help: L('Plintens höjd avgör hur mycket du behöver gräva och fylla.', 'Plintin korkeus ratkaisee, kuinka paljon pitää kaivaa ja täyttää.'),
+          opts: [
+            { id: 'nara', t: L(['Nära marken, 200 till 300 mm', 'Låg altan eller bod'], ['Lähellä maata, 200-300 mm', 'Matala terassi tai vaja']) },
+            { id: 'mid', t: L(['400 till 600 mm', 'Vanligast för altan och carport'], ['400-600 mm', 'Yleisin terassille ja autokatokselle']) },
+            { id: 'hog', t: L(['700 till 1 000 mm', 'Brygga, bullerplank, högt däck'], ['700-1 000 mm', 'Laituri, meluaita, korkea kansi']) },
+            { id: 'slut', t: L(['Sluttande tomt, olika höjder', 'Vi kombinerar höjder'], ['Rinnetontti, eri korkeudet', 'Yhdistämme korkeuksia']), noChip: true }
+          ].map((o) => (o.id === 'slut' ? o : Object.assign(o, { test: (p) => p.band == null || p.band === o.id }))) },
+        { id: 'grav', kind: 'single', group: L('Grävning', 'Kaivaminen'), title: L('Kan du gräva?', 'Voitko kaivaa?'), help: L('Betongplint grävs ner. Markskruv skruvas ner utan grävning.', 'Betoniplintti kaivetaan maahan. Maaruuvi ruuvataan ilman kaivamista.'),
+          opts: [
+            { id: 'ja', t: L(['Ja, jag gräver eller schaktar', 'Betongplint'], ['Kyllä, kaivan tai kaivatan', 'Betoniplintti']), chip: L('Betongplint', 'Betoniplintti'), test: (p) => p.dig === true },
+            { id: 'nej', t: L(['Nej, helst utan grävning', 'Markskruv'], ['En, mieluiten ilman kaivamista', 'Maaruuvi']), chip: L('Markskruv', 'Maaruuvi'), test: (p) => p.dig === false }
+          ] },
+        { id: 'fast', kind: 'single', vet: true, ask: true, show: (A) => A.bygg !== 'skylt', group: L('Infästning', 'Kiinnitys'), title: L('Hur fästs konstruktionen?', 'Miten rakennelma kiinnitetään?'), help: L('Vi lägger rätt beslag till förslaget.', 'Lisäämme oikeat kiinnikkeet ehdotukseen.'),
+          opts: [
+            { id: 's50', t: L(['Stolpe 50 till 70 mm', 'Stolpsko M20'], ['Pylväs 50-70 mm', 'Pylväskenkä M20']) },
+            { id: 's90', t: L(['Stolpe 90 till 140 mm', 'Stolpsko med dolt fäste'], ['Pylväs 90-140 mm', 'Pylväskenkä piilokiinnityksellä']) },
+            { id: 'balk', t: L(['Bärlina eller balk', 'Balksko'], ['Kantava palkki', 'Palkkikenkä']) },
+            { id: 'regel', t: L(['Regel eller syll direkt', 'Stålplatta'], ['Koolaus tai kynnyshirsi suoraan', 'Teräslevy']) },
+            { id: 'svets', t: L(['Svetsad stålpelare', 'KP+ med svetsplatta'], ['Hitsattu teräspilari', 'KP+ hitsauslevyllä']), show: (A) => A.bygg === 'teknik', test: (p) => p.fix === 'svets' }
+          ].map((o) => (o.test ? o : Object.assign(o, { test: (p) => ['m20', 'platta', 'topp'].indexOf(p.fix) >= 0 }))) }
+      ],
+      sort: (a, b) => (a.cap || 0) - (b.cap || 0) || a.pop - b.pop || (a.h || 0) - (b.h || 0),
+      fit: (p) => {
+        if (p.cap) return L('Bär ' + fmtN(p.cap) + ' kg per stödpunkt', 'Kantaa ' + fmtN(p.cap) + ' kg tukipistettä kohti') + (p.h ? L(', höjd ', ', korkeus ') + fmtN(p.h) + ' mm' : '') + (!p.dig ? L(', utan grävning', ', ilman kaivamista') : '');
+        return p.dig ? L('Grävs ner, öppningar för kabel', 'Kaivetaan maahan, aukot kaapeleille') : L('Skruvas ner utan grävning', 'Ruuvataan maahan ilman kaivamista');
+      },
+      meta: (p, c) => {
+        const FW = { m20: L('gänga M20', 'M20-kierre'), svets: L('svetsplatta', 'hitsauslevy'), platta: L('fast platta', 'kiinteä levy'), topp: L('förlängningsbar', 'jatkettava'), ror: L('för stolprör', 'pylväsputkelle') };
+        return [c.g.mats[p.mat] + ', ' + p.kg + ' kg', p.kg <= 70 ? L('bärs för hand', 'kannetaan käsin') : L('kräver maskin', 'vaatii koneen'), FW[p.fix]].join(', ');
+      },
+      cls: (p) => p.series,
+      acc: (top, c) => {
+        const A = c.A, out = [], screw = !top.dig;
+        if (A.fast === 's50') out.push(screw ? { name: L('Stolpsko justerbar 62-77 mm', 'Pylväskenkä säädettävä 62-77 mm'), why: L('För markskruv, stolpe 62 till 77 mm.', 'Maaruuviin, pylväs 62-77 mm.'), price: 64 } : { name: L('Stolpsko 50-70 mm M20', 'Pylväskenkä 50-70 mm M20'), why: L('Skruvas i plintens M20-gänga, justerbar i höjd och sidled.', 'Ruuvataan plintin M20-kierteeseen, säädettävä korkeus- ja sivusuunnassa.'), price: 252 });
+        if (A.fast === 's90') out.push(screw ? { name: L('Stolpsko justerbar 84-104 mm', 'Pylväskenkä säädettävä 84-104 mm'), why: L('För markskruv och grövre stolpe.', 'Maaruuviin ja paksummalle pylväälle.'), price: 90 } : { name: L('Stolpsko 90-140 mm M20', 'Pylväskenkä 90-140 mm M20'), why: L('Dolt fäste för bärande stolpar.', 'Piilokiinnitys kantaville pylväille.'), price: 298 });
+        if (A.fast === 'balk') out.push({ name: L('Balksko 100 × 150 mm', 'Palkkikenkä 100 × 150 mm'), why: L('Höjdjusterbar, rikta av bjälklaget efteråt.', 'Korkeussäädettävä, oikaise palkisto jälkikäteen.'), price: 335 });
+        if (A.fast === 'regel') out.push({ name: L('Stålplatta 150 × 150 × 8', 'Teräslevy 150 × 150 × 8'), why: L('För regel eller syll direkt på plinten.', 'Koolaukselle tai kynnyshirrelle suoraan plintin päälle.'), price: 298 });
+        if (top.kg > 70 && top.fix !== 'ror') out.push({ name: L('Lyftögla M20', 'Nostosilmukka M20'), why: L('Lyft plinten med truck, traktor eller kran.', 'Nosta plintti trukilla, traktorilla tai nosturilla.'), price: 71 });
+        return out;
+      },
+      note: (c) => {
+        const A = c.A, parts = [];
+        if (A.bygg !== 'skylt') parts.push(L('Antal: du behöver ett fundament per stödpunkt. Osäker på hur många? Skicka en skiss, så räknar vi.', 'Määrä: tarvitset yhden perustuksen tukipistettä kohti. Etkö ole varma määrästä? Lähetä luonnos, niin laskemme.'));
+        if (A.hojd === 'slut') parts.push(L('Sluttande tomt: kombinera plintar i olika höjder. Vi hjälper dig välja.', 'Rinnetontti: yhdistä eri korkuisia plinttejä. Autamme valitsemaan.'));
+        return parts.join(' ');
+      }
+    };
+
+    // ---------- yksinkertaistetut apurit (25.11.): vain must have -data, jokainen vastaus = yksi kategoriasuodatin ----------
+    // Data on sama kuin kategoriasivulla (catalog.js). Vanhat apurit (brunnslock, luckor, kabel, fundament) jäävät koodiin myöhempää käyttöä varten.
+    const CATI = (typeof window !== 'undefined' && window.SB_CATALOG ? window.SB_CATALOG.items : []);
+    const MATL = { 'Cast iron': L('Gjutjärn', 'Valurauta'), Concrete: L('Betong', 'Betoni'), 'Galvanised steel': L('Varmförzinkat stål', 'Kuumasinkitty teräs'), Plastic: L('Plast', 'Muovi'), Composite: L('Komposit', 'Komposiitti'), 'Glass fibre': L('Glasfiber', 'Lasikuitu'), 'Stainless steel': L('Rostfritt stål', 'Ruostumaton teräs'), Aluminium: L('Aluminium', 'Alumiini'), Steel: L('Stål', 'Teräs') };
+    const fromCat = (it) => ({ id: it.id, n: [it.n, it.n], price: it.price, kg: it.kg, clsList: (it.cls || []).filter(() => (it.nc || []).indexOf('cls') < 0), matList: it.mat || [], rlo: it.rlo, rhi: it.rhi, ow: it.ow, ol: it.ol, sub: it.sub, fam: it.fam, sku: it.sku, fr: it.fr, pop: -(it.sold || 0), href: P.product + '?id=' + it.id });
+    // Kuormaluokka: A15 on pienin luokka, joten "ei liikennettä" ei rajaa. Raskaammat vaativat luokan datassa (kuten kategoriasuodatin).
+    const clsAtLeast = (p, k) => k === 'A15' || p.clsList.some((c) => rank(c) >= rank(k));
+    const clsLabel2 = (p) => { const c = p.clsList.slice().sort((a, b) => rank(a) - rank(b)); return !c.length ? '' : c.length > 3 ? c[0] + L(' till ', '-') + c[c.length - 1] : c.join(', '); };
+    const metaCat = (p) => [p.matList.map((m) => MATL[m] || m).join(', '), p.kg != null ? String(p.kg).replace('.', ',') + ' kg' : ''].filter(Boolean).join(', ');
+    // "Behöver du också?": tuoteperheen lisävarusteet katalogista nimellä (sama lista kuin tuotesivun Passar ihop med)
+    const accCat = (rows, top) => rows.map((r) => { const hits = CATI.filter((x) => r[0].test(x.n) && x.price != null); const ring = (x) => { const m = String(x.sz || x.n).match(/(\d{3,4})\s*\//); return m ? +m[1] : null; }; const fits = top.rlo != null && hits.find((x) => ring(x) && ring(x) >= top.rlo - 30 && ring(x) <= (top.rhi != null ? top.rhi : top.rlo) + 30); const pick = r[2] ? fits : fits || hits[0]; return pick ? { name: pick.n, why: r[1], price: pick.price } : null; }).filter(Boolean);
+    const lastOpts = (rows) => rows.map((r) => ({ id: r[0], t: r[1], chip: r[2], test: (p) => clsAtLeast(p, r[0]) }));
+    const blSimple = Object.assign({}, brunnslock, {
+      cat: 'kat=lock', gate: undefined, sort: undefined,
+      lead: L('Tre frågor: brunnens typ, vad som kör över locket och ringens mått. Varje svar är ett filter, så du ser direkt hur många lock som passar.', 'Kolme kysymystä: kaivon tyyppi, mitä kannen yli ajetaan ja renkaan mitta. Jokainen vastaus on suodatin, joten näet heti, montako kantta sopii.'),
+      hub: [L('Brunnslock', 'Kaivonkansi'), L('Brunnstyp, vad som kör över locket och ringens mått.', 'Kaivotyyppi, mitä kannen yli ajetaan ja renkaan mitta.'), L('3 frågor', '3 kysymystä')],
+      products: CATI.filter((i) => i.cat === 'lock' && ['latta', 'plastbrunn', 'plast'].indexOf(i.sub) >= 0).map(fromCat),
+      questions: [
+        { id: 'typ', kind: 'single', vetCard: true, group: L('Typ av brunn', 'Kaivotyyppi'), title: L('Vilken typ av brunn har du?', 'Millainen kaivo sinulla on?'), help: L('Svaret väljer produktgrupp: lätta lock för betongbrunnar eller lock för plastbrunnar.', 'Vastaus valitsee tuoteryhmän: kevyet kannet betonikaivoihin tai kannet muovikaivoihin.'),
+          opts: [
+            { id: 'betong', icon: 'betong', t: L(['Betongbrunn', 'Betongring eller kona'], ['Betonikaivo', 'Betonirengas tai kartio']), test: (p) => p.sub === 'latta' },
+            { id: 'plast', icon: 'slat', t: L(['Plastbrunn', 'Slätt eller korrugerat plaströr'], ['Muovikaivo', 'Sileä tai korrugoitu muoviputki']), test: (p) => p.sub !== 'latta' }
+          ] },
+        { id: 'last', kind: 'single', vet: true, group: L('Belastningsklass', 'Kuormitusluokka'), title: L('Vad ska köra över locket?', 'Mitä kannen yli ajetaan?'), help: L('Det avgör belastningsklassen.', 'Se ratkaisee kuormitusluokan.'),
+          opts: lastOpts([
+            ['A15', L(['Ingenting, gräs eller rabatt', 'A15, gång och gräsmatta'], ['Ei mitään, nurmikko tai kukkapenkki', 'A15, kävely ja nurmikko']), 'A15'],
+            ['B125', L(['Personbil, uppfart', 'B125'], ['Henkilöauto, piha', 'B125']), 'B125'],
+            ['C250', L(['Lätt lastbil, parkering', 'C250'], ['Kevyt kuorma-auto, pysäköinti', 'C250']), 'C250'],
+            ['D400', L(['Tung trafik, väg', 'D400'], ['Raskas liikenne, tie', 'D400']), 'D400']]) },
+        { id: 'matt', kind: 'measure', vet: true, ill: 'ring', group: L('Passar ring', 'Sopii renkaaseen'), title: L('Mät ringen', 'Mittaa rengas'),
+          help: L('Mät ringens innermått, alltså hålet, från kant till kant.', 'Mittaa renkaan sisämitta eli aukko reunasta reunaan.'),
+          illText: brunnslock.questions.find((q) => q.id === 'matt').illText,
+          fields: () => [{ k: 'a', label: L('Innermått (hålet), mm', 'Sisämitta (aukko), mm'), ph: L('t.ex. 600', 'esim. 600') }],
+          has: (p) => p.rlo != null,
+          quick: (A) => (A.typ === 'plast' ? [315, 400, 600] : [600, 800, 900, 1000]),
+          match: (p, v) => v.a == null || (p.rlo != null && v.a >= p.rlo && v.a <= (p.rhi != null ? p.rhi : p.rlo)),
+          display: (v) => (v.a != null ? L('Inner ', 'Sisä ') + fmtN(v.a) + ' mm' : '') }
+      ],
+      fit: (p, c) => { const v = c.mv.matt || {}; if (p.rlo == null) return ''; const hi = p.rhi != null ? p.rhi : p.rlo; return L('Passar ring med innermått ', 'Sopii renkaaseen, sisämitta ') + (p.rlo === hi ? fmtN(p.rlo) : LANG === 'fi' ? fmtN(p.rlo) + '-' + fmtN(hi) : fmtN(p.rlo) + ' till ' + fmtN(hi)) + ' mm' + (v.a != null ? L(', du mätte ', ', mittasit ') + fmtN(v.a) + ' mm' : ''); },
+      meta: metaCat, cls: clsLabel2,
+      acc: (top) => accCat([[/^Tätningsring/, L('Tätar mellan ring och lock, mot lukt och smådjur.', 'Tiivistää renkaan ja kannen välin hajuja ja pieneläimiä vastaan.'), 'ring'], [/^Avluftningsventil/i, L('Om brunnen behöver luftas.', 'Jos kaivo tarvitsee tuuletuksen.')], [/Hänglås/i, L('Lås locket med hänglås.', 'Kansi lukitaan riippulukolla.')]], top),
+      offer: (c, matches) => matches.every((p) => p.price == null),
+      catParams: (c) => { const A = c.A, ask = (k) => c.asked.indexOf(k) >= 0, v = ask('matt') ? c.mv.matt || {} : {}, o = []; if (A.typ === 'betong') o.push('sub=latta'); else if (A.typ === 'plast') o.push('sub=' + (c.top && c.top.sub === 'plast' ? 'plast' : 'plastbrunn')); if (ask('last') && known(A.last) && A.last !== 'A15') o.push('klass=' + A.last); if (v.a != null) o.push('mm=' + v.a); return o; }
+    });
+    const luSimple = Object.assign({}, luckor, {
+      cat: 'kat=lock', gate: undefined, sort: undefined,
+      lead: L('Tre frågor: var luckan sitter, vad som passerar över den och hur stor öppningen är. Varje svar är ett filter.', 'Kolme kysymystä: mihin luukku tulee, mitä sen yli kulkee ja kuinka suuri aukko on. Jokainen vastaus on suodatin.'),
+      hub: [L('Luckor', 'Luukku'), L('Var luckan sitter, vad som passerar över den och öppningens mått.', 'Mihin luukku tulee, mitä sen yli kulkee ja aukon mitat.'), L('3 frågor', '3 kysymystä')],
+      products: CATI.filter((i) => i.cat === 'lock' && ['luckor', 'golv', 'sakerhet'].indexOf(i.sub) >= 0).map(fromCat),
+      questions: [
+        { id: 'plats', kind: 'single', group: L('Placering', 'Sijainti'), title: L('Var ska luckan sitta?', 'Mihin luukku tulee?'), help: L('Svaret väljer produktgrupp.', 'Vastaus valitsee tuoteryhmän.'),
+          opts: [
+            { id: 'mark', t: L(['Utomhus i mark', 'Gård, väg, brunn eller grönyta'], ['Ulos maahan', 'Piha, tie, kaivo tai viheralue']), test: (p) => p.sub === 'luckor' },
+            { id: 'golv', t: L(['Golv, vägg eller krypgrund', 'Inspektions- och golvluckor'], ['Lattia, seinä tai ryömintätila', 'Tarkastus- ja lattialuukut']), test: (p) => p.sub === 'golv' },
+            { id: 'sakerhet', t: L(['Säkerhet och utrymning', 'Evakueringslucka'], ['Turva ja poistuminen', 'Evakuointiluukku']), test: (p) => p.sub === 'sakerhet' }
+          ] },
+        { id: 'last', kind: 'single', vet: true, group: L('Belastningsklass', 'Kuormitusluokka'), title: L('Vad ska passera över luckan?', 'Mitä luukun yli kulkee?'), help: L('Välj det tyngsta som kan hamna på luckan.', 'Valitse raskain, mitä luukun päälle voi tulla.'),
+          opts: lastOpts([
+            ['A15', L(['Bara personer', 'A15'], ['Vain ihmisiä', 'A15']), 'A15'], ['B125', L(['Personbil', 'B125'], ['Henkilöauto', 'B125']), 'B125'],
+            ['C250', L(['Lastbil, gata', 'C250 och uppåt'], ['Kuorma-auto, katu', 'C250 ja raskaammat']), 'C250+'], ['E600', L(['Truck, industri', 'E600'], ['Trukki, teollisuus', 'E600']), 'E600'], ['F900', L(['Hamn, flygplats', 'F900'], ['Satama, lentokenttä', 'F900']), 'F900']]) },
+        Object.assign({}, luckor.questions.find((q) => q.id === 'storlek'), {
+          group: L('Fri öppning', 'Vapaa aukko'),
+          shapes: [{ id: 'sq', label: L('Fyrkantig', 'Neliö') }, { id: 'rect', label: L('Rektangulär', 'Suorakaide') }],
+          fields: (A, raw) => ((raw.shape || 'sq') === 'rect' ? [{ k: 'a', label: L('Bredd, mm', 'Leveys, mm'), ph: L('t.ex. 600', 'esim. 600') }, { k: 'b', label: L('Längd, mm', 'Pituus, mm'), ph: L('t.ex. 800', 'esim. 800') }] : [{ k: 'a', label: L('Sida, mm', 'Sivu, mm'), ph: L('t.ex. 600', 'esim. 600') }]),
+          has: (p) => !!(p.ow && p.ol),
+          quick: (A, raw) => ((raw.shape || 'sq') === 'sq' ? [500, 600, 700, 800, 900] : []),
+          // Sama toleranssi kuin kategoriasivun "Annat mått": ±50 mm kumpaankin suuntaan
+          match: (p, v) => { if (v.a == null) return true; if (!p.ow || !p.ol) return false; const b = v.shape === 'rect' && v.b != null ? v.b : v.a; const ok = (x, y) => Math.abs(x - v.a) <= 50 && Math.abs(y - b) <= 50; return ok(p.ow, p.ol) || ok(p.ol, p.ow); },
+          display: (v) => (v.a == null ? '' : v.shape === 'rect' && v.b != null ? fmtN(v.a) + ' × ' + fmtN(v.b) + ' mm' : fmtN(v.a) + ' × ' + fmtN(v.a) + ' mm') })
+      ],
+      fit: (p, c) => (p.ow && p.ol ? L('Fri öppning ', 'Vapaa aukko ') + fmtN(p.ow) + ' × ' + fmtN(p.ol) + ' mm' + (c.mDisplay.storlek ? L(', du mätte ', ', mittasit ') + c.mDisplay.storlek : '') : ''),
+      meta: metaCat, cls: clsLabel2,
+      acc: (top) => accCat([[/Universalok|Locköppnare/i, L('Lyfter tunga lock utan att belasta ryggen.', 'Nostaa raskaat kannet selkää kuormittamatta.')], [/TK-nyckel/i, L('Öppnar luckor med TK-lås.', 'Avaa luukut, joissa on TK-lukko.')]], top),
+      offer: (c, matches) => matches.every((p) => p.price == null),
+      catParams: (c) => { const A = c.A, ask = (k) => c.asked.indexOf(k) >= 0, v = ask('storlek') ? c.mv.storlek || {} : {}, o = []; const sub = { mark: 'luckor', golv: 'golv', sakerhet: 'sakerhet' }[A.plats]; if (sub) o.push('sub=' + sub); if (ask('last') && known(A.last) && A.last !== 'A15') o.push('klass=' + A.last); if (v.a != null) { o.push('b=' + v.a); o.push('l=' + (v.shape === 'rect' && v.b != null ? v.b : v.a)); } return o; }
+    });
+    const GUIDES = { brunnslock: blSimple, luckor: luSimple };
+    const ORDER = ['brunnslock', 'luckor'];
+    const params = typeof location !== 'undefined' ? new URLSearchParams((this.props && this.props.preset ? this.props.preset : (window.SBSearch ? window.SBSearch() : location.search))) : null;
+    const gid = params && GUIDES[params.get('g')] ? params.get('g') : null;
+    const guideHref = (id) => P.self + '?g=' + id;
+    const base = { t: T, cart: 0, vat: S.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); }, homeHref: P.home, hubHref: P.self, cartHref: P.cart, measureHref: guideHref('brunnslock') };
+
+    // ---------- valintasivu ----------
+    if (!gid) {
+      return Object.assign(base, {
+        isHub: true, isGuide: false, inQuestion: false, isResult: false, barShow: 'false', catHref: '#', countBig: '', countSub: '',
+        h: {
+          h1: L('Hitta rätt produkt', 'Löydä oikea tuote'),
+          lead: L('Svara på några frågor, samma som våra säljare ställer i telefon. Varje svar filtrerar sortimentet, så du ser direkt vad som passar. Är något oklart hjälper vi dig.', 'Vastaa muutamaan kysymykseen, samoihin kuin myyjämme kysyvät puhelimessa. Jokainen vastaus rajaa valikoimaa, joten näet heti, mikä sopii. Jos jokin on epäselvää, autamme.'),
+          callPre: L('Hellre prata med någon?', 'Mieluummin puhelimessa?'),
+          featEyebrow: L('Vanligast: byta brunnslock', 'Yleisin: kaivonkannen vaihto'),
+          featTitle: L('Vilken typ av brunn har du?', 'Millainen kaivo sinulla on?'),
+          featText: L('Börja här. Ditt svar blir första filtret, sedan frågar guiden vad som går över locket och hur du mäter. Det tar ungefär en minut.', 'Aloita tästä. Vastauksesi on ensimmäinen suodatin, sitten apuri kysyy, mitä kannen yli kulkee ja miten mitataan. Se vie noin minuutin.'),
+          featCta: L('Vet du inte? Starta guiden utan att välja brunnstyp', 'Et tiedä? Aloita apuri valitsematta kaivotyyppiä'), featHref: guideHref('brunnslock'),
+          // Tuotekuvat: kaupan omat kuvat (svenskabrunnslock.se), näytetään värillisinä.
+          featImg: '/_blob/44586422e2f67a34370f801ece506f2e', featAlt: L('Lätt brunnslock på en betongbrunn', 'Kevyt kaivonkansi betonikaivon päällä'),
+          featImgStyle: 'background: #efeeec url("/_blob/44586422e2f67a34370f801ece506f2e") center / cover no-repeat',
+          tilesTitle: L('Välj det som liknar din brunn', 'Valitse kaivoasi muistuttava'),
+          tiles: [
+            ['betong', 'betong', L('Betongbrunn', 'Betonikaivo'), L('Lätta brunnslock', 'Kevyet kaivonkannet')],
+            ['plast', 'slat', L('Plastbrunn', 'Muovikaivo'), L('Lock för plastbrunnar', 'Kannet muovikaivoihin')],
+            ['vet', 'vet', L('Vet inte', 'En tiedä'), L('Skicka ett foto i slutet', 'Lähetä kuva lopussa')]
+          ].map((x) => ({ href: guideHref('brunnslock') + '&typ=' + x[0], title: x[2], sub: x[3], i_betong: x[1] === 'betong', i_slat: x[1] === 'slat', i_korr: x[1] === 'korr', i_hal: x[1] === 'hal', i_vet: x[1] === 'vet' })),
+          otherTitle: L('Luckor, kabelbrunnar och plintar', 'Luukut, kaapelikaivot ja plintit'),
+          // Kaapelikaivoille ja perustuksille ei ole apuria julkaisussa: suorat linkit kategorioihin, joissa on suodattimet
+          guides: [
+            { href: guideHref('luckor'), title: GUIDES.luckor.hub[0], text: GUIDES.luckor.hub[1], meta: GUIDES.luckor.hub[2], go: T.hubStart, img: '/_blob/a884d21fb0741110f00a7067886e3ae4', alt: L('Överfalsad lucka i varmförzinkat stål', 'Kuumasinkitty limiluukku') },
+            { href: P.cat + '?kat=el&sub=kabelbrunn', title: L('Kabelbrunnar', 'Kaapelikaivot'), text: L('Filtrera på invändigt mått, belastningsklass och material.', 'Suodata sisämitan, kuormitusluokan ja materiaalin mukaan.'), meta: L('Kategori med filter', 'Kategoria ja suodattimet'), go: L('Till kabelbrunnar', 'Kaapelikaivoihin'), img: '/_blob/4483546242c757a374526d10701ebecb', alt: L('Kompositbrunn OXPRO', 'Komposiittikaivo OXPRO') },
+            { href: P.cat + '?kat=bygg&sub=plintar', title: L('Betongplintar', 'Betoniplintit'), text: L('Filtrera på modell och höjd. Räkna åt mig: ring oss eller skicka uppgifter, så räknar vi lasten.', 'Suodata mallin ja korkeuden mukaan. Laske puolestani: soita tai lähetä tiedot, niin laskemme kuorman.'), meta: L('Kategori med filter', 'Kategoria ja suodattimet'), go: L('Till betongplintar', 'Betoniplintteihin'), img: '/_blob/944e162d70141f2e7ddc2c6aeae06853', alt: L('Betongplint TP', 'Betoniplintti TP') }
+          ].map((x) => Object.assign(x, { thumbStyle: 'background: #efeeec url("' + x.img + '") center / cover no-repeat' })),
+          matTitle: L('Mäta brunnen: ett mått räcker', 'Mittaa kaivo: yksi mitta riittää'), matSvg: L('Ring sedd ovanifrån: innermåttet är hålet, yttermåttet är ringens ytterkant', 'Rengas ylhäältä: sisämitta on aukko, ulkomitta on renkaan ulkoreuna'),
+          matInner: L('Innermått', 'Sisämitta'), matOuter: L('Yttermått', 'Ulkomitta'),
+          matSteps: brunnslock.mg.steps, matNote: L('Innermåttet räcker för att hitta ett lätt lock. Med yttermåttet blir förslaget säkrare.', 'Sisämitta riittää kevyen kannen löytämiseen. Ulkomitan kanssa ehdotus on varmempi.'),
+          matCta: L('Har du måttet? Starta guiden', 'Onko mitta valmiina? Aloita apuri'),
+          noneTitle: L('Ingen guide för det du söker?', 'Etsimällesi ei ole apuria?'),
+          none: [
+            { href: P.cat + '?kat=trafik', title: L('Gatubetäckningar och galler (Trafik)', 'Katukannet ja ritilät (Liikenne)'), text: L('Filtrera på belastningsklass och material.', 'Suodata kuormitusluokan ja materiaalin mukaan.'), cta: L('Till Trafik', 'Liikenteeseen') },
+            { href: P.cat + '?kat=jvg', title: L('Järnväg och ställverk', 'Rautatie ja sähköasemat'), text: L('Kabelbrunnslock, fundament och stegjärn. Filtrera på material.', 'Kaapelikaivon kannet, perustukset ja kiipeilyraudat. Suodata materiaalin mukaan.'), cta: L('Till Järnväg', 'Rautatiehen') },
+            { href: P.cat + '?kat=ent', title: L('Avskiljare, pumpar och tankar', 'Erottimet, pumput ja säiliöt'), text: L('Dimensionering kräver beräkning. Skicka uppgifterna, så dimensionerar vi.', 'Mitoitus vaatii laskentaa. Lähetä tiedot, niin mitoitamme.'), cta: L('Till Entreprenad och mark', 'Urakointiin ja maarakennukseen') }
+          ],
+          helpTitle: L('Osäker ändå?', 'Epävarma silti?'), helpText: L('Skicka ett foto och ett mått, eller ring oss. Vi hjälper dig välja, och dina svar följer med så att du inte behöver upprepa något.', 'Lähetä kuva ja yksi mitta tai soita. Autamme valitsemaan, ja vastauksesi kulkevat mukana, joten mitään ei tarvitse toistaa.'), helpPhoto: L('Skicka foto och mått', 'Lähetä kuva ja mitat'),
+          faqTitle: L('Vanliga frågor', 'Usein kysyttyä'),
+          faq: [
+            { q: L('Vilket mått ska jag mäta?', 'Mikä mitta mitataan?'), a: L('Ringens innermått, alltså hålet. Mät gärna yttermåttet också. Varje lock visar vilka mått det passar.', 'Renkaan sisämitta eli aukko. Mittaa myös ulkomitta, jos voit. Jokaisessa kannessa näkyy, mihin mittoihin se sopii.') },
+            { q: L('Vad betyder A15, B125 och D400?', 'Mitä A15, B125 ja D400 tarkoittavat?'), a: L('Belastningsklass enligt EN 124. A15 klarar gång och gräsmatta, B125 personbil och uppfart, D400 väg med tung trafik.', 'Kuormitusluokka EN 124 -standardin mukaan. A15 kestää kävelyn ja nurmikon, B125 henkilöauton ja pihatien, D400 raskaan liikenteen.') },
+            { q: L('Kan jag beställa på mått?', 'Voinko tilata mittojen mukaan?'), a: L('Ja. Lätta lock och luckor tillverkar vi efter mått. Guiden föreslår det när inget standardmått passar.', 'Kyllä. Valmistamme kevyitä kansia ja luukkuja mittojen mukaan. Apuri ehdottaa sitä, kun vakiomitta ei sovi.') },
+            { q: L('Varför ska locket vara lätt?', 'Miksi kannen pitäisi olla kevyt?'), a: L('Arbetsmiljöverket begränsar hur tungt ett lock får vara för den som tömmer brunnen, och många kommuner tar extra avgift för tunga lock.', 'Työsuojelu rajoittaa, kuinka painava kansi saa olla tyhjentäjälle, ja monet kunnat perivät lisämaksun raskaista kansista.') }
+          ]
+        },
+        g: { crumb: '' }, tabs: [], answers: [], chips: [], q: {}, m: {}, r: {}, f: {}
+      });
+    }
+
+    // ---------- moottori ----------
+    const G = GUIDES[gid];
+    // ?step=<kysymys-id|result> täyttää esimerkkivastaukset ennen kyseistä vaihetta
+    // (kuvakaappauksia ja jaettavia linkkejä varten). &open=guide avaa mittausohjeen.
+    const DEMO = {
+      brunnslock: { ans: { typ: 'betong', last: 'B125' }, m: { matt: { a: '620' } } },
+      luckor: { ans: { plats: 'mark', last: 'B125' }, m: { storlek: { shape: 'sq', a: '700' } } },
+      kabel: { ans: { anv: 'el', plac: 'vag', matt: '900x600', djup: '900' }, m: { ror: { a: '4', b: '110' } } },
+      fundament: { ans: { bygg: 'carport', tyngd: '7000', hojd: 'mid', grav: 'ja', fast: 's90' }, m: {} }
+    };
+    if (!this.__demo && params.get('step')) {
+      this.__demo = true;
+      const target = params.get('step'), d = DEMO[gid];
+      const ids = G.questions.map((qq) => qq.id);
+      const cut = target === 'result' ? ids.length : Math.max(0, ids.indexOf(target));
+      const keep = ids.slice(0, cut);
+      const pick = (o) => Object.keys(o || {}).filter((k) => keep.indexOf(k.replace('_input', '')) >= 0).reduce((r, k) => Object.assign(r, { [k]: o[k] }), {});
+      const done = {}; keep.forEach((k) => { if (Array.isArray(d.ans[k])) done[k] = true; });
+      Object.assign(this.state, { ans: pick(d.ans), m: pick(d.m), extra: pick(d.extra), done: done, step: target, guideOpen: true });
+    }
+    const ALL = G.products;
+    const name = (p) => p.n[LANG === 'fi' ? 1 : 0];
+    const optOf = (qq, id) => (qq.opts || []).find((o) => o.id === id);
+    const parse = (qq, ans, mm) => {
+      const raw = mm[qq.id] || {};
+      const fields = qq.fields(ans, raw);
+      const v = { shape: raw.shape }, bad = [];
+      fields.forEach((fd) => { const s = String(raw[fd.k] == null ? '' : raw[fd.k]).trim(); const n = num(s, fd.min || 50, fd.max || 3000); v[fd.k] = n; if (s && n == null) bad.push(fd.k); });
+      v.active = fields.some((fd) => v[fd.k] != null);
+      v.bad = bad.length > 0;
+      return { v: v, fields: fields, raw: raw };
+    };
+    const passQ = (qq, p, ans, mm, skipM) => {
+      if (qq.kind === 'single') { const val = ans[qq.id]; if (!known(val)) return true; const o = optOf(qq, val); return !o || !o.test || o.test(p, ans); }
+      if (qq.kind === 'multi') return (ans[qq.id] || []).every((id) => { const o = optOf(qq, id); return !o || !o.test || o.test(p, ans); });
+      if (qq.kind === 'measure') { if (skipM[qq.id]) return true; const pv = parse(qq, ans, mm).v; return !pv.active || qq.match(p, pv, ans); }
+      return true;
+    };
+    // gate: erikoistuotteet näkyvät vain, kun käyttäjä pyytää niiden ominaisuutta
+    const gate = G.gate || (() => true);
+    // Kysymys kysytään vain, jos jokin sen vaihtoehdoista rajaa edellisten vastausten jälkeen jäljellä olevia tuotteita
+    // (tulos muuttuu eikä mene nollaan). ask: true pitää kysymyksen, jonka vastaus vaikuttaa tarvikkeisiin tai tarjoukseen.
+    const shownOpts = (qq, ans) => (qq.opts || []).filter((o) => !o.show || o.show(ans));
+    const plan = (ans, mm, skipM) => {
+      const kept = [];
+      G.questions.forEach((qq) => {
+        if (qq.show && !qq.show(ans)) return;
+        if (qq.kind === 'measure' && qq.has && !ALL.filter((p) => gate(p, ans) && kept.every((k) => passQ(k, p, ans, mm, skipM))).some(qq.has)) return;
+        if (qq.kind === 'single' || qq.kind === 'multi') {
+          const pass = (a2, list) => ALL.filter((p) => gate(p, a2) && list.every((k) => passQ(k, p, a2, mm, skipM)));
+          const base = pass(Object.assign({}, ans, { [qq.id]: qq.kind === 'multi' ? [] : undefined }), kept).map((p) => p.id).join();
+          const res = (o) => { const a2 = Object.assign({}, ans, { [qq.id]: qq.kind === 'multi' ? [o.id] : o.id }); return pass(a2, kept.concat([qq])).map((p) => p.id).join(); };
+          const opts = shownOpts(qq, ans);
+          // ask-kysymys ohitetaan vain, jos yksikään vastaus ei sovi jäljellä oleviin tuotteisiin
+          const keep = qq.ask ? opts.some((o) => !o.test || res(o) !== '') : opts.some((o) => { if (!o.test) return false; const r = res(o); return r !== '' && r !== base; });
+          if (!keep) return;
+        }
+        kept.push(qq);
+      });
+      return kept;
+    };
+    const visible = (ans) => plan(ans, S.m, S.skipM);
+    const filterWith = (ans, mm, skipM) => { const qs = plan(ans, mm, skipM); return ALL.filter((p) => gate(p, ans) && qs.every((qq) => passQ(qq, p, ans, mm, skipM))); };
+    // ?<kysymys>=<vaihtoehto> esivalitsee vastauksen ja aloittaa ensimmäisestä vastaamattomasta (esim. etusivun kaivotyyppilaatat)
+    if (!this.__preset && params && !params.get('step')) {
+      this.__preset = true;
+      const pre = {};
+      G.questions.forEach((qq) => { const v = params.get(qq.id); const o = v && qq.kind === 'single' ? optOf(qq, v) : null; if (v === 'vet' || o) { pre[qq.id] = v; if (o && o.patch) Object.assign(this.state, o.patch(this.state)); } });
+      if (Object.keys(pre).length) { const open = visible(pre).find((qq) => pre[qq.id] == null); Object.assign(this.state, { ans: pre, step: open ? open.id : 'result' }); }
+    }
+    const A = S.ans;
+    const matches = filterWith(A, S.m, S.skipM);
+    // Määrät tuotekortteina (kokoperhe = yksi kortti), samoin kuin kategoriasivun listassa
+    const famN = (list) => new Set(list.map((p) => p.fam || 'p' + p.id)).size;
+    const countWith = (patchAns, patchM) => famN(filterWith(Object.assign({}, A, patchAns || {}), Object.assign({}, S.m, patchM || {}), S.skipM));
+
+    const qs = visible(A);
+    const steps = qs.map((qq) => qq.id);
+    const step = S.step && (steps.indexOf(S.step) >= 0 || S.step === 'result') ? S.step : steps[0];
+    const idx = steps.indexOf(step);
+    const cur = idx >= 0 ? qs[idx] : null;
+    const inQuestion = !!cur;
+
+    const go = (to) => { this.setState({ step: to, guideOpen: true }); setTimeout(() => { const h = document.getElementById(to === 'result' ? 'pg-rh' : 'pg-qh'); const box = document.getElementById('pg-q'); if (box && box.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: 'smooth' }); if (h) h.focus({ preventScroll: true }); }, 30); };
+    const nextAfter = (fromId, ans) => { const ids = visible(ans).map((qq) => qq.id); const i = ids.indexOf(fromId); return i >= 0 && i < ids.length - 1 ? ids[i + 1] : 'result'; };
+    const setAns = (id, val, extra) => { const ans = Object.assign({}, A, { [id]: val }); this.setState(Object.assign({ ans: ans }, extra || {})); return ans; };
+    const advanceWith = (id, val, extra) => { const ans = setAns(id, val, extra); go(nextAfter(id, ans)); };
+
+    const optStyle = (on, dim, compact) => 'display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; min-height: ' + (compact ? '56px' : '96px') + '; padding: 16px; border-radius: 10px; font: inherit; color: #111111; cursor: pointer; ' + (on ? 'border: 2px solid #111111; background: #f5f5f4; box-shadow: inset 0 0 0 1px #111111;' : 'border: 1px solid #d4d4d2; background: #ffffff;') + (dim ? ' opacity: 0.6;' : '');
+    const icon = (id) => (id ? { hasIcon: true, iBetong: id === 'betong', iSlat: id === 'slat', iKorr: id === 'korr', iMuff: id === 'muff', iHal: id === 'hal600', iRor: id === 'ror', iPlan: id === 'plan', iOver: id === 'over', iInfill: id === 'infill', iVet: id === 'vet' } : { hasIcon: false });
+    const zeroTxt = G.zero;
+    const cnt = (n) => (n === 0 ? zeroTxt : T.optCount(n));
+    const lastStep = (ans) => nextAfter(cur ? cur.id : '', ans) === 'result';
+
+    let q = { title: '', help: '', hasOpts: false, opts: [], isMeasure: false, optInput: null, vetLabel: '', skipLabel: '', nextLabel: '' };
+    let m = {};
+    if (cur) {
+      q.title = cur.title;
+      q.help = typeof cur.help === 'function' ? cur.help(A, S.m[cur.id] || {}) : (cur.help || '');
+      const hasIcons = (cur.opts || []).some((o) => o.icon);
+      if (cur.kind === 'single') {
+        q.hasOpts = true;
+        q.opts = shownOpts(cur, A).map((o) => {
+          const n = o.test ? countWith({ [cur.id]: o.id }) : null;
+          const on = A[cur.id] === o.id;
+          const pick = () => { const extra = o.patch ? o.patch(S) : {}; if (o.input) setAns(cur.id, o.id, extra); else if (o.exit) { setAns(cur.id, o.id, extra); go('result'); } else advanceWith(cur.id, o.id, extra); };
+          return Object.assign(icon(o.icon), { title: o.t[0], sub: o.t[1], badge: o.badge || '', count: n == null ? '' : cnt(n), pressed: String(on), style: optStyle(on, n === 0, !hasIcons && !o.t[1]), pick: pick });
+       }).filter((o, i, arr) => !cur.hideZero || o.count !== zeroTxt);
+        if (cur.vetCard) q.opts.push(Object.assign(icon('vet'), { title: T.vet, sub: cur.vetSub || '', badge: '', count: '', pressed: String(A[cur.id] === 'vet'), style: optStyle(A[cur.id] === 'vet', false), pick: () => advanceWith(cur.id, 'vet') }));
+        else if (cur.vet) { q.vetLabel = T.vet; q.vetPressed = String(A[cur.id] === 'vet'); q.vet = () => advanceWith(cur.id, 'vet'); }
+        if (cur.optional) { q.skipLabel = T.skip; q.skip = () => advanceWith(cur.id, '__skip'); }
+        const io = optOf(cur, A[cur.id]);
+        if (io && io.input) {
+          const key = cur.id + '_input';
+          q.optInput = { label: io.input.label, ph: io.input.ph, note: io.input.note, value: S.extra[key] || '', onInput: (e) => this.setState({ extra: Object.assign({}, S.extra, { [key]: e.target.value }) }) };
+          q.nextLabel = lastStep(A) ? T.toResult : T.next; q.next = () => go(nextAfter(cur.id, A));
+        }
+      } else if (cur.kind === 'multi') {
+        q.hasOpts = true;
+        const sel = A[cur.id] || [];
+        q.opts = shownOpts(cur, A).map((o) => { const on = sel.indexOf(o.id) >= 0; const n = countWith({ [cur.id]: on ? sel : sel.concat([o.id]) }); return { hasIcon: false, title: o.t[0], sub: o.t[1], badge: '', count: cnt(n), pressed: String(on), style: optStyle(on, !on && n === 0, true), pick: () => setAns(cur.id, on ? sel.filter((x) => x !== o.id) : sel.concat([o.id])) }; });
+        q.skipLabel = sel.length ? '' : T.skip; q.skip = () => { const ans = setAns(cur.id, [], { done: Object.assign({}, S.done, { [cur.id]: true }) }); go(nextAfter(cur.id, ans)); };
+        q.nextLabel = lastStep(A) ? T.toResult : T.next; q.next = () => { this.setState({ done: Object.assign({}, S.done, { [cur.id]: true }) }); go(nextAfter(cur.id, A)); };
+      } else if (cur.kind === 'measure' || cur.kind === 'info') {
+        q.isMeasure = true;
+        const pr = parse(cur, A, S.m);
+        const v = pr.v, raw = pr.raw;
+        const setRaw = (patch) => this.setState({ m: Object.assign({}, S.m, { [cur.id]: Object.assign({}, raw, patch) }), skipM: Object.assign({}, S.skipM, { [cur.id]: false }) });
+        const n = famN(matches);
+        const disp0 = v.active && cur.display ? cur.display(v, A) : '';
+        const disp = /^[A-Z]/.test(disp0) ? disp0.charAt(0).toLowerCase() + disp0.slice(1) : disp0;
+        const qb = (on) => 'min-height: 40px; min-width: 56px; padding: 0 10px; border-radius: 6px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; ' + (on ? 'border: 1.5px solid #111111; background: #111111; color: #ffffff;' : 'border: 1.5px solid #bdbdbb; background: #ffffff; color: #111111;');
+        const quick = cur.quick ? cur.quick(A, raw) || [] : [];
+        const ill = cur.ill || '';
+        m = {
+          hasShapes: !!cur.shapes, shapeLabel: cur.shapeLabel || '',
+          shapes: (cur.shapes || []).map((s) => { const on = (raw.shape || cur.shapes[0].id) === s.id; return { label: s.label, pressed: String(on), style: qb(on), pick: () => setRaw({ shape: s.id }) }; }),
+          hasIll: String(!!ill), illRing: ill === 'ring', illRect: ill === 'rect', ill1: ill ? cur.illText[0] : '', ill2: ill ? cur.illText[1] : '', illLabel: ill ? cur.illText[2] : '',
+          fields: pr.fields.map((fd) => ({ label: fd.label, ph: fd.ph, value: raw[fd.k] == null ? '' : raw[fd.k], onInput: (e) => setRaw({ [fd.k]: e.target.value }) })),
+          hasQuick: quick.length > 0,
+          quick: quick.map((val) => ({ label: String(val), pressed: String(v.a === val), style: qb(v.a === val), pick: () => setRaw({ a: v.a === val ? '' : String(val) }) })),
+          note: cur.kind === 'info' ? '' : v.bad ? T.mBad : !v.active ? T.mEmpty : n ? T.mFit(n, disp) : T.mNone(disp),
+          noteStyle: 'font-size: 15px; ' + (v.active && !v.bad ? 'font-weight: 600; color: #111111;' : 'color: #474747;'),
+          guideOpen: S.guideOpen,
+          closeGuide: () => { this.setState({ guideOpen: false }); setTimeout(() => { const i = document.querySelector('#pg-q input'); if (i) i.focus(); }, 30); },
+          skipMeasure: () => { this.setState({ skipM: Object.assign({}, S.skipM, { [cur.id]: true }), m: Object.assign({}, S.m, { [cur.id]: { shape: raw.shape } }), guideOpen: false }); go(nextAfter(cur.id, A)); }
+        };
+        if (cur.kind === 'measure' && cur.vet) { q.vetLabel = L('Vet inte hur jag mäter', 'En tiedä, miten mitataan'); q.vetPressed = String(S.guideOpen); q.vet = () => this.setState({ guideOpen: !S.guideOpen }); }
+        q.nextLabel = lastStep(A) ? T.toResult : T.next;
+        q.nextDisabled = cur.kind === 'measure' ? (!v.active || v.bad) : v.bad;
+        q.next = () => go(nextAfter(cur.id, A));
+        if (cur.optional) { q.skipLabel = v.active ? '' : T.skip; q.skip = () => { this.setState({ m: Object.assign({}, S.m, { [cur.id]: {} }) }); go(nextAfter(cur.id, A)); }; }
+      }
+      q.opts = q.opts.map((o) => Object.assign({}, o, { aria: [o.title, o.sub, o.count].filter(Boolean).join(', ') }));
+      q.nextStyle = 'min-height: 48px; padding: 0 20px; border: 0; border-radius: 6px; font: inherit; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; ' + (q.nextDisabled ? 'background: #d4d4d2; color: #5c5c5c; cursor: not-allowed;' : 'background: #111111; color: #ffffff; cursor: pointer;');
+    }
+
+    // ---------- vastaukset = suodattimet ----------
+    const mv = {}, mDisplay = {};
+    G.questions.forEach((qq) => { if (qq.kind === 'measure' || qq.kind === 'info') { const pv = parse(qq, A, S.m).v; mv[qq.id] = pv; mDisplay[qq.id] = pv.active && qq.display ? qq.display(pv, A) : ''; } });
+    const answers = [], chips = [];
+    let unknownN = 0;
+    const clearAns = (id) => () => { const ans = Object.assign({}, A); delete ans[id]; this.setState({ ans: ans }); };
+    qs.forEach((qq, i) => {
+      const passed = step === 'result' || i < idx;
+      if (qq.kind === 'single') {
+        const val = A[qq.id]; if (val == null) return;
+        const o = optOf(qq, val);
+        let value = val === 'vet' ? T.vet : val === '__skip' ? T.skipped : o ? o.t[0] : val;
+        if (o && o.input) { const iv = num(S.extra[qq.id + '_input'], 1, 3000); if (iv) value = o.input.value(fmtN(iv)); }
+        if (val === 'vet' || (o && o.vetLike)) unknownN++;
+        answers.push({ key: qq.id, group: qq.group, value: value });
+        if (o && o.test && !o.noChip) chips.push({ label: o.chip || o.t[0], group: qq.group, remove: clearAns(qq.id) });
+      } else if (qq.kind === 'multi') {
+        const sel = A[qq.id] || [];
+        if (sel.length) { answers.push({ key: qq.id, group: qq.group, value: sel.map((id) => optOf(qq, id).t[0]).join(', ') }); sel.forEach((id) => chips.push({ label: optOf(qq, id).t[0], group: qq.group, remove: () => setAns(qq.id, sel.filter((x) => x !== id)) })); }
+        else if (S.done[qq.id]) answers.push({ key: qq.id, group: qq.group, value: qq.empty || T.skipped });
+      } else if (qq.kind === 'measure') {
+        if (S.skipM[qq.id]) { unknownN++; answers.push({ key: qq.id, group: qq.group, value: G.mg.later }); }
+        else if (mDisplay[qq.id] && passed) { answers.push({ key: qq.id, group: qq.group, value: mDisplay[qq.id] }); chips.push({ label: mDisplay[qq.id], group: qq.group, remove: () => this.setState({ m: Object.assign({}, S.m, { [qq.id]: { shape: (S.m[qq.id] || {}).shape } }) }) }); }
+      } else if (qq.kind === 'info') {
+        if (mDisplay[qq.id] && passed) answers.push({ key: qq.id, group: qq.group, value: mDisplay[qq.id] });
+      }
+    });
+
+    const ctx = { A: A, mv: mv, mDisplay: mDisplay, g: G, asked: steps, top: matches.slice().sort(G.sort || ((a, b) => a.pop - b.pop || (a.price || 1e9) - (b.price || 1e9)))[0] };
+    // "Visa i listan" avaa yleisen kategorianäkymän; kansiapurin vastaukset (mitta, luokka, materiaali) kulkevat suodattimiksi
+    const catHref = G.cat ? P.cat + '?' + G.cat + ((G.catParams ? G.catParams(ctx) : []).map((x) => '&' + x).join('')) : '#';
+
+    // ---------- tulos ----------
+    const exitOpt = qs.map((qq) => (qq.kind === 'single' ? optOf(qq, A[qq.id]) : null)).find((o) => o && o.exit);
+    const sorter = G.sort || ((a, b) => a.pop - b.pop || (a.price || 1e9) - (b.price || 1e9));
+    const ranked = exitOpt ? [] : matches.slice().sort(sorter);
+    const recsRaw = ranked.slice(0, 3);
+    const top = recsRaw[0];
+    const acc = top && G.acc ? G.acc(top, ctx) : [];
+    const offert = !exitOpt && matches.length > 0 && !!(G.offer && G.offer(ctx, matches));
+    const note = !exitOpt && matches.length > 0 && G.note ? G.note(ctx) : '';
+    const relax = chips.slice(0, 4).map((c) => ({ label: T.relax(c.group), go: c.remove }));
+    const openForm = (mode) => { this.setState({ form: mode, sent: false }); setTimeout(() => { const el = document.getElementById('pg-form'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); };
+    const summary = answers.map((a) => ({ group: a.group, value: a.value }));
+    if (top) summary.push({ group: T.best, value: name(top) });
+    const total = famN(ALL), n = famN(matches);
+    // Sama tuotekortti kuin kategoriasivulla (luokkamerkki, nimi, sopivuus, ominaisuudet, koot, hinta, normaalihinta, rahti).
+    const chipStyle = (known) => 'align-self: flex-start; border-radius: 4px; padding: 0 8px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 13px; line-height: 1.6; ' + (known ? 'border: 1.5px solid #111111; color: #111111;' : 'border: 1.5px dashed #8a8a88; color: #5c5c5c; font-family: Inter, sans-serif; font-weight: 500;');
+    // Rahti rahtiprofiilin mukaan (support.js SBFreight, service-design/rahtimalli.md 3.3), sama hinta koko Ruotsissa.
+    const frakt = (p) => { const F = typeof window !== 'undefined' && window.SBFreight; if (!F) return '';
+      // Rahti yhdelle kappaleelle samalla laskulla kuin korissa (SBFreight.unit). Katalogituotteilla on oma profiili (fr), vanhoilla apurin tuotteilla profiili arvioidaan.
+      const fr = p.fr || F({ price: p.price, kg: p.kg, mat: gid === 'luckor' ? 'iron' : p.mat, pallet: /^(TP|KP)/.test(p.series || '') ? 'plint' : null }).key;
+      return F.unit ? F.unit({ fr: fr, kg: p.kg, price: p.price, n: p.n }, LANG, S.vat) : ''; };
+    const vatLabel = S.vat === 'exkl' ? L('exkl. moms', 'alv 0') : L('inkl. moms', 'sis. alv');
+    // Produktkort A (canvas Produktkort, 1.12.2026): namn, högst tre fakta, pris, "Visa produkten". Ingen frakt på kortet. Offertkort behåller offertknappen (ingen produktsida).
+    const MM = ' mm', nb = (x) => fmtN(x).replace(/\s/g, ' ');
+    const factsOf = (p) => { const F = [], add = (l, v) => { if (v != null && v !== '') F.push({ l: l, v: v }); };
+      const kgV = p.kg != null ? String(p.kg).replace('.', ',') + ' kg' : null;
+      const mats = (p.matList || []), nm = name(p).toLowerCase();
+      const matV = mats.map((m) => MATL[m] || m).join(', ');
+      const inName = mats.some((m) => nm.indexOf(String(m).toLowerCase()) >= 0 || nm.indexOf(String(MATL[m] || m).toLowerCase()) >= 0) || /\bpe\b/.test(nm);
+      if (gid === 'brunnslock') add(L('Passar ring', 'Sopii renkaaseen'), p.rlo != null ? (p.rhi != null && p.rhi !== p.rlo ? nb(p.rlo) + '-' + nb(p.rhi) : nb(p.rlo)) + MM : null);
+      else add(L('Fri öppning', 'Vapaa aukko'), p.ow && p.ol ? nb(p.ow) + '×' + nb(p.ol) + MM : null);
+      add(L('Belastningsklass', 'Kuormitusluokka'), (G.cls && G.cls(p)) || null); add(L('Vikt', 'Paino'), kgV); if (!inName) add(L('Material', 'Materiaali'), matV);
+      return F.slice(0, 3); };
+    const reasonOf = () => { const v = (gid === 'brunnslock' ? ctx.mv.matt : ctx.mv.storlek) || {};
+      return v.a != null ? L('Passar ditt mått ', 'Sopii mittaasi ') + (gid === 'brunnslock' ? nb(v.a) + MM : ctx.mDisplay.storlek) : ''; };
+    const GIMG = (typeof window !== 'undefined' && window.SB_IMG) || {};
+    const card = (p, best) => ({ name: name(p), href: p.href || '#', img: GIMG[p.id] || '', hasImg: !!GIMG[p.id], noImg: !GIMG[p.id], imgAlt: T.imgPh + ': ' + name(p), badge: '', reason: best ? reasonOf() : '', facts: factsOf(p),
+      hasSizes: false, chips: [], hasMore: false, priced: p.price != null, quote: p.price == null, priceTxt: p.price != null ? fmt(p.price) : T.quotePrice, vat: p.price != null ? vatLabel : '',
+      wasTxt: '', viewTxt: T.viewProduct });
+
+    return Object.assign(base, {
+      isHub: false, isGuide: true, g: G, catHref: catHref, productHref: gid === 'brunnslock' ? P.product : '#', vatLabel: vatLabel, hub: [],
+      tabs: ORDER.map((id) => ({ label: GUIDES[id].tab, href: guideHref(id), current: id === gid ? 'page' : 'false', style: 'min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; ' + (id === gid ? 'background: #111111; color: #ffffff; border: 1px solid #111111;' : 'border: 1px solid #d4d4d2; color: #111111;') })),
+      _steps: steps, // analyysia ja testejä varten
+      inQuestion: inQuestion, isResult: step === 'result',
+      progressLabel: inQuestion ? T.progress(idx + 1, steps.length) : '', progressPct: String(inQuestion ? Math.round((idx + 1) / steps.length * 100) : 100),
+      progressStyle: 'height: 100%; background: #111111; border-radius: 3px; transition: width 200ms ease; width: ' + (inQuestion ? Math.round((idx + 1) / steps.length * 100) : 100) + '%',
+      optionalLabel: cur && cur.optional ? T.optional : '',
+      q: q, m: m,
+      canBack: idx > 0, back: () => go(steps[idx - 1]),
+      countBig: T.count(n), countSub: T.countSub(total, G.noun), barShow: String(step !== 'result'),
+      countBarStyle: 'height: 100%; background: #111111; border-radius: 3px; transition: width 200ms ease; width: ' + Math.max(n ? 3 : 0, Math.round(n / total * 100)) + '%',
+      showInList: T.showInList(n), noAnswers: answers.length === 0,
+      answers: answers.map((a) => ({ group: a.group, value: a.value, aria: T.editAria(a.group), edit: () => go(a.key) })),
+      chips: chips.map((c) => ({ label: c.label, aria: T.removeAria(c.label), remove: c.remove })),
+      backFromResult: () => go(steps[steps.length - 1]),
+      restart: () => { this.setState({ ans: {}, m: {}, skipM: {}, done: {}, extra: {}, form: null, sent: false }); go(steps[0]); },
+      r: {
+        title: exitOpt ? T.resExitTitle : n ? T.resTitle : T.resNoneTitle, lead: exitOpt ? '' : n ? (G.resLead ? G.resLead(n) : T.resLead(n)) : T.resNoneLead,
+        exit: exitOpt ? exitOpt.exit : null,
+        help: unknownN > 0 && !exitOpt, helpText: T.helpText(unknownN), openFoto: () => openForm('foto'),
+        none: n === 0 && !exitOpt, noneOffert: G.none.action === 'offert', relax: relax,
+        openKontakt: () => openForm('kontakt'),
+        offert: offert, openOffert: () => openForm('offert'), note: note,
+        hasRecs: recsRaw.length > 0,
+        recs: recsRaw.map((p, i) => card(p, i === 0)),
+        hasAcc: acc.length > 0 && !S.form, acc: acc.map((a) => ({ name: a.name, why: a.why, price: a.price == null ? (G.allQuote ? '' : T.quotePrice) : fmt(a.price) })),
+        hasAll: n > 3, allTitle: T.allTitle(n - 3),
+        all: ranked.slice(3).map((p) => card(p, false)),
+        showFotoLink: unknownN === 0 && n > 0 && !exitOpt
+      },
+      formOpen: !!S.form,
+      f: S.form ? {
+        title: T.fTitle[S.form], close: () => this.setState({ form: null, sent: false }), sent: S.sent, editing: !S.sent,
+        sentText: T.fSentText(String(S.fContact).trim() || '...'),
+        summary: summary, name: S.fName, contact: S.fContact, zip: S.fZip, msg: S.fMsg,
+        typeName: (e) => this.setState({ fName: e.target.value }), typeContact: (e) => this.setState({ fContact: e.target.value }), typeZip: (e) => this.setState({ fZip: e.target.value }), typeMsg: (e) => this.setState({ fMsg: e.target.value }),
+        photoLabel: S.fPhoto ? T.fPhotoPicked(S.fPhoto) : T.fPhotoBtn, pickPhoto: (e) => { const fl = e.target.files && e.target.files[0]; this.setState({ fPhoto: fl ? fl.name : '' }); },
+        submitLabel: T.fSend[S.form], submit: () => this.setState({ sent: true })
+      } : {}
+    });
+  }
+}
+</script>
+</body>
+</html>

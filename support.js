@@ -504,7 +504,9 @@
 
   function readDef(doc, scopeName) {
     var xdc = doc.querySelector('x-dc');
-    var tpl = document.createDocumentFragment();
+    // Pohja inerttiin dokumenttiin: sen kuvia ei haeta, ennen kuin build() täyttää reiät
+    var inert = document.implementation.createHTMLDocument('');
+    var tpl = inert.createDocumentFragment();
     if (xdc) {
       var helmet = xdc.querySelector('helmet');
       if (helmet) {
@@ -517,7 +519,7 @@
         helmet.parentNode.removeChild(helmet);
       }
       Array.prototype.slice.call(xdc.childNodes).forEach(function (n) {
-        tpl.appendChild(document.importNode(n, true));
+        tpl.appendChild(inert.importNode(n, true));
       });
     }
     var script = doc.querySelector('script[type="text/x-dc"]');

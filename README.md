@@ -8,7 +8,7 @@ Kevyiden kaivonkansien ostopolku: etusivu, kategoria, tuote, ostoskori, kassa ja
 
 ## Päivitys canvakselta
 
-`tools/sync-from-canvas.sh <canvaksen project-kansio>` (tai `--dry`). Jokainen sivu yhdistetään kolmisuuntaisesti: pohja on canvaksen tila 30.11.2026, josta proto ja canvas erkanivat, joten canvaksen muutokset tulevat protoon ja proton omat muutokset (esim. D24-kassa) säilyvät. Canvaksen `/_blob/`-osoitteet muutetaan paikallisiksi tiedostoiksi ja kaupan kuviksi. Pelkät kääreartboardit ja `SvEpost` (tulee `tools/build-epost.js`:stä) jätetään pois. Ratkaise mahdolliset ristiriitamerkit käsin, sitten commit ja push.
+`tools/sync-from-canvas.sh <canvaksen project-kansio>` (tai `--dry`). Jokainen sivu yhdistetään kolmisuuntaisesti: pohja on canvaksen tila edellisessä synkassa (`tools/canvas-base/`, skripti päivittää sen), joten canvaksen muutokset tulevat protoon ja proton omat muutokset (esim. D24-kassa) säilyvät. Canvaksen `/_blob/`-osoitteet muutetaan paikallisiksi tiedostoiksi ja kaupan kuviksi. Pelkät kääreartboardit ja `SvEpost` (tulee `tools/build-epost.js`:stä) jätetään pois. Ratkaise mahdolliset ristiriitamerkit käsin ja kopioi ristiriitasivujen canvas-versio `tools/canvas-base/`-kansioon, sitten commit ja push.
 
 ## Tuotedata
 
