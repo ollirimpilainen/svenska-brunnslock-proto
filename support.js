@@ -55,6 +55,56 @@
   window.SBAlias = function () { return null; };
   window.SBRefresh = function () { schedule(); };
 
+  // ---------- valmistajan luonnoskuvat: lähdemerkintä kuvan alle ----------
+  // Sheetin Bilder (utkast) -kuvat (catalog.js SB_IMG_DRAFT, url -> { m: valmistaja, s: lähdesivu }). Olli 4.12.: protossa
+  // luonnoksena lähdemerkinnällä, ei tuotantoon ennen SB:n kirjallista lupaa. Merkintä lisätään jokaisen isomman kuvan alle
+  // (tuotekortti, tuotesivun pääkuva); pikkukuvat ohitetaan. Linkin sisällä (tuotekortti) lähde on tekstinä, muuten linkkinä.
+  (function () {
+    var norm = function (u) { try { return decodeURI(String(u || '')); } catch (e) { return String(u || ''); } };
+    var map = null;
+    function meta(u) {
+      if (!map) { var D = window.SB_IMG_DRAFT; if (!D) return null; map = {}; Object.keys(D).forEach(function (k) { map[norm(k)] = D[k]; }); }
+      return map[norm(u)] || null;
+    }
+    function urlOf(el) {
+      if (el.tagName === 'IMG') return el.getAttribute('src');
+      var m = (el.style && el.style.backgroundImage || '').match(/url\(["']?(.*?)["']?\)/);
+      return m ? m[1] : null;
+    }
+    function scan() {
+      if (!window.SB_IMG_DRAFT) return;
+      document.querySelectorAll('img[src], [style*="url("]').forEach(function (el) {
+        if (el.classList && el.classList.contains('sb-draft')) return;
+        var u = urlOf(el), d = u && meta(u), nx = el.nextElementSibling, has = nx && nx.classList.contains('sb-draft') ? nx : null;
+        if (!d || el.getBoundingClientRect().width < 120) { if (has) has.remove(); return; }
+        if (has && has.getAttribute('data-u') === norm(u)) return;
+        var p = has || document.createElement('p');
+        p.className = 'sb-draft'; p.setAttribute('data-u', norm(u));
+        var par = el.parentElement, cs = par ? getComputedStyle(par) : null;
+        var row = cs && /flex/.test(cs.display) && !/column/.test(cs.flexDirection);
+        if (row) {
+          // Kuvan kehys on rivi (tuotekortti): merkintä kuvan alareunaan, ettei se työnny kuvan viereen.
+          if (cs.position === 'static') par.style.position = 'relative';
+          p.style.cssText = 'position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); margin: 0; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,.92); font-size: 11px; line-height: 1.35; color: #3d3d3d';
+        } else {
+          p.style.cssText = 'margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: #5c5c5c';
+        }
+        p.textContent = 'Utkast, bild: ' + d.m + (el.closest('a') ? '' : '. ');
+        // Kortti on linkki: lähdesivun linkki on tuotesivulla.
+        if (d.s && !el.closest('a')) { var a = document.createElement('a'); a.href = d.s; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Källa'; a.style.color = 'inherit'; p.appendChild(a); }
+        if (!has) el.insertAdjacentElement('afterend', p);
+      });
+    }
+    var queued = false;
+    function later() { if (queued) return; queued = true; setTimeout(function () { queued = false; scan(); }, 30); }
+    document.addEventListener('DOMContentLoaded', function () {
+      later();
+      try { new MutationObserver(function (ms) { if (ms.some(function (m) { return !(m.target.classList && m.target.classList.contains('sb-draft')); })) later(); })
+        .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'style'] }); } catch (e) {}
+      window.addEventListener('resize', later);
+    });
+  })();
+
   // ---------- kommentointikerros (comments.js, asetukset SBC_CONFIG) ----------
   // Ladataan täältä, jotta canvas-synkka ei poista sitä sivuilta. ?kommentit=0 piilottaa kerroksen.
   if (!/[?&]kommentit=0\b/.test(location.search) && !document.querySelector('script[src$="comments.js"]')) {

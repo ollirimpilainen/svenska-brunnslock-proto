@@ -27,6 +27,7 @@ SHEET_TAB = {}  # id -> välilehti
 FLYTTA = {}     # id -> rivi (Flytta eller inte)
 FAMCODE = {}    # luettava perhenimi -> SF-koodi (_familjer)
 SHEET_META = {}
+BILDER = {}     # id -> [Bilder (utkast) -rivi]
 def _num(v):
     try:
         f = float(str(v).replace(',', '.').replace('\xa0', '').replace(' ', ''))
@@ -42,6 +43,14 @@ for fp in sorted(_glob.glob(_os.path.join(SHEET_DIR, '*.json'))):
     if slug == 'familjer':
         for row in vals[1:]:
             if len(row) >= 2 and row[1].strip(): FAMCODE.setdefault(row[1].strip(), row[0].strip())
+        continue
+    if slug == 'bilder':
+        # Bilder (utkast): valmistajan luonnoskuvat (Olli 4.12.: protossa luonnoksena lähdemerkinnällä, ei tuotantoon ilman SB:n kirjallista lupaa)
+        hdr = vals[0] if vals else []
+        for row in vals[1:]:
+            r = dict(zip(hdr, row))
+            if str(r.get('ID', '')).strip().isdigit() and str(r.get('Bild (URL)', '')).startswith('http'):
+                BILDER.setdefault(str(r['ID']).strip(), []).append(r)
         continue
     if slug == 'flytta':
         hdr = vals[0] if vals else []
@@ -317,12 +326,20 @@ for r in P:
     docs = [[k, u.strip()] for k, c in (('datablad', 76), ('ritning', 78), ('montering', 80), ('certifikat', 82), ('epd', 84)) if g(r, c) for u in str(g(r, c)).split(' | ') if u.strip().startswith('http')]
     imgs = [i.get('src') for i in st.get('images', []) if i.get('src')][:6]
     prod[pid] = {k: v for k, v in dict(s=paras(st.get('short_description')), d=paras(st.get('description')), img=imgs, doc=docs, t=tech).items() if v}
+# Valmistajan luonnoskuvat ensin (Bilder (utkast)), kaupan kuvat perään; lähde näytetään kuvan alla (support.js, SB_IMG_DRAFT)
+DRAFT = {}
+for pid, rows in BILDER.items():
+    if pid not in prod: continue
+    urls = [r['Bild (URL)'] for r in rows]
+    for r in rows: DRAFT[r['Bild (URL)']] = dict(m=r.get('Tillverkare', ''), s=r.get('Källa (tillverkarens sida)', ''))
+    prod[pid]['img'] = list(dict.fromkeys(urls + prod[pid].get('img', [])))[:6]
 pout = 'window.SB_PRODUCT = ' + json.dumps(prod, ensure_ascii=False, separators=(',', ':')) + ';\n'
 open(os.path.join(_HERE, '../catalog-product.js'), 'w').write('// Tuotesivun data: lyhyt kuvaus ja kuvaus (nykyinen kauppa, Store API 25.11.2026), kuvat, dokumentit (tuotedata-master) ja tekninen data.\n// Generoitu: python3 tools/build-catalog.py. Älä muokkaa käsin.\n' + pout)
 print('product data', round(len(pout) / 1024), 'kB, store matches', sum(1 for r in P if g(r, 0) in store))
 out = 'window.SB_CATALOG = ' + json.dumps(dict(cats=cats, fams=fam_out, items=items), ensure_ascii=False, separators=(',', ':')) + ';\n'
 # Tuotekorttien kuva (canvaksen sb-shop: window.SB_IMG, tuote-id -> kuva): protossa kaupan ensimmäinen tuotekuva
 out += 'window.SB_IMG = ' + json.dumps({i['id']: prod[i['id']]['img'][0] for i in items if prod.get(i['id'], {}).get('img')}, ensure_ascii=False, separators=(',', ':')) + ';\n'
+out += 'window.SB_IMG_DRAFT = ' + json.dumps(DRAFT, ensure_ascii=False, separators=(',', ':')) + ';\n'
 hdr = '// Yleisen kategoriasivun data: data/tuotedata-master.xlsx (Products) ja sen päällä Google Sheet SB granskning (tools/sheet/, haettu ' + ', '.join(sorted(set(m['fetched'] or '' for m in SHEET_META.values()))) + ').\n// Siirrettävät: masterin sarake 216 (Yes tai Check), Sheetin Flytta eller inte -päätös voittaa.\n// Generoitu: python3 tools/build-catalog.py. Älä muokkaa käsin.\n'
 open(__import__('os').path.join(__import__('os').path.dirname(__file__), '../catalog.js'), 'w').write(hdr + out)
 print(len(items), 'items', len(fam_out), 'families', round(len(out)/1024), 'kB')
