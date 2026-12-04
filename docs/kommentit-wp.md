@@ -50,7 +50,8 @@ Tyhjä `endpoint` = selain, asetettu = WP. `comments.js` hyväksyy myös Finmate
 
 ## Miten kommentointi toimii (sama kuin Finmatecissa)
 
-- Palkki oikeassa alakulmassa: "Kommentoi" päälle (tai näppäin C), klikkaus jättää numeroidun pinnin, pinnistä aukeaa ketju (vastaus ja "Merkitse ratkaistuksi"). Nimi kysytään kerran ja jää selaimeen. Ratkaistut ovat piilossa, kunnes valitsee "Näytä ratkaistut".
+- Kerroksen tekstit ovat ruotsiksi (4.12.2026), koska asiakas on ruotsalainen. WP:n hallinta on suomeksi.
+- Palkki oikeassa alakulmassa: "Kommentera" päälle (tai näppäin C), klikkaus jättää numeroidun pinnin, pinnistä aukeaa ketju (vastaus "Svara" ja "Markera som löst"). Nimi ("Ditt namn") kysytään kerran ja jää selaimeen. Ratkaistut ovat piilossa, kunnes valitsee "Visa lösta".
 - Pinni kiinnittyy sisältöelementtiin (otsikko, kappale, kortti, kuva), joten se osuu samaan kohtaan eri leveyksillä ja mobiilissa. Jos elementtiä ei löydy, pinni on likimääräinen.
 - Uudet kommentit haetaan 20 sekunnin välein, kun ketju ei ole auki.
 - Hallinnassa "Proton kommentit": sarakkeet sivu, kirjoittaja, kommentti vastauksineen, vastauksia, tila (Auki tai Ratkaistu), aika. Poisto vain hallinnasta (roskakori).

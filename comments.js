@@ -50,19 +50,20 @@
   if (!CFG.endpoint && CFG.url) CFG.endpoint = CFG.url;
   var REMOTE = (CFG.store === 'remote' || CFG.store === 'rest') && !!CFG.endpoint;
 
+  /* Näkyvät tekstit ruotsiksi (asiakas on ruotsalainen, Olli 4.12.2026). */
   var T = {
-    group: 'Kommentit',
-    mode: 'Kommentoi', modeOn: 'Lopeta',
-    hint: 'Klikkaa kohtaa, jota haluat kommentoida. Esc lopettaa.',
-    add: 'Lisää kommentti', thread: 'Kommentti', resolvedTag: 'ratkaistu',
-    name: 'Nimesi', text: 'Kirjoita kommentti', replyPh: 'Kirjoita vastaus',
-    send: 'Lähetä', reply: 'Vastaa', cancel: 'Peruuta', close: 'Sulje',
-    resolve: 'Merkitse ratkaistuksi', reopen: 'Avaa uudelleen',
-    show: 'Näytä ratkaistut', hide: 'Piilota ratkaistut', showShort: 'Ratkaistut',
-    open: 'auki', next: 'Siirry seuraavaan avoimeen kommenttiin',
-    err: 'Tallennus ei onnistunut. Yritä uudelleen.',
-    loadErr: 'Kommenttien haku ei onnistunut.',
-    approx: 'Sijainti on likimääräinen: kommentoitua kohtaa ei löydy tästä näkymästä.'
+    group: 'Kommentarer',
+    mode: 'Kommentera', modeOn: 'Avsluta',
+    hint: 'Klicka där du vill kommentera. Esc avslutar.',
+    add: 'Lägg till kommentar', thread: 'Kommentar', resolvedTag: 'löst',
+    name: 'Ditt namn', text: 'Skriv en kommentar', replyPh: 'Skriv ett svar',
+    send: 'Skicka', reply: 'Svara', cancel: 'Avbryt', close: 'Stäng',
+    resolve: 'Markera som löst', reopen: 'Öppna igen',
+    show: 'Visa lösta', hide: 'Dölj lösta', showShort: 'Lösta',
+    open1: 'öppen', open: 'öppna', next: 'Gå till nästa öppna kommentar',
+    err: 'Det gick inte att spara. Försök igen.',
+    loadErr: 'Det gick inte att hämta kommentarerna.',
+    approx: 'Platsen är ungefärlig: det kommenterade stället finns inte i den här vyn.'
   };
 
   var MOBILE_MAX = 760;
@@ -428,7 +429,7 @@
   function paintBar() {
     var open = 0, res = 0;
     items.forEach(function (c) { if (c.resolved) res++; else open++; });
-    countBtn.textContent = open + ' ' + T.open;
+    countBtn.textContent = open + ' ' + (open === 1 ? T.open1 : T.open);
     countBtn.classList.toggle('sbc-x', !open);
     var label = (showRes ? T.hide : (isMobile() ? T.showShort : T.show)) + ' (' + res + ')';
     if (resBtn.textContent !== label) resBtn.textContent = label;
