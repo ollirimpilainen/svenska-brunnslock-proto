@@ -1,13 +1,13 @@
 # Proton kommentit WordPressiin: tarkistuslista
 
-Päätös 4.12.2026 (Olli): kommentointi tehdään samalla tavalla kuin Finmatecissa. Asiakas kommentoi protoa suoraan sivuilla ilman kirjautumista, ja kommentit tallentuvat omalle tyhjälle WordPress-sivustolle Kinstassa, erillään asiakasprojektin ympäristöistä. Ympäristösiirrot eivät siksi pyyhi kommentteja. Siihen asti proto tallentaa kommentit selaimen localStorageen, eli jokainen näkee vain omansa.
+Päätös 4.12.2026 (Olli): kommentointi tehdään samalla tavalla kuin Finmatecissa. **Tila 4.12.2026: käytössä.** Sivusto on luotu, lisäosa 1.2 on aktiivinen ja `support.js` osoittaa siihen (tarkistuslistan kohdat 1 ja 7 sekä 10 on tehty, valinnaisia kohtia 8 ja 9 ei ole otettu käyttöön). Hitaus on vielä avoinna, ks. loppu. Asiakas kommentoi protoa suoraan sivuilla ilman kirjautumista, ja kommentit tallentuvat omalle tyhjälle WordPress-sivustolle Kinstassa, erillään asiakasprojektin ympäristöistä. Ympäristösiirrot eivät siksi pyyhi kommentteja. Siihen asti proto tallentaa kommentit selaimen localStorageen, eli jokainen näkee vain omansa.
 
 ## Malli: Finmatec
 
 | | Finmatec | Svenska Brunnslock |
 |---|---|---|
-| Kinsta-sivusto | `finmatec-proto` (Genero Oy Ab, Tukholma, 18.11.2026) | `svenska-brunnslock-proto` (luodaan) |
-| Osoite | `https://finmatecproto.kinsta.cloud` | `https://svenskabrunnslockproto.kinsta.cloud` (odotettu, ks. kohta 1) |
+| Kinsta-sivusto | `finmatec-proto` (Genero Oy Ab, Tukholma, 18.11.2026) | `svenska-brunnslock-proto` (Genero Oy Ab, Tukholma, 4.12.2026) |
+| Osoite | `https://finmatecproto.kinsta.cloud` | `https://svenskabrunnslockproto.kinsta.cloud` |
 | Rajapinta | `/wp-json/fmc/v1/comments` | `/wp-json/sbc/v1/comments` |
 | Lisäosa | `finmatec-proto-comments.php` 1.2 | `sb-proto-comments.php` 1.2 (`tools/wp-plugin/`, valmis zip) |
 | Projekti | `finmatec-every-kilo` | `svenska-brunnslock-proto` |
@@ -15,7 +15,7 @@ Päätös 4.12.2026 (Olli): kommentointi tehdään samalla tavalla kuin Finmatec
 
 Etuliite (`sbc_`) ja reitti (`sbc/v1`) ovat SB:n omat, joten lisäosat eivät sekoitu, vaikka ne olisivat samassa WP:ssä.
 
-## Tarkistuslista (Olli tai Genero Care)
+## Tarkistuslista (tehty 4.12.2026, jää ohjeeksi uudelleenasennukseen)
 
 1. **Luo sivusto.** MyKinsta, Sites, Add site, uusi WordPress-asennus. Omistaja Genero Oy Ab, konesali Tukholma kuten Finmatecilla. Sivuston nimi `svenska-brunnslock-proto` (Finmatecin kaava: asiakkaan nimi ja `-proto`). Finmatecin `finmatec-proto` sai osoitteen `finmatecproto.kinsta.cloud`, joten odotettu osoite on `svenskabrunnslockproto.kinsta.cloud`. Käytä sitä osoitetta, jonka MyKinsta näyttää. Tyhjä WordPress riittää: ei teemaa, ei sisältöä, ei WooCommercea.
 2. **Lataa lisäosa.** WP:n hallinta, Lisäosat, Lisää uusi, Lataa lisäosa: `tools/wp-plugin/sb-proto-comments.zip`, Asenna nyt, Ota käyttöön. Valikkoon tulee kohta "Proton kommentit".
@@ -88,3 +88,11 @@ Oikea WordPress 7.1.5 (PHP 8.6, SQLite) tällä koneella, vain localhost. Lisäo
 - Hallinta: valikko "Proton kommentit", tekstit oikein (`<tag>`, `&`, åäö).
 
 Tunnettu raja: jos kaksi ihmistä vastaa samaan ketjuun samalla sekunnilla, toinen vastaus voi jäädä tallentumatta. Protokommentoinnissa riski on pieni.
+
+## Kinsta-sivusto 4.12.2026
+
+- Luotu MyKinstassa 4.12.2026 (Ollin hyväksyntä). WordPress 7.1.5, PHP 8.5, Tukholma. CDN ja Edge Caching ovat Kinstan oletuksena päällä. Rajapinta ohittaa välimuistin itsestään (`x-kinsta-cache: BYPASS`, `cache-control: no-store`), joten poikkeusta ei tarvittu.
+- MyKinstan "Log in to WP Admin" ei kirjannut sisään uudella sivustolla. Olli kirjautui salasanan palautuksen kautta. Salasana on Ollilla, ei tässä repossa.
+- Asetukset: kestolinkit `/%postname%/`, aikavyöhyke Europe/Helsinki, hakukoneet estetty. Tunnusta (`SBC_TOKEN`) ei ole asetettu, eikä lukijatunnuksia ole luotu.
+- Livetesti 4.12.2026 osoitteesta `http://localhost:4377`: lisäys, vastaus, ratkaisu ja haku toimivat, ja teksti `& <tag> åäö` säilyy. Vieras osoite ei saa CORS-lupaa. Hallinnan "Proton kommentit" näyttää kommentin oikein Helsingin ajassa. Testikommentti siirrettiin roskakoriin.
+- **Avoin ongelma: hitaus.** Jokainen WordPressin läpi kulkeva pyyntö kestää noin 20 ja 25 sekunnin välillä (Finmatecin sivustolla 0,2 s). Suoraan ajettu PHP-tiedosto ja staattiset tiedostot vastaavat alle 0,2 sekunnissa, joten hitaus syntyy WordPressin käynnistyksessä, ei verkossa eikä lisäosassa (sama hitaus oli ennen lisäosan asennusta). Site Health näyttää siksi myös virheen "The REST API encountered an error". Kommentointi toimii, mutta pinnit ilmestyvät ja tallennus valmistuu vasta noin 20 sekunnin päästä. Selvitys: Kinstan APM (MyKinsta, sivusto, APM) tai Kinstan tuki.

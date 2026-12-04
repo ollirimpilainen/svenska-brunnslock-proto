@@ -111,7 +111,7 @@
   if (!/[?&]kommentit=0\b/.test(location.search) && !document.querySelector('script[src$="comments.js"]')) {
     // Kommenttien säilö (Olli 4.12.: uusi WP-asennus, ohje docs/kommentit-wp.md). Tyhjä = vain tämä selain (localStorage).
     // Kun WP on pystytetty, vaihto on tämä yksi rivi: säilön osoite ja projektitunnus.
-    var SBC_REMOTE = { endpoint: '', project: 'svenska-brunnslock-proto', token: '' };  // esim. endpoint: 'https://<sb-wp>/wp-json/sbc/v1/comments'
+    var SBC_REMOTE = { endpoint: 'https://svenskabrunnslockproto.kinsta.cloud/wp-json/sbc/v1/comments', project: 'svenska-brunnslock-proto', token: '' };  // tyhjä endpoint = selaimen localStorage; ohje docs/kommentit-wp.md
     window.SBC_CONFIG = Object.assign({
       project: SBC_REMOTE.project,
       doc: window.SBPage() + '.dc',  // avattu sivu, ennen kuin tuotesivu vaihtaa osoitteen kaupan poluksi
