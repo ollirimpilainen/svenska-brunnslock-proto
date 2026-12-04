@@ -36,6 +36,12 @@ ASSET = {
     '516ce9001d046548254df80c37d183d9': 'https://melbye.se/Milj%C3%B8bilde/29008/image-thumb__29008__lightbox/MB%20Ultima%20Connect%20kvadrat.0af43e45.jpg',
     'dfaad8d6767ed6561e6e45af3af0d1fe': 'https://www.hexatronic.com/hubfs/pim_images/NDL10900+.MAIN.png',
     'fea8fad8aaf25ad14435fad8dab0b369': 'https://lektar.com/media/catalog/product/4/8/4883160.jpg',
+    # Canvaksen OWN-taulu (1796407836): SB:n omat kaupan kuvat assetteina, protossa alkuperäiset osoitteet
+    '4a0d1ac477047162d553ab73c7999c4a': 'https://www.svenskabrunnslock.se/wp-content/uploads/Kabelbrunn-SVB-600x600x750.webp',
+    '75a69f75a88f73d2367353e4c4aa432a': 'https://www.svenskabrunnslock.se/wp-content/uploads/Skarmavbild-2022-05-31-kl.-11.40.05.jpg',
+    '0fe58488d6685cff31cd132bae133fe4': 'https://www.svenskabrunnslock.se/wp-content/uploads/b29f8fee24184adcdc23555945611fbacad7c575_product_full.png',
+    '33fe6984bb2d8a355cde6eabc74fd4a4': 'https://www.svenskabrunnslock.se/wp-content/uploads/4886130.jpg',
+    '8414dbb19be24f6fdc2f0bf3e8905142': 'https://www.svenskabrunnslock.se/wp-content/uploads/image001.png',
     '391790ace09e29cba5831521bc176af7': './catalog.js',
     '2a4abe34545c0fe195000864da438f89': './catalog-product.js',
     '8a8b4c3f2bfd83fde4bac416055d7645': './catalog-product.js',

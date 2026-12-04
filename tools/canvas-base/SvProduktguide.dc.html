@@ -573,6 +573,12 @@ const MFR = { '12308': ['/_blob/dfaad8d6767ed6561e6e45af3af0d1fe', 'Hexatronic (
 ['7581', '7603', '7657', '7658', '7659', '7660', '7661', '7662', '7664', '7665', '7666', '7667', '7668', '7669', '7670', '7671', '7672', '7673', '7678', '7679', '7680', '7681', '7682', '7683', '7684', '7685', '7686'].forEach((id) => { MFR[id] = MFR_UC; });
 const mfrTxt = (by) => (LANG === 'fi' ? 'Luonnos, kuva: ' + by + ', lupa puuttuu' : 'Utkast, bild: ' + by + ', tillstånd saknas');
 const MFR_SRC = LANG === 'fi' ? 'Lähde' : 'Källa';
+// SB:n omat kuvat (kaupan Store API, sama kuin protossa) tuotteille, joilta canvaksen data puuttuu. Oma kuva voittaa valmistajan kuvan (Olli 4.12.).
+const OWN = {};
+[['/_blob/4a0d1ac477047162d553ab73c7999c4a', ['7581', '7603', '7657', '7658', '7659', '7660', '7661', '7662', '7664', '7665', '7666', '7667', '7668', '7669', '7670', '7681', '7682', '7683']],
+  ['/_blob/75a69f75a88f73d2367353e4c4aa432a', ['7671', '7672', '7673', '7678', '7679', '7680', '7684', '7685', '7686']],
+  ['/_blob/0fe58488d6685cff31cd132bae133fe4', ['12308']], ['/_blob/33fe6984bb2d8a355cde6eabc74fd4a4', ['15527', '15528', '15532']],
+  ['/_blob/8414dbb19be24f6fdc2f0bf3e8905142', ['2840']]].forEach(([src, ids]) => ids.forEach((id) => { OWN[id] = src; }));
 const MFR_TITLE = LANG === 'fi' ? 'Valmistajan kuva, Svenska Brunnslockilla ei ole vielä lupaa' : 'Tillverkarens bild, Svenska Brunnslock har inte tillstånd ännu';
     const L = (sv, fi) => (LANG === 'fi' ? fi : sv);
     const PAGES = { sv: { self: 'SvProduktguide.dc.html', home: 'SvStartsida.dc.html', cat: 'SvSortiment.dc.html', product: 'SvProdukt.dc.html', cart: 'SvVarukorg.dc.html', locale: 'sv-SE' }, fi: { self: 'FiTuoteapuri.dc.html', home: 'FiEtusivu.dc.html', cat: 'FiValikoima.dc.html', product: 'FiTuote.dc.html', cart: 'FiOstoskori.dc.html', locale: 'fi-FI' } };
@@ -1464,7 +1470,7 @@ const MFR_TITLE = LANG === 'fi' ? 'Valmistajan kuva, Svenska Brunnslockilla ei o
     const reasonOf = () => { const v = (gid === 'brunnslock' ? ctx.mv.matt : ctx.mv.storlek) || {};
       return v.a != null ? L('Passar ditt mått ', 'Sopii mittaasi ') + (gid === 'brunnslock' ? nb(v.a) + MM : ctx.mDisplay.storlek) : ''; };
     const GIMG = (typeof window !== 'undefined' && window.SB_IMG) || {};
-    const card = (p, best) => ({ name: name(p), href: p.href || '#', img: GIMG[p.id] || (MFR[p.id] ? MFR[p.id][0] : ''), hasImg: !!(GIMG[p.id] || MFR[p.id]), noImg: !(GIMG[p.id] || MFR[p.id]), hasMfr: !!(!GIMG[p.id] && MFR[p.id]), mfr: (!GIMG[p.id] && MFR[p.id]) ? mfrTxt(MFR[p.id][1]) : '', mfrTitle: MFR_TITLE, imgAlt: T.imgPh + ': ' + name(p), badge: '', reason: best ? reasonOf() : '', facts: factsOf(p),
+    const card = (p, best) => ({ name: name(p), href: p.href || '#', img: GIMG[p.id] || OWN[p.id] || (MFR[p.id] ? MFR[p.id][0] : ''), hasImg: !!(GIMG[p.id] || OWN[p.id] || MFR[p.id]), noImg: !(GIMG[p.id] || OWN[p.id] || MFR[p.id]), hasMfr: !!(!GIMG[p.id] && !OWN[p.id] && MFR[p.id]), mfr: (!GIMG[p.id] && !OWN[p.id] && MFR[p.id]) ? mfrTxt(MFR[p.id][1]) : '', mfrTitle: MFR_TITLE, imgAlt: T.imgPh + ': ' + name(p), badge: '', reason: best ? reasonOf() : '', facts: factsOf(p),
       hasSizes: false, chips: [], hasMore: false, priced: p.price != null, quote: p.price == null, priceTxt: p.price != null ? fmt(p.price) : T.quotePrice, vat: p.price != null ? vatLabel : '',
       wasTxt: '', viewTxt: T.viewProduct });
 

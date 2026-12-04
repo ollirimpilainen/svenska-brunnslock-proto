@@ -399,6 +399,12 @@ const MFR = { '12308': ['/_blob/dfaad8d6767ed6561e6e45af3af0d1fe', 'Hexatronic (
 ['7581', '7603', '7657', '7658', '7659', '7660', '7661', '7662', '7664', '7665', '7666', '7667', '7668', '7669', '7670', '7671', '7672', '7673', '7678', '7679', '7680', '7681', '7682', '7683', '7684', '7685', '7686'].forEach((id) => { MFR[id] = MFR_UC; });
 const mfrTxt = (by) => (LANG === 'fi' ? 'Luonnos, kuva: ' + by + ', lupa puuttuu' : 'Utkast, bild: ' + by + ', tillstånd saknas');
 const MFR_SRC = LANG === 'fi' ? 'Lähde' : 'Källa';
+// SB:n omat kuvat (kaupan Store API, sama kuin protossa) tuotteille, joilta canvaksen data puuttuu. Oma kuva voittaa valmistajan kuvan (Olli 4.12.).
+const OWN = {};
+[['/_blob/4a0d1ac477047162d553ab73c7999c4a', ['7581', '7603', '7657', '7658', '7659', '7660', '7661', '7662', '7664', '7665', '7666', '7667', '7668', '7669', '7670', '7681', '7682', '7683']],
+  ['/_blob/75a69f75a88f73d2367353e4c4aa432a', ['7671', '7672', '7673', '7678', '7679', '7680', '7684', '7685', '7686']],
+  ['/_blob/0fe58488d6685cff31cd132bae133fe4', ['12308']], ['/_blob/33fe6984bb2d8a355cde6eabc74fd4a4', ['15527', '15528', '15532']],
+  ['/_blob/8414dbb19be24f6fdc2f0bf3e8905142', ['2840']]].forEach(([src, ids]) => ids.forEach((id) => { OWN[id] = src; }));
 const MFR_TITLE = LANG === 'fi' ? 'Valmistajan kuva, Svenska Brunnslockilla ei ole vielä lupaa' : 'Tillverkarens bild, Svenska Brunnslock har inte tillstånd ännu';
 const li = LANG === 'fi' ? 1 : 0;
 const L2 = (sv, fi) => (LANG === 'fi' ? fi : sv);
@@ -591,8 +597,8 @@ class Component extends DCLogic {
         style: 'min-height: 44px; min-width: 64px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none; ' + (on ? 'border: 1.5px solid #111111; background: #111111; color: #ffffff' : 'border: 1.5px solid #8a8a88; color: #111111; background: #ffffff') }; });
     const cmpHead = [T.size, FACT[P.cmp[0]], FACT[P.cmp[1]], L2('Pris', 'Hinta')].map((l, i) => ({ label: l, style: cellH + (i === 0 ? ' padding-left: 0;' : '') + (i === 3 ? ' padding-right: 0; text-align: right;' : '') }));
     // kuvat (T)
-    const mf = (D.img && D.img.length) ? null : MFR[it.id];
-    const imgs = mf ? [mf[0]] : (D.img || []), cur = imgs[Math.min(St.img, imgs.length - 1)];
+    const hasD = !!(D.img && D.img.length), own = hasD ? null : OWN[it.id], mf = hasD || own ? null : MFR[it.id];
+    const imgs = mf ? [mf[0]] : own ? [own] : (D.img || []), cur = imgs[Math.min(St.img, imgs.length - 1)];
     const imgBox = 'aspect-ratio: 1 / 1; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #474747; font-size: 14px; background-color: #ececea; background-repeat: no-repeat; background-position: center; background-size: contain; background-blend-mode: multiply;';
     // avaintiedot (T + P)
     const facts = P.facts.map((k) => ({ k: FACT[k], v: k === 'cls' && fv.cls(it) ? fv.cls(it) : fv[k](it) })).filter((f) => f.v);

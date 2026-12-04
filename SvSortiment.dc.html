@@ -235,6 +235,12 @@ const MFR = { '12308': ['https://www.hexatronic.com/hubfs/pim_images/NDL10900+.M
 ['7581', '7603', '7657', '7658', '7659', '7660', '7661', '7662', '7664', '7665', '7666', '7667', '7668', '7669', '7670', '7671', '7672', '7673', '7678', '7679', '7680', '7681', '7682', '7683', '7684', '7685', '7686'].forEach((id) => { MFR[id] = MFR_UC; });
 const mfrTxt = (by) => (LANG === 'fi' ? 'Luonnos, kuva: ' + by + ', lupa puuttuu' : 'Utkast, bild: ' + by + ', tillstånd saknas');
 const MFR_SRC = LANG === 'fi' ? 'Lähde' : 'Källa';
+// SB:n omat kuvat (kaupan Store API, sama kuin protossa) tuotteille, joilta canvaksen data puuttuu. Oma kuva voittaa valmistajan kuvan (Olli 4.12.).
+const OWN = {};
+[['https://www.svenskabrunnslock.se/wp-content/uploads/Kabelbrunn-SVB-600x600x750.webp', ['7581', '7603', '7657', '7658', '7659', '7660', '7661', '7662', '7664', '7665', '7666', '7667', '7668', '7669', '7670', '7681', '7682', '7683']],
+  ['https://www.svenskabrunnslock.se/wp-content/uploads/Skarmavbild-2022-05-31-kl.-11.40.05.jpg', ['7671', '7672', '7673', '7678', '7679', '7680', '7684', '7685', '7686']],
+  ['https://www.svenskabrunnslock.se/wp-content/uploads/b29f8fee24184adcdc23555945611fbacad7c575_product_full.png', ['12308']], ['https://www.svenskabrunnslock.se/wp-content/uploads/4886130.jpg', ['15527', '15528', '15532']],
+  ['https://www.svenskabrunnslock.se/wp-content/uploads/image001.png', ['2840']]].forEach(([src, ids]) => ids.forEach((id) => { OWN[id] = src; }));
 const MFR_TITLE = LANG === 'fi' ? 'Valmistajan kuva, Svenska Brunnslockilla ei ole vielä lupaa' : 'Tillverkarens bild, Svenska Brunnslock har inte tillstånd ännu';
 const TXT = {
   sv: { home: 'Startsida', all: 'Sortiment', crumbAria: 'Du är här', asideAria: 'Kategorier och filter', allCats: 'Alla kategorier', allIn: 'Alla', filter: 'Filtrera', close: 'Stäng', clear: 'Rensa', clearAll: 'Rensa alla', clearF: 'Rensa filtren', search: 'Sök', searchIn: (x) => 'Sök i ' + x.toLowerCase(), sorted: 'Populärast först', activeAria: 'Valda filter', img: 'Produktbild', otherSize: 'Annat mått', how: 'Så mäter du',
@@ -505,7 +511,7 @@ class Component extends DCLogic {
       const chips = szs.length > 1 ? shown.map((i) => ({ label: String(i.sz).replace(/(\d)x(\d)/g, '$1×$2'), on: String(i === sel), style: chipSt(i === sel), pick: () => this.setState({ pick: Object.assign({}, S.pick, { [c.key]: i.id }) }) })) : [];
       const href = PROD + '?id=' + sel.id;
       return {
-        href: href, name: sel.n, imgAlt: T.img + ': ' + sel.n, badge: '', img: IMGS[sel.id] || (MFR[sel.id] ? MFR[sel.id][0] : ''), hasImg: !!(IMGS[sel.id] || MFR[sel.id]), noImg: !(IMGS[sel.id] || MFR[sel.id]), hasMfr: !!(!IMGS[sel.id] && MFR[sel.id]), mfr: (!IMGS[sel.id] && MFR[sel.id]) ? mfrTxt(MFR[sel.id][1]) : '', mfrTitle: MFR_TITLE, // Mest köpt borttagen 4.12.2026
+        href: href, name: sel.n, imgAlt: T.img + ': ' + sel.n, badge: '', img: IMGS[sel.id] || OWN[sel.id] || (MFR[sel.id] ? MFR[sel.id][0] : ''), hasImg: !!(IMGS[sel.id] || OWN[sel.id] || MFR[sel.id]), noImg: !(IMGS[sel.id] || OWN[sel.id] || MFR[sel.id]), hasMfr: !!(!IMGS[sel.id] && !OWN[sel.id] && MFR[sel.id]), mfr: (!IMGS[sel.id] && !OWN[sel.id] && MFR[sel.id]) ? mfrTxt(MFR[sel.id][1]) : '', mfrTitle: MFR_TITLE, // Mest köpt borttagen 4.12.2026
         reason: '', facts: F.slice(0, 3),
         hasSizes: chips.length > 0, sizesLabel: T.sizes(szs.length), sizesAria: L2('Storlek', 'Koko'), chips: chips,
         hasMore: szs.length > shown.length, moreTxt: '+' + (szs.length - shown.length),

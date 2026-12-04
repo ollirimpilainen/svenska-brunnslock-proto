@@ -238,6 +238,12 @@ const MFR = { '12308': ['/_blob/dfaad8d6767ed6561e6e45af3af0d1fe', 'Hexatronic (
 ['7581', '7603', '7657', '7658', '7659', '7660', '7661', '7662', '7664', '7665', '7666', '7667', '7668', '7669', '7670', '7671', '7672', '7673', '7678', '7679', '7680', '7681', '7682', '7683', '7684', '7685', '7686'].forEach((id) => { MFR[id] = MFR_UC; });
 const mfrTxt = (by) => (LANG === 'fi' ? 'Luonnos, kuva: ' + by + ', lupa puuttuu' : 'Utkast, bild: ' + by + ', tillstånd saknas');
 const MFR_SRC = LANG === 'fi' ? 'Lähde' : 'Källa';
+// SB:n omat kuvat (kaupan Store API, sama kuin protossa) tuotteille, joilta canvaksen data puuttuu. Oma kuva voittaa valmistajan kuvan (Olli 4.12.).
+const OWN = {};
+[['/_blob/4a0d1ac477047162d553ab73c7999c4a', ['7581', '7603', '7657', '7658', '7659', '7660', '7661', '7662', '7664', '7665', '7666', '7667', '7668', '7669', '7670', '7681', '7682', '7683']],
+  ['/_blob/75a69f75a88f73d2367353e4c4aa432a', ['7671', '7672', '7673', '7678', '7679', '7680', '7684', '7685', '7686']],
+  ['/_blob/0fe58488d6685cff31cd132bae133fe4', ['12308']], ['/_blob/33fe6984bb2d8a355cde6eabc74fd4a4', ['15527', '15528', '15532']],
+  ['/_blob/8414dbb19be24f6fdc2f0bf3e8905142', ['2840']]].forEach(([src, ids]) => ids.forEach((id) => { OWN[id] = src; }));
 const MFR_TITLE = LANG === 'fi' ? 'Valmistajan kuva, Svenska Brunnslockilla ei ole vielä lupaa' : 'Tillverkarens bild, Svenska Brunnslock har inte tillstånd ännu';
 const TXT = {
   sv: { home: 'Startsida', all: 'Sortiment', crumbAria: 'Du är här', asideAria: 'Kategorier och filter', allCats: 'Alla kategorier', allIn: 'Alla', filter: 'Filtrera', close: 'Stäng', clear: 'Rensa', clearAll: 'Rensa alla', clearF: 'Rensa filtren', search: 'Sök', searchIn: (x) => 'Sök i ' + x.toLowerCase(), sorted: 'Populärast först', activeAria: 'Valda filter', img: 'Produktbild', otherSize: 'Annat mått', how: 'Så mäter du',
@@ -505,7 +511,7 @@ class Component extends DCLogic {
       const chips = szs.length > 1 ? shown.map((i) => ({ label: String(i.sz).replace(/(\d)x(\d)/g, '$1×$2'), on: String(i === sel), style: chipSt(i === sel), pick: () => this.setState({ pick: Object.assign({}, S.pick, { [c.key]: i.id }) }) })) : [];
       const href = PROD + '?id=' + sel.id;
       return {
-        href: href, name: sel.n, imgAlt: T.img + ': ' + sel.n, badge: '', img: IMGS[sel.id] || (MFR[sel.id] ? MFR[sel.id][0] : ''), hasImg: !!(IMGS[sel.id] || MFR[sel.id]), noImg: !(IMGS[sel.id] || MFR[sel.id]), hasMfr: !!(!IMGS[sel.id] && MFR[sel.id]), mfr: (!IMGS[sel.id] && MFR[sel.id]) ? mfrTxt(MFR[sel.id][1]) : '', mfrTitle: MFR_TITLE, // Mest köpt borttagen 4.12.2026
+        href: href, name: sel.n, imgAlt: T.img + ': ' + sel.n, badge: '', img: IMGS[sel.id] || OWN[sel.id] || (MFR[sel.id] ? MFR[sel.id][0] : ''), hasImg: !!(IMGS[sel.id] || OWN[sel.id] || MFR[sel.id]), noImg: !(IMGS[sel.id] || OWN[sel.id] || MFR[sel.id]), hasMfr: !!(!IMGS[sel.id] && !OWN[sel.id] && MFR[sel.id]), mfr: (!IMGS[sel.id] && !OWN[sel.id] && MFR[sel.id]) ? mfrTxt(MFR[sel.id][1]) : '', mfrTitle: MFR_TITLE, // Mest köpt borttagen 4.12.2026
         reason: '', facts: F.slice(0, 3),
         hasSizes: chips.length > 0, sizesLabel: T.sizes(szs.length), sizesAria: L2('Storlek', 'Koko'), chips: chips,
         hasMore: szs.length > shown.length, moreTxt: '+' + (szs.length - shown.length),
