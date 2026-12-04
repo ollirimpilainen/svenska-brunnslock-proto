@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Produkt</title>
 <script src="./support.js"></script>
-<script src="/_blob/b3eb4a36753c0e71b9c642ac42f2c20f"></script>
+<script src="/_blob/458f7e8e596661b15a38554dc800d875"></script>
 <link rel="stylesheet" href="/_blob/3bdda651c7d56307a86f775ab5e64505">
 <script src="/_blob/391790ace09e29cba5831521bc176af7"></script>
 <script src="/_blob/8a8b4c3f2bfd83fde4bac416055d7645"></script>
@@ -54,6 +54,7 @@ body{font-variant-numeric:tabular-nums}
 <!-- 2 Kuvat (T) -->
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <div role="img" aria-label="{{ imgAlt }}" style="{{ mainImgStyle }}">{{ imgPh }}</div>
+<sc-if value="{{ hasMfr }}" hint-placeholder-val="{{ false }}"><p title="{{ mfrTitle }}" style="margin: 0; align-self: flex-start; max-width: 100%; box-sizing: border-box; display: inline-block; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6; background: #ffffff">{{ mfrTxt }}<sc-if value="{{ hasMfrSrc }}" hint-placeholder-val="{{ true }}">. <a href="{{ mfrSrc }}" target="_blank" rel="noopener" style="color: inherit">{{ mfrSrcLbl }}</a></sc-if></p></sc-if>
 <sc-if value="{{ hasThumbs }}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px">
 <sc-for list="{{ thumbs }}" as="th" hint-placeholder-count="4">
@@ -388,6 +389,17 @@ body{font-variant-numeric:tabular-nums}
 // Avaus: ?id=<WooCommerce-id>, ?u=</butik/...>, kaupan slug-polku (404.html) tai vanhat ?size=1050 ja ?p=durk&size=400x400.
 // FiTuote.dc.html generoidaan tästä: tools/build-tuote-fi.sh.
 const LANG = 'sv';
+// Valmistajakuvat luonnoksena (B55): vain jos tuotteella ei ole omaa kuvaa (Olli 4.12. "SB:n oma kuva ensin"). Tuotantoon vasta SB:n luvalla (Sheet F15).
+// [kuva, valmistaja, lähdesivu] Sheetin Bilder (utkast) -välilehdeltä.
+const MFR_UC = ['/_blob/516ce9001d046548254df80c37d183d9', 'Melbye AB (Ultima Connect)', 'https://melbye.se/product/0666945'];
+const MFR_LEK = ['/_blob/fea8fad8aaf25ad14435fad8dab0b369', 'Lektar Oy (CETAP)', 'https://lektar.com/rakentaminen/luukut-ja-ullakkoportaat/tarkastusluukut/tarkastusluukku-ei-60-lukolla-200-mm-4886120'];
+const MFR = { '12308': ['/_blob/dfaad8d6767ed6561e6e45af3af0d1fe', 'Hexatronic (NDL10900+)', 'https://hexatronic.com/en/products/chambers-and-manholes/access-chambers/optical-cable-chamber-ndl10900-plus'],
+  '15527': MFR_LEK, '15528': MFR_LEK, '15532': [MFR_LEK[0], MFR_LEK[1], 'https://lektar.com'] };
+// Melbyen sarjakuva kaikilla 27 UC-koolla (Olli 4.12. "Kyllä, kaikilla UC-ko'oilla"), kun koolla ei ole omaa kuvaa. Ei Kundanpassad (2840).
+['7581', '7603', '7657', '7658', '7659', '7660', '7661', '7662', '7664', '7665', '7666', '7667', '7668', '7669', '7670', '7671', '7672', '7673', '7678', '7679', '7680', '7681', '7682', '7683', '7684', '7685', '7686'].forEach((id) => { MFR[id] = MFR_UC; });
+const mfrTxt = (by) => (LANG === 'fi' ? 'Luonnos, kuva: ' + by + ', lupa puuttuu' : 'Utkast, bild: ' + by + ', tillstånd saknas');
+const MFR_SRC = LANG === 'fi' ? 'Lähde' : 'Källa';
+const MFR_TITLE = LANG === 'fi' ? 'Valmistajan kuva, Svenska Brunnslockilla ei ole vielä lupaa' : 'Tillverkarens bild, Svenska Brunnslock har inte tillstånd ännu';
 const li = LANG === 'fi' ? 1 : 0;
 const L2 = (sv, fi) => (LANG === 'fi' ? fi : sv);
 const PAGE = L2('SvProdukt.dc.html', 'FiTuote.dc.html'), SORT = L2('SvSortiment.dc.html', 'FiValikoima.dc.html'), HOME = L2('SvStartsida.dc.html', 'FiEtusivu.dc.html');
@@ -579,7 +591,8 @@ class Component extends DCLogic {
         style: 'min-height: 44px; min-width: 64px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none; ' + (on ? 'border: 1.5px solid #111111; background: #111111; color: #ffffff' : 'border: 1.5px solid #8a8a88; color: #111111; background: #ffffff') }; });
     const cmpHead = [T.size, FACT[P.cmp[0]], FACT[P.cmp[1]], L2('Pris', 'Hinta')].map((l, i) => ({ label: l, style: cellH + (i === 0 ? ' padding-left: 0;' : '') + (i === 3 ? ' padding-right: 0; text-align: right;' : '') }));
     // kuvat (T)
-    const imgs = D.img || [], cur = imgs[Math.min(St.img, imgs.length - 1)];
+    const mf = (D.img && D.img.length) ? null : MFR[it.id];
+    const imgs = mf ? [mf[0]] : (D.img || []), cur = imgs[Math.min(St.img, imgs.length - 1)];
     const imgBox = 'aspect-ratio: 1 / 1; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #474747; font-size: 14px; background-color: #ececea; background-repeat: no-repeat; background-position: center; background-size: contain; background-blend-mode: multiply;';
     // avaintiedot (T + P)
     const facts = P.facts.map((k) => ({ k: FACT[k], v: k === 'cls' && fv.cls(it) ? fv.cls(it) : fv[k](it) })).filter((f) => f.v);
@@ -675,7 +688,7 @@ class Component extends DCLogic {
     return {
       cart: 0, vat: St.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); }, t: T,
       crumbs: crumbs, name: it.n,
-      imgAlt: T.img + ': ' + it.n, imgPh: cur ? '' : T.imgPh, mainImgStyle: imgBox + (cur ? ' background-image: url(' + cur + ');' : ' border: 1.5px dashed #b9b9b7;'),
+      imgAlt: T.img + ': ' + it.n + (mf ? ' (' + mfrTxt(mf[1]) + ')' : ''), hasMfr: !!mf, mfrTxt: mf ? mfrTxt(mf[1]) : '', mfrTitle: MFR_TITLE, hasMfrSrc: !!(mf && mf[2]), mfrSrc: mf && mf[2] ? mf[2] : '#', mfrSrcLbl: MFR_SRC, imgPh: cur ? '' : T.imgPh, mainImgStyle: imgBox + (mf ? ' background-color: #ffffff;' : '') + (cur ? ' background-image: url(' + cur + ');' : ' border: 1.5px dashed #b9b9b7;'),
       hasThumbs: imgs.length > 1, thumbs: imgs.map((src, i) => ({ aria: T.imgN(i + 1), on: String(i === St.img), pick: () => this.setState({ img: i }),
         style: 'aspect-ratio: 1; border-radius: 10px; cursor: pointer; background: #ececea url(' + src + ') center / contain no-repeat; background-blend-mode: multiply; ' + (i === St.img ? 'border: 2px solid #111111;' : 'border: 1px solid #e2e2e0;') })),
       clsChips: okv('cls') && it.cls.length <= 3 ? it.cls : okv('cls') ? [it.cls[0] + '-' + it.cls[it.cls.length - 1]] : [],
