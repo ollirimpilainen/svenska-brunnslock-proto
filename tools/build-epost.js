@@ -88,10 +88,12 @@ const title = (h, p) => `<div class="e-title"><h3>${h}</h3>${p ? `<p>${ph(p)}</p
 
 // ---------- Viestit ----------
 const FROM = 'Svenska Brunnslock &lt;{{order-adress}}&gt;';
+// I25 (3.12.): leveranstiden som allmän text, samma mening som Lohkokirjasto B36 Löften. Ingen leveranstid per produkt, inget leveransdatum.
+const LEVERANSTID = '{{allmän leveranstid, samma mening som B36 Löften (I25)}}';
 const NEXT_STEPS_ORDER = [
   ['Orderbekräftelse', 'Det här mejlet. Spara det, ordernumret behövs om du hör av dig.'],
-  ['Vi beställer från leverantören', 'Leveranstid: {{leveranstid som SB anger per produkt}}.'],
-  ['Spårningslänk när det skickas', 'Du får ett mejl med spårningslänk. Du ser den också på Mina sidor.'],
+  ['Vi beställer från leverantören', LEVERANSTID],
+  ['Spårningslänk när det skickas', 'När transporten är bokad får du spårningslänken med e-post från nShift.'],
   ['Leverans till din adress', '']
 ];
 
@@ -129,7 +131,7 @@ const M = [
     subject: 'Vi har tagit emot din beställning SB-10232', pre: 'Vi kontrollerar fakturaunderlaget och hör av oss, sedan beställer vi.',
     body: () => title('Vi har tagit emot din beställning', 'Hej Johan, tack för beställningen. Ni har valt faktura, så vi kontrollerar uppgifterna innan vi beställer från leverantören. Det tar {{tid som SB bestämmer}}.') +
       orderBlock(ORDERS.foretag, { freightNote: true }) +
-      stepsBlock('Så går det till nu', [['Beställningen är mottagen', ''], ['Vi godkänner fakturaunderlaget', 'Inget nytt mejl när det är klart. Går det inte, ringer vi.'], ['Vi beställer och skickar', 'Spårningslänk med e-post när pallen lämnar leverantören.'], ['Faktura från Fortnox', 'Kommer i ett separat mejl, med PDF.']]) +
+      stepsBlock('Så går det till nu', [['Beställningen är mottagen', ''], ['Vi godkänner fakturaunderlaget', 'Inget nytt mejl när det är klart. Går det inte, ringer vi.'], ['Vi beställer och skickar', 'När transporten är bokad får du spårningslänken med e-post från nShift.'], ['Faktura från Fortnox', 'Kommer i ett separat mejl, med PDF.']]) +
       contact() },
 
   { id: 'kundnotering', g: 'order', name: 'Meddelande om beställningen (kundnotering)', status: 'launch', sys: 'WooCommerce', woo: 'Kundnotering (standard)',
@@ -168,19 +170,19 @@ const M = [
       orderBlock(ORDERS.foretag, { heading: 'Det här skickas', info: false }) + contact('Frågor om leveransen?') },
 
   { id: 'slutford', g: 'leverans', name: 'Tack för ditt köp (Slutförd)', status: 'decide', sys: 'WooCommerce', woo: 'Slutförd order (standard)',
-    trigger: 'SB sätter status Slutförd efter leveransen. Skickas eller stängs av (Skickad har redan informerat).', from: FROM, to: 'Kunden',
+    trigger: 'SB sätter status Slutförd när transporten är bokad (3.12.).', from: FROM, to: 'Kunden',
     subject: 'Tack för ditt köp, SB-10231', pre: 'Beställningen är klar. Här hittar du produktblad och anvisningar.',
     body: () => title('Tack för ditt köp', 'Hej Anna, beställning SB-10231 är levererad och avslutad.') +
       orderBlock(ORDERS.privat, { heading: 'Du har köpt', info: false }) +
       text('<p><b>Produktblad och anvisningar</b> finns på produktsidan för varje produkt. Kunden kan också öppna dem från ordern på Mina sidor.</p>') +
       btn('Se din beställning', 'SvKonto.dc.html') + contact('Något som inte stämmer?') },
 
-  { id: 'nshift-track', g: 'leverans', name: 'Leveransaviseringar (nShift Track)', status: 'k54', sys: 'nShift Track',
-    trigger: 'Transportörens händelser: på väg, levereras i dag, levererad, försenad.', from: 'Svenska Brunnslock via nShift', to: 'Kunden (e-post, sms senare)',
-    subject: 'Din leverans från Svenska Brunnslock kommer i dag', pre: 'Beställning SB-10231. Följ paketet live.', foot: 'nshift', head: 'nshift',
-    body: () => title('Din leverans kommer i dag', 'Hej Anna, paketet med beställning SB-10231 är ute för leverans.') +
-      stepsBlock('Paketets väg', [['Skickad', '{{datum}}'], ['På väg', '{{datum}}'], ['Ute för leverans', 'I dag'], ['Levererad', '']], 3) +
-      btn('Följ leveransen', '#', 'nShift Track-sida med Svenska Brunnslocks logga.') + contact('Frågor om leveransen?') },
+  { id: 'nshift-track', g: 'leverans', name: 'Spårningslänk (nShift)', status: 'launch', sys: 'nShift',
+    trigger: 'SB bokar transporten i nShift och sätter ordern som Slutförd. nShift mejlar spårningskoden (3.12.).', from: 'Svenska Brunnslock via nShift', to: 'Kunden (Exempel Bygg AB)',
+    subject: 'Din beställning SB-10232 är på väg', pre: 'Följ pallen hos transportören med spårningslänken.', foot: 'nshift', head: 'nshift',
+    body: () => title('Din beställning är på väg', 'Hej Johan, transporten för beställning SB-10232 är bokad.') +
+      kv([['Transportör', '{{transportör}}'], ['Spårningskod', '00340434161094015902 (exempel)'], ['Leveransadress', 'Arbetsplats Exempelgatan 5, 123 45 Exempelstad'], ['Kontakt på plats', 'Johan Exempel, 070-123 45 67']]) +
+      btn('Spåra försändelsen', '#', 'Öppnar transportörens spårningssida.') + contact('Frågor om leveransen?') },
 
   // ----- Offert
   { id: 'offert-mottagen', g: 'offert', name: 'Offertförfrågan mottagen (OF-nummer)', status: 'launch', sys: 'WooCommerce', woo: 'Nytt mejl (offertformuläret)',
@@ -188,14 +190,14 @@ const M = [
     subject: 'Vi har tagit emot din offertförfrågan OF-1042', pre: 'Du får offerten inom {{svarstid, D15}}.',
     body: () => title('Tack, vi har tagit emot din förfrågan', 'Hej Johan, din förfrågan har nummer <b>OF-1042</b>. Ange numret om du hör av dig.') +
       kv([['Produkter', 'Lätt Brunnslock 1050 Composite, 10 st<br>Tätningsring 900/1100, 10 st'], ['Leverans', 'Till postnummer 123 45, så snart som möjligt'], ['Lossning', 'Vi behöver kranbil'], ['Bilaga', 'mangdforteckning.pdf']]) +
-      stepsBlock('Så går det till nu', [['Förfrågan är mottagen', ''], ['Vi räknar på produkter, frakt och lossning', 'Svar inom {{svarstid, D15}}.'], ['Du får offerten med e-post', 'Godkänn med ett klick, eller be om ändring.']]) + contact('Vill du ändra något?') },
+      stepsBlock('Så går det till nu', [['Förfrågan är mottagen', ''], ['Vi räknar på produkter, frakt och lossning', 'Svar inom {{svarstid, D15}}.'], ['Du får offerten som PDF med e-post', 'Du godkänner den genom att svara på mejlet.']]) + contact('Vill du ändra något?') },
 
   { id: 'offert-ny-sb', g: 'offert', name: 'Ny offertförfrågan (till SB)', status: 'launch', sys: 'WooCommerce', woo: 'Nytt mejl (offertformuläret)',
-    trigger: 'Samma som ovan. Vart förfrågan går är öppet (P35).', from: 'Butiken &lt;{{order-adress}}&gt;', to: 'SB: {{offertinkorg, P35}}',
+    trigger: 'Samma som ovan. Förfrågan går till SB:s gemensamma infolåda (3.12.).', from: 'Butiken &lt;{{order-adress}}&gt;', to: 'SB: {{gemensam infolåda}}',
     subject: '[Svenska Brunnslock] Ny offertförfrågan OF-1042 från Exempel Bygg AB', pre: '2 produkter, postnummer 123 45, kranbil, bilaga.', foot: 'admin', head: 'admin',
     body: () => title('Ny offertförfrågan OF-1042', 'Svara inom {{svarstid, D15}}.') +
       kv([['Företag', 'Exempel Bygg AB, org.nr 556000-0000 (exempel)'], ['Kontakt', 'Johan Exempel, 070-123 45 67, johan@exempel.se'], ['Produkter', 'Lätt Brunnslock 1050 Composite, 10 st (webbpris 2 645 kr)<br>Tätningsring 900/1100, 10 st (webbpris 875 kr)'], ['Leverans', 'Postnummer 123 45, så snart som möjligt, kranbil'], ['Meddelande', '”Till nytt bostadsområde, etapp 1.”'], ['Bilaga', 'mangdforteckning.pdf']]) +
-      btn('Öppna förfrågan', '#', 'Skapa offerten i {{butiken eller Fortnox, P36}}.') },
+      btn('Öppna förfrågan', '#', 'Offerten görs och godkänns i Fortnox.') },
 
   { id: 'offert-klar', g: 'offert', name: 'Din offert är klar (godkänn med ett klick)', status: 'launch', sys: 'WooCommerce', woo: 'Nytt mejl (förslag, P35 och P36 öppna)',
     trigger: 'SB skickar offerten. Kunden godkänner med ett klick och offerten blir en order.', from: FROM, to: 'Kunden (Exempel Bygg AB)',
@@ -269,12 +271,12 @@ const V = {
   'avbruten': ['keep', 'Kunden måste veta att ordern inte kommer. Bara till kunden, SB:s kopia stängs av.'],
   'misslyckad': ['drop', 'Kunden ser felet direkt i kassan och betalar igen där. Standardmejlet till SB stängs av.'],
   'aterbetald': ['keep', 'Bekräftar återbetalningen. Standard, kostar inget.'],
-  'skickad': ['keep', 'Spårningslänken. Det enda leveransmejlet vid lansering.'],
-  'slutford': ['drop', 'Upprepar Skickad utan något nytt att göra. Status Slutförd blir intern.'],
-  'nshift-track': ['later', 'Dubblerar Skickad. Bara om priset passar (K54), och då utan ett eget skickat-mejl.'],
+  'skickad': ['drop', 'Beslut 3.12.: ingen status Skickad i butiken. Spårningslänken kommer från nShift.'],
+  'slutford': ['drop', 'Slutförd betyder att transporten är bokad. Kunden får spårningslänken från nShift, så butikens mejl behövs inte.'],
+  'nshift-track': ['keep', 'Beslut 3.12.: spårningskoden kommer från nShift med e-post.'],
   'offert-mottagen': ['keep', 'Kunden får OF-numret och vet att förfrågan kom fram.'],
-  'offert-ny-sb': ['keep', 'Så når förfrågan SB (P35).'],
-  'offert-klar': ['keep', 'Kunden måste godkänna offerten.'],
+  'offert-ny-sb': ['keep', 'Så når förfrågan SB:s gemensamma infolåda (3.12.).'],
+  'offert-klar': ['drop', 'Beslut 3.12.: offerten görs i Fortnox och kommer som PDF. Kunden godkänner genom att svara. Ingen betalningslänk.'],
   'nytt-konto': ['keep', 'Standard: bekräftar kontot och inloggningen. Kostar inget.'],
   'aterstall': ['keep', 'Behövs för att inloggningen ska fungera.'],
   'faktura': ['keep', 'Krävs för fakturakunder. Fortnox mall, ingen egen design.'],
@@ -322,7 +324,7 @@ function section(m) {
 </dl>
 <a class="toplink" href="#oversikt">Till översikten</a>
 </div>
-${clientHtml(m)}
+${m.v === 'drop' ? '<p class="off-note">Skickas inte, därför visas inget exempel.</p>' : clientHtml(m)}
 </section>`;
 }
 
@@ -340,7 +342,7 @@ const ANNO = [
   ['Rubrik och ingress', 'Vad har hänt, med kundens namn och ordernummer.'],
   ['Ordersammanfattning', 'Rader med produktbild, art.nr och antal. Frakt enligt fraktregeln (rahtimalli 3.2). Privat: inkl. moms och varav moms. Företag: exkl. moms, moms 25 %, att betala.'],
   ['Status och nästa steg', 'Numrerade steg: vad som är klart och vad som händer sedan. Inga löften om tider som SB inte har bestämt.'],
-  ['Knapp', 'En huvudknapp per mejl: spåra, betala, godkänn offert, se ordern. Full bredd i mobilen.'],
+  ['Knapp', 'En huvudknapp per mejl: spåra, betala, se ordern. Full bredd i mobilen.'],
   ['Kontakt', 'Svara på mejlet eller ring 0920-52 00 56 med ordernumret.'],
   ['Sidfot', 'Företagsuppgifter, köpvillkor, frakt, integritet. Avregistrering bara i marknadsföring (Klaviyo).']
 ];
@@ -349,8 +351,7 @@ const flow = `<div class="flow" role="img" aria-label="Orderstatus och mejl">
 <div class="flow-main">
 <div class="fs"><b>Väntar på betalning</b><span>Inget mejl</span></div><span class="arr">→</span>
 <div class="fs"><b>Behandlas</b><span>Orderbekräftelse + Ny beställning till SB</span></div><span class="arr">→</span>
-<div class="fs fs-new"><b>Skickad (ny)</b><span>Spårningslänk</span></div><span class="arr">→</span>
-<div class="fs"><b>Slutförd</b><span>Inget mejl (intern status)</span></div>
+<div class="fs"><b>Slutförd</b><span>Transporten bokad. Spårningslänk från nShift</span></div>
 </div>
 <div class="flow-side">
 <div class="fs"><b>Pausad</b><span>Orderbekräftelse, fakturavariant</span></div>
@@ -385,7 +386,7 @@ ${CSS}
 <main>
 <div class="intro">
 <h1>E-post från butiken</h1>
-<p class="sum">Genomgång 26.11.: ${M.length} meddelanden blev <b>${CNT('keep')} som skickas vid lansering</b> (2 av dem till SB). ${CNT('merge')} slås ihop med Orderbekräftelse, ${CNT('drop')} skickas inte och ${CNT('later')} kommer senare. <b>I en vanlig beställning får kunden 2 mejl:</b> Orderbekräftelse och Skickad. Fakturakund: 3, med fakturan från Fortnox. Om frakten beräknas av oss (D24): ett till, betalningslänken för hela beställningen.</p>
+<p class="sum">Genomgång 26.11., uppdaterad 4.12. (beslut 3.12.): ${M.length} meddelanden blev <b>${CNT('keep')} som skickas vid lansering</b> (2 av dem till SB). ${CNT('merge')} slås ihop med Orderbekräftelse, ${CNT('drop')} skickas inte och ${CNT('later')} kommer senare. <b>I en vanlig beställning får kunden 2 mejl:</b> Orderbekräftelse och spårningslänken från nShift. Fakturakund: 3, med fakturan från Fortnox. Om frakten beräknas av oss (D24): ett till, betalningslänken för hela beställningen.</p>
 <p>En och samma mall för alla mejl. Texterna är exempel. Ordernummer, priser och kunder är exempel med riktiga produkter och priser från katalogen. <span class="ph">Streckad ruta</span> = SB bestämmer.</p>
 <div class="width" role="group" aria-label="Bredd på mejlen"><span>Visa mejlen i</span><button type="button" data-w="375px">Mobil 375 px</button><button type="button" data-w="600px" aria-pressed="true">Dator 600 px</button></div>
 </div>
