@@ -2,10 +2,14 @@
 /**
  * Plugin Name: Svenska Brunnslock proto comments
  * Description: Sailo Svenska Brunnslockin prototyypin kommenteille (proto/comments.js). Proto pyorii muualla (GitHub Pages), tama vain ottaa kommentit vastaan ja palauttaa ne. Ohje: proto/docs/kommentit-wp.md.
- * Version: 1.2
+ * Version: 1.3
  * Author: Genero
  * Requires PHP: 7.4
  * Pohja: Finmatecin finmatec-proto-comments.php 1.2 (sama REST-sopimus, oma etuliite ja reitti).
+ *
+ * 1.3 (4.12.2026): Kinstan Vulnerability protection (Patchstack) haki jokaisessa pyynnossa
+ * saantoja osoitteesta api.patchstack.com, joka ei vastannut: jokainen pyynto odotti 20 s. Haulle
+ * 3 s aikaraja, ja epaonnistumisen jalkeen haku ohitetaan tunnin ajan. Kun palvelu toimii, mikaan ei muutu.
  *
  * 1.2 (4.12.2026): hallinta yhtenaistetty Finmatecin kanssa (valikko "Proton kommentit", samat
  * sarakkeet ja tekstin pituus). Asennus samalla kaavalla: oma tyhja WP-sivusto Kinstassa vain tata varten.
@@ -28,6 +32,30 @@ if (!defined('SBC_ORIGINS')) define('SBC_ORIGINS', 'https://ollirimpilainen.gith
 /* Kirjoituksia tunnissa per IP. Yhteinen toimiston IP jakaa saman kiintion. */
 if (!defined('SBC_RATE_LIMIT')) define('SBC_RATE_LIMIT', 300);
 /* Valinnainen jaettu tunnus: define('SBC_TOKEN', 'jokin-pitka-merkkijono'); wp-config.php:ssa. */
+
+/* Kinstan Vulnerability protection (Patchstack, mu-plugin, ei kytkettavissa pois) hakee saantoja
+ * WordPressin kaynnistyksessa. 4.12.2026 api.patchstack.com vastasi vasta 20 s jalkeen virheella 504,
+ * joten jokainen kommenttipyynto kesti 20 s. Tama ei ohita suojausta: haulla on lyhyt aikaraja, ja
+ * kun haku on epaonnistunut, sita ei yriteta uudelleen tunnin aikana. Kun palvelu toimii, mikaan ei muutu. */
+if (!defined('SBC_PATCHSTACK_TIMEOUT')) define('SBC_PATCHSTACK_TIMEOUT', 3);
+if (!defined('SBC_PATCHSTACK_BACKOFF')) define('SBC_PATCHSTACK_BACKOFF', HOUR_IN_SECONDS);
+function sbc_is_patchstack($url) {
+    $host = strtolower((string) parse_url((string) $url, PHP_URL_HOST));
+    return $host === 'patchstack.com' || substr($host, -15) === '.patchstack.com';
+}
+add_filter('http_request_args', function ($args, $url) {
+    if (sbc_is_patchstack($url)) $args['timeout'] = min((float) (isset($args['timeout']) ? $args['timeout'] : 5), (float) SBC_PATCHSTACK_TIMEOUT);
+    return $args;
+}, 10, 2);
+add_filter('pre_http_request', function ($pre, $args, $url) {
+    if ($pre !== false || !sbc_is_patchstack($url) || !get_transient('sbc_patchstack_down')) return $pre;
+    return new WP_Error('sbc_patchstack_down', 'api.patchstack.com did not respond recently, retrying later.');
+}, 1, 3);
+add_action('http_api_debug', function ($response, $context, $class, $args, $url) {
+    if (!sbc_is_patchstack($url)) return;
+    $code = is_wp_error($response) ? 0 : (int) wp_remote_retrieve_response_code($response);
+    if ($code === 0 || $code >= 500) set_transient('sbc_patchstack_down', 1, (int) SBC_PATCHSTACK_BACKOFF);
+}, 10, 5);
 
 add_action('init', function () {
     register_post_type('sbc_comment', array(
