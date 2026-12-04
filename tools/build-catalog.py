@@ -331,7 +331,10 @@ DRAFT = {}
 for pid, rows in BILDER.items():
     if pid not in prod: continue
     urls = [r['Bild (URL)'] for r in rows]
-    for r in rows: DRAFT[r['Bild (URL)']] = dict(m=r.get('Tillverkare', ''), s=r.get('Källa (tillverkarens sida)', ''))
+    for r in rows:
+        # Lähde voi olla muotoa "https://lektar.com (artikel 4883160)": linkiksi vain osoiteosa.
+        src = next((w for w in str(r.get('Källa (tillverkarens sida)', '')).split() if w.startswith('http')), '')
+        DRAFT[r['Bild (URL)']] = dict(m=r.get('Tillverkare', ''), s=src)
     prod[pid]['img'] = list(dict.fromkeys(urls + prod[pid].get('img', [])))[:6]
 pout = 'window.SB_PRODUCT = ' + json.dumps(prod, ensure_ascii=False, separators=(',', ':')) + ';\n'
 open(os.path.join(_HERE, '../catalog-product.js'), 'w').write('// Tuotesivun data: lyhyt kuvaus ja kuvaus (nykyinen kauppa, Store API 25.11.2026), kuvat, dokumentit (tuotedata-master) ja tekninen data.\n// Generoitu: python3 tools/build-catalog.py. Älä muokkaa käsin.\n' + pout)
