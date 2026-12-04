@@ -456,9 +456,9 @@
           : T('Ordern väger ' + kgTxt + ', så den skickas på pall. ', 'Tilaus painaa ' + kgTxt + ', joten se lähtee lavalla. ');
         // 3 Yli 5 lavaa: rahti offeroidaan, eikä sitä lisätä summaan
         if (pallets > MAX_PALL) {
-          var qn = T('Över ' + MAX_PALL + ' pallar ingår frakten i offerten.', 'Yli ' + MAX_PALL + ' lavan rahdin laskemme tarjouksessa.');
+          var qn = T('Över ' + MAX_PALL + ' pallar räknar vi frakten i en offert.', 'Yli ' + MAX_PALL + ' lavan rahdin laskemme tarjouksessa.');
           return done({ price: null, quote: true, key: 'offert', pallets: pallets, estimate: pp, label: pl, priceTxt: T('Ingår i offerten', 'Sisältyy tarjoukseen'), note: qn,
-            options: [{ id: 'offert', label: T('Frakt ingår i offerten, ', 'Rahti sisältyy tarjoukseen, ') + pl, text: qn + ' ' + same, price: null }] });
+            options: [{ id: 'offert', label: T('Frakt ingår i offerten, ', 'Rahti sisältyy tarjoukseen, ') + pl, text: qn, price: null }] });
         }
         return done({ price: pp, key: 'pall', pallets: pallets, label: T('Pall, ', 'Lava, ') + pl, note: same + nk, options: [{ id: 'pall', label: T('Pallfrakt, ', 'Lavarahti, ') + pl, text: why + same + nk, price: pp }] });
       }
