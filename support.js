@@ -89,7 +89,7 @@
         } else {
           p.style.cssText = 'margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: #5c5c5c';
         }
-        p.textContent = 'Utkast, bild: ' + d.m + (el.closest('a') ? '' : '. ');
+        p.textContent = 'Utkast, bild: ' + d.m + ', tillstånd saknas' + (el.closest('a') ? '' : '. ');
         // Kortti on linkki: lähdesivun linkki on tuotesivulla.
         if (d.s && !el.closest('a')) { var a = document.createElement('a'); a.href = d.s; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Källa'; a.style.color = 'inherit'; p.appendChild(a); }
         if (!has) el.insertAdjacentElement('afterend', p);

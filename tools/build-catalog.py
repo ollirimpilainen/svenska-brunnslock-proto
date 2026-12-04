@@ -326,16 +326,16 @@ for r in P:
     docs = [[k, u.strip()] for k, c in (('datablad', 76), ('ritning', 78), ('montering', 80), ('certifikat', 82), ('epd', 84)) if g(r, c) for u in str(g(r, c)).split(' | ') if u.strip().startswith('http')]
     imgs = [i.get('src') for i in st.get('images', []) if i.get('src')][:6]
     prod[pid] = {k: v for k, v in dict(s=paras(st.get('short_description')), d=paras(st.get('description')), img=imgs, doc=docs, t=tech).items() if v}
-# Valmistajan luonnoskuvat ensin (Bilder (utkast)), kaupan kuvat perään; lähde näytetään kuvan alla (support.js, SB_IMG_DRAFT)
+# Valmistajan luonnoskuvat (Bilder (utkast)): Ollin päätös 4.12., SB:n oma kuva voittaa. Valmistajan kuva vain
+# tuotteelle, jolla ei ole omaa kuvaa; lähde näytetään kuvan alla (support.js, SB_IMG_DRAFT).
 DRAFT = {}
 for pid, rows in BILDER.items():
-    if pid not in prod: continue
-    urls = [r['Bild (URL)'] for r in rows]
+    if prod.get(pid, {}).get('img'): continue
     for r in rows:
         # Lähde voi olla muotoa "https://lektar.com (artikel 4883160)": linkiksi vain osoiteosa.
         src = next((w for w in str(r.get('Källa (tillverkarens sida)', '')).split() if w.startswith('http')), '')
         DRAFT[r['Bild (URL)']] = dict(m=r.get('Tillverkare', ''), s=src)
-    prod[pid]['img'] = list(dict.fromkeys(urls + prod[pid].get('img', [])))[:6]
+    prod.setdefault(pid, {})['img'] = list(dict.fromkeys(r['Bild (URL)'] for r in rows))[:6]
 pout = 'window.SB_PRODUCT = ' + json.dumps(prod, ensure_ascii=False, separators=(',', ':')) + ';\n'
 open(os.path.join(_HERE, '../catalog-product.js'), 'w').write('// Tuotesivun data: lyhyt kuvaus ja kuvaus (nykyinen kauppa, Store API 25.11.2026), kuvat, dokumentit (tuotedata-master) ja tekninen data.\n// Generoitu: python3 tools/build-catalog.py. Älä muokkaa käsin.\n' + pout)
 print('product data', round(len(pout) / 1024), 'kB, store matches', sum(1 for r in P if g(r, 0) in store))
