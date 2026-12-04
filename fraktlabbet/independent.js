@@ -111,8 +111,8 @@
 
     // Rule 1
     if (missingWeight) {
-      steps.push('Rule 1: a product has no weight, so SB calculates the freight (no price in the shop, the order is sent without payment).');
-      out.rule = 1; out.delivery = 'calc';
+      steps.push('Rule 1: a product has no weight, so the shop cannot calculate the freight and the cart is sent as a quote request (Olli 4.12.).');
+      out.rule = 1; out.delivery = 'quote';
       return out;
     }
     steps.push('Rule 1: every product has a weight, no match.');

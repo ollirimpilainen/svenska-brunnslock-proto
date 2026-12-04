@@ -12,7 +12,7 @@
   var RULE_OF_KEY = { calc: 1, ombud: 2, skrym: 3, tung: 4, pall: 5, offert: 6 };
   FL.RULES = {
     0: { name: 'Quote request', short: 'Quote request' },
-    1: { name: 'SB calculates freight, order sent without payment', short: 'SB calculates' },
+    1: { name: 'Missing weight or profile, quote request', short: 'Quote (no weight)' },
     2: { name: 'Pickup point parcel', short: 'Pickup point' },
     3: { name: 'Parcel home', short: 'Parcel home' },
     4: { name: 'Heavy home delivery', short: 'Heavy home' },
@@ -57,7 +57,7 @@
         trace: [{ rule: '0', check: 'Any product without a shop price? (checked by the cart page before SBCart.freight)', values: q, hit: true }],
         rest: f, raw: f };
     }
-    var rule = RULE_OF_KEY[f.key];
+    var rule = f.noKg ? 1 : RULE_OF_KEY[f.key];
     return { rule: rule == null ? null : rule, price: f.price == null ? null : f.price, pallets: f.pallets || null, palletTypes: f.palletTypes || null,
       label: f.label || '', trace: f.trace || [], raw: f };
   };
@@ -170,7 +170,7 @@
     return { o: o, r: r, bucket: bucket, diff: p == null ? null : p - o.paid };
   };
   FL.BUCKETS = {
-    same: 'Same freight', more: 'More expensive', less: 'Cheaper', calc: 'SB calculates (missing weight)',
+    same: 'Same freight', more: 'More expensive', less: 'Cheaper', calc: 'Quote request (missing weight)',
     quote: 'Quote (quote product or over 5 pallets)', missing: 'Product no longer in the catalog'
   };
 

@@ -141,7 +141,7 @@
       <thead><tr><th>#</th><th>Condition</th><th>Delivery</th><th>Price</th></tr></thead>
       <tbody>
         <tr><td><span class="rt r0">0</span></td><td>A product without a price (quote or Offertfrakt product)</td><td>Quote request. Always wins, also when a product has no weight</td><td>no price in the shop</td></tr>
-        <tr><td><span class="rt r1">1</span></td><td>A product without a weight</td><td>Sent without payment. SB adds the freight within 1 working day and sends one payment link for products and freight</td><td>no price in the shop</td></tr>
+        <tr><td><span class="rt r1">1</span></td><td>A product without a weight</td><td>Quote request, like rule 0. SB makes the quote with freight in Fortnox (decided 4.12.)</td><td>no price in the shop</td></tr>
         <tr><td><span class="rt r2">2</span></td><td>Only small products, at most 20 kg</td><td>Service point, or parcel home</td><td>172 kr, home 590 kr</td></tr>
         <tr><td><span class="rt r3">3</span></td><td>At most 30 kg, at most 10 large products</td><td>Parcel home, any class</td><td>590 kr</td></tr>
         <tr><td><span class="rt r4">4</span></td><td>At most 150 kg, at most 10 large products</td><td>Heavy home delivery to the door, also pallet goods such as one cast iron lid</td><td>1 240 kr</td></tr>
@@ -235,7 +235,7 @@
       <li>Physical size: whether the goods really fit on a parcel or pallet. Only weight and item counts are modelled.</li>
       <li>nShift or DHL prices, labels and tracking.</li>
       <li>The WooCommerce shipping method that will replace this prototype code. It must be tested again when built.</li>
-      <li>Freight for products without a weight. Those carts get no price: the customer sends the order without paying and SB sends a payment link for the whole order.</li>
+      <li>Freight for products without a weight. Those carts get no price: the cart is sent as a quote request and SB quotes the freight.</li>
       <li>Unloading, delivery to several addresses, countries other than Sweden, or the excl. VAT view.</li>
       <li>How customers react to the new prices.</li>
     </ul>

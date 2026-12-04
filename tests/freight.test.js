@@ -27,7 +27,7 @@ const OWN = { TP200: { type: 'plint', per: 30 }, TP600: { type: 'plint', per: 20
 // ---------- viitetoteutus dokumentista ----------
 // line: { fr: 'ombud'|'skrym'|'pall'|'plint', kg, qty, own: {type, per} | null }
 function oracle(lines) {
-  if (lines.some(l => l.kg == null)) return { kind: 'calc', price: null };                              // paino puuttuu: SB laskee rahdin
+  if (lines.some(l => l.kg == null)) return { kind: 'calc', price: null };                              // sääntö 1: paino puuttuu, kori tarjouspyyntönä (Olli 4.12.)
   const W = lines.reduce((s, l) => s + (l.kg || 0) * l.qty, 0);
   const smallOnly = lines.every(l => l.fr === 'ombud');
   const largeAll = lines.filter(l => l.fr === 'skrym').reduce((s, l) => s + l.qty, 0);
@@ -53,7 +53,7 @@ function oracle(lines) {
 }
 const KIND = { ombud: 'ombud', skrym: 'home', tung: 'heavy', pall: 'pallet', offert: 'quote', calc: 'calc' };
 const toProto = (lines) => lines.map(l => ({ fr: l.fr, kg: l.kg, qty: l.qty, name: l.name || l.fr, pt: l.own ? l.own.type : (l.fr === 'pall' || l.fr === 'plint' ? 'general' : undefined), per: l.own ? l.own.per : 8 }));
-function run(lines) { const r = freight(toProto(lines)); return { kind: KIND[r.key] || r.key, price: r.price == null ? null : r.price, pallets: r.pallets }; }
+function run(lines) { const r = freight(toProto(lines)); return { kind: r.noKg ? 'calc' : (KIND[r.key] || r.key), price: r.price == null ? null : r.price, pallets: r.pallets }; }
 
 // ---------- pieni testikehys ----------
 let pass = 0, fail = 0; const fails = [];
@@ -147,7 +147,7 @@ for (const id of ids) {
   if (c.fr === 'skrym' && c.kg != null) { const r = freight([{ id, fr: c.fr, kg: c.kg, qty: 57, name: id }]); if (!(r.price == null || (r.pallets || 0) >= 6)) { bigWrong++; if (bigEx.length < 5) bigEx.push('57 x ' + (c.sv ? c.sv[0] : id) + ' kg ' + c.kg + ': ' + r.label); } }
 }
 // Tuotekortin rahti = korin rahti yhdelle kappaleelle, kaikille katalogin tuotteille (myös hinnattomat ja hinnattomaksi menevä rahti).
-// Hinnaton tuote: kortti puhuu tarjouksesta. Rahti ilman hintaa: kortti sanoo saman kuin kori (beräknas av oss tai offereras), ei koskaan "0 kr".
+// Hinnaton tuote: kortti puhuu tarjouksesta. Rahti ilman hintaa (paino puuttuu tai yli 5 lavaa): kortti sanoo "offereras", ei koskaan "0 kr".
 const unitText = (c) => { try { return String(ctx.SBFreight.unit(c, 'sv', 'inkl')).replace(/\s/g, ' '); } catch (e) { return 'ERR'; } };
 let unitN = 0;
 for (const id of Object.keys(cat)) {
@@ -156,8 +156,7 @@ for (const id of Object.keys(cat)) {
   if (c.price == null) { cart = 'offertförfrågan'; ok = /offert/i.test(txt); }
   else {
     const one = freight([{ id, fr: c.fr, kg: c.kg, pt: c.pt, per: c.per, qty: 1, name }]);
-    if (one.key === 'calc') { cart = 'beräknas av oss'; ok = /beräknas av oss/i.test(txt); }
-    else if (one.price == null) { cart = 'offereras (' + one.label + ')'; ok = /offereras/i.test(txt); }
+    if (one.price == null) { cart = 'offereras (' + one.label + ')'; ok = /offereras/i.test(txt); }
     else { const p = Math.round(one.price).toLocaleString('sv-SE').replace(/\s/g, ' '); cart = p + ' kr'; ok = txt.indexOf(p) >= 0; }
   }
   if (/(^|\D)0 kr/.test(txt)) ok = false;
@@ -167,10 +166,16 @@ check('tuotekortin rahti = korin rahti yhdelle kappaleelle, kaikki ' + unitN + '
 const huge = unitText({ id: 'x', n: 'Testlucka', fr: 'pall', kg: 9400, price: 1000 });
 check('yksi tuote yli 5 lavaa: tuotekortti "Frakt offereras", ei 0 kr', /offereras/i.test(huge) && !/(^|\D)0 kr/.test(huge), huge);
 check('57 isoa tuotetta vie aina vähintään 6 lavaa', bigWrong === 0, bigWrong + ' tuotetta: ' + bigEx.join(' | '));
-check('paino puuttuu: SB laskee rahdin (pieni)', run([L('ombud', null, 1)]).kind === 'calc', show(run([L('ombud', null, 1)])));
-check('paino puuttuu: SB laskee rahdin (iso, 57 kpl)', run([L('skrym', null, 57)]).kind === 'calc', show(run([L('skrym', null, 57)])));
-check('paino puuttuu, rivi ilman nimeä (kuten korisivu)', freight([{ fr: 'skrym', kg: undefined, qty: 3 }]).key === 'calc');
-check('paino puuttuu yhdeltä rivilta: koko kori lasketaan erikseen', run([L('plint', 67, 3, OWN.TP600), L('pall', null, 1)]).kind === 'calc');
+check('paino puuttuu: tarjouspyyntö (pieni)', run([L('ombud', null, 1)]).kind === 'calc', show(run([L('ombud', null, 1)])));
+check('paino puuttuu: tarjouspyyntö (iso, 57 kpl)', run([L('skrym', null, 57)]).kind === 'calc', show(run([L('skrym', null, 57)])));
+check('paino puuttuu, rivi ilman nimeä (kuten korisivu)', freight([{ fr: 'skrym', kg: undefined, qty: 3 }]).noKg === true);
+check('paino puuttuu yhdeltä riviltä: koko kori tarjouspyyntönä', run([L('plint', 67, 3, OWN.TP600), L('pall', null, 1)]).kind === 'calc');
+const nk = freight([{ fr: 'skrym', kg: null, qty: 1, name: 'x' }]);
+check('paino puuttuu: tulos on tarjous (quote, ei hintaa, ei vanhaa "beräknas av oss" -tilaa)', nk.quote === true && nk.price == null && !nk.later && nk.key === 'offert' && !/beräknas|betalningslänk/i.test(JSON.stringify(nk)), JSON.stringify(nk).slice(0, 200));
+const np = freight([{ fr: undefined, kg: 12, qty: 1, name: 'x' }]);
+check('rahtiprofiili puuttuu: tarjouspyyntö', np.quote === true && np.noKg === true && np.price == null, JSON.stringify(np).slice(0, 200));
+const nu = unitText({ id: 'x', n: 'Testlock', fr: 'skrym', kg: null, price: 1000 });
+check('paino puuttuu: tuotekortti "Frakt offereras"', /offereras/i.test(nu) && !/beräknas/i.test(nu), nu);
 check('11 kevyttä isoa (5 kg) menee lavalle', run([L('skrym', 5, 11)]).kind === 'pallet', show(run([L('skrym', 5, 11)])));
 
 // ---------- raportti ----------

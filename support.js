@@ -388,14 +388,16 @@
       });
       var T = function (sv, fi) { return lang === 'sv' ? sv : fi; };
       var same = T('Samma pris i hela Sverige.', 'Sama hinta koko Ruotsiin.');
-      // Sääntö 1: jos tuotteelta puuttuu paino, rahtia ei arvata. Asiakas lähettää tilauksen maksamatta, SB laskee rahdin 1 arkipäivässä
-      // ja lähettää maksulinkin koko tilaukselle, tuotteet ja rahti (rahtimalli.md 3.2, D24 päätetty 1.12.2026). Tarjoustuote (sääntö 0) ratkaistaan ennen tätä korisivulla.
-      var missing = ls.filter(function (l) { return l.kg == null; });
-      if (tr) step('1', 'Any line without weight?', missing.length ? missing.map(function (l) { return l.qty + ' x ' + (l.name || l.id || l.fr); }).join(', ') : 'all lines have a weight', missing.length > 0);
+      // Sääntö 1: jos tuotteelta puuttuu paino tai rahtiprofiili, kauppa ei laske rahtia, vaan kori lähtee tarjouspyyntönä kuten
+      // sääntö 0, ja SB tekee tarjouksen rahteineen Fortnoxissa (Olli 4.12., tilauspolku-v3-4-12.md, rahtimalli.md 3.2).
+      // Aiempi "Frakt beräknas av oss, betalningslänk" (D24 1.12.) poistui. Tarjoustuote (sääntö 0) ratkaistaan ennen tätä korisivulla.
+      var KNOWN_FR = { ombud: 1, skrym: 1, pall: 1, plint: 1 };
+      var missing = ls.filter(function (l) { return l.kg == null || !KNOWN_FR[l.fr]; });
+      if (tr) step('1', 'Any line without weight or freight profile?', missing.length ? missing.map(function (l) { return l.qty + ' x ' + (l.name || l.id || l.fr); }).join(', ') : 'all lines have a weight and a profile', missing.length > 0);
       if (missing.length) {
-        var mn = T('Du betalar inget nu. Vi räknar frakten inom 1 arbetsdag och mejlar en betalningslänk för hela beställningen, produkter och frakt.', 'Et maksa mitään nyt. Laskemme rahdin 1 arkipäivässä ja lähetämme maksulinkin koko tilaukselle, tuotteet ja rahti.');
-        return done({ price: null, quote: true, later: true, key: 'calc', label: T('beräknas av oss', 'lasketaan erikseen'), priceTxt: T('Beräknas', 'Lasketaan'), note: mn,
-          options: [{ id: 'calc', label: T('Frakt beräknas av oss', 'Rahti lasketaan erikseen'), text: mn, price: null }] });
+        var mn = T('Vi räknar frakten för de här produkterna i en offert. Skicka varukorgen som offertförfrågan, så får du offerten med frakt inom 1 arbetsdag.', 'Laskemme näiden tuotteiden rahdin tarjouksessa. Lähetä kori tarjouspyyntönä, niin saat tarjouksen rahteineen 1 arkipäivässä.');
+        return done({ price: null, quote: true, noKg: true, key: 'offert', label: T('i offerten', 'tarjouksessa'), priceTxt: T('Offereras', 'Tarjouksella'), note: mn,
+          options: [{ id: 'offert', label: T('Frakt offereras', 'Rahti tarjouksella'), text: mn, price: null }] });
       }
       var kgTxt = Math.round(W).toLocaleString('sv-SE') + ' kg';
       var money = function (n) { return Math.round(n).toLocaleString('sv-SE') + ' kr'; };
@@ -476,8 +478,7 @@
     var n = Array.isArray(it.n) ? it.n[0] : (it.n || it.name || (it.sv && it.sv[0]) || '');
     var pa = it.pt ? { type: it.pt, per: it.per } : palletOf({ fr: fr, n: n, perPall: it.perPall });
     var f = window.SBCart.freight([{ fr: fr, kg: it.kg, qty: 1, name: n, pt: pa && pa.type, per: pa && pa.per }], lang);
-    if (f.later) return lang === 'sv' ? 'Frakt beräknas av oss' : 'Rahti lasketaan erikseen';
-    // Yli 5 lavaa jo yhdellä kappaleella: rahti tarjouksessa, kuten korissa (ei "Pallfrakt från 0 kr")
+    // Paino puuttuu tai yli 5 lavaa jo yhdellä kappaleella: rahti tarjouksessa, kuten korissa (ei "Pallfrakt från 0 kr")
     if (f.price == null || f.key === 'offert') return lang === 'sv' ? 'Frakt offereras' : 'Rahti tarjouksella';
     var kr = Math.round(ex ? f.price / 1.25 : f.price).toLocaleString('sv-SE') + ' kr';
     var sv = lang === 'sv';
