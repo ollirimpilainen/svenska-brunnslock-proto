@@ -3,7 +3,8 @@
  * Mallina Finmatecin kerros (fmc). Yksi tiedosto, ei riippuvuuksia, tuo oman CSS:n.
  *
  * Asetukset: window.SBC_CONFIG ennen tata tiedostoa. Kaikki kentat ovat valinnaisia.
- *   store:    'local' (oletus, selaimen localStorage) tai 'remote' (REST, ks. endpoint)
+ *   store:    'local' (oletus, selaimen localStorage) tai 'remote' (REST, ks. endpoint);
+ *             Finmatecin nimet 'rest' ja url kayvat myos
  *   endpoint: remote-sailon osoite (WP-lisaosa tools/wp-plugin/sb-proto-comments.php,
  *             reitti /wp-json/sbc/v1/comments), sama sopimus kuin Finmatecin lisaosassa
  *             (GET ?project=&page= palauttaa { comments }, POST text/plain JSON
@@ -45,7 +46,9 @@
   if (USER && typeof USER === 'object') {
     for (k in USER) if (Object.prototype.hasOwnProperty.call(USER, k) && USER[k] !== undefined) CFG[k] = USER[k];
   }
-  var REMOTE = CFG.store === 'remote' && !!CFG.endpoint;
+  /* Finmatecin asetusnimet kayvat myos: store 'rest' ja url (comments_config.js) */
+  if (!CFG.endpoint && CFG.url) CFG.endpoint = CFG.url;
+  var REMOTE = (CFG.store === 'remote' || CFG.store === 'rest') && !!CFG.endpoint;
 
   var T = {
     group: 'Kommentit',
@@ -54,7 +57,7 @@
     add: 'Lisää kommentti', thread: 'Kommentti', resolvedTag: 'ratkaistu',
     name: 'Nimesi', text: 'Kirjoita kommentti', replyPh: 'Kirjoita vastaus',
     send: 'Lähetä', reply: 'Vastaa', cancel: 'Peruuta', close: 'Sulje',
-    resolve: 'Ratkaise', reopen: 'Avaa uudelleen',
+    resolve: 'Merkitse ratkaistuksi', reopen: 'Avaa uudelleen',
     show: 'Näytä ratkaistut', hide: 'Piilota ratkaistut', showShort: 'Ratkaistut',
     open: 'auki', next: 'Siirry seuraavaan avoimeen kommenttiin',
     err: 'Tallennus ei onnistunut. Yritä uudelleen.',
@@ -548,7 +551,8 @@
     ta.addEventListener('keydown', function (e) {
       if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !send.disabled) send.click();
     });
-    f.appendChild(name);
+    /* nimi kysytaan kerran ja se jaa selaimeen (kuten Finmatecissa) */
+    if (!who()) f.appendChild(name);
     f.appendChild(ta);
     act.appendChild(send);
     act.appendChild(cancel);

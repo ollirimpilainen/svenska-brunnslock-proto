@@ -2,10 +2,13 @@
 /**
  * Plugin Name: Svenska Brunnslock proto comments
  * Description: Sailo Svenska Brunnslockin prototyypin kommenteille (proto/comments.js). Proto pyorii muualla (GitHub Pages), tama vain ottaa kommentit vastaan ja palauttaa ne. Ohje: proto/docs/kommentit-wp.md.
- * Version: 1.1
+ * Version: 1.2
  * Author: Genero
  * Requires PHP: 7.4
  * Pohja: Finmatecin finmatec-proto-comments.php 1.2 (sama REST-sopimus, oma etuliite ja reitti).
+ *
+ * 1.2 (4.12.2026): hallinta yhtenaistetty Finmatecin kanssa (valikko "Proton kommentit", samat
+ * sarakkeet ja tekstin pituus). Asennus samalla kaavalla: oma tyhja WP-sivusto Kinstassa vain tata varten.
  *
  * 1.1 (4.12.2026, testattu oikeaa WordPressia vasten):
  * - Kommentin data tallentuu metaan (sbc_data), ei post_contentiin. WordPressin kses-suodatin
@@ -29,8 +32,9 @@ if (!defined('SBC_RATE_LIMIT')) define('SBC_RATE_LIMIT', 300);
 add_action('init', function () {
     register_post_type('sbc_comment', array(
         'public' => false, 'show_ui' => true, 'show_in_menu' => true, 'show_in_rest' => false,
-        'label' => 'SB-proton kommentit',
-        'labels' => array('name' => 'SB-proton kommentit', 'singular_name' => 'Kommentti', 'all_items' => 'Kaikki kommentit'),
+        /* Sama valikkonimi ja sarakkeet kuin Finmatecin finmatec-proto-sivustolla. */
+        'label' => 'Proton kommentit',
+        'labels' => array('name' => 'Proton kommentit', 'singular_name' => 'Kommentti', 'all_items' => 'Proton kommentit'),
         'supports' => array('title'),
         'capability_type' => 'post', 'map_meta_cap' => true,
         /* Kommentit tulevat vain protosta: hallinnasta ei voi luoda tyhjia. */
@@ -151,14 +155,14 @@ add_action('manage_sbc_comment_posts_custom_column', function ($col, $post_id) {
     $c = sbc_data(get_post($post_id));
     if (!is_array($c)) { echo '-'; return; }
     if ($col === 'sbc_page') { echo esc_html(isset($c['page']) ? $c['page'] : '-'); }
-    if ($col === 'sbc_author') { echo esc_html(isset($c['author']) && $c['author'] !== '' ? $c['author'] : '-'); }
+    if ($col === 'sbc_author') { echo esc_html(isset($c['author']) ? $c['author'] : '-'); }
     if ($col === 'sbc_text') {
-        echo nl2br(esc_html(mb_substr(isset($c['text']) ? $c['text'] : '', 0, 400)));
+        echo esc_html(mb_substr(isset($c['text']) ? $c['text'] : '', 0, 160));
         if (!empty($c['replies'])) {
             foreach ($c['replies'] as $r) {
                 echo '<div style="margin-top:6px;padding-left:10px;border-left:3px solid #ddd;color:#555">'
-                    . esc_html(isset($r['author']) && $r['author'] !== '' ? $r['author'] : '-') . ': '
-                    . nl2br(esc_html(mb_substr(isset($r['text']) ? $r['text'] : '', 0, 400))) . '</div>';
+                    . esc_html(isset($r['author']) ? $r['author'] : '') . ': '
+                    . esc_html(mb_substr(isset($r['text']) ? $r['text'] : '', 0, 160)) . '</div>';
             }
         }
     }
