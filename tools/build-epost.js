@@ -89,7 +89,7 @@ const title = (h, p) => `<div class="e-title"><h3>${h}</h3>${p ? `<p>${ph(p)}</p
 // ---------- Viestit ----------
 const FROM = 'Svenska Brunnslock &lt;{{order-adress}}&gt;';
 // I25 (3.12.): leveranstiden som allmän text, samma mening som Lohkokirjasto B36 Löften. Ingen leveranstid per produkt, inget leveransdatum.
-const LEVERANSTID = '{{allmän leveranstid, samma mening som B36 Löften (I25)}}';
+const LEVERANSTID = '{{Leveranstiden är 3 till 6 arbetsdagar för lagervaror.}} Samma mening som B36 Löften, väntar på att SB bekräftar (I25).';
 const NEXT_STEPS_ORDER = [
   ['Orderbekräftelse', 'Det här mejlet. Spara det, ordernumret behövs om du hör av dig.'],
   ['Vi beställer från leverantören', LEVERANSTID],
