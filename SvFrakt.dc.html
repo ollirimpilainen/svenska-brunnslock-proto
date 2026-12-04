@@ -225,7 +225,7 @@ a{color:#111111}a:hover{color:#474747}
 <dc-import name="SvFooter" hint-size="100%,420px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5218}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5258}}'>
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl'),  }; }
   renderVals() {
@@ -240,7 +240,7 @@ class Component extends DCLogic {
       const p = C[x[0]], n = x[1];
       const f = W.SBCart ? W.SBCart.freight([{ id: x[0], name: p.sv[0], fr: p.fr, kg: p.kg, qty: n, pt: p.pt, per: p.per, price: p.price }], 'sv') : null;
       const sum = (p.price || 0) * n;
-      const how = !f ? '' : f.quote ? 'i offerten' : f.pallets ? (f.pallets === 1 ? '1 pall' : f.pallets + ' pallar') : (f.label || '');
+      const how = !f ? '' : (f.quote || f.later) ? 'i offerten' : f.pallets ? (f.pallets === 1 ? '1 pall' : f.pallets + ' pallar') : (f.label || '');
       return { name: p.sv[0], href: p.sv[2] && p.sv[2] !== '#' ? p.sv[2] : 'SvProdukt.dc.html', meta: n + ' st' + (p.kg != null ? ', ' + String(Math.round(p.kg * n * 10) / 10).replace('.', ',') + ' kg' : ''),
         price: kr(sum), fr: f && f.price != null ? kr(f.price) : 'Ingår i offerten', how: how, howL: how.replace(/^./, (c) => c.toLowerCase()), total: f && f.price != null ? kr(sum + f.price) : kr(sum) + ', frakt i offerten' };
     });

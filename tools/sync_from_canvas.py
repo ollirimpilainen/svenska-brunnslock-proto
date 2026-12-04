@@ -31,6 +31,11 @@ ASSET = {
     '99d9543d72c497dbb66d07887b8940c5': None,  # sb-shop.js (4.12. lataus)
     'fa8f6c0563b474312e88d7d251544d83': None,  # sb-shop.js (4.12. ilta, canvas 1796390533)
     'b3eb4a36753c0e71b9c642ac42f2c20f': None,  # sb-shop.js (canvas 1796391659, SvProdukt v116)
+    '458f7e8e596661b15a38554dc800d875': None,  # sb-shop.js (canvas 1796407453)
+    # Valmistajien luonnoskuvat (B55): alkuperäiset osoitteet. Ollin sääntö 4.12.: SB:n oma kuva voittaa (ks. own_img).
+    '516ce9001d046548254df80c37d183d9': 'https://melbye.se/Milj%C3%B8bilde/29008/image-thumb__29008__lightbox/MB%20Ultima%20Connect%20kvadrat.0af43e45.jpg',
+    'dfaad8d6767ed6561e6e45af3af0d1fe': 'https://www.hexatronic.com/hubfs/pim_images/NDL10900+.MAIN.png',
+    'fea8fad8aaf25ad14435fad8dab0b369': 'https://lektar.com/media/catalog/product/4/8/4883160.jpg',
     '391790ace09e29cba5831521bc176af7': './catalog.js',
     '2a4abe34545c0fe195000864da438f89': './catalog-product.js',
     '8a8b4c3f2bfd83fde4bac416055d7645': './catalog-product.js',
@@ -74,7 +79,24 @@ def localize(txt):
     # Linkit canvaksen kääreartboardeihin (esiasetettu kategoria) protossa kyselyllä
     WRAP = {'brunnslock': 'kat=lock', 'latta': 'kat=lock&sub=latta', 'luckor': 'kat=lock&sub=luckor', 'plintar': 'kat=bygg&sub=plintar'}
     txt = re.sub(r'\bSvKategori-(brunnslock|latta|luckor|plintar)\.dc\.html', lambda m: 'SvSortiment.dc.html?' + WRAP[m.group(1)], txt)
+    # Oppaiden tuotekortit (P({... "href": "SvProdukt.dc.html?id=N", "img", "ph", "src"})): canvaksella osalta puuttuu kuva
+    # tai siinä on valmistajan luonnoskuva. Protossa tuotteen oma kuva (catalog.js SB_IMG) voittaa, ja merkintä poistuu.
+    def own_img(m):
+        u = sb_img().get(m.group(2))
+        return m.group(1) + json.dumps(u) + ', "ph": "", "src": ""' if u else m.group(0)
+    txt = re.sub(r'("href": "SvProdukt\.dc\.html\?id=(\d+)", "img": )"[^"]*", "ph": "[^"]*", "src": "[^"]*"', own_img, txt)
     return txt
+
+
+_SB_IMG = None
+
+
+def sb_img():
+    global _SB_IMG
+    if _SB_IMG is None:
+        m = re.search(r'^window\.SB_IMG = (\{.*\});$', open(os.path.join(PROTO, 'catalog.js'), encoding='utf-8').read(), re.M)
+        _SB_IMG = json.loads(m.group(1)) if m else {}
+    return _SB_IMG
 
 
 def main():

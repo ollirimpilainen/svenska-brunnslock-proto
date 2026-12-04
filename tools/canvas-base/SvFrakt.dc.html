@@ -226,7 +226,7 @@ a{color:#111111}a:hover{color:#474747}
 <dc-import name="SvFooter" hint-size="100%,420px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5218}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5258}}'>
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl'),  }; }
   renderVals() {
@@ -241,9 +241,9 @@ class Component extends DCLogic {
       const p = C[x[0]], n = x[1];
       const f = W.SBCart ? W.SBCart.freight([{ id: x[0], name: p.sv[0], fr: p.fr, kg: p.kg, qty: n, pt: p.pt, per: p.per, price: p.price }], 'sv') : null;
       const sum = (p.price || 0) * n;
-      const how = !f ? '' : f.later ? 'beräknas av oss' : f.pallets ? (f.pallets === 1 ? '1 pall' : f.pallets + ' pallar') : (f.label || '');
+      const how = !f ? '' : (f.quote || f.later) ? 'i offerten' : f.pallets ? (f.pallets === 1 ? '1 pall' : f.pallets + ' pallar') : (f.label || '');
       return { name: p.sv[0], href: p.sv[2] && p.sv[2] !== '#' ? p.sv[2] : 'SvProdukt.dc.html', meta: n + ' st' + (p.kg != null ? ', ' + String(Math.round(p.kg * n * 10) / 10).replace('.', ',') + ' kg' : ''),
-        price: kr(sum), fr: f && f.price != null ? kr(f.price) : 'Beräknas av oss', how: how, howL: how.replace(/^./, (c) => c.toLowerCase()), total: f && f.price != null ? kr(sum + f.price) : kr(sum) + ' + frakt' };
+        price: kr(sum), fr: f && f.price != null ? kr(f.price) : 'Ingår i offerten', how: how, howL: how.replace(/^./, (c) => c.toLowerCase()), total: f && f.price != null ? kr(sum + f.price) : kr(sum) + ', frakt i offerten' };
     });
     return {
       cart: (typeof window !== 'undefined' && window.SBCart) ? window.SBCart.count() : 0,
@@ -254,8 +254,7 @@ class Component extends DCLogic {
         { name: 'Paket hem till dörren', when: 'Ordern väger högst 30 kg. Stora lock, till exempel kompositlock från 780 mm, går alltid hem.', price: kr(590), note: 'per order' },
         { name: 'Hemleverans, tungt gods', when: 'Ordern väger högst 150 kg och har högst 10 stora produkter. Körs hem som gods.', price: kr(1240), note: 'per order' },
         { name: 'Pall', when: 'Ordern väger mer än 150 kg, har fler än 10 stora produkter, eller innehåller plintar eller betonglock.', price: 'från ' + kr(1480), note: 'per pall, se nedan' },
-        { name: 'Frakt i offerten', when: 'Ordern behöver fler än 5 pallar, eller en produkt har pris på offert.', price: 'Ingår i offerten', note: 'inte i summan' },
-        { name: 'Frakt beräknas av oss', when: 'Vikt saknas för någon produkt. Du skickar beställningen utan att betala, och vi mejlar en betalningslänk inom 1 arbetsdag.', price: 'Beräknas av oss', note: 'betalas med länken' }
+        { name: 'Frakt i offerten', when: 'Ordern behöver fler än 5 pallar, en produkt har pris på offert, eller vikt saknas för någon produkt. Du skickar varukorgen som offertförfrågan och får offerten med frakt inom 1 arbetsdag.', price: 'Ingår i offerten', note: 'inte i summan' }
       ],
       pPlint: kr(2400), pAllman: kr(1480), pBetong: kr(2080) + ' och ' + kr(2750),
       ex: ex2, totH: ex ? 'Totalt exkl. moms' : 'Totalt inkl. moms', vatNote2: ex ? 'Priser exkl. moms.' : 'Priser inkl. moms.'
