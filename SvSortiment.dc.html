@@ -60,6 +60,7 @@ body{font-variant-numeric:tabular-nums}
 <b style="font-family: Archivo, Inter, sans-serif; font-size: 22px; line-height: 1.2; color: #111111">{{ h.label }}</b>
 <span style="font-size: 14px; color: #5c5c5c">{{ h.count }}</span>
 <span style="font-size: 15px; color: #474747">{{ h.subs }}</span>
+</div>
 </a>
 </sc-for>
 </div>
@@ -333,6 +334,11 @@ class Component extends DCLogic {
   renderVals() {
     const S = this.state, T = TXT[LANG], li = LANG === 'fi' ? 1 : 0;
     const C = (typeof window !== 'undefined' && window.SB_CATALOG) || { cats: [], fams: {}, items: [] };
+    // Kategorialaatan kuva (canvaksen TILE_IMG): canvaksen valitsemat tuotteet kategorioille lock ja bygg, muille kategorian myydyin
+    // tuote, jolla on kaupan kuva (SB_IMG). Ei kuvaa = kirjaston kuvapaikka (noImg).
+    const TILE_PICK = { lock: '1266', bygg: '12787' };
+    const tileImg = (cat) => { const IM = (typeof window !== 'undefined' && window.SB_IMG) || {}; const its = C.items.filter((i) => i.cat === cat && IM[i.id]);
+      const it = its.filter((i) => i.id === TILE_PICK[cat])[0] || its.slice().sort((x, y) => (y.sold || 0) - (x.sold || 0))[0]; return it ? { img: IM[it.id], n: it.n } : null; };
     // Yläpalkin haku (?q=): hakutulokset koko valikoimasta nimen ja artikelnumeron mukaan
     const SEARCH = !S.kat && !!S.q.trim();
     const cat = SEARCH ? { id: '*', sv: 'Sökresultat', fi: 'Hakutulokset', subs: [] } : C.cats.find((c) => c.id === S.kat);
@@ -348,7 +354,7 @@ class Component extends DCLogic {
     if (!cat) {
       if (typeof document !== 'undefined') document.title = T.all;
       return Object.assign(base, { isHome: true, isCat: false, title: T.all, lead: T.homeLead, crumbs: [{ label: T.home, href: HOME }],
-        home: C.cats.map((c) => { const n = cardsOf(catItems(c.id)).length; return { label: c[LANG], href: href(c.id), count: T.count(n), subs: c.subs.filter((s) => C.items.some((i) => i.cat === c.id && i.sub === s.id)).map((s) => s[LANG]).join(' · ') }; }) });
+        home: C.cats.map((c) => { const n = cardsOf(catItems(c.id)).length; const ti = tileImg(c.id); return { img: ti ? ti.img : '', imgAlt: ti ? ti.n : '', hasImg: !!ti, noImg: !ti, label: c[LANG], href: href(c.id), count: T.count(n), subs: c.subs.filter((s) => C.items.some((i) => i.cat === c.id && i.sub === s.id)).map((s) => s[LANG]).join(' · ') }; }) });
     }
     const group = groupOf(cat.id, sub), FIDS = GROUPS[group];
     const GA = S.gId && cat.id === 'lock' && !sub ? S.gA || {} : null;
