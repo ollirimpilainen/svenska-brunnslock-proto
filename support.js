@@ -56,6 +56,7 @@
   window.SBRefresh = function () { schedule(); };
 
   // ---------- valmistajan luonnoskuvat: lähdemerkintä kuvan alle ----------
+  // Merkintä on B55-luonnosmerkki (katkoviivareunus, 11px, lihavoitu) kuten canvaksella (Olli 4.12.).
   // Sheetin Bilder (utkast) -kuvat (catalog.js SB_IMG_DRAFT, url -> { m: valmistaja, s: lähdesivu }). Olli 4.12.: protossa
   // luonnoksena lähdemerkinnällä, ei tuotantoon ennen SB:n kirjallista lupaa. Merkintä lisätään jokaisen isomman kuvan alle
   // (tuotekortti, tuotesivun pääkuva); pikkukuvat ohitetaan. Linkin sisällä (tuotekortti) lähde on tekstinä, muuten linkkinä.
@@ -79,15 +80,15 @@
         if (!d || el.getBoundingClientRect().width < 120) { if (has) has.remove(); return; }
         if (has && has.getAttribute('data-u') === norm(u)) return;
         var p = has || document.createElement('p');
-        p.className = 'sb-draft'; p.setAttribute('data-u', norm(u));
+        p.className = 'sb-draft'; p.setAttribute('data-u', norm(u)); p.title = 'Tillverkarens bild, Svenska Brunnslock har inte tillstånd ännu';
         var par = el.parentElement, cs = par ? getComputedStyle(par) : null;
         var row = cs && /flex/.test(cs.display) && !/column/.test(cs.flexDirection);
         if (row) {
           // Kuvan kehys on rivi (tuotekortti): merkintä kuvan alareunaan, ettei se työnny kuvan viereen.
           if (cs.position === 'static') par.style.position = 'relative';
-          p.style.cssText = 'position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); margin: 0; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,.92); font-size: 11px; line-height: 1.35; color: #3d3d3d';
+          p.style.cssText = 'position: absolute; left: 8px; bottom: 8px; margin: 0; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6; background: #ffffff; box-sizing: border-box; display: inline-block; max-width: 100%; max-width: calc(100% - 16px)';
         } else {
-          p.style.cssText = 'margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: #5c5c5c';
+          p.style.cssText = 'margin: 6px 0 0; align-self: flex-start; width: fit-content; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6; background: #ffffff; box-sizing: border-box; display: inline-block; max-width: 100%';
         }
         p.textContent = 'Utkast, bild: ' + d.m + ', tillstånd saknas' + (el.closest('a') ? '' : '. ');
         // Kortti on linkki: lähdesivun linkki on tuotesivulla.
