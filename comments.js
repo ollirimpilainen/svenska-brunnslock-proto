@@ -76,6 +76,13 @@
   var items = [];
   var mode = false, showRes = false, draft = null, selected = null, pop = null, hint = null;
   var pinEls = {}, posOf = {}, nextIdx = 0, pollTimer = null, started = false, loadFailed = false;
+  /* hidas WP (4.12. noin 20 s per pyyntö): haku, joka alkoi ennen tallennusta tai sen aikana, ei saa kumota tallennusta */
+  var writeGen = 0, writesPending = 0, loadsPending = 0;
+  function write(p) {
+    writeGen++; writesPending++;
+    return p.then(function (v) { writesPending--; writeGen++; return v; },
+      function (e) { writesPending--; writeGen++; throw e; });
+  }
   var ui, layer, bar, countBtn, resBtn, modeBtn, modeLabel, styleEl;
   var bodyMo = null, htmlMo = null, ro = null, watchedBody = null;
 
@@ -589,7 +596,7 @@
       draft = null;
       closePop();
       setMode(false);
-      store.add(c).then(function (fresh) { syncFromServer(c, fresh); schedule(); })
+      write(store.add(c)).then(function (fresh) { syncFromServer(c, fresh); schedule(); })
         .catch(function () {
           /* ei jaeta tallentamatonta pinnia nakyviin: luonnos takaisin auki samalla tekstilla */
           items = items.filter(function (x) { return x !== c; });
@@ -612,7 +619,7 @@
     var p = makePop(function () { return posOf[c.id] || pos; });
     var resBtnPop = btn('sbc-resolve', c.resolved ? T.reopen : T.resolve, function () {
       c.resolved = !c.resolved;
-      store.resolve(c.id, c.resolved).then(function (fresh) { syncFromServer(c, fresh); schedule(); })
+      write(store.resolve(c.id, c.resolved)).then(function (fresh) { syncFromServer(c, fresh); schedule(); })
         .catch(function () { c.resolved = !c.resolved; flash(T.err, true); schedule(); });
       closePop();
       safe(paint);
@@ -628,7 +635,7 @@
     p.appendChild(form(T.replyPh, T.reply, function (author, text) {
       var r = { id: newId('r'), author: author, text: text, created: Date.now() };
       (c.replies = c.replies || []).push(r);
-      store.reply(c.id, r).then(function (fresh) {
+      write(store.reply(c.id, r)).then(function (fresh) {
         syncFromServer(c, fresh);
         if (selected === c.id && pop && !pop.contains(document.activeElement)) safe(function () { openThread(c, false); });
         schedule();
@@ -738,13 +745,16 @@
     load();
   }
   function load() {
-    var asked = PAGE;
+    var asked = PAGE, gen = writeGen;
+    loadsPending++;
     return store.list().then(function (v) {
+      loadsPending--;
       loadFailed = false;
-      if (asked !== PAGE) return;
+      if (asked !== PAGE || gen !== writeGen || writesPending) return;  /* vanhentunut: seuraava haku tuo tilanteen */
       items = (v || []).filter(function (c) { return c && c.id; });
       schedule();
     }).catch(function () {
+      loadsPending--;
       if (REMOTE && !loadFailed) flash(T.loadErr, true);
       loadFailed = true;
       schedule();
@@ -822,7 +832,7 @@
     load();
     if (REMOTE && CFG.poll > 0) {
       pollTimer = setInterval(function () {
-        if (pop || draft || document.hidden) return;
+        if (pop || draft || document.hidden || loadsPending || writesPending) return;
         load();
       }, Math.max(5000, +CFG.poll || 20000));
     }
