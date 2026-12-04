@@ -4,18 +4,19 @@
  *
  * Asetukset: window.SBC_CONFIG ennen tata tiedostoa. Kaikki kentat ovat valinnaisia.
  *   store:    'local' (oletus, selaimen localStorage) tai 'remote' (REST, ks. endpoint)
- *   endpoint: remote-sailon osoite, sama sopimus kuin Finmatecin WP-lisaosassa
+ *   endpoint: remote-sailon osoite (WP-lisaosa tools/wp-plugin/sb-proto-comments.php,
+ *             reitti /wp-json/sbc/v1/comments), sama sopimus kuin Finmatecin lisaosassa
  *             (GET ?project=&page= palauttaa { comments }, POST text/plain JSON
  *             { project, page, action: add | reply | resolve, ... })
  *   project:  projektin tunnus sailossa, oletus 'svenska-brunnslock-proto'
- *   token:    remote: valinnainen jaettu tunnus (lisaosan FMC_TOKEN)
+ *   token:    remote: valinnainen jaettu tunnus (lisaosan SBC_TOKEN)
  *   poll:     remote: paivitysvali millisekunteina, 0 = ei paivitysta
  *   root:     sivun sisallon valitsin (ajonaikaisen kirjaston mount), varalla body
  *   queryKeys: kyselyparametrit, jotka erottavat sivut (tuote ja kategoria)
  *   shortcut: pikanappain kommentointitilaan, '' = ei pikanappainta
  *
- * Remoteen vaihto yhdella rivilla:
- *   window.SBC_CONFIG = { store: 'remote', endpoint: 'https://example.kinsta.cloud/wp-json/fmc/v1/comments' };
+ * Remoteen vaihto yhdella rivilla: SBC_REMOTE support.js:ssa (ohje docs/kommentit-wp.md), tai
+ *   window.SBC_CONFIG = { store: 'remote', endpoint: 'https://example.kinsta.cloud/wp-json/sbc/v1/comments' };
  *
  * Kerros ei kosketa sivun omaa asettelua: kaikki UI on yhdessa juuressa, joka on
  * <html>-elementin lapsi bodyn jalkeen. Pinnit ovat dokumenttikoordinaateissa ja
@@ -480,7 +481,10 @@
     if (ui) ui.classList.remove('sbc-sheet-open');
   }
   function makePop(getPos) {
+    /* closePop nollaa valinnan; openThread asettaa sen ennen tata, joten se pidetaan */
+    var keep = selected;
     closePop();
+    selected = keep;
     var p = el('div', 'sbc-pop');
     p.setAttribute('role', 'dialog');
     ui.appendChild(p);
@@ -520,13 +524,15 @@
     w.appendChild(el('p', '', String(m.text || '')));
     return w;
   }
-  function form(placeholder, sendLabel, onSend, onCancel) {
+  function form(placeholder, sendLabel, onSend, onCancel, initial) {
     var f = el('div', 'sbc-form');
     var name = el('input');
     name.type = 'text'; name.placeholder = T.name; name.value = who(); name.maxLength = 80;
     name.setAttribute('aria-label', T.name); name.autocomplete = 'name';
     var ta = el('textarea');
     ta.placeholder = placeholder; ta.maxLength = 4000; ta.setAttribute('aria-label', placeholder);
+    /* epaonnistuneen tallennuksen teksti palautetaan, ettei kirjoitettu katoa */
+    if (initial) ta.value = initial;
     var act = el('div', 'sbc-act');
     var send = btn('sbc-send', sendLabel, function () {
       if (send.disabled) return;
@@ -534,9 +540,9 @@
       setWho(n);
       onSend(n, t);
     });
-    send.disabled = true;
     var cancel = btn('sbc-ghost', T.cancel, onCancel);
     function check() { send.disabled = !(ta.value.trim() && name.value.trim()); }
+    check();
     ta.addEventListener('input', check);
     name.addEventListener('input', check);
     ta.addEventListener('keydown', function (e) {
@@ -562,7 +568,7 @@
       window.scrollTo(window.pageXOffset, Math.max(0, pos.y - vh * (isMobile() ? 0.2 : 0.33)));
     }
   }
-  function openDraft(d) {
+  function openDraft(d, initial) {
     draft = d;
     selected = null;
     safe(paint);
@@ -580,13 +586,19 @@
       closePop();
       setMode(false);
       store.add(c).then(function (fresh) { syncFromServer(c, fresh); schedule(); })
-        .catch(function () { flash(T.err, true); });
+        .catch(function () {
+          /* ei jaeta tallentamatonta pinnia nakyviin: luonnos takaisin auki samalla tekstilla */
+          items = items.filter(function (x) { return x !== c; });
+          flash(T.err, true);
+          if (!pop && !draft) safe(function () { openDraft(d, text); });
+          else schedule();
+        });
       safe(paint);
-    }, function () { draft = null; closePop(); schedule(); }));
+    }, function () { draft = null; closePop(); schedule(); }, initial));
     p.reposition();
     if (isMobile()) bringIntoView({ y: d.y }, false);
   }
-  function openThread(c, scroll) {
+  function openThread(c, scroll, initial) {
     draft = null;
     selected = c.id;
     var root = rootEl();
@@ -597,7 +609,7 @@
     var resBtnPop = btn('sbc-resolve', c.resolved ? T.reopen : T.resolve, function () {
       c.resolved = !c.resolved;
       store.resolve(c.id, c.resolved).then(function (fresh) { syncFromServer(c, fresh); schedule(); })
-        .catch(function () { flash(T.err, true); });
+        .catch(function () { c.resolved = !c.resolved; flash(T.err, true); schedule(); });
       closePop();
       safe(paint);
     });
@@ -616,9 +628,15 @@
         syncFromServer(c, fresh);
         if (selected === c.id && pop && !pop.contains(document.activeElement)) safe(function () { openThread(c, false); });
         schedule();
-      }).catch(function () { flash(T.err, true); });
+      }).catch(function () {
+        c.replies = (c.replies || []).filter(function (x) { return x !== r; });
+        flash(T.err, true);
+        var ta = selected === c.id && pop ? pop.querySelector('textarea') : null;
+        if (ta && !ta.value.trim()) safe(function () { openThread(c, false, text); });
+        else schedule();
+      });
       openThread(c, false);
-    }, function () { closePop(); schedule(); }));
+    }, function () { closePop(); schedule(); }, initial));
     p.reposition();
     th.scrollTop = th.scrollHeight;
     safe(paint);
