@@ -19,30 +19,34 @@ a{color:#111111}a:hover{color:#474747}
 :is(a,button)[style*="background: #111111"][style*="min-height"]:hover{background:#333333 !important;color:#ffffff !important}
 :is(a,button)[style*="border: 1.5px solid #111111"][style*="background: #ffffff"][style*="min-height"]:hover{background:#f5f5f4 !important}
 :is(a,button)[aria-disabled="true"],button:disabled{background:#ececea !important;color:#5c5c5c !important;border-color:#ececea !important;cursor:not-allowed}
+
+/* Toteutuslista I02 ja I28 (4.12.2026): otsikot mobiilissa, summat tabular-nums */
+body{font-variant-numeric:tabular-nums}
+@media (max-width: 760px){h1{font-size:34px !important;line-height:1.1 !important}h2[style*="font-size: 32px"]{font-size:26px !important}}
 </style>
 </helmet>
 <div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
 <dc-import name="SvHeader" cart="{{ zero }}" hint-size="100%,180px"></dc-import>
 <main style="max-width: 1240px; margin: 0 auto; padding: 32px 24px 80px; display: flex; flex-direction: column; gap: 24px">
 
-<div style="align-self: flex-start; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; background: #f5f5f4; border: 1px dashed #bdbdbb; border-radius: 8px; padding: 6px 12px; font-size: 13px; color: #474747">
+<div style="align-self: flex-start; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; background: #f5f5f4; border: 1px dashed #bdbdbb; border-radius: 10px; padding: 6px 12px; font-size: 13px; color: #474747">
 <span>Prototyp, demokund:</span>
 <a href="{{ demoPrivatHref }}" aria-current="{{ demoPrivatCur }}" style="{{ demoPrivatStyle }}">Privatperson</a>
 <a href="{{ demoForetagHref }}" aria-current="{{ demoForetagCur }}" style="{{ demoForetagStyle }}">Företag (Exempel Bygg AB)</a>
 <a href="SvKonto.dc.html?e=customer-logout" style="{{ demoOutStyle }}">Utloggad</a>
 </div>
 
-<h1 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 40px; line-height: 1.15; color: #111111">Mitt konto</h1>
+<h1 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.08; color: #111111">Mitt konto</h1>
 
 <sc-if value="{{ notice }}" hint-placeholder-val="{{ false }}">
-<p role="status" style="margin: 0; display: flex; gap: 10px; align-items: flex-start; border-left: 4px solid #111111; background: #f5f5f4; border-radius: 6px; padding: 14px 16px; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="m5 12 5 5 9-10"/></svg><span>{{ notice }}</span></p>
+<p role="status" style="margin: 0; display: flex; gap: 10px; align-items: flex-start; background: #f5f5f4; border-radius: 10px; padding: 14px 16px; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="m5 12 5 5 9-10"/></svg><span>{{ notice }}</span></p>
 </sc-if>
 
 <!-- ================= UTLOGGAD: Logga in + Skapa konto (WooCommerce form-login.php) ================= -->
 <sc-if value="{{ vLogin }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
 
-<section aria-labelledby="li-h" style="flex: 1 1 360px; min-width: 0; border: 1px solid #bdbdbb; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<section aria-labelledby="li-h" style="flex: 1 1 360px; min-width: 0; border: 1px solid #bdbdbb; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
 <h2 id="li-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 26px; color: #111111">Logga in</h2>
 <sc-if value="{{ fromKassa }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; color: #474747">Du kommer tillbaka till kassan när du har loggat in. Varukorgen sparas.</p></sc-if>
 <form onSubmit="{{ doLogin }}" novalidate style="display: flex; flex-direction: column; gap: 14px">
@@ -58,15 +62,15 @@ a{color:#111111}a:hover{color:#474747}
 </form>
 <div style="background: #f5f5f4; border-radius: 10px; padding: 14px 16px; font-size: 14px; color: #474747; display: flex; flex-direction: column; gap: 6px">
 <b style="color: #111111">Demo: logga in som</b>
-<a href="{{ loginPrivatHref }}" style="font-weight: 600; min-height: 36px; display: inline-flex; align-items: center">Anna Exempel, privatperson</a>
-<a href="{{ loginForetagHref }}" style="font-weight: 600; min-height: 36px; display: inline-flex; align-items: center">Erik Exempel, Exempel Bygg AB (företag)</a>
+<a href="{{ loginPrivatHref }}" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Anna Exempel, privatperson</a>
+<a href="{{ loginForetagHref }}" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Erik Exempel, Exempel Bygg AB (företag)</a>
 </div>
 </section>
 
-<section id="skapa-konto" aria-labelledby="reg-h" style="flex: 1 1 360px; min-width: 0; border: 1px solid #bdbdbb; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<section id="skapa-konto" aria-labelledby="reg-h" style="flex: 1 1 360px; min-width: 0; border: 1px solid #bdbdbb; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
 <h2 id="reg-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 26px; color: #111111">Skapa konto</h2>
-<p style="margin: 0; font-size: 15px; color: #474747">Kontot är gratis för alla, privatpersoner och företag. Du kan alltid handla utan konto. Med konto ser du dina beställningar, fakturor och kvitton.</p>
-<sc-if value="{{ fromTack }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; background: #f5f5f4; border-radius: 8px; padding: 12px 14px">Beställningar du har gjort med samma e-postadress kopplas till kontot.</p></sc-if>
+<p style="margin: 0; font-size: 15px; color: #474747">Kontot är gratis för alla, privatpersoner och företag. Du kan alltid handla utan konto. Med konto ser du dina beställningar och sparar dina adresser.</p>
+<sc-if value="{{ fromTack }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; background: #f5f5f4; border-radius: 10px; padding: 12px 14px">Beställningar du har gjort med samma e-postadress kopplas till kontot.</p></sc-if>
 <form onSubmit="{{ doRegister }}" novalidate style="display: flex; flex-direction: column; gap: 14px">
 <div role="group" aria-label="Jag är" style="display: inline-flex; align-self: flex-start; border: 1.5px solid #bdbdbb; border-radius: 999px; padding: 3px">
 <button type="button" onClick="{{ regPrivat }}" aria-pressed="{{ regPrivatPressed }}" style="{{ regPrivatStyle }}">Privatperson</button>
@@ -92,8 +96,8 @@ a{color:#111111}a:hover{color:#474747}
 </label>
 <sc-if value="{{ isRegForetag }}" hint-placeholder-val="{{ false }}">
 <div style="border: 1.5px solid #111111; border-radius: 10px; padding: 14px 16px; font-size: 15px; display: flex; flex-direction: column; gap: 4px">
-<b style="color: #111111">Faktura för företag kräver kreditprövning</b>
-<span style="color: #474747">Vill ni handla mot faktura gör vi en kreditprövning av företaget. En fakturaorder som väntar på godkännande syns som Pausad under Beställningar.</span>
+<b style="color: #111111">Faktura för företag</b>
+<span style="color: #474747">Som företag kan ni handla mot faktura. Fakturor och offerter får du via e-post.</span>
 </div>
 </sc-if>
 <p style="margin: 0; font-size: 13px; color: #5c5c5c">Dina personuppgifter används för att hantera ditt konto och dina beställningar, enligt vår <a href="SvIntegritet.dc.html">integritetspolicy</a>.</p>
@@ -106,9 +110,9 @@ a{color:#111111}a:hover{color:#474747}
 
 <!-- ================= Glömt lösenord (lost-password) ================= -->
 <sc-if value="{{ vLost }}" hint-placeholder-val="{{ false }}">
-<section aria-labelledby="lp-h" style="max-width: 560px; border: 1px solid #bdbdbb; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<section aria-labelledby="lp-h" style="max-width: 560px; border: 1px solid #bdbdbb; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
 <h2 id="lp-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 26px; color: #111111">Glömt lösenord</h2>
-<sc-if value="{{ lostSent }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 15px; background: #f5f5f4; border-radius: 8px; padding: 12px 14px">Om adressen finns hos oss har vi skickat en länk för att välja ett nytt lösenord.</p></sc-if>
+<sc-if value="{{ lostSent }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 15px; background: #f5f5f4; border-radius: 10px; padding: 12px 14px">Om adressen finns hos oss har vi skickat en länk för att välja ett nytt lösenord.</p></sc-if>
 <p style="margin: 0; font-size: 15px; color: #474747">Ange ditt användarnamn eller din e-postadress. Du får en länk via e-post för att skapa ett nytt lösenord.</p>
 <form onSubmit="{{ doLost }}" novalidate style="display: flex; flex-direction: column; gap: 14px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Användarnamn eller e-postadress
@@ -138,47 +142,31 @@ a{color:#111111}a:hover{color:#474747}
 <sc-if value="{{ vDash }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 16px">
 <p style="margin: 0; font-size: 18px">Hej <b>{{ me.first }}</b>{{ me.companyTxt }} (inte {{ me.first }}? <a href="SvKonto.dc.html?e=customer-logout" style="font-weight: 600">Logga ut</a>)</p>
-<p style="margin: 0; color: #474747">Här ser du dina <a href="{{ href.orders }}">senaste beställningar</a>, <a href="{{ href.inv }}">fakturor och kvitton</a>, hanterar dina <a href="{{ href.addr }}">leverans- och faktureringsadresser</a> och ändrar <a href="{{ href.acct }}">lösenord och kontouppgifter</a>.</p>
+<p style="margin: 0; color: #474747">Här ser du dina <a href="{{ href.orders }}">senaste beställningar</a>, hanterar dina <a href="{{ href.addr }}">leverans- och faktureringsadresser</a> och ändrar <a href="{{ href.acct }}">lösenord och kontouppgifter</a>.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
-<section aria-labelledby="d-o" style="border: 1px solid #bdbdbb; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 8px">
-<h2 id="d-o" style="margin: 0 0 4px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 20px; color: #111111">Senaste beställningar</h2>
+<section aria-labelledby="d-o" style="border: 1px solid #bdbdbb; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 8px">
+<h2 id="d-o" style="margin: 0 0 4px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 26px; color: #111111">Senaste beställningar</h2>
 <sc-for list="{{ dashOrders }}" as="o" hint-placeholder-count="3">
 <a href="{{ o.href }}" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-top: 1px solid #e2e2e0; text-decoration: none">
-<b style="color: #111111">{{ o.no }}</b><span style="{{ o.badge }}">{{ o.status }}</span>
+<b style="color: #111111">{{ o.no }}</b><span style="{{ o.badge }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="{{ o.icon }}"/></svg>{{ o.status }}</span>
 <span style="font-size: 14px; color: #5c5c5c">{{ o.date }}{{ o.refTxt }}</span><span style="font-size: 14px; text-align: right">{{ o.total }}</span>
 </a>
 </sc-for>
 <a href="{{ href.orders }}" style="font-weight: 600; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center">Alla beställningar</a>
 </section>
-<section aria-labelledby="d-f" style="border: 1px solid #bdbdbb; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 8px">
-<h2 id="d-f" style="margin: 0 0 4px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 20px; color: #111111">{{ dashDocHead }}</h2>
-<sc-if value="{{ hasOpen }}" hint-placeholder-val="{{ false }}">
-<sc-for list="{{ openInv }}" as="f" hint-placeholder-count="2">
-<a href="{{ f.href }}" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-top: 1px solid #e2e2e0; text-decoration: none">
-<b style="color: #111111">Faktura {{ f.no }}</b><span style="{{ f.badge }}">{{ f.status }}</span>
-<span style="font-size: 14px; color: #5c5c5c">Förfaller {{ f.due }}</span><span style="font-size: 14px; text-align: right">{{ f.amount }}</span>
-</a>
-</sc-for>
-<p style="margin: 0; padding-top: 10px; border-top: 1px solid #e2e2e0; font-size: 15px">Att betala: <b>{{ invOpenSum }}</b>{{ invOverdueTxt }}</p>
-</sc-if>
-<sc-if value="{{ noOpen }}" hint-placeholder-val="{{ true }}">
-<sc-for list="{{ lastDocs }}" as="f" hint-placeholder-count="2">
-<a href="{{ f.href }}" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-top: 1px solid #e2e2e0; text-decoration: none">
-<b style="color: #111111">{{ f.kind }} {{ f.no }}</b><span style="{{ f.badge }}">{{ f.status }}</span>
-<span style="font-size: 14px; color: #5c5c5c">{{ f.date }}, {{ f.order }}</span><span style="font-size: 14px; text-align: right">{{ f.amount }}</span>
-</a>
-</sc-for>
-<p style="margin: 0; padding-top: 10px; border-top: 1px solid #e2e2e0; font-size: 15px; color: #474747">Inga obetalda fakturor.</p>
-</sc-if>
-<a href="{{ href.inv }}" style="font-weight: 600; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center">Alla fakturor och kvitton</a>
+<section aria-labelledby="d-f" style="border: 1px solid #bdbdbb; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 8px">
+<h2 id="d-f" style="margin: 0 0 4px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 26px; color: #111111">Fakturor och offerter</h2>
+<p style="margin: 0; font-size: 16px; color: #474747">Fakturor och offerter får du via e-post. Frågor? Ring <a href="tel:+46920520056" style="font-weight: 600; display: inline-block; padding: 12px 0; margin: -12px 0">0920-52 00 56</a>.</p>
 </section>
 </div>
 </sc-if>
 
 <!-- Beställningar (orders) -->
 <sc-if value="{{ vOrders }}" hint-placeholder-val="{{ false }}">
-<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 28px; color: #111111">Beställningar</h2>
+<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 32px; line-height: 1.15; color: #111111">Beställningar</h2>
+<sc-if value="{{ noOrders }}" hint-placeholder-val="{{ false }}"><div role="status" style="border: 1.5px dashed #bdbdbb; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start"><b style="font-size: 18px; color: #111111">Du har inga beställningar än.</b><span style="color: #474747">Dina beställningar visas här när du har handlat med kontot.</span><a href="SvSortiment.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 6px; border: 1.5px solid #111111; font-weight: 600; text-decoration: none; color: #111111; background: #ffffff">Till sortimentet</a></div></sc-if>
+<sc-if value="{{ hasOrders }}" hint-placeholder-val="{{ true }}">
 <div role="table" aria-label="Beställningar" class="m-rt" style="display: flex; flex-direction: column; border-top: 1px solid #e2e2e0; font-size: 15px">
 <div role="row" class="m-rt-head" style="{{ tOrders.grid }}; font-weight: 600; color: #474747; font-size: 14px; border-bottom: 1px solid #e2e2e0; padding: 10px 0">
 <sc-for list="{{ tOrders.cols }}" as="h"><span role="columnheader" style="{{ h.st }}">{{ h.v }}</span></sc-for>
@@ -190,35 +178,24 @@ a{color:#111111}a:hover{color:#474747}
 </sc-for>
 </div>
 </sc-if>
+</sc-if>
 
 <!-- Visa beställning (view-order) -->
 <sc-if value="{{ vOrder }}" hint-placeholder-val="{{ false }}">
 <a href="{{ href.orders }}" style="align-self: flex-start; font-weight: 600; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Alla beställningar</a>
-<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 28px; color: #111111">Beställning {{ o.no }}</h2>
-<p style="margin: 0; font-size: 17px">Beställning <b>{{ o.no }}</b> gjordes den <b>{{ o.dateLong }}</b> och är för närvarande <span style="{{ o.badge }}">{{ o.status }}</span>.</p>
+<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 32px; line-height: 1.15; color: #111111">Beställning {{ o.no }}</h2>
+<p style="margin: 0; font-size: 17px">Beställning <b>{{ o.no }}</b> gjordes den <b>{{ o.dateLong }}</b> och är för närvarande <span style="{{ o.badge }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="{{ o.icon }}"/></svg>{{ o.status }}</span>.</p>
 
-<sc-if value="{{ o.track }}" hint-placeholder-val="{{ false }}">
-<div style="background: #111111; color: #ffffff; border-radius: 14px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between">
-<span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 17px">Skickad {{ o.track.date }}</b><span style="font-size: 15px; color: #e6e6e6">Spårningsnummer {{ o.track.no }}</span></span>
-<a href="#" style="min-height: 48px; display: inline-flex; align-items: center; gap: 8px; padding: 0 20px; border-radius: 6px; background: #ffffff; color: #111111; font-weight: 600; text-decoration: none">Spåra försändelsen<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
-</div>
-</sc-if>
-<sc-if value="{{ o.paused }}" hint-placeholder-val="{{ false }}">
-<div style="border: 1.5px dashed #111111; border-radius: 14px; padding: 16px 20px; font-size: 15px; display: flex; flex-direction: column; gap: 4px">
-<b style="color: #111111">Fakturaordern väntar på godkännande</b>
-<span style="color: #474747">Ordern behandlas när fakturan är godkänd efter kreditprövningen. Frågor? Ring <a href="tel:+46920520056" style="font-weight: 600">0920-52 00 56</a>.</span>
-</div>
-</sc-if>
 
 <section aria-labelledby="oh-h" style="display: flex; flex-direction: column; gap: 8px">
-<h3 id="oh-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 20px; color: #111111">Beställningshistorik</h3>
+<h3 id="oh-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 21px; color: #111111">Beställningshistorik</h3>
 <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
 <sc-for list="{{ o.hist }}" as="h" hint-placeholder-count="2">
 <li style="display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #e2e2e0">
 <span style="{{ h.dot }}" aria-hidden="true"></span>
 <span style="display: flex; flex-direction: column; gap: 4px">
-<span style="display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center"><span style="{{ h.badge }}">{{ h.status }}</span><span style="font-size: 14px; color: #5c5c5c">{{ h.when }}</span></span>
-<span style="font-size: 15px">{{ h.text }}<sc-if value="{{ h.track }}" hint-placeholder-val="{{ false }}"> <a href="#" style="font-weight: 600">Spåra försändelsen</a></sc-if></span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center"><span style="{{ h.badge }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="{{ h.icon }}"/></svg>{{ h.status }}</span><span style="font-size: 14px; color: #5c5c5c">{{ h.when }}</span></span>
+<span style="font-size: 15px">{{ h.text }}</span>
 </span>
 </li>
 </sc-for>
@@ -226,8 +203,8 @@ a{color:#111111}a:hover{color:#474747}
 </section>
 
 <section aria-labelledby="od-h" style="display: flex; flex-direction: column; gap: 10px">
-<h3 id="od-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 20px; color: #111111">Beställningsdetaljer</h3>
-<div style="border: 1px solid #bdbdbb; border-radius: 14px; padding: 8px 24px; display: flex; flex-direction: column; font-size: 15px">
+<h3 id="od-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 21px; color: #111111">Beställningsdetaljer</h3>
+<div style="border: 1px solid #bdbdbb; border-radius: 10px; padding: 8px 24px; display: flex; flex-direction: column; font-size: 15px">
 <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #e2e2e0; font-weight: 600; color: #474747; font-size: 14px"><span>Produkt</span><span>{{ o.sumHead }}</span></div>
 <sc-for list="{{ o.lines }}" as="l" hint-placeholder-count="2">
 <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #e2e2e0"><span>{{ l.name }} <b>× {{ l.qty }}</b></span><b style="white-space: nowrap">{{ l.sum }}</b></div>
@@ -239,54 +216,30 @@ a{color:#111111}a:hover{color:#474747}
 </section>
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
-<section aria-labelledby="ob-h" style="background: #f5f5f4; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; font-size: 15px">
-<h3 id="ob-h" style="margin: 0 0 4px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 18px; color: #111111">{{ o.docHead }}</h3>
-<sc-if value="{{ o.invHref }}" hint-placeholder-val="{{ false }}"><a href="{{ o.invHref }}" style="font-weight: 600">{{ o.invKind }} {{ o.invNo }}, {{ o.invStatus }}</a><span style="color: #474747">{{ o.invTxt }}</span></sc-if>
-<sc-if value="{{ o.docNone }}" hint-placeholder-val="{{ false }}"><span style="color: #474747">{{ o.docNone }}</span></sc-if>
+<section aria-labelledby="ob-h" style="background: #f5f5f4; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; font-size: 15px">
+<h3 id="ob-h" style="margin: 0 0 4px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 21px; color: #111111">{{ o.docHead }}</h3>
+<span style="color: #474747">{{ o.docTxt }}</span>
 <sc-if value="{{ o.ref }}" hint-placeholder-val="{{ false }}"><span style="margin-top: 8px"><b>Er referens:</b> {{ o.ref }}</span></sc-if>
 </section>
-<section aria-labelledby="oa1" style="border: 1px solid #bdbdbb; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 2px; font-size: 15px">
-<h3 id="oa1" style="margin: 0 0 6px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 18px; color: #111111">Faktureringsadress</h3>
+<section aria-labelledby="oa1" style="border: 1px solid #bdbdbb; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 2px; font-size: 15px">
+<h3 id="oa1" style="margin: 0 0 6px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 21px; color: #111111">Faktureringsadress</h3>
 <sc-for list="{{ o.billing }}" as="x"><span>{{ x }}</span></sc-for>
 </section>
-<section aria-labelledby="oa2" style="border: 1px solid #bdbdbb; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 2px; font-size: 15px">
-<h3 id="oa2" style="margin: 0 0 6px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 18px; color: #111111">Leveransadress</h3>
+<section aria-labelledby="oa2" style="border: 1px solid #bdbdbb; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 2px; font-size: 15px">
+<h3 id="oa2" style="margin: 0 0 6px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 21px; color: #111111">Leveransadress</h3>
 <sc-for list="{{ o.shipping }}" as="x"><span>{{ x }}</span></sc-for>
 </section>
 </div>
 </sc-if>
 
-<!-- Fakturor (eget endpoint, Fortnox) -->
-<sc-if value="{{ vInv }}" hint-placeholder-val="{{ false }}">
-<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 28px; color: #111111">Fakturor och kvitton</h2>
-<div style="background: #f5f5f4; border-radius: 14px; padding: 16px 20px; font-size: 15px; color: #474747; display: flex; flex-direction: column; gap: 6px">
-<span>Här finns ett dokument för varje beställning. De hämtas direkt från vårt ekonomisystem (Fortnox) med {{ custNoTxt }}.</span>
-<span>Handlar du mot faktura får du en faktura med förfallodatum. Har du betalat direkt i kassan, med kort, Swish, Klarna, Qliro eller Resurs, får du en betald faktura som är ditt kvitto.</span>
-</div>
-<sc-if value="{{ hasOpen }}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 16px">Att betala: <b>{{ invOpenSum }}</b>{{ invOverdueTxt }}</p>
-</sc-if>
-<div role="table" aria-label="Fakturor och kvitton" class="m-rt" style="display: flex; flex-direction: column; border-top: 1px solid #e2e2e0; font-size: 15px">
-<div role="row" class="m-rt-head" style="{{ tInv.grid }}; font-weight: 600; color: #474747; font-size: 14px; border-bottom: 1px solid #e2e2e0; padding: 10px 0">
-<sc-for list="{{ tInv.cols }}" as="h"><span role="columnheader" style="{{ h.st }}">{{ h.v }}</span></sc-for>
-</div>
-<sc-for list="{{ tInv.rows }}" as="r">
-<div role="row" id="{{ r.id }}" style="{{ r.rowSt }}">
-<sc-for list="{{ r.cells }}" as="c"><span role="cell" data-title="{{ c.t }}" style="{{ c.st }}"><sc-if value="{{ c.a }}"><a href="{{ c.a }}" style="font-weight: 600">{{ c.v }}</a></sc-if><sc-if value="{{ c.b }}"><span style="{{ c.b }}">{{ c.v }}</span></sc-if><sc-if value="{{ c.p }}">{{ c.v }}</sc-if><sc-if value="{{ c.btn }}"><a href="#" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 6px; border: 1.5px solid #111111; font-weight: 600; text-decoration: none; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>{{ c.v }}</a></sc-if></span></sc-for>
-</div>
-</sc-for>
-</div>
-<p style="margin: 0; font-size: 14px; color: #5c5c5c">Frågor om en faktura eller ett kvitto? Ring <a href="tel:+46920520056" style="font-weight: 600">0920-52 00 56</a> och uppge numret.</p>
-</sc-if>
-
 <!-- Adresser (edit-address) -->
 <sc-if value="{{ vAddr }}" hint-placeholder-val="{{ false }}">
-<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 28px; color: #111111">Adresser</h2>
+<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 32px; line-height: 1.15; color: #111111">Adresser</h2>
 <p style="margin: 0; color: #474747">Följande adresser används som standard i kassan.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
 <sc-for list="{{ addrCards }}" as="a" hint-placeholder-count="2">
-<section style="border: 1px solid #bdbdbb; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 2px; font-size: 15px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px"><h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 20px; color: #111111">{{ a.title }}</h3><a href="{{ a.href }}" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Redigera</a></div>
+<section style="border: 1px solid #bdbdbb; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 2px; font-size: 15px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px"><h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 21px; color: #111111">{{ a.title }}</h3><a href="{{ a.href }}" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Redigera</a></div>
 <sc-for list="{{ a.lines }}" as="x"><span>{{ x }}</span></sc-for>
 </section>
 </sc-for>
@@ -295,7 +248,7 @@ a{color:#111111}a:hover{color:#474747}
 </sc-if>
 
 <sc-if value="{{ vAddrEdit }}" hint-placeholder-val="{{ false }}">
-<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 28px; color: #111111">{{ addrEditTitle }}</h2>
+<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 32px; line-height: 1.15; color: #111111">{{ addrEditTitle }}</h2>
 <form onSubmit="{{ saveAddr }}" novalidate style="max-width: 640px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
 <sc-for list="{{ addrFields }}" as="fl" hint-placeholder-count="4">
 <label style="{{ fl.lst }}">{{ fl.label }}
@@ -311,7 +264,7 @@ a{color:#111111}a:hover{color:#474747}
 
 <!-- Kontouppgifter (edit-account) -->
 <sc-if value="{{ vAcct }}" hint-placeholder-val="{{ false }}">
-<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 28px; color: #111111">Kontouppgifter</h2>
+<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 32px; line-height: 1.15; color: #111111">Kontouppgifter</h2>
 <form onSubmit="{{ saveAcct }}" novalidate style="max-width: 640px; display: flex; flex-direction: column; gap: 24px">
 <sc-if value="{{ isForetag }}" hint-placeholder-val="{{ false }}">
 <fieldset style="border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
@@ -371,8 +324,8 @@ class Component extends DCLogic {
     super(props);
     const W = typeof window !== 'undefined' ? window : null;
     const SA = W && W.SBAccount;
-    const P = new URLSearchParams(W ? W.location.search : '');
-    // WooCommerce My Account: endpoint = ?e= (orders, view-order, fakturor, edit-address, edit-account, customer-logout, lost-password)
+    const P = new URLSearchParams(W ? (W.SBSearch ? W.SBSearch() : W.location.search) : '');
+    // WooCommerce My Account: endpoint = ?e= (orders, view-order, edit-address, edit-account, customer-logout, lost-password)
     const d = P.get('demo');
     if (SA && (d === 'privat' || d === 'foretag')) SA.set(d);
     let e = P.get('e') || '';
@@ -404,41 +357,25 @@ class Component extends DCLogic {
       privat: [
         { no: 'OF-1059', date: '2026-11-25', status: 'Behandlas', pay: 'Kort', lines: [L('Durkplåtslucka 300×300 Golv/vägg', 1, 1968)], fr: ['Ombud', 172],
           hist: [H('25 nov. 2026, 08:15', 'Behandlas', 'Betalningen är klar. Vi beställer från leverantören.')] },
-        { no: 'OF-1056', date: '2026-11-21', status: 'Skickad', pay: 'Kort', lines: [L('Lätt Brunnslock 1050 Composite', 1, 2645), L('Avluftningsventil', 1, 569)], fr: ['Hemleverans', 590],
-          track: { date: '24 november 2026', no: 'EX555666777SE' },
-          hist: [H('21 nov. 2026, 19:02', 'Behandlas', 'Betalningen är klar. Vi beställer från leverantören.'), H('24 nov. 2026, 11:40', 'Skickad', 'Skickad från leverantören. Spårningsnummer EX555666777SE.', true)] },
+        { no: 'OF-1056', date: '2026-11-21', status: 'Behandlas', pay: 'Kort', lines: [L('Lätt Brunnslock 1050 Composite', 1, 2645), L('Avluftningsventil', 1, 569)], fr: ['Hemleverans', 590],
+          hist: [H('21 nov. 2026, 19:02', 'Behandlas', 'Betalningen är klar. Vi beställer från leverantören.')] },
         { no: 'OF-1033', date: '2026-09-14', status: 'Slutförd', pay: 'Faktura via Qliro', lines: [L('Lätt Brunnslock 800 PE', 1, 2223)], fr: ['Hemleverans', 590],
-          hist: [H('14 sep. 2026, 12:30', 'Behandlas', 'Köpet är godkänt av Qliro. Vi beställer från leverantören.'), H('16 sep. 2026, 10:05', 'Skickad', 'Skickad från leverantören. Spårningsnummer EX111222333SE.', true), H('19 sep. 2026, 14:00', 'Slutförd', 'Levererad.')] }
+          hist: [H('14 sep. 2026, 12:30', 'Behandlas', 'Köpet är godkänt av Qliro. Vi beställer från leverantören.'), H('19 sep. 2026, 14:00', 'Slutförd', 'Levererad.')] }
       ],
       foretag: [
-        { no: 'OF-1058', date: '2026-11-24', status: 'Pausad', pay: 'Faktura', ref: 'Ängsgården etapp 2', lines: [L('Lätt Brunnslock 1050 Composite', 8, 2645), L('Avluftningsventil', 8, 569)], fr: ['Hemleverans, tungt gods', 1240],
-          hist: [H('24 nov. 2026, 10:12', 'Pausad', 'Beställningen är mottagen. Fakturaordern väntar på godkännande.')] },
+        { no: 'OF-1058', date: '2026-11-24', status: 'Behandlas', pay: 'Faktura', ref: 'Ängsgården etapp 2', lines: [L('Lätt Brunnslock 1050 Composite', 8, 2645), L('Avluftningsventil', 8, 569)], fr: ['Hemleverans, tungt gods', 1240],
+          hist: [H('24 nov. 2026, 10:12', 'Behandlas', 'Beställningen är mottagen. Vi beställer från leverantören.')] },
         { no: 'OF-1053', date: '2026-11-19', status: 'Behandlas', pay: 'Faktura', ref: 'Servicebyggnad, Exempelgatan 9', lines: [L('Durkplåtslucka 400×500 Golv/vägg', 2, 3150)], fr: ['Hemleverans', 590],
-          hist: [H('19 nov. 2026, 15:05', 'Pausad', 'Beställningen är mottagen. Fakturaordern väntar på godkännande.'), H('20 nov. 2026, 08:30', 'Behandlas', 'Fakturan är godkänd. Vi beställer från leverantören.')] },
-        { no: 'OF-1049', date: '2026-11-12', status: 'Skickad', pay: 'Faktura', ref: 'Brf Exempelgården', inv: '2058', lines: [L('Lätt Brunnslock 930 Composite', 4, 2150)], fr: ['Hemleverans, tungt gods', 1240],
-          track: { date: '14 november 2026', no: 'EX123456789SE' },
-          hist: [H('12 nov. 2026, 09:41', 'Behandlas', 'Beställningen är mottagen. Faktura godkänd.'), H('14 nov. 2026, 13:20', 'Skickad', 'Skickad från leverantören. Spårningsnummer EX123456789SE.', true)] },
-        { no: 'OF-1042', date: '2026-10-28', status: 'Slutförd', pay: 'Faktura', ref: 'Ängsgården etapp 1', inv: '2044', lines: [L('Lätt Brunnslock 1150 Composite', 3, 2845), L('Avluftningsventil', 3, 569)], fr: ['Hemleverans, tungt gods', 1240],
-          hist: [H('28 okt. 2026, 14:22', 'Behandlas', 'Beställningen är mottagen. Faktura godkänd.'), H('30 okt. 2026, 09:10', 'Skickad', 'Skickad från leverantören. Spårningsnummer EX987654321SE.', true), H('3 nov. 2026, 15:45', 'Slutförd', 'Levererad.')] },
-        { no: 'OF-1037', date: '2026-09-30', status: 'Slutförd', pay: 'Faktura', ref: 'Lager', inv: '2031', lines: [L('Lätt Brunnslock 590 KÖRBART Composite 12,5 ton', 2, 1749)], fr: ['Hemleverans', 590],
-          hist: [H('30 sep. 2026, 11:02', 'Behandlas', 'Beställningen är mottagen. Faktura godkänd.'), H('2 okt. 2026, 08:55', 'Skickad', 'Skickad från leverantören. Spårningsnummer EX444555666SE.', true), H('6 okt. 2026, 13:30', 'Slutförd', 'Levererad.')] }
+          hist: [H('19 nov. 2026, 15:05', 'Behandlas', 'Beställningen är mottagen. Vi beställer från leverantören.')] },
+        { no: 'OF-1049', date: '2026-11-12', status: 'Behandlas', pay: 'Faktura', ref: 'Brf Exempelgården', lines: [L('Lätt Brunnslock 930 Composite', 4, 2150)], fr: ['Hemleverans, tungt gods', 1240],
+          hist: [H('12 nov. 2026, 09:41', 'Behandlas', 'Beställningen är mottagen. Vi beställer från leverantören.')] },
+        { no: 'OF-1042', date: '2026-10-28', status: 'Slutförd', pay: 'Faktura', ref: 'Ängsgården etapp 1', lines: [L('Lätt Brunnslock 1150 Composite', 3, 2845), L('Avluftningsventil', 3, 569)], fr: ['Hemleverans, tungt gods', 1240],
+          hist: [H('28 okt. 2026, 14:22', 'Behandlas', 'Beställningen är mottagen. Vi beställer från leverantören.'), H('3 nov. 2026, 15:45', 'Slutförd', 'Levererad.')] },
+        { no: 'OF-1037', date: '2026-09-30', status: 'Slutförd', pay: 'Faktura', ref: 'Lager', lines: [L('Lätt Brunnslock 590 KÖRBART Composite 12,5 ton', 2, 1749)], fr: ['Hemleverans', 590],
+          hist: [H('30 sep. 2026, 11:02', 'Behandlas', 'Beställningen är mottagen. Vi beställer från leverantören.'), H('6 okt. 2026, 13:30', 'Slutförd', 'Levererad.')] }
       ]
     };
-    // Fortnox: ett dokument per beställning, hämtat med kundnumret. Belopp = orderns total inkl. moms.
-    // Fakturaorder: vanlig faktura (obetald, förfallen, betald). Betalt i kassan (kort, Swish, Klarna, Qliro, Resurs): faktura markerad betald = kvitto.
-    const INV = {
-      foretag: [
-        { no: '2058', kind: 'Faktura', order: 'OF-1049', date: '2026-11-14', due: '2026-12-14', status: 'obetald' },
-        { no: '2044', kind: 'Faktura', order: 'OF-1042', date: '2026-10-30', due: '2026-11-29', status: 'betald' },
-        { no: '2031', kind: 'Faktura', order: 'OF-1037', date: '2026-10-02', due: '2026-11-01', status: 'förfallen' }
-      ],
-      privat: [
-        { no: '2062', kind: 'Kvitto', order: 'OF-1059', date: '2026-11-25', due: null, status: 'betald' },
-        { no: '2060', kind: 'Kvitto', order: 'OF-1056', date: '2026-11-21', due: null, status: 'betald' },
-        { no: '2011', kind: 'Kvitto', order: 'OF-1033', date: '2026-09-14', due: null, status: 'betald' }
-      ]
-    };
-    return { ORD, INV };
+    return { ORD };
   }
 
   renderVals() {
@@ -453,24 +390,20 @@ class Component extends DCLogic {
     const MONL = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
     const dShort = (iso) => { const p = iso.split('-'); return Number(p[2]) + ' ' + MON[Number(p[1]) - 1] + ' ' + p[0]; };
     const dLong = (iso) => { const p = iso.split('-'); return Number(p[2]) + ' ' + MONL[Number(p[1]) - 1] + ' ' + p[0]; };
-    const pill = 'display: inline-flex; align-items: center; white-space: nowrap; font-size: 13px; font-weight: 600; line-height: 1; padding: 6px 10px; border-radius: 999px; ';
+    const pill = 'display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 14px; font-weight: 600; line-height: 1.2; padding: 4px 12px; border-radius: 999px; ';
+    const ICON = (st) => ({ 'Slutförd': 'm5 12 5 5 9-10', 'Återbetald': 'm5 12 5 5 9-10', 'Avbruten': 'M12 8v5M12 16.5v.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'Misslyckad': 'M12 8v5M12 16.5v.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z' })[st] || 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z';
     const BADGE = {
       'Väntar på betalning': pill + 'background: #f5f5f4; border: 1px solid #bdbdbb; color: #111111',
       'Behandlas': pill + 'background: #e2e2e0; border: 1px solid #e2e2e0; color: #111111',
-      'Pausad': pill + 'background: #ffffff; border: 1.5px dashed #111111; color: #111111',
-      'Skickad': pill + 'background: #111111; border: 1px solid #111111; color: #ffffff',
       'Slutförd': pill + 'background: #ffffff; border: 1.5px solid #111111; color: #111111',
       'Avbruten': pill + 'background: #ffffff; border: 1px solid #bdbdbb; color: #5c5c5c; text-decoration: line-through',
       'Misslyckad': pill + 'background: #ffffff; border: 1px solid #bdbdbb; color: #5c5c5c',
-      'Återbetald': pill + 'background: #ffffff; border: 1px solid #bdbdbb; color: #474747',
-      'betald': pill + 'background: #e2e2e0; border: 1px solid #e2e2e0; color: #111111',
-      'obetald': pill + 'background: #ffffff; border: 1.5px solid #111111; color: #111111',
-      'förfallen': pill + 'background: #111111; border: 1px solid #111111; color: #ffffff'
+      'Återbetald': pill + 'background: #ffffff; border: 1px solid #bdbdbb; color: #474747'
     };
-    const DOT = (st) => 'width: 12px; height: 12px; margin-top: 8px; border-radius: 50%; ' + (st === 'Skickad' || st === 'Slutförd' ? 'background: #111111' : st === 'Pausad' ? 'border: 2px dashed #111111' : 'border: 2px solid #111111');
+    const DOT = (st) => 'width: 12px; height: 12px; margin-top: 8px; border-radius: 50%; ' + (st === 'Slutförd' ? 'background: #111111' : 'border: 2px solid #111111');
 
     const base = 'SvKonto.dc.html?demo=' + (t || 'privat');
-    const href = { dash: base, orders: base + '&e=orders', inv: base + '&e=fakturor', addr: base + '&e=edit-address', acct: base + '&e=edit-account' };
+    const href = { dash: base, orders: base + '&e=orders', addr: base + '&e=edit-address', acct: base + '&e=edit-account' };
     const oHref = (no) => base + '&e=view-order&order=' + no;
 
     // Demorad (prototyp): byt demokund på samma endpoint
@@ -536,7 +469,6 @@ class Component extends DCLogic {
     // ---------- inloggad ----------
     const { ORD } = this.data();
     const orders = ORD[t];
-    const INV = this.data().INV[t];
     const calc = (o) => {
       const sub = o.lines.reduce((s, l) => s + l.price * l.qty, 0);
       const tot = sub + o.fr[1];
@@ -544,13 +476,11 @@ class Component extends DCLogic {
       return { sub, tot, n, ex: tot / 1.25, vat: tot - tot / 1.25 };
     };
     const totTxt = (o) => { const c = calc(o); return (fo ? kr(c.ex) : kr(c.tot)) + ' för ' + c.n + (c.n === 1 ? ' artikel' : ' artiklar'); };
-    const invOf = (o) => INV.find((f) => f.order === o.no);
-    const invAmt = (f) => calc(orders.find((o) => o.no === f.order)).tot;
 
     vals.me = { first: me.first, companyTxt: fo ? ', ' + me.company : '', orgnr: me.orgnr, custNo: me.custNo };
     vals.custNoTxt = (fo ? 'ert' : 'ditt') + ' kundnummer ' + me.custNo;
 
-    const NAV = [['dash', 'Översikt', href.dash], ['orders', 'Beställningar', href.orders], ['fakturor', 'Fakturor och kvitton', href.inv], ['edit-address', 'Adresser', href.addr], ['edit-account', 'Kontouppgifter', href.acct], ['customer-logout', 'Logga ut', 'SvKonto.dc.html?e=customer-logout']];
+    const NAV = [['dash', 'Översikt', href.dash], ['orders', 'Beställningar', href.orders], ['edit-address', 'Adresser', href.addr], ['edit-account', 'Kontouppgifter', href.acct], ['customer-logout', 'Logga ut', 'SvKonto.dc.html?e=customer-logout']];
     const curKey = view === 'view-order' ? 'orders' : view;
     vals.nav = NAV.map((n) => {
       const on = n[0] === curKey;
@@ -561,26 +491,18 @@ class Component extends DCLogic {
     vals.vDash = view === 'dash';
     vals.vOrders = view === 'orders';
     vals.vOrder = view === 'view-order';
-    vals.vInv = view === 'fakturor';
-    vals.vAddr = view === 'edit-address' && !new URLSearchParams(W ? W.location.search : '').get('a');
+    vals.vAddr = view === 'edit-address' && !new URLSearchParams(W ? (W.SBSearch ? W.SBSearch() : W.location.search) : '').get('a');
     vals.vAddrEdit = view === 'edit-address' && !vals.vAddr;
     vals.vAcct = view === 'edit-account';
 
     // Översikt
-    vals.dashOrders = orders.slice(0, 3).map((o) => ({ href: oHref(o.no), no: o.no, status: o.status, badge: BADGE[o.status], date: dShort(o.date), refTxt: o.ref ? ', ' + o.ref : '', total: fo ? kr(calc(o).ex) + ' exkl. moms' : kr(calc(o).tot) }));
-    const open = INV.filter((f) => f.status !== 'betald');
-    vals.hasOpen = open.length > 0; vals.noOpen = !open.length;
-    vals.dashDocHead = open.length ? 'Öppna fakturor' : 'Fakturor och kvitton';
-    vals.lastDocs = INV.slice(0, 2).map((f) => ({ href: href.inv + '#f' + f.no, kind: f.kind, no: f.no, status: f.status, badge: BADGE[f.status], date: dShort(f.date), order: f.order, amount: kr(invAmt(f)) }));
-    vals.openInv = open.map((f) => ({ href: href.inv + '#f' + f.no, no: f.no, status: f.status, badge: BADGE[f.status], due: dShort(f.due), amount: kr(invAmt(f)) }));
-    const over = open.filter((f) => f.status === 'förfallen');
-    vals.invOpenSum = kr(open.reduce((s, f) => s + invAmt(f), 0));
-    vals.invOverdueTxt = over.length ? ', varav ' + kr(over.reduce((s, f) => s + invAmt(f), 0)) + ' har förfallit' : '';
+    vals.dashOrders = orders.slice(0, 3).map((o) => ({ href: oHref(o.no), no: o.no, status: o.status, badge: BADGE[o.status], icon: ICON(o.status), date: dShort(o.date), refTxt: o.ref ? ', ' + o.ref : '', total: fo ? kr(calc(o).ex) + ' exkl. moms' : kr(calc(o).tot) }));
 
     // Beställningar
     const C = (t1, v, k, st) => { const c = { t: t1, v: v, st: st || '' }; c[k] = k === 'p' ? true : k === 'b' ? BADGE[v] : k; return c; };
     const right = 'text-align: right';
     const oCols = fo ? 'minmax(90px, 0.8fr) minmax(100px, 0.9fr) minmax(110px, 1fr) minmax(120px, 1.3fr) minmax(130px, 1.2fr) auto' : 'minmax(90px, 0.8fr) minmax(100px, 0.9fr) minmax(110px, 1fr) minmax(150px, 1.4fr) auto';
+    vals.noOrders = !orders.length; vals.hasOrders = orders.length > 0;
     vals.tOrders = {
       grid: 'display: grid; grid-template-columns: ' + oCols + '; gap: 12px',
       cols: [{ v: 'Beställning' }, { v: 'Datum' }, { v: 'Status' }].concat(fo ? [{ v: 'Er referens' }] : []).concat([{ v: fo ? 'Totalt exkl. moms' : 'Totalt', st: right }, { v: '' }]),
@@ -604,35 +526,19 @@ class Component extends DCLogic {
       if (fo) foot.push({ k: 'Moms 25 %', v: kr(c.vat), st: row });
       foot.push({ k: 'Betalningsmetod', v: o.pay === 'Faktura' ? 'Faktura för företag' : o.pay, st: row });
       foot.push(fo ? { k: 'Totalt att betala', v: kr(c.tot), st: big } : { k: 'Totalt', v: kr(c.tot) + ' (varav moms ' + kr(c.vat) + ')', st: big });
-      const inv = invOf(o);
       const bl = me.billing, sh = me.shipping;
       vals.o = {
-        no: o.no, dateLong: dLong(o.date), status: o.status, badge: BADGE[o.status], track: o.track || null, paused: o.status === 'Pausad',
-        hist: o.hist.map((h) => ({ ...h, badge: BADGE[h.status], dot: DOT(h.status) })),
+        no: o.no, dateLong: dLong(o.date), status: o.status, badge: BADGE[o.status], icon: ICON(o.status),
+        hist: o.hist.map((h) => ({ ...h, badge: BADGE[h.status], icon: ICON(h.status), dot: DOT(h.status) })),
         sumHead: fo ? 'Summa exkl. moms' : 'Summa',
         lines: o.lines.map((l) => ({ name: l.name, qty: l.qty, sum: f(l.price * l.qty) })), foot: foot,
         docHead: fo ? 'Faktura' : 'Kvitto',
-        invHref: inv ? href.inv + '#f' + inv.no : '', invNo: inv ? inv.no : '', invStatus: inv ? inv.status : '', invKind: inv ? inv.kind : '',
-        invTxt: inv ? (inv.kind === 'Kvitto' ? 'Betald faktura från Fortnox, fungerar som kvitto. PDF under Fakturor och kvitton.' : 'PDF och betalstatus under Fakturor och kvitton.') : '',
-        docNone: !inv ? 'Ingen faktura än. Den visas här och under Fakturor och kvitton när den finns.' : '',
+        docTxt: o.pay === 'Faktura' ? 'Fakturan får du via e-post från vårt ekonomisystem.' : 'Kvittot får du via e-post.',
         ref: o.ref || '',
         billing: [bl.name, bl.street, bl.zip + ' ' + bl.city, me.email, me.phone].concat(fo ? ['Org.nr ' + me.orgnr] : []),
         shipping: [sh.name, sh.street, sh.zip + ' ' + sh.city]
       };
     } else vals.o = { hist: [], lines: [], foot: [], billing: [], shipping: [] };
-
-    // Fakturor
-    const iCols = 'minmax(110px, 1fr) minmax(100px, 1fr) minmax(100px, 1fr) minmax(100px, 1fr) minmax(90px, 0.9fr) minmax(80px, 0.8fr) auto';
-    const hash = W ? W.location.hash.slice(1) : '';
-    vals.tInv = {
-      grid: 'display: grid; grid-template-columns: ' + iCols + '; gap: 12px',
-      cols: [{ v: 'Dokument' }, { v: 'Datum' }, { v: 'Förfallodatum' }, { v: 'Belopp', st: right }, { v: 'Status' }, { v: 'Order' }, { v: '' }],
-      rows: INV.map((fv) => ({
-        id: 'f' + fv.no,
-        rowSt: 'display: grid; grid-template-columns: ' + iCols + '; gap: 12px; border-bottom: 1px solid #e2e2e0; padding: 12px 8px; margin: 0 -8px; align-items: center; border-radius: 6px' + (hash === 'f' + fv.no ? '; background: #f5f5f4; outline: 2px solid #111111' : ''),
-        cells: [{ t: 'Dokument', v: fv.kind + ' ' + fv.no, p: true, st: 'font-weight: 700; white-space: nowrap' }, C('Datum', dShort(fv.date), 'p'), C('Förfallodatum', fv.due ? dShort(fv.due) : 'Betald vid köp', 'p'), C('Belopp', kr(invAmt(fv)), 'p', right), C('Status', fv.status, 'b'), { t: 'Order', v: fv.order, a: oHref(fv.order), st: '' }, { t: '', v: fv.kind, btn: true, st: right }]
-      }))
-    };
 
     // Adresser
     const adrLines = (a, bill) => [a.name, a.street, a.zip + ' ' + a.city].concat(bill ? [me.email, me.phone] : []);

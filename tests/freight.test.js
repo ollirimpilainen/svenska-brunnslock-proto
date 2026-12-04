@@ -147,7 +147,7 @@ for (const id of ids) {
   if (c.fr === 'skrym' && c.kg != null) { const r = freight([{ id, fr: c.fr, kg: c.kg, qty: 57, name: id }]); if (!(r.price == null || (r.pallets || 0) >= 6)) { bigWrong++; if (bigEx.length < 5) bigEx.push('57 x ' + (c.sv ? c.sv[0] : id) + ' kg ' + c.kg + ': ' + r.label); } }
 }
 // Tuotekortin rahti = korin rahti yhdelle kappaleelle, kaikille katalogin tuotteille (myös hinnattomat ja hinnattomaksi menevä rahti).
-// Hinnaton tuote: kortti puhuu tarjouksesta. Rahti ilman hintaa (paino puuttuu tai yli 5 lavaa): kortti sanoo "offereras", ei koskaan "0 kr".
+// Hinnaton tuote: kortti puhuu tarjouksesta. Rahti ilman hintaa (paino puuttuu tai yli 5 lavaa): kortti sanoo "ingår i offerten", ei koskaan "0 kr".
 const unitText = (c) => { try { return String(ctx.SBFreight.unit(c, 'sv', 'inkl')).replace(/\s/g, ' '); } catch (e) { return 'ERR'; } };
 let unitN = 0;
 for (const id of Object.keys(cat)) {
@@ -156,7 +156,7 @@ for (const id of Object.keys(cat)) {
   if (c.price == null) { cart = 'offertförfrågan'; ok = /offert/i.test(txt); }
   else {
     const one = freight([{ id, fr: c.fr, kg: c.kg, pt: c.pt, per: c.per, qty: 1, name }]);
-    if (one.price == null) { cart = 'offereras (' + one.label + ')'; ok = /offereras/i.test(txt); }
+    if (one.price == null) { cart = 'ingår i offerten (' + one.label + ')'; ok = /ingår i offerten/i.test(txt); }
     else { const p = Math.round(one.price).toLocaleString('sv-SE').replace(/\s/g, ' '); cart = p + ' kr'; ok = txt.indexOf(p) >= 0; }
   }
   if (/(^|\D)0 kr/.test(txt)) ok = false;
@@ -164,7 +164,7 @@ for (const id of Object.keys(cat)) {
 }
 check('tuotekortin rahti = korin rahti yhdelle kappaleelle, kaikki ' + unitN + ' tuotetta (myös hinnattomat)', unitMismatch === 0, unitMismatch + ' tuotetta: ' + unitEx.join(' | '));
 const huge = unitText({ id: 'x', n: 'Testlucka', fr: 'pall', kg: 9400, price: 1000 });
-check('yksi tuote yli 5 lavaa: tuotekortti "Frakt offereras", ei 0 kr', /offereras/i.test(huge) && !/(^|\D)0 kr/.test(huge), huge);
+check('yksi tuote yli 5 lavaa: tuotekortti "Frakt ingår i offerten", ei 0 kr', /ingår i offerten/i.test(huge) && !/(^|\D)0 kr/.test(huge), huge);
 check('57 isoa tuotetta vie aina vähintään 6 lavaa', bigWrong === 0, bigWrong + ' tuotetta: ' + bigEx.join(' | '));
 check('paino puuttuu: tarjouspyyntö (pieni)', run([L('ombud', null, 1)]).kind === 'calc', show(run([L('ombud', null, 1)])));
 check('paino puuttuu: tarjouspyyntö (iso, 57 kpl)', run([L('skrym', null, 57)]).kind === 'calc', show(run([L('skrym', null, 57)])));
@@ -175,7 +175,7 @@ check('paino puuttuu: tulos on tarjous (quote, ei hintaa, ei vanhaa "beräknas a
 const np = freight([{ fr: undefined, kg: 12, qty: 1, name: 'x' }]);
 check('rahtiprofiili puuttuu: tarjouspyyntö', np.quote === true && np.noKg === true && np.price == null, JSON.stringify(np).slice(0, 200));
 const nu = unitText({ id: 'x', n: 'Testlock', fr: 'skrym', kg: null, price: 1000 });
-check('paino puuttuu: tuotekortti "Frakt offereras"', /offereras/i.test(nu) && !/beräknas/i.test(nu), nu);
+check('paino puuttuu: tuotekortti "Frakt ingår i offerten"', /ingår i offerten/i.test(nu) && !/beräknas/i.test(nu), nu);
 check('11 kevyttä isoa (5 kg) menee lavalle', run([L('skrym', 5, 11)]).kind === 'pallet', show(run([L('skrym', 5, 11)])));
 
 // ---------- raportti ----------

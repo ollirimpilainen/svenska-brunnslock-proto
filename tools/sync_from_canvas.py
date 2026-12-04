@@ -29,6 +29,7 @@ DRY = '--dry' in args
 ASSET = {
     'c0d6d013e75ba4a67e7b4818d7641e67': None,  # sb-shop.js: support.js hoitaa
     '99d9543d72c497dbb66d07887b8940c5': None,  # sb-shop.js (4.12. lataus)
+    'fa8f6c0563b474312e88d7d251544d83': None,  # sb-shop.js (4.12. ilta, canvas 1796390533)
     '391790ace09e29cba5831521bc176af7': './catalog.js',
     '2a4abe34545c0fe195000864da438f89': './catalog-product.js',
     '8a8b4c3f2bfd83fde4bac416055d7645': './catalog-product.js',

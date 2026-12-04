@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Hitta rätt produkt</title>
 <script src="./support.js"></script>
-<script src="/_blob/99d9543d72c497dbb66d07887b8940c5"></script>
+<script src="/_blob/fa8f6c0563b474312e88d7d251544d83"></script>
 <link rel="stylesheet" href="/_blob/3bdda651c7d56307a86f775ab5e64505">
 <script src="/_blob/391790ace09e29cba5831521bc176af7"></script>
 </head>
@@ -32,7 +32,7 @@ a{color:#111111}a:hover{color:#474747}
 .hb-call{display:flex;flex-direction:column;gap:2px;justify-self:end;text-align:right}
 .hb-feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start;margin-top:-24px}
 .hb-photo{width:100%;aspect-ratio:1 / 1;border-radius:14px;background-blend-mode:multiply}
-.hb-wells{display:flex;flex-direction:column;border:1px solid #d4d4d2;border-radius:12px;overflow:hidden;background:#ffffff}
+.hb-wells{display:flex;flex-direction:column;border:1px solid #e2e2e0;border-radius:12px;overflow:hidden;background:#ffffff}
 .hb-well{display:grid;grid-template-columns:52px minmax(0,1fr) 18px;gap:16px;align-items:center;min-height:72px;padding:12px 20px;text-decoration:none;color:#111111;border-top:1px solid #e2e2e0;transition:background-color 160ms cubic-bezier(.25,1,.5,1)}
 .hb-well:first-child{border-top:0}
 .hb-well:hover{background:#f5f5f4}
@@ -88,6 +88,15 @@ a{color:#111111}a:hover{color:#474747}
 :is(a,button)[style*="background: #111111"][style*="min-height"]:hover{background:#333333 !important;color:#ffffff !important}
 :is(a,button)[style*="border: 1.5px solid #111111"][style*="background: #ffffff"][style*="min-height"]:hover{background:#f5f5f4 !important}
 :is(a,button)[aria-disabled="true"],button:disabled{background:#ececea !important;color:#5c5c5c !important;border-color:#ececea !important;cursor:not-allowed}
+
+/* Toteutuslista I02 ja I28 (4.12.2026): otsikot mobiilissa, summat tabular-nums */
+body{font-variant-numeric:tabular-nums}
+@media (max-width: 760px){h1{font-size:34px !important;line-height:1.1 !important}h2[style*="font-size: 32px"]{font-size:26px !important}}
+
+/* Toteutuslista I11 (4.12.2026): B31 Usein kysytyt, plus ja miinus, kiinni oletuksena */
+.ct-faq summary{list-style:none}.ct-faq summary::-webkit-details-marker{display:none}
+.ct-faq summary::after{content:"+";flex:none;font-size:22px;line-height:1;font-weight:400;color:#474747}.ct-faq details[open] summary::after{content:"\2212"}
+.ct-faq summary:focus-visible{outline:3px solid #111111;outline-offset:2px}
 </style>
 </helmet>
 <div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
@@ -105,12 +114,12 @@ a{color:#111111}a:hover{color:#474747}
 
 <header class="hb-hero">
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 640px">
-<h1 class="pg-h1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.04; letter-spacing: -0.02em; color: #111111">{{ h.h1 }}</h1>
+<h1 class="pg-h1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; color: #111111">{{ h.h1 }}</h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.5; color: #474747">{{ h.lead }}</p>
 </div>
 <div class="hb-call">
 <span style="font-size: 14px; color: #5c5c5c">{{ h.callPre }}</span>
-<a href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.2; text-decoration: none; color: #111111">0920-52 00 56</a>
+<a href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.2; text-decoration: none; color: #111111; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">0920-52 00 56</a>
 </div>
 </header>
 
@@ -121,7 +130,7 @@ a{color:#111111}a:hover{color:#474747}
 <div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5c5c5c">{{ h.featEyebrow }}</span>
-<h2 id="hb-feat" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; color: #111111; margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -0.01em">{{ h.featTitle }}</h2>
+<h2 id="hb-feat" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; color: #111111; margin: 0; font-size: 32px; line-height: 1.15; letter-spacing: -0.01em">{{ h.featTitle }}</h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #474747; max-width: 56ch">{{ h.featText }}</p>
 </div>
 <nav aria-label="{{ h.featTitle }}" class="hb-wells">
@@ -138,7 +147,7 @@ a{color:#111111}a:hover{color:#474747}
 </section>
 
 <section aria-labelledby="hb-other" style="display: flex; flex-direction: column; gap: 20px">
-<h2 id="hb-other" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; color: #111111; margin: 0; font-size: 28px">{{ h.otherTitle }}</h2>
+<h2 id="hb-other" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; color: #111111; margin: 0; font-size: 32px; line-height: 1.15">{{ h.otherTitle }}</h2>
 <div class="hb-guides">
 <sc-for list="{{ h.guides }}" as="c" hint-placeholder-count="3">
 <a href="{{ c.href }}" class="hb-guide">
@@ -165,7 +174,7 @@ a{color:#111111}a:hover{color:#474747}
 <text x="150" y="216" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#474747">{{ h.matOuter }}</text>
 </svg>
 <div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
-<h2 id="hb-mat" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; color: #111111; margin: 0; font-size: 28px">{{ h.matTitle }}</h2>
+<h2 id="hb-mat" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; color: #111111; margin: 0; font-size: 32px; line-height: 1.15">{{ h.matTitle }}</h2>
 <ol class="hb-steps">
 <sc-for list="{{ h.matSteps }}" as="s" hint-placeholder-count="3"><li>{{ s }}</li></sc-for>
 </ol>
@@ -177,26 +186,26 @@ a{color:#111111}a:hover{color:#474747}
 <div class="hb-end">
 <div style="display: flex; flex-direction: column; gap: 32px">
 <section aria-labelledby="hb-none" style="display: flex; flex-direction: column; gap: 12px">
-<h2 id="hb-none" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; color: #111111; margin: 0; font-size: 22px">{{ h.noneTitle }}</h2>
+<h2 id="hb-none" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; color: #111111; margin: 0; font-size: 26px">{{ h.noneTitle }}</h2>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid #e2e2e0">
 <sc-for list="{{ h.none }}" as="x" hint-placeholder-count="3">
 <li><a href="{{ x.href }}" class="hb-row"><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><b>{{ x.title }}</b><span style="font-size: 14px; color: #474747">{{ x.text }}</span></span><span style="font-size: 14px; font-weight: 600; white-space: nowrap">{{ x.cta }}</span></a></li>
 </sc-for>
 </ul>
 </section>
-<section aria-labelledby="hb-help" style="display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 12px; background: #f5f5f4">
-<h2 id="hb-help" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; color: #111111; margin: 0; font-size: 22px">{{ h.helpTitle }}</h2>
+<section aria-labelledby="hb-help" style="display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 10px; background: #f5f5f4">
+<h2 id="hb-help" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; color: #111111; margin: 0; font-size: 26px">{{ h.helpTitle }}</h2>
 <p style="margin: 0; color: #474747; max-width: 56ch">{{ h.helpText }}</p>
-<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<div class="ct-faq" style="display: flex; gap: 10px; flex-wrap: wrap">
 <a href="tel:+46920520056" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none">{{ t.call }}</a>
 <a href="{{ h.featHref }}" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 6px; border: 1.5px solid #111111; background: #ffffff; font-weight: 600; text-decoration: none">{{ h.helpPhoto }}</a>
 </div>
 </section>
 </div>
 <section aria-labelledby="hb-faq" style="display: flex; flex-direction: column; gap: 4px">
-<h2 id="hb-faq" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; color: #111111; margin: 0; font-size: 22px; margin-bottom: 8px">{{ h.faqTitle }}</h2>
+<h2 id="hb-faq" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; color: #111111; margin: 0; font-size: 26px; margin-bottom: 8px">{{ h.faqTitle }}</h2>
 <sc-for list="{{ h.faq }}" as="f" hint-placeholder-count="4">
-<details open style="border-bottom: 1px solid #e2e2e0"><summary style="cursor: pointer; min-height: 52px; display: flex; align-items: center; font-weight: 600">{{ f.q }}</summary><p style="margin: 0 0 16px; color: #474747; max-width: 60ch">{{ f.a }}</p></details>
+<details style="border-top: 1px solid #e2e2e0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 12px 0; cursor: pointer; font-weight: 600; font-size: 16px; line-height: 1.4; color: #111111">{{ f.q }}</summary><div style="display: flex; flex-direction: column; gap: 10px; padding: 0 0 16px; font-size: 15px; line-height: 1.6; color: #333333"><p style="margin: 0; max-width: 60ch">{{ f.a }}</p></div></details>
 </sc-for>
 </section>
 </div>
@@ -213,7 +222,7 @@ a{color:#111111}a:hover{color:#474747}
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px">
-<h1 class="pg-h1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.08; letter-spacing: -0.015em; color: #111111">{{ g.h1 }}</h1>
+<h1 class="pg-h1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.08; letter-spacing: -0.015em; color: #111111">{{ g.h1 }}</h1>
 <p style="margin: 0; font-size: 18px; color: #474747">{{ g.lead }}</p>
 </div>
 <a href="{{ catHref }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 600; font-size: 15px">{{ g.proSkip }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -225,16 +234,16 @@ a{color:#111111}a:hover{color:#474747}
 <section id="pg-q" aria-live="polite" style="min-width: 0; display: flex; flex-direction: column; gap: 20px">
 
 <sc-if value="{{ inQuestion }}" hint-placeholder-val="{{ true }}">
-<div class="pg-card" style="border: 1px solid #e2e2e0; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 24px; background: #ffffff">
+<div class="pg-card" style="border: 1px solid #e2e2e0; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 24px; background: #ffffff">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; color: #474747">
 <span style="font-weight: 600">{{ progressLabel }}</span>
 <span>{{ optionalLabel }}</span>
 </div>
-<div role="progressbar" aria-label="{{ progressLabel }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progressPct }}" style="height: 6px; border-radius: 3px; background: #ececea; overflow: hidden"><div style="{{ progressStyle }}"></div></div>
+<div role="progressbar" aria-label="{{ progressLabel }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progressPct }}" style="height: 6px; border-radius: 999px; background: #ececea; overflow: hidden"><div style="{{ progressStyle }}"></div></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
-<h2 id="pg-qh" tabindex="-1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 28px; line-height: 1.15; color: #111111; outline: none">{{ q.title }}</h2>
+<h2 id="pg-qh" tabindex="-1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #111111; outline: none">{{ q.title }}</h2>
 <p style="margin: 0; color: #474747">{{ q.help }}</p>
 </div>
 
@@ -262,7 +271,7 @@ a{color:#111111}a:hover{color:#474747}
 </span>
 <span style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: auto; padding-top: 4px">
 <span style="font-size: 13px; color: #5c5c5c">{{ o.count }}</span>
-<sc-if value="{{ o.badge }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: #111111; color: #ffffff">{{ o.badge }}</span></sc-if>
+<sc-if value="{{ o.badge }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 700; padding: 0 8px; border: 1.5px solid #111111; border-radius: 6px; color: #111111; line-height: 1.6">{{ o.badge }}</span></sc-if>
 </span>
 </button>
 </sc-for>
@@ -324,8 +333,8 @@ a{color:#111111}a:hover{color:#474747}
 </div>
 </div>
 <sc-if value="{{ m.guideOpen }}" hint-placeholder-val="{{ false }}">
-<div style="border: 1.5px solid #111111; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: #f5f5f4">
-<h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 22px; color: #111111">{{ g.mg.title }}</h3>
+<div style="border: 1.5px solid #111111; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: #f5f5f4">
+<h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 21px; color: #111111">{{ g.mg.title }}</h3>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; align-items: start">
 <div role="img" aria-label="{{ g.mg.img }}" style="aspect-ratio: 4 / 3; border: 1.5px dashed #b9b9b7; background: #ececea; border-radius: 10px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; font-size: 14px; color: #474747">{{ g.mg.img }}</div>
 <ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px">
@@ -358,12 +367,12 @@ a{color:#111111}a:hover{color:#474747}
 <div style="display: flex; flex-direction: column; gap: 24px">
 
 <div style="display: flex; flex-direction: column; gap: 6px">
-<h2 id="pg-rh" tabindex="-1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.15; color: #111111; outline: none">{{ r.title }}</h2>
+<h2 id="pg-rh" tabindex="-1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #111111; outline: none">{{ r.title }}</h2>
 <p style="margin: 0; color: #474747">{{ r.lead }}</p>
 </div>
 
 <sc-if value="{{ r.exit }}" hint-placeholder-val="{{ false }}">
-<div style="border: 1.5px solid #111111; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; background: #f5f5f4">
+<div style="border: 1.5px solid #111111; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; background: #f5f5f4">
 <b style="font-family: Archivo, Inter, sans-serif; font-size: 22px; color: #111111">{{ r.exit.title }}</b>
 <span style="color: #474747; max-width: 620px">{{ r.exit.text }}</span>
 <a href="#" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none">{{ r.exit.link }}</a>
@@ -371,7 +380,7 @@ a{color:#111111}a:hover{color:#474747}
 </sc-if>
 
 <sc-if value="{{ r.none }}" hint-placeholder-val="{{ false }}">
-<div style="border: 1.5px dashed #111111; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+<div role="status" style="border: 1.5px dashed #bdbdbb; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
 <b style="font-family: Archivo, Inter, sans-serif; font-size: 22px; color: #111111">{{ g.none.title }}</b>
 <span style="color: #474747; max-width: 620px">{{ g.none.text }}</span>
 <div style="display: flex; gap: 10px; flex-wrap: wrap">
@@ -381,7 +390,7 @@ a{color:#111111}a:hover{color:#474747}
 <span style="font-size: 14px; color: #474747">{{ t.noneRelax }}</span>
 <div style="display: flex; gap: 8px; flex-wrap: wrap">
 <sc-for list="{{ r.relax }}" as="x" hint-placeholder-count="2">
-<button type="button" class="pg-btn" onClick="{{ x.go }}" style="min-height: 40px; padding: 0 14px; border: 1px solid #bdbdbb; border-radius: 999px; background: #ffffff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ x.label }}</button>
+<button type="button" class="pg-btn" onClick="{{ x.go }}" style="min-height: 44px; padding: 0 14px; border: 1px solid #bdbdbb; border-radius: 999px; background: #ffffff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ x.label }}</button>
 </sc-for>
 </div>
 </div>
@@ -401,11 +410,11 @@ a{color:#111111}a:hover{color:#474747}
 </sc-if>
 
 <sc-if value="{{ r.note }}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 16px 20px; border-left: 4px solid #111111; background: #f5f5f4; border-radius: 0 10px 10px 0; color: #1a1a1a">{{ r.note }}</p>
+<p style="margin: 0; padding: 16px 20px; background: #f5f5f4; border-radius: 10px; color: #1a1a1a">{{ r.note }}</p>
 </sc-if>
 
 <sc-if value="{{ r.help }}" hint-placeholder-val="{{ false }}">
-<div style="border: 1.5px solid #111111; border-radius: 12px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; background: #f5f5f4">
+<div style="border: 1.5px solid #111111; border-radius: 10px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; background: #f5f5f4">
 <div style="display: flex; flex-direction: column; gap: 4px; max-width: 560px">
 <b style="font-size: 18px; color: #111111">{{ t.helpTitle }}</b>
 <span style="font-size: 15px; color: #474747">{{ r.helpText }}</span>
@@ -415,7 +424,7 @@ a{color:#111111}a:hover{color:#474747}
 </sc-if>
 
 <sc-if value="{{ r.offert }}" hint-placeholder-val="{{ false }}">
-<div style="border: 1px solid #e2e2e0; border-radius: 12px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between">
+<div style="border: 1px solid #e2e2e0; border-radius: 10px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 4px; max-width: 560px">
 <b style="font-size: 18px; color: #111111">{{ g.off.title }}</b>
 <span style="font-size: 15px; color: #474747">{{ g.off.text }}</span>
@@ -425,9 +434,9 @@ a{color:#111111}a:hover{color:#474747}
 </sc-if>
 
 <sc-if value="{{ formOpen }}" hint-placeholder-val="{{ false }}">
-<div id="pg-form" class="pg-card" style="border: 1.5px solid #111111; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 18px; background: #ffffff">
+<div id="pg-form" class="pg-card" style="border: 1.5px solid #111111; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 18px; background: #ffffff">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
-<h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 22px; line-height: 1.2; color: #111111">{{ f.title }}</h3>
+<h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 21px; line-height: 1.2; color: #111111">{{ f.title }}</h3>
 <button type="button" class="pg-btn" onClick="{{ f.close }}" style="min-height: 44px; padding: 0 12px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; cursor: pointer; color: #111111">{{ t.fClose }}</button>
 </div>
 <sc-if value="{{ f.sent }}" hint-placeholder-val="{{ false }}">
@@ -462,13 +471,13 @@ a{color:#111111}a:hover{color:#474747}
 
 <sc-if value="{{ r.hasAcc }}" hint-placeholder-val="{{ true }}">
 <section aria-labelledby="pg-acc" style="display: flex; flex-direction: column; gap: 12px">
-<h3 id="pg-acc" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 20px; color: #111111">{{ g.accTitle }}</h3>
+<h3 id="pg-acc" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 21px; color: #111111">{{ g.accTitle }}</h3>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid #e2e2e0">
 <sc-for list="{{ r.acc }}" as="a" hint-placeholder-count="2">
 <li style="display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #e2e2e0">
-<div role="img" aria-label="{{ a.name }}" style="width: 56px; height: 56px; border-radius: 8px; background: #ececea; border: 1px dashed #b9b9b7"></div>
+<div role="img" aria-label="{{ a.name }}" style="width: 56px; height: 56px; border-radius: 10px; background: #ececea; border: 1px dashed #b9b9b7"></div>
 <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><b style="color: #111111; font-size: 15px">{{ a.name }}</b><span style="font-size: 14px; color: #474747">{{ a.why }}</span></div>
-<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><b style="white-space: nowrap; color: #111111">{{ a.price }}</b><a href="#" style="font-size: 14px; font-weight: 600; min-height: 32px; display: inline-flex; align-items: center">{{ t.view }}</a></div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><b style="white-space: nowrap; color: #111111">{{ a.price }}</b><a href="#" style="font-size: 14px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">{{ t.view }}</a></div>
 </li>
 </sc-for>
 </ul>
@@ -478,12 +487,12 @@ a{color:#111111}a:hover{color:#474747}
 <sc-if value="{{ r.hasAll }}" hint-placeholder-val="{{ true }}">
 <section aria-labelledby="pg-all" style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid #e2e2e0; padding-top: 24px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
-<h3 id="pg-all" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 20px; color: #111111">{{ r.allTitle }}</h3>
+<h3 id="pg-all" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 21px; color: #111111">{{ r.allTitle }}</h3>
 <a href="{{ catHref }}" style="font-weight: 600; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center">{{ t.openCat }}</a>
 </div>
 <div role="group" aria-label="{{ t.chipsLabel }}" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{ chips }}" as="c" hint-placeholder-count="3">
-<button type="button" onClick="{{ c.remove }}" aria-label="{{ c.aria }}" style="min-height: 36px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid #111111; border-radius: 999px; background: #ffffff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ c.label }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<button type="button" onClick="{{ c.remove }}" aria-label="{{ c.aria }}" style="min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid #111111; border-radius: 999px; background: #ffffff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ c.label }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </sc-for>
 </div>
 <div class="pg-recs">
@@ -511,28 +520,28 @@ a{color:#111111}a:hover{color:#474747}
 </section>
 
 <aside class="pg-side" aria-labelledby="pg-sh" style="display: flex; flex-direction: column; gap: 16px">
-<div style="border: 1px solid #e2e2e0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: #ffffff">
+<div style="border: 1px solid #e2e2e0; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: #ffffff">
 <div aria-live="polite" style="display: flex; flex-direction: column; gap: 2px">
 <span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 34px; line-height: 1.1; color: #111111">{{ countBig }}</span>
 <span style="font-size: 14px; color: #474747">{{ countSub }}</span>
 </div>
-<div style="height: 6px; border-radius: 3px; background: #ececea; overflow: hidden"><div style="{{ countBarStyle }}"></div></div>
+<div style="height: 6px; border-radius: 999px; background: #ececea; overflow: hidden"><div style="{{ countBarStyle }}"></div></div>
 <h2 id="pg-sh" style="margin: 8px 0 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #111111">{{ t.yourAnswers }}</h2>
 <sc-if value="{{ noAnswers }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #474747">{{ t.noAnswers }}</p></sc-if>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
 <sc-for list="{{ answers }}" as="a" hint-placeholder-count="3">
 <li style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #ececea">
 <span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">{{ a.group }}</span><span style="font-size: 15px; color: #111111">{{ a.value }}</span></span>
-<button type="button" onClick="{{ a.edit }}" aria-label="{{ a.aria }}" style="min-height: 36px; padding: 0 6px; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer">{{ t.edit }}</button>
+<button type="button" onClick="{{ a.edit }}" aria-label="{{ a.aria }}" style="min-height: 44px; padding: 0 6px; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer">{{ t.edit }}</button>
 </li>
 </sc-for>
 </ul>
 <a href="{{ catHref }}" style="min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; border: 1.5px solid #111111; border-radius: 6px; font-weight: 600; text-decoration: none; text-align: center">{{ showInList }}</a>
 </div>
-<div style="border-radius: 12px; padding: 20px 24px; background: #ececea; display: flex; flex-direction: column; gap: 6px">
+<div style="border-radius: 10px; padding: 20px 24px; background: #ececea; display: flex; flex-direction: column; gap: 6px">
 <b style="color: #111111">{{ t.stuckTitle }}</b>
 <span style="font-size: 14px; color: #474747">{{ t.stuckText }}</span>
-<a href="tel:+46920520056" style="font-weight: 600; min-height: 40px; display: inline-flex; align-items: center">{{ t.call }}</a>
+<a href="tel:+46920520056" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">{{ t.call }}</a>
 </div>
 </aside>
 
@@ -731,7 +740,7 @@ class Component extends DCLogic {
         const v = c.mv.matt || {}, you = v.a != null ? L(', du mätte ', ', mittasit ') + fmtN(v.a) + ' mm' : '';
         const ring = p.w.indexOf('betong') >= 0 || p.w.indexOf('muff') >= 0;
         if (p.nomO) return L('Passar rör med yttermått ' + p.nomO + ' mm', 'Sopii putkeen, ulkomitta ' + p.nomO + ' mm') + you;
-        const r = p.nom ? p.nom + ' mm' : (LANG === 'fi' ? fmtN(p.lo) + ' ja ' + fmtN(p.hi) + ' mm:n välillä' : fmtN(p.lo) + ' till ' + fmtN(p.hi) + ' mm');
+        const r = p.nom ? p.nom + ' mm' : (LANG === 'fi' ? fmtN(p.lo) + ' ja ' + fmtN(p.hi) + ' mm:n välillä' : fmtN(p.lo) + '-' + fmtN(p.hi) + ' mm');
         return (ring ? L('Passar ring med innermått ', 'Sopii renkaaseen, sisämitta ') : L('Passar rör med innermått ', 'Sopii putkeen, sisämitta ')) + r + you;
       },
       meta: (p, c) => {
@@ -749,14 +758,14 @@ class Component extends DCLogic {
         const concreteWell = BL_CONCRETE.indexOf(A.typ) >= 0 || (!known(A.typ) && top.w.indexOf('betong') >= 0);
         if (concreteWell && top.mat !== 'betong' && top.f.indexOf('tat') < 0) {
           if (top.seal) add(L('Tätningsring ', 'Tiivisterengas ') + (top.sealName || top.d), L('Tätar mellan ring och lock, mot lukt och smådjur. Passar ' + top.d + ' Composite.', 'Tiivistää renkaan ja kannen välin hajuja ja pieneläimiä vastaan. Sopii kanteen ' + top.d + ' Composite.'), top.seal);
-          else if (top.lo && top.hi <= 700) add(L('Tätningsring 600/750', 'Tiivisterengas 600/750'), L('Tätar mellan ring och lock, mot lukt och smådjur. Passar innermått 570 till 640 mm.', 'Tiivistää renkaan ja kannen välin hajuja ja pieneläimiä vastaan. Sisämitta 570-640 mm.'), 595);
-          else if (top.lo && top.lo >= 850 && top.hi <= 940) add(L('Tätningsring 900/1100', 'Tiivisterengas 900/1100'), L('Tätar mellan ring och lock, mot lukt och smådjur. Passar innermått 880 till 920 mm.', 'Tiivistää renkaan ja kannen välin hajuja ja pieneläimiä vastaan. Sisämitta 880-920 mm.'), 875);
+          else if (top.lo && top.hi <= 700) add(L('Tätningsring 600/750', 'Tiivisterengas 600/750'), L('Tätar mellan ring och lock, mot lukt och smådjur. Passar innermått 570-640 mm.', 'Tiivistää renkaan ja kannen välin hajuja ja pieneläimiä vastaan. Sisämitta 570-640 mm.'), 595);
+          else if (top.lo && top.lo >= 850 && top.hi <= 940) add(L('Tätningsring 900/1100', 'Tiivisterengas 900/1100'), L('Tätar mellan ring och lock, mot lukt och smådjur. Passar innermått 880-920 mm.', 'Tiivistää renkaan ja kannen välin hajuja ja pieneläimiä vastaan. Sisämitta 880-920 mm.'), 875);
         }
         const ex = A.extras || [], asked = c.asked.indexOf('extras') >= 0;
         // Lisäominaisuuskysymys ohitetaan, kun se ei rajaa. Silloin tilattavat lisät näytetään tässä, jotta niistä ei jää paitsi.
         if (!asked && (top.opt || []).indexOf('vent') >= 0) ex.push('vent');
         if (!asked && top.mat === 'pe' && top.w.indexOf('betong') >= 0) ex.push('las');
-        if (ex.indexOf('vent') >= 0 && top.f.indexOf('vent') < 0) add(L('Avluftningsventil', 'Ilmanpoistoventtiili'), L('Monteras ovanpå locket. Justerbar höjd 100 till 700 mm.', 'Asennetaan kannen päälle. Korkeus säädettävissä 100-700 mm.'), ACC_SB.ventil ? ACC_SB.ventil.price : 569);
+        if (ex.indexOf('vent') >= 0 && top.f.indexOf('vent') < 0) add(L('Avluftningsventil', 'Ilmanpoistoventtiili'), L('Monteras ovanpå locket. Justerbar höjd 100-700 mm.', 'Asennetaan kannen päälle. Korkeus säädettävissä 100-700 mm.'), ACC_SB.ventil ? ACC_SB.ventil.price : 569);
         if (ex.indexOf('vent') >= 0 && top.seal && ACC_SB.hal) add(L('Förborrat hål för avluftningsventil', 'Esiporattu reikä ilmanpoistoventtiilille'), L('Vi borrar hålet i locket innan leverans.', 'Poraamme reiän kanteen ennen toimitusta.'), ACC_SB.hal.price);
         if (ex.indexOf('las') >= 0 && top.mat === 'pe' && top.w.indexOf('betong') >= 0) add(L('Hänglåsadapter', 'Riippulukkosovitin'), L('Lås locket med hänglås i stället för säkerhetsmutter.', 'Kannen voi lukita riippulukolla turvamutterin sijaan.'), ACC_SB.hanglas ? ACC_SB.hanglas.price : 279);
         if (concreteWell && top.w.indexOf('ror') < 0) add(v.a && v.a >= 630 && v.a <= 660 ? L('Förhöjningsring B6 800/640x100 mm', 'Korotusrengas B6 800/640x100 mm') : L('Förhöjningsring B6 800/600x100 mm', 'Korotusrengas B6 800/600x100 mm'), L('Om locket hamnar under marknivå. Finns också i 50, 75 och 150 mm.', 'Jos kansi jää maanpinnan alle. Myös 50, 75 ja 150 mm.'), 895);
@@ -828,7 +837,7 @@ class Component extends DCLogic {
           opts: [
             { id: 'A15', t: L(['Bara personer', 'A15, klarar 1,5 ton'], ['Vain ihmisiä', 'A15, kestää 1,5 tonnia']) },
             { id: 'B125', t: L(['Personbil', 'B125, klarar 12,5 ton'], ['Henkilöauto', 'B125, kestää 12,5 tonnia']) },
-            { id: 'C250', t: L(['Lastbil, gata', 'C250 eller D400, 25 till 40 ton'], ['Kuorma-auto, katu', 'C250 tai D400, 25-40 tonnia']), chip: 'C250+' },
+            { id: 'C250', t: L(['Lastbil, gata', 'C250 eller D400, 25-40 ton'], ['Kuorma-auto, katu', 'C250 tai D400, 25-40 tonnia']), chip: 'C250+' },
             { id: 'E600', t: L(['Truck, industri', 'E600, klarar 60 ton'], ['Trukki, teollisuus', 'E600, kestää 60 tonnia']) },
             { id: 'F900', t: L(['Hamn, flygplats', 'F900, klarar 90 ton'], ['Satama, lentokenttä', 'F900, kestää 90 tonnia']) }
           ].map((o) => Object.assign({ chip: o.id }, o, { test: (p) => p.cls != null && rank(p.cls) >= rank(o.id) })) },
@@ -954,7 +963,7 @@ class Component extends DCLogic {
         { id: 'djup', kind: 'single', vet: true, ask: true, group: L('Djup', 'Syvyys'), title: L('Hur djup ska brunnen vara?', 'Kuinka syvä kaivon pitää olla?'), help: L('Djupet följer med i förfrågan, så att vi offererar rätt höjd. UC finns i 750, 900 och 1050 mm, NEXUS och OXPRO byggs i varv om 150 mm.', 'Syvyys kulkee pyynnön mukana, jotta tarjoamme oikean korkeuden. UC:tä on 750, 900 ja 1050 mm, NEXUS ja OXPRO rakennetaan 150 mm:n kerroksista.'),
           opts: [750, 900, 1050].map((h) => ({ id: String(h), t: [h + ' mm', ''], test: (p) => !!p.modular || !!p.custom || (p.hs || []).indexOf(h) >= 0 })).concat([{ id: 'annat', t: L(['Annat djup', 'Vi anpassar höjden'], ['Muu syvyys', 'Sovitamme korkeuden']), noChip: true }]) },
         { id: 'ror', kind: 'info', optional: true, group: L('Rör', 'Putket'), title: L('Hur många rör ansluts, och vilken dimension?', 'Montako putkea liitetään, ja minkä kokoisia?'), help: L('Påverkar inte urvalet, men följer med i förfrågan så att vi förbereder genomföringarna.', 'Ei rajaa valikoimaa, mutta kulkee pyynnön mukana, jotta valmistelemme läpiviennit.'),
-          fields: () => [{ k: 'a', label: L('Antal rör', 'Putkien määrä'), ph: L('t.ex. 4', 'esim. 4'), min: 1, max: 60 }, { k: 'b', label: L('Diameter, mm (32 till 160)', 'Halkaisija, mm (32-160)'), ph: L('t.ex. 110', 'esim. 110'), min: 20, max: 200 }],
+          fields: () => [{ k: 'a', label: L('Antal rör', 'Putkien määrä'), ph: L('t.ex. 4', 'esim. 4'), min: 1, max: 60 }, { k: 'b', label: L('Diameter, mm (32-160)', 'Halkaisija, mm (32-160)'), ph: L('t.ex. 110', 'esim. 110'), min: 20, max: 200 }],
           display: (v) => [v.a != null ? v.a + L(' st', ' kpl') : '', v.b != null ? 'Ø ' + v.b + ' mm' : ''].filter(Boolean).join(', ') }
       ],
       sort: (a, b) => (a.custom ? 1 : 0) - (b.custom ? 1 : 0) || a.pop - b.pop,
@@ -1039,9 +1048,9 @@ class Component extends DCLogic {
           ].map((o) => (o.id === 'rakna' ? o : Object.assign(o, { test: (p) => p.cap == null || p.cap >= Number(o.id) }))) },
         { id: 'hojd', kind: 'single', show: (A) => ['skylt', 'staket'].indexOf(A.bygg) < 0, group: L('Höjd över mark', 'Korkeus maasta'), title: L('Hur högt ska konstruktionen stå över marken?', 'Kuinka korkealla rakennelma on maasta?'), help: L('Plintens höjd avgör hur mycket du behöver gräva och fylla.', 'Plintin korkeus ratkaisee, kuinka paljon pitää kaivaa ja täyttää.'),
           opts: [
-            { id: 'nara', t: L(['Nära marken, 200 till 300 mm', 'Låg altan eller bod'], ['Lähellä maata, 200-300 mm', 'Matala terassi tai vaja']) },
-            { id: 'mid', t: L(['400 till 600 mm', 'Vanligast för altan och carport'], ['400-600 mm', 'Yleisin terassille ja autokatokselle']) },
-            { id: 'hog', t: L(['700 till 1 000 mm', 'Brygga, bullerplank, högt däck'], ['700-1 000 mm', 'Laituri, meluaita, korkea kansi']) },
+            { id: 'nara', t: L(['Nära marken, 200-300 mm', 'Låg altan eller bod'], ['Lähellä maata, 200-300 mm', 'Matala terassi tai vaja']) },
+            { id: 'mid', t: L(['400-600 mm', 'Vanligast för altan och carport'], ['400-600 mm', 'Yleisin terassille ja autokatokselle']) },
+            { id: 'hog', t: L(['700-1 000 mm', 'Brygga, bullerplank, högt däck'], ['700-1 000 mm', 'Laituri, meluaita, korkea kansi']) },
             { id: 'slut', t: L(['Sluttande tomt, olika höjder', 'Vi kombinerar höjder'], ['Rinnetontti, eri korkeudet', 'Yhdistämme korkeuksia']), noChip: true }
           ].map((o) => (o.id === 'slut' ? o : Object.assign(o, { test: (p) => p.band == null || p.band === o.id }))) },
         { id: 'grav', kind: 'single', group: L('Grävning', 'Kaivaminen'), title: L('Kan du gräva?', 'Voitko kaivaa?'), help: L('Betongplint grävs ner. Markskruv skruvas ner utan grävning.', 'Betoniplintti kaivetaan maahan. Maaruuvi ruuvataan ilman kaivamista.'),
@@ -1051,8 +1060,8 @@ class Component extends DCLogic {
           ] },
         { id: 'fast', kind: 'single', vet: true, ask: true, show: (A) => A.bygg !== 'skylt', group: L('Infästning', 'Kiinnitys'), title: L('Hur fästs konstruktionen?', 'Miten rakennelma kiinnitetään?'), help: L('Vi lägger rätt beslag till förslaget.', 'Lisäämme oikeat kiinnikkeet ehdotukseen.'),
           opts: [
-            { id: 's50', t: L(['Stolpe 50 till 70 mm', 'Stolpsko M20'], ['Pylväs 50-70 mm', 'Pylväskenkä M20']) },
-            { id: 's90', t: L(['Stolpe 90 till 140 mm', 'Stolpsko med dolt fäste'], ['Pylväs 90-140 mm', 'Pylväskenkä piilokiinnityksellä']) },
+            { id: 's50', t: L(['Stolpe 50-70 mm', 'Stolpsko M20'], ['Pylväs 50-70 mm', 'Pylväskenkä M20']) },
+            { id: 's90', t: L(['Stolpe 90-140 mm', 'Stolpsko med dolt fäste'], ['Pylväs 90-140 mm', 'Pylväskenkä piilokiinnityksellä']) },
             { id: 'balk', t: L(['Bärlina eller balk', 'Balksko'], ['Kantava palkki', 'Palkkikenkä']) },
             { id: 'regel', t: L(['Regel eller syll direkt', 'Stålplatta'], ['Koolaus tai kynnyshirsi suoraan', 'Teräslevy']) },
             { id: 'svets', t: L(['Svetsad stålpelare', 'KP+ med svetsplatta'], ['Hitsattu teräspilari', 'KP+ hitsauslevyllä']), show: (A) => A.bygg === 'teknik', test: (p) => p.fix === 'svets' }
@@ -1070,7 +1079,7 @@ class Component extends DCLogic {
       cls: (p) => p.series,
       acc: (top, c) => {
         const A = c.A, out = [], screw = !top.dig;
-        if (A.fast === 's50') out.push(screw ? { name: L('Stolpsko justerbar 62-77 mm', 'Pylväskenkä säädettävä 62-77 mm'), why: L('För markskruv, stolpe 62 till 77 mm.', 'Maaruuviin, pylväs 62-77 mm.'), price: 64 } : { name: L('Stolpsko 50-70 mm M20', 'Pylväskenkä 50-70 mm M20'), why: L('Skruvas i plintens M20-gänga, justerbar i höjd och sidled.', 'Ruuvataan plintin M20-kierteeseen, säädettävä korkeus- ja sivusuunnassa.'), price: 252 });
+        if (A.fast === 's50') out.push(screw ? { name: L('Stolpsko justerbar 62-77 mm', 'Pylväskenkä säädettävä 62-77 mm'), why: L('För markskruv, stolpe 62-77 mm.', 'Maaruuviin, pylväs 62-77 mm.'), price: 64 } : { name: L('Stolpsko 50-70 mm M20', 'Pylväskenkä 50-70 mm M20'), why: L('Skruvas i plintens M20-gänga, justerbar i höjd och sidled.', 'Ruuvataan plintin M20-kierteeseen, säädettävä korkeus- ja sivusuunnassa.'), price: 252 });
         if (A.fast === 's90') out.push(screw ? { name: L('Stolpsko justerbar 84-104 mm', 'Pylväskenkä säädettävä 84-104 mm'), why: L('För markskruv och grövre stolpe.', 'Maaruuviin ja paksummalle pylväälle.'), price: 90 } : { name: L('Stolpsko 90-140 mm M20', 'Pylväskenkä 90-140 mm M20'), why: L('Dolt fäste för bärande stolpar.', 'Piilokiinnitys kantaville pylväille.'), price: 298 });
         if (A.fast === 'balk') out.push({ name: L('Balksko 100 × 150 mm', 'Palkkikenkä 100 × 150 mm'), why: L('Höjdjusterbar, rikta av bjälklaget efteråt.', 'Korkeussäädettävä, oikaise palkisto jälkikäteen.'), price: 335 });
         if (A.fast === 'regel') out.push({ name: L('Stålplatta 150 × 150 × 8', 'Teräslevy 150 × 150 × 8'), why: L('För regel eller syll direkt på plinten.', 'Koolaukselle tai kynnyshirrelle suoraan plintin päälle.'), price: 298 });
@@ -1092,7 +1101,7 @@ class Component extends DCLogic {
     const fromCat = (it) => ({ id: it.id, n: [it.n, it.n], price: it.price, kg: it.kg, clsList: (it.cls || []).filter(() => (it.nc || []).indexOf('cls') < 0), matList: it.mat || [], rlo: it.rlo, rhi: it.rhi, ow: it.ow, ol: it.ol, sub: it.sub, fam: it.fam, sku: it.sku, fr: it.fr, pop: -(it.sold || 0), href: P.product + '?id=' + it.id });
     // Kuormaluokka: A15 on pienin luokka, joten "ei liikennettä" ei rajaa. Raskaammat vaativat luokan datassa (kuten kategoriasuodatin).
     const clsAtLeast = (p, k) => k === 'A15' || p.clsList.some((c) => rank(c) >= rank(k));
-    const clsLabel2 = (p) => { const c = p.clsList.slice().sort((a, b) => rank(a) - rank(b)); return !c.length ? '' : c.length > 3 ? c[0] + L(' till ', '-') + c[c.length - 1] : c.join(', '); };
+    const clsLabel2 = (p) => { const c = p.clsList.slice().sort((a, b) => rank(a) - rank(b)); return !c.length ? '' : c.length > 3 ? c[0] + '-' + c[c.length - 1] : c.join(', '); };
     const metaCat = (p) => [p.matList.map((m) => MATL[m] || m).join(', '), p.kg != null ? String(p.kg).replace('.', ',') + ' kg' : ''].filter(Boolean).join(', ');
     // "Behöver du också?": tuoteperheen lisävarusteet katalogista nimellä (sama lista kuin tuotesivun Passar ihop med)
     const accCat = (rows, top) => rows.map((r) => { const hits = CATI.filter((x) => r[0].test(x.n) && x.price != null); const ring = (x) => { const m = String(x.sz || x.n).match(/(\d{3,4})\s*\//); return m ? +m[1] : null; }; const fits = top.rlo != null && hits.find((x) => ring(x) && ring(x) >= top.rlo - 30 && ring(x) <= (top.rhi != null ? top.rhi : top.rlo) + 30); const pick = r[2] ? fits : fits || hits[0]; return pick ? { name: pick.n, why: r[1], price: pick.price } : null; }).filter(Boolean);
@@ -1123,7 +1132,7 @@ class Component extends DCLogic {
           match: (p, v) => v.a == null || (p.rlo != null && v.a >= p.rlo && v.a <= (p.rhi != null ? p.rhi : p.rlo)),
           display: (v) => (v.a != null ? L('Inner ', 'Sisä ') + fmtN(v.a) + ' mm' : '') }
       ],
-      fit: (p, c) => { const v = c.mv.matt || {}; if (p.rlo == null) return ''; const hi = p.rhi != null ? p.rhi : p.rlo; return L('Passar ring med innermått ', 'Sopii renkaaseen, sisämitta ') + (p.rlo === hi ? fmtN(p.rlo) : LANG === 'fi' ? fmtN(p.rlo) + '-' + fmtN(hi) : fmtN(p.rlo) + ' till ' + fmtN(hi)) + ' mm' + (v.a != null ? L(', du mätte ', ', mittasit ') + fmtN(v.a) + ' mm' : ''); },
+      fit: (p, c) => { const v = c.mv.matt || {}; if (p.rlo == null) return ''; const hi = p.rhi != null ? p.rhi : p.rlo; return L('Passar ring med innermått ', 'Sopii renkaaseen, sisämitta ') + (p.rlo === hi ? fmtN(p.rlo) : LANG === 'fi' ? fmtN(p.rlo) + '-' + fmtN(hi) : fmtN(p.rlo) + '-' + fmtN(hi)) + ' mm' + (v.a != null ? L(', du mätte ', ', mittasit ') + fmtN(v.a) + ' mm' : ''); },
       meta: metaCat, cls: clsLabel2,
       acc: (top) => accCat([[/^Tätningsring/, L('Tätar mellan ring och lock, mot lukt och smådjur.', 'Tiivistää renkaan ja kannen välin hajuja ja pieneläimiä vastaan.'), 'ring'], [/^Avluftningsventil/i, L('Om brunnen behöver luftas.', 'Jos kaivo tarvitsee tuuletuksen.')], [/Hänglås/i, L('Lås locket med hänglås.', 'Kansi lukitaan riippulukolla.')]], top),
       offer: (c, matches) => matches.every((p) => p.price == null),
@@ -1182,7 +1191,7 @@ class Component extends DCLogic {
           featCta: L('Vet du inte? Starta guiden utan att välja brunnstyp', 'Et tiedä? Aloita apuri valitsematta kaivotyyppiä'), featHref: guideHref('brunnslock'),
           // Tuotekuvat: kaupan omat kuvat (svenskabrunnslock.se), näytetään värillisinä.
           featImg: '/_blob/44586422e2f67a34370f801ece506f2e', featAlt: L('Lätt brunnslock på en betongbrunn', 'Kevyt kaivonkansi betonikaivon päällä'),
-          featImgStyle: 'background: #efeeec url("/_blob/44586422e2f67a34370f801ece506f2e") center / cover no-repeat',
+          featImgStyle: 'background: #e2e2e0 url("/_blob/44586422e2f67a34370f801ece506f2e") center / cover no-repeat',
           tilesTitle: L('Välj det som liknar din brunn', 'Valitse kaivoasi muistuttava'),
           tiles: [
             ['betong', 'betong', L('Betongbrunn', 'Betonikaivo'), L('Lätta brunnslock', 'Kevyet kaivonkannet')],
@@ -1195,7 +1204,7 @@ class Component extends DCLogic {
             { href: guideHref('luckor'), title: GUIDES.luckor.hub[0], text: GUIDES.luckor.hub[1], meta: GUIDES.luckor.hub[2], go: T.hubStart, img: '/_blob/a884d21fb0741110f00a7067886e3ae4', alt: L('Överfalsad lucka i varmförzinkat stål', 'Kuumasinkitty limiluukku') },
             { href: P.cat + '?kat=el&sub=kabelbrunn', title: L('Kabelbrunnar', 'Kaapelikaivot'), text: L('Filtrera på invändigt mått, belastningsklass och material.', 'Suodata sisämitan, kuormitusluokan ja materiaalin mukaan.'), meta: L('Kategori med filter', 'Kategoria ja suodattimet'), go: L('Till kabelbrunnar', 'Kaapelikaivoihin'), img: '/_blob/4483546242c757a374526d10701ebecb', alt: L('Kompositbrunn OXPRO', 'Komposiittikaivo OXPRO') },
             { href: P.cat + '?kat=bygg&sub=plintar', title: L('Betongplintar', 'Betoniplintit'), text: L('Filtrera på modell och höjd. Räkna åt mig: ring oss eller skicka uppgifter, så räknar vi lasten.', 'Suodata mallin ja korkeuden mukaan. Laske puolestani: soita tai lähetä tiedot, niin laskemme kuorman.'), meta: L('Kategori med filter', 'Kategoria ja suodattimet'), go: L('Till betongplintar', 'Betoniplintteihin'), img: '/_blob/944e162d70141f2e7ddc2c6aeae06853', alt: L('Betongplint TP', 'Betoniplintti TP') }
-          ].map((x) => Object.assign(x, { thumbStyle: 'background: #efeeec url("' + x.img + '") center / cover no-repeat' })),
+          ].map((x) => Object.assign(x, { thumbStyle: 'background: #e2e2e0 url("' + x.img + '") center / cover no-repeat' })),
           matTitle: L('Mäta brunnen: ett mått räcker', 'Mittaa kaivo: yksi mitta riittää'), matSvg: L('Ring sedd ovanifrån: innermåttet är hålet, yttermåttet är ringens ytterkant', 'Rengas ylhäältä: sisämitta on aukko, ulkomitta on renkaan ulkoreuna'),
           matInner: L('Innermått', 'Sisämitta'), matOuter: L('Yttermått', 'Ulkomitta'),
           matSteps: brunnslock.mg.steps, matNote: L('Innermåttet räcker för att hitta ett lätt lock. Med yttermåttet blir förslaget säkrare.', 'Sisämitta riittää kevyen kannen löytämiseen. Ulkomitan kanssa ehdotus on varmempi.'),
@@ -1307,7 +1316,7 @@ class Component extends DCLogic {
     const setAns = (id, val, extra) => { const ans = Object.assign({}, A, { [id]: val }); this.setState(Object.assign({ ans: ans }, extra || {})); return ans; };
     const advanceWith = (id, val, extra) => { const ans = setAns(id, val, extra); go(nextAfter(id, ans)); };
 
-    const optStyle = (on, dim, compact) => 'display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; min-height: ' + (compact ? '56px' : '96px') + '; padding: 16px; border-radius: 10px; font: inherit; color: #111111; cursor: pointer; ' + (on ? 'border: 2px solid #111111; background: #f5f5f4; box-shadow: inset 0 0 0 1px #111111;' : 'border: 1px solid #d4d4d2; background: #ffffff;') + (dim ? ' opacity: 0.6;' : '');
+    const optStyle = (on, dim, compact) => 'display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; min-height: ' + (compact ? '56px' : '96px') + '; padding: 16px; border-radius: 10px; font: inherit; color: #111111; cursor: pointer; ' + (on ? 'border: 2px solid #111111; background: #f5f5f4; box-shadow: inset 0 0 0 1px #111111;' : 'border: 1px solid #e2e2e0; background: #ffffff;') + (dim ? ' opacity: 0.6;' : '');
     const icon = (id) => (id ? { hasIcon: true, iBetong: id === 'betong', iSlat: id === 'slat', iKorr: id === 'korr', iMuff: id === 'muff', iHal: id === 'hal600', iRor: id === 'ror', iPlan: id === 'plan', iOver: id === 'over', iInfill: id === 'infill', iVet: id === 'vet' } : { hasIcon: false });
     const zeroTxt = G.zero;
     const cnt = (n) => (n === 0 ? zeroTxt : T.optCount(n));
@@ -1373,7 +1382,7 @@ class Component extends DCLogic {
         if (cur.optional) { q.skipLabel = v.active ? '' : T.skip; q.skip = () => { this.setState({ m: Object.assign({}, S.m, { [cur.id]: {} }) }); go(nextAfter(cur.id, A)); }; }
       }
       q.opts = q.opts.map((o) => Object.assign({}, o, { aria: [o.title, o.sub, o.count].filter(Boolean).join(', ') }));
-      q.nextStyle = 'min-height: 48px; padding: 0 20px; border: 0; border-radius: 6px; font: inherit; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; ' + (q.nextDisabled ? 'background: #d4d4d2; color: #5c5c5c; cursor: not-allowed;' : 'background: #111111; color: #ffffff; cursor: pointer;');
+      q.nextStyle = 'min-height: 48px; padding: 0 20px; border: 0; border-radius: 6px; font: inherit; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; ' + (q.nextDisabled ? 'background: #e2e2e0; color: #5c5c5c; cursor: not-allowed;' : 'background: #111111; color: #ffffff; cursor: pointer;');
     }
 
     // ---------- vastaukset = suodattimet ----------
@@ -1423,7 +1432,7 @@ class Component extends DCLogic {
     if (top) summary.push({ group: T.best, value: name(top) });
     const total = famN(ALL), n = famN(matches);
     // Sama tuotekortti kuin kategoriasivulla (luokkamerkki, nimi, sopivuus, ominaisuudet, koot, hinta, normaalihinta, rahti).
-    const chipStyle = (known) => 'align-self: flex-start; border-radius: 4px; padding: 0 8px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 13px; line-height: 1.6; ' + (known ? 'border: 1.5px solid #111111; color: #111111;' : 'border: 1.5px dashed #8a8a88; color: #5c5c5c; font-family: Inter, sans-serif; font-weight: 500;');
+    const chipStyle = (known) => 'align-self: flex-start; border-radius: 6px; padding: 0 8px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 13px; line-height: 1.6; ' + (known ? 'border: 1.5px solid #111111; color: #111111;' : 'border: 1.5px dashed #8a8a88; color: #5c5c5c; font-family: Inter, sans-serif; font-weight: 500;');
     // Rahti rahtiprofiilin mukaan (support.js SBFreight, service-design/rahtimalli.md 3.3), sama hinta koko Ruotsissa.
     const frakt = (p) => { const F = typeof window !== 'undefined' && window.SBFreight; if (!F) return '';
       // Rahti yhdelle kappaleelle samalla laskulla kuin korissa (SBFreight.unit). Katalogituotteilla on oma profiili (fr), vanhoilla apurin tuotteilla profiili arvioidaan.
@@ -1450,16 +1459,16 @@ class Component extends DCLogic {
 
     return Object.assign(base, {
       isHub: false, isGuide: true, g: G, catHref: catHref, productHref: gid === 'brunnslock' ? P.product : '#', vatLabel: vatLabel, hub: [],
-      tabs: ORDER.map((id) => ({ label: GUIDES[id].tab, href: guideHref(id), current: id === gid ? 'page' : 'false', style: 'min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; ' + (id === gid ? 'background: #111111; color: #ffffff; border: 1px solid #111111;' : 'border: 1px solid #d4d4d2; color: #111111;') })),
+      tabs: ORDER.map((id) => ({ label: GUIDES[id].tab, href: guideHref(id), current: id === gid ? 'page' : 'false', style: 'min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; ' + (id === gid ? 'background: #111111; color: #ffffff; border: 1px solid #111111;' : 'border: 1px solid #e2e2e0; color: #111111;') })),
       _steps: steps, // analyysia ja testejä varten
       inQuestion: inQuestion, isResult: step === 'result',
       progressLabel: inQuestion ? T.progress(idx + 1, steps.length) : '', progressPct: String(inQuestion ? Math.round((idx + 1) / steps.length * 100) : 100),
-      progressStyle: 'height: 100%; background: #111111; border-radius: 3px; transition: width 200ms ease; width: ' + (inQuestion ? Math.round((idx + 1) / steps.length * 100) : 100) + '%',
+      progressStyle: 'height: 100%; background: #111111; border-radius: 999px; transition: width 200ms ease; width: ' + (inQuestion ? Math.round((idx + 1) / steps.length * 100) : 100) + '%',
       optionalLabel: cur && cur.optional ? T.optional : '',
       q: q, m: m,
       canBack: idx > 0, back: () => go(steps[idx - 1]),
       countBig: T.count(n), countSub: T.countSub(total, G.noun), barShow: String(step !== 'result'),
-      countBarStyle: 'height: 100%; background: #111111; border-radius: 3px; transition: width 200ms ease; width: ' + Math.max(n ? 3 : 0, Math.round(n / total * 100)) + '%',
+      countBarStyle: 'height: 100%; background: #111111; border-radius: 999px; transition: width 200ms ease; width: ' + Math.max(n ? 3 : 0, Math.round(n / total * 100)) + '%',
       showInList: T.showInList(n), noAnswers: answers.length === 0,
       answers: answers.map((a) => ({ group: a.group, value: a.value, aria: T.editAria(a.group), edit: () => go(a.key) })),
       chips: chips.map((c) => ({ label: c.label, aria: T.removeAria(c.label), remove: c.remove })),

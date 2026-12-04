@@ -11,6 +11,11 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
+/* Lohkokirjasto 4.12. P2: FAQ (I11), På sidan (I12) */
+.sb-faq summary{list-style:none}.sb-faq summary::-webkit-details-marker{display:none}
+.sb-faq summary::after{content:"+";flex:none;font-size:22px;line-height:1;font-weight:400;color:#474747}.sb-faq[open] summary::after{content:"\2212"}
+.np-toc a[aria-current="true"]{background:#f5f5f4;font-weight:600}
+@media (max-width: 760px){.np-toc a[aria-current="true"]{background:#111111 !important;color:#ffffff !important;border-color:#111111 !important}}
 /* Lohkokirjasto 4.12.: I01 painikkeet, I15 kentat, I18 globaali fokusrengas */
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #111111;outline-offset:2px}
 .sb-b1:hover{background:#474747 !important;color:#ffffff !important}
@@ -62,27 +67,27 @@ a{color:#111111}a:hover{color:#474747}
 <nav class="np-toc" aria-labelledby="toc-h" style="display: flex; flex-direction: column; gap: 8px">
 <h2 id="toc-h" style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">På sidan</h2>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px">
-<li><a href="#amnen" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px; font-weight: 600">Ämnen</a></li><li><a href="#ring" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Kontakta oss</a></li>
+<li><a href="#amnen" aria-current="true" aria-current="true" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px; font-weight: 600">Ämnen</a></li><li><a href="#ring" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Kontakta oss</a></li>
 </ul>
 </nav>
-<div class="np-hide" style="border: 1px solid #e2e2e0; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<div class="np-hide" style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
 <b style="font-family: Archivo, Inter, sans-serif; font-size: 17px; color: #111111">Snabbast svar</b>
 <span style="font-size: 14px; color: #474747">Ring oss på vardagar.</span>
-<a href="tel:+46920520056" style="font-weight: 700; font-size: 18px; text-decoration: none">0920-52 00 56</a>
-<a href="mailto:kundservice@svenskabrunnslock.se" style="font-size: 14px; font-weight: 600">Mejla kundservice</a>
+<a href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">0920-52 00 56</a>
+<a href="mailto:kundservice@svenskabrunnslock.se" style="font-size: 14px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">Mejla kundservice</a>
 </div>
 </aside>
 
 <div style="flex: 999 1 560px; min-width: 0; max-width: 820px">
 
 <section id="amnen" class="np-sec" aria-labelledby="amnen-h" style="padding: 48px 0 56px; display: flex; flex-direction: column; gap: 18px">
-<h2 id="amnen-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Hitta svar</h2>
+<h2 id="amnen-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #111111">Hitta svar</h2>
 <div style="border-top: 1.5px solid #111111"><a class="ks-row" href="SvFrakt.dc.html" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; text-decoration: none; align-items: center; color: #111111"><span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><b style="font-family: Archivo, Inter, sans-serif; font-size: 19px; color: #111111">Frakt och leverans</b><span style="font-size: 15px; color: #474747">Vad frakten kostar, leveranstid och lossning av tungt gods.</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ks-row" href="SvBetalning.dc.html" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; text-decoration: none; align-items: center; color: #111111"><span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><b style="font-family: Archivo, Inter, sans-serif; font-size: 19px; color: #111111">Betalning</b><span style="font-size: 15px; color: #474747">Betalsätt för privatpersoner och företag, och vad de kostar.</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ks-row" href="SvReturer.dc.html" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; text-decoration: none; align-items: center; color: #111111"><span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><b style="font-family: Archivo, Inter, sans-serif; font-size: 19px; color: #111111">Returer och reklamationer</b><span style="font-size: 15px; color: #474747">Ångra ett köp eller anmäl en skadad vara.</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ks-row" href="SvKopvillkor.dc.html" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; text-decoration: none; align-items: center; color: #111111"><span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><b style="font-family: Archivo, Inter, sans-serif; font-size: 19px; color: #111111">Köpvillkor</b><span style="font-size: 15px; color: #474747">Villkoren som gäller när du handlar hos oss.</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ks-row" href="SvFragor.dc.html" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; text-decoration: none; align-items: center; color: #111111"><span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><b style="font-family: Archivo, Inter, sans-serif; font-size: 19px; color: #111111">Frågor och svar</b><span style="font-size: 15px; color: #474747">De vanligaste frågorna om leverans, retur, beställning och betalning.</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ks-row" href="SvKontakt.dc.html" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; text-decoration: none; align-items: center; color: #111111"><span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><b style="font-family: Archivo, Inter, sans-serif; font-size: 19px; color: #111111">Kontakt</b><span style="font-size: 15px; color: #474747">Telefon, e-post och formulär.</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </section>
 <section id="ring" class="np-sec" aria-labelledby="ring-h" style="padding: 56px 0 72px; border-top: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 18px">
-<h2 id="ring-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Prata med oss</h2>
-<a href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 40px; color: #111111; text-decoration: none">0920-52 00 56</a>
-<p style="margin: 0; color: #474747; max-width: 40em">Vardagar [öppettider] <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></p>
+<h2 id="ring-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #111111">Prata med oss</h2>
+<a href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 40px; color: #111111; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">0920-52 00 56</a>
+<p style="margin: 0; color: #474747; max-width: 40em">Vardagar <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6">[öppettider]</span></p>
 <p style="margin: 0; color: #474747; max-width: 40em">Frågor om en beställning, leverans eller reklamation: <a href="mailto:kundservice@svenskabrunnslock.se" style="font-weight: 600; color: #111111">kundservice@svenskabrunnslock.se</a></p>
 </section>
 
@@ -102,7 +107,7 @@ a{color:#111111}a:hover{color:#474747}
 <dc-import name="SvFooter" hint-size="100%,420px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2103}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2077}}'>
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl'), tab: 'privat' }; }
   renderVals() {

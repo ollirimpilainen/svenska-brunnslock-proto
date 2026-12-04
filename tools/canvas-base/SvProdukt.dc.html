@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Produkt</title>
 <script src="./support.js"></script>
-<script src="/_blob/99d9543d72c497dbb66d07887b8940c5"></script>
+<script src="/_blob/fa8f6c0563b474312e88d7d251544d83"></script>
 <link rel="stylesheet" href="/_blob/3bdda651c7d56307a86f775ab5e64505">
 <script src="/_blob/391790ace09e29cba5831521bc176af7"></script>
 <script src="/_blob/8a8b4c3f2bfd83fde4bac416055d7645"></script>
@@ -23,6 +23,17 @@ a{color:#111111}a:hover{color:#474747}
 :is(a,button)[style*="background: #111111"][style*="min-height"]:hover{background:#333333 !important;color:#ffffff !important}
 :is(a,button)[style*="border: 1.5px solid #111111"][style*="background: #ffffff"][style*="min-height"]:hover{background:#f5f5f4 !important}
 :is(a,button)[aria-disabled="true"],button:disabled{background:#ececea !important;color:#5c5c5c !important;border-color:#ececea !important;cursor:not-allowed}
+
+/* Toteutuslista I02 ja I28 (4.12.2026): otsikot mobiilissa, summat tabular-nums */
+body{font-variant-numeric:tabular-nums}
+@media (max-width: 760px){h1{font-size:34px !important;line-height:1.1 !important}h2[style*="font-size: 32px"]{font-size:26px !important}}
+
+/* Toteutuslista I11 (4.12.2026): B31 Usein kysytyt, plus ja miinus, kiinni oletuksena */
+.ct-faq summary{list-style:none}.ct-faq summary::-webkit-details-marker{display:none}
+.ct-faq summary::after{content:"+";flex:none;font-size:22px;line-height:1;font-weight:400;color:#474747}.ct-faq details[open] summary::after{content:"\2212"}
+.ct-faq summary:focus-visible{outline:3px solid #111111;outline-offset:2px}
+/* Toteutuslista I08: B16 oppaskortti */
+.gkb:hover{border-color:#8a8a88}.gkb:hover .gkb-t{text-decoration:underline}.gkb:focus-visible{outline:3px solid #111111;outline-offset:2px}
 </style>
 </helmet>
 <div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
@@ -55,10 +66,10 @@ a{color:#111111}a:hover{color:#474747}
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <!-- 3 Tuotenimi (T) -->
-<h1 id="p-title" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 40px; line-height: 1.1; letter-spacing: -0.015em; color: #111111">{{ name }}</h1>
+<h1 id="p-title" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.08; letter-spacing: -0.015em; color: #111111">{{ name }}</h1>
 <!-- 5 Kuormitusluokka ja Art.nr (T) -->
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 14px; color: #5c5c5c">
-<sc-for list="{{ clsChips }}" as="k" hint-placeholder-count="1"><span style="border: 1.5px solid #111111; border-radius: 4px; padding: 0 8px; font-family: Archivo, Inter, sans-serif; font-weight: 700; color: #111111">{{ k }}</span></sc-for>
+<sc-for list="{{ clsChips }}" as="k" hint-placeholder-count="1"><span style="border: 1.5px solid #111111; border-radius: 6px; padding: 0 8px; font-family: Archivo, Inter, sans-serif; font-weight: 700; color: #111111">{{ k }}</span></sc-for>
 <sc-if value="{{ hasArt }}" hint-placeholder-val="{{ true }}"><span>{{ artLabel }}</span>
 <button type="button" onClick="{{ copyArt }}" style="border: 0; background: none; font: inherit; font-weight: 600; color: #111111; text-decoration: underline; cursor: pointer; min-height: 44px">{{ copyLabel }}</button></sc-if>
 </div>
@@ -67,7 +78,7 @@ a{color:#111111}a:hover{color:#474747}
 <div style="{{ leadStyle }}">
 <sc-for list="{{ lead }}" as="x" hint-placeholder-count="2"><p style="margin: 0 0 8px; font-size: 16px; color: #474747; white-space: pre-line">{{ x }}</p></sc-for>
 </div>
-<sc-if value="{{ leadLong }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ toggleLead }}" aria-expanded="{{ leadOpen }}" style="align-self: flex-start; border: 0; background: none; padding: 0; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer; min-height: 32px">{{ leadLabel }}</button></sc-if>
+<sc-if value="{{ leadLong }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ toggleLead }}" aria-expanded="{{ leadOpen }}" style="align-self: flex-start; border: 0; background: none; padding: 0; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer; min-height: 44px">{{ leadLabel }}</button></sc-if>
 </sc-if>
 </div>
 
@@ -169,13 +180,10 @@ a{color:#111111}a:hover{color:#474747}
 </div>
 
 <!-- 11 Puhelinlaatikko (Y) -->
-<div style="border: 1px solid #bdbdbb; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center">
-<div aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px dashed #b9b9b7; background: #ececea"></div>
+<div style="background: #f5f5f4; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
 <div><b style="display: block; color: #111111">{{ t.phoneH }}</b><span style="font-size: 14px; color: #474747">{{ t.phoneT }}</span></div>
-</div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center">
-<a href="tel:+46920520056" style="font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">0920-52 00 56</a>
+<a href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 22px; color: #111111; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">0920-52 00 56</a>
 <span style="font-size: 14px; color: #474747">{{ t.hours }}</span>
 </div>
 </div>
@@ -204,19 +212,19 @@ a{color:#111111}a:hover{color:#474747}
 <!-- 13-15 Passar den min brunn? (P + T), Välj ett annat om (P), kuormitusluokka (Y) -->
 <sc-if value="{{ hasFitSec }}" hint-placeholder-val="{{ true }}">
 <details id="sec-fit" class="tp-sec" open style="border-bottom: 1px solid #bdbdbb">
-<summary style="cursor: pointer; min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 16px"><h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 22px; color: #111111">{{ fitH }}</h2><span aria-hidden="true" style="font-size: 26px">+</span></summary>
+<summary style="cursor: pointer; min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 16px"><h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111">{{ fitH }}</h2><span aria-hidden="true" style="font-size: 26px">+</span></summary>
 <div style="padding-bottom: 32px; display: flex; flex-direction: column; gap: 24px">
 <sc-if value="{{ hasCheck }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
 <sc-if value="{{ hasFigure }}" hint-placeholder-val="{{ false }}">
 <div style="flex: 1 1 360px; min-width: 0">
-<figure style="margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid #e4e4e0; background: #ffffff; max-width: 420px">
+<figure style="margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid #e2e2e0; background: #ffffff; max-width: 420px">
 <img src="/_blob/84a36a8cdc44394eba6d41958ed6d14b" alt="{{ t.figAlt }}" style="display: block; width: 100%; height: auto">
 </figure>
 </div>
 </sc-if>
 <form onSubmit="{{ check }}" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-size: 18px; color: #111111">{{ t.checkH }}</h3>
+<h3 style="margin: 0; font-size: 21px; color: #111111">{{ t.checkH }}</h3>
 <p style="margin: 0; font-size: 15px; color: #474747">{{ checkIntro }}</p>
 <sc-if value="{{ isRing }}" hint-placeholder-val="{{ true }}">
 <div role="group" aria-label="{{ t.checkH }}" style="display: flex; flex-wrap: wrap; gap: 6px">
@@ -260,7 +268,7 @@ a{color:#111111}a:hover{color:#474747}
 <div style="display: flex; flex-direction: column; gap: 8px">
 <b style="font-size: 15px; color: #111111">{{ fitAltH }}</b>
 <sc-for list="{{ fitAlts }}" as="fa" hint-placeholder-count="2">
-<a href="{{ fa.href }}" style="display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 14px; border: 1.5px solid #bdbdbb; border-radius: 8px; color: #111111; text-decoration: none; background: #ffffff"><span style="display: flex; flex-direction: column; gap: 2px"><b>{{ fa.name }}</b><span style="font-size: 14px; color: #474747">{{ fa.meta }}</span></span><span style="font-weight: 700; white-space: nowrap">{{ fa.price }}</span></a>
+<a href="{{ fa.href }}" style="display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 14px; border: 1.5px solid #bdbdbb; border-radius: 10px; color: #111111; text-decoration: none; background: #ffffff"><span style="display: flex; flex-direction: column; gap: 2px"><b>{{ fa.name }}</b><span style="font-size: 14px; color: #474747">{{ fa.meta }}</span></span><span style="font-weight: 700; white-space: nowrap">{{ fa.price }}</span></a>
 </sc-for>
 </div>
 </sc-if>
@@ -288,7 +296,7 @@ a{color:#111111}a:hover{color:#474747}
 <!-- 16 Teknisk data (T + P) -->
 <sc-if value="{{ hasTech }}" hint-placeholder-val="{{ true }}">
 <details open class="tp-sec" style="border-bottom: 1px solid #bdbdbb">
-<summary style="cursor: pointer; min-height: 64px; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 22px; color: #111111">{{ t.techH }}</h2><span aria-hidden="true" style="font-size: 26px">+</span></summary>
+<summary style="cursor: pointer; min-height: 64px; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111">{{ t.techH }}</h2><span aria-hidden="true" style="font-size: 26px">+</span></summary>
 <div role="table" style="display: grid; grid-template-columns: minmax(0, 45%) minmax(0, 1fr); font-size: 15px; margin-bottom: 32px">
 <sc-for list="{{ tech }}" as="r" hint-placeholder-count="6">
 <div role="row" style="display: contents"><span role="rowheader" style="font-weight: 500; color: #474747; padding: 10px 12px 10px 0; border-bottom: 1px solid #e2e2e0">{{ r.k }}</span><span role="cell" style="padding: 10px 0; border-bottom: 1px solid #e2e2e0">{{ r.v }}</span></div>
@@ -300,7 +308,7 @@ a{color:#111111}a:hover{color:#474747}
 <!-- 17 Dokument (T), vain olemassa olevat -->
 <sc-if value="{{ hasDocs }}" hint-placeholder-val="{{ true }}">
 <details open class="tp-sec" style="border-bottom: 1px solid #bdbdbb">
-<summary style="cursor: pointer; min-height: 64px; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 22px; color: #111111">{{ t.docsH }}</h2><span aria-hidden="true" style="font-size: 26px">+</span></summary>
+<summary style="cursor: pointer; min-height: 64px; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111">{{ t.docsH }}</h2><span aria-hidden="true" style="font-size: 26px">+</span></summary>
 <div style="display: flex; flex-direction: column; margin-bottom: 32px">
 <sc-for list="{{ docs }}" as="d" hint-placeholder-count="2">
 <a href="{{ d.url }}" target="_blank" rel="noopener" style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-bottom: 1px solid #e2e2e0; text-decoration: none"><span><b>{{ d.label }}</b> <small style="color: #5c5c5c">PDF</small></span><span aria-hidden="true">↓</span></a>
@@ -311,7 +319,7 @@ a{color:#111111}a:hover{color:#474747}
 
 <!-- 18 Leverans och retur (Y + L) -->
 <details open class="tp-sec" style="border-bottom: 1px solid #bdbdbb">
-<summary style="cursor: pointer; min-height: 64px; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 22px; color: #111111">{{ t.delH }}</h2><span aria-hidden="true" style="font-size: 26px">+</span></summary>
+<summary style="cursor: pointer; min-height: 64px; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111">{{ t.delH }}</h2><span aria-hidden="true" style="font-size: 26px">+</span></summary>
 <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px">
 <sc-for list="{{ delivery }}" as="d" hint-placeholder-count="3">
 <div><b style="display: block; color: #111111">{{ d.h }}</b><span style="font-size: 15px; color: #474747">{{ d.t }}</span></div>
@@ -322,10 +330,13 @@ a{color:#111111}a:hover{color:#474747}
 <!-- 19 Vanliga frågor (P) -->
 <sc-if value="{{ hasFaq }}" hint-placeholder-val="{{ true }}">
 <details open class="tp-sec" style="border-bottom: 1px solid #bdbdbb">
-<summary style="cursor: pointer; min-height: 64px; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 22px; color: #111111">{{ t.faqH }}</h2><span aria-hidden="true" style="font-size: 26px">+</span></summary>
-<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; font-size: 15px">
+<summary style="cursor: pointer; min-height: 64px; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111">{{ t.faqH }}</h2><span aria-hidden="true" style="font-size: 26px">+</span></summary>
+<div class="ct-faq" style="display: flex; flex-direction: column; margin-bottom: 32px">
 <sc-for list="{{ faq }}" as="q" hint-placeholder-count="3">
-<div><b style="display: block; color: #111111">{{ q.q }}</b><span style="color: #474747">{{ q.a }}</span></div>
+<details style="border-top: 1px solid #e2e2e0">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 12px 0; cursor: pointer; font-weight: 600; font-size: 16px; line-height: 1.4; color: #111111">{{ q.q }}</summary>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 0 0 16px; font-size: 15px; line-height: 1.6; color: #333333"><p style="margin: 0">{{ q.a }}</p></div>
+</details>
 </sc-for>
 </div>
 </details>
@@ -337,12 +348,12 @@ a{color:#111111}a:hover{color:#474747}
 <sc-if value="{{ hasGuides }}" hint-placeholder-val="{{ true }}">
 <section aria-labelledby="guides-h" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 64px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap">
-<h2 id="guides-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 30px; color: #111111">{{ t.guidesH }}</h2>
+<h2 id="guides-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #111111">{{ t.guidesH }}</h2>
 <a href="{{ guidesHref }}" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">{{ t.allGuides }}</a>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px 16px; align-items: stretch">
 <sc-for list="{{ guides }}" as="g" hint-placeholder-count="3">
-<a href="{{ g.href }}" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; text-decoration: none; color: #111111; min-width: 0"><div role="img" aria-label="{{ g.imgAlt }}" style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #474747">{{ g.img }}</div><div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1"><span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 4px; background: #111111; color: #ffffff; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">{{ g.tag }}</span>{{ g.k }}</span><b style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ g.t }}</b><sc-if value="{{ g.lead }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; line-height: 1.5; color: #474747; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ g.lead }}</span></sc-if><span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #474747"><span>{{ g.time }}</span><span style="font-weight: 600; color: #111111" aria-hidden="true">{{ g.cta }} →</span></span></div></a>
+<a class="gkb" href="{{ g.href }}" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; text-decoration: none; color: #111111; min-width: 0"><div role="img" aria-label="{{ g.imgAlt }}" style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #474747">{{ g.img }}</div><div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1"><span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 6px; background: #111111; color: #ffffff; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">{{ g.tag }}</span>{{ g.k }}</span><b class="gkb-t" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ g.t }}</b><sc-if value="{{ g.lead }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; line-height: 1.5; color: #474747; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ g.lead }}</span></sc-if><span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #474747"><span>{{ g.time }}</span><span style="font-weight: 600; color: #111111" aria-hidden="true">{{ g.cta }} →</span></span></div></a>
 </sc-for>
 </div>
 </section>
@@ -351,7 +362,7 @@ a{color:#111111}a:hover{color:#474747}
 <!-- 21 Passar ihop med (P) -->
 <sc-if value="{{ hasRelated }}" hint-placeholder-val="{{ true }}">
 <section aria-labelledby="rel-h" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 80px; display: flex; flex-direction: column; gap: 24px">
-<h2 id="rel-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 30px; color: #111111">{{ t.relH }}</h2>
+<h2 id="rel-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #111111">{{ t.relH }}</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px">
 <sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
 <div style="border: 1px solid #e2e2e0; border-radius: 10px; padding: 16px; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center">
@@ -395,7 +406,7 @@ const TXT = {
     techH: 'Teknisk data', docsH: 'Dokument', delH: 'Leverans och retur', faqH: 'Vanliga frågor', guidesH: 'Guider', allGuides: 'Alla guider', relH: 'Passar ihop med', fitDefault: 'Belastningsklass', altH: 'Andra alternativ',
     docs: { datablad: 'Datablad', ritning: 'Måttritning', montering: 'Monteringsanvisning', certifikat: 'Certifikat', epd: 'EPD, miljövarudeklaration' },
     del: { time: ['Leveranstid', 'Leveranstiden är 3 till 6 arbetsdagar för lagervaror.'], ret: ['Ångra köpet inom 14 dagar', 'Som privatperson har du 14 dagars ångerrätt.'], fr: 'Frakt', same: ', samma pris i hela Sverige.' },
-    range: (a, b) => (a === b ? a : a + ' till ' + b) + ' mm', mm: ' mm', kg: ' kg' },
+    range: (a, b) => (a === b ? a : a + '-' + b) + ' mm', mm: ' mm', kg: ' kg' },
   fi: { crumbAria: 'Olet tässä', home: 'Etusivu', size: 'Koko', howMeasure: 'Näin mittaat', compare: 'Vertaa kokoja', less: 'Vähennä määrää', more: 'Lisää määrää', addCart: 'Lisää ostoskoriin', add: 'Lisää',
     qCta: 'Pyydä tarjous', qAdd: 'Lisää tarjouspyyntöön', qAdded: 'Lisätty tarjouspyyntöön.', qView: 'Näytä pyyntö', qPrice: 'Hinta tarjouksella', qAlt: 'Tätä tuotetta myydään tarjouksella. Saat hinnan ja toimitusajan tarjouksessa.',
     frQ: 'Rahti sisältyy tarjoukseen', frQn: 'Laskemme rahdin, kun lähetät pyynnön. Sama hinta koko Ruotsiin.', fr: 'Rahti', frSame: 'Sama hinta koko Ruotsiin.', total: 'Yhteensä rahteineen', prod: (n) => 'Tuotteet, ' + n + ' kpl',
@@ -417,7 +428,7 @@ const CLS_ORDER = ['A15', 'B125', 'C250', 'D400', 'E600', 'F900'];
 // ---------- Teknisk data: rivien nimet ja arvojen käännökset (tuotedata-masterin sarakkeet) ----------
 const COL = { 60: ['Artikelnummer', 'Tuotenumero'], 64: ['Säljs per', 'Myyntiyksikkö'], 66: ['EAN', 'EAN'], 68: ['E-nummer', 'E-numero'], 70: ['RSK-nummer', 'RSK-numero'], 74: ['Antal per pall', 'Kpl per lava'],
   86: ['Måttbeställning', 'Mittatilaus'], 88: ['Belastningsklass', 'Kuormitusluokka'], 90: ['Bärförmåga', 'Kantavuus'], 92: ['Material', 'Materiaali'], 94: ['Vikt', 'Paino'], 96: ['Standard', 'Standardi'], 98: ['Trafikverkets krav', 'Trafikverketin vaatimukset'],
-  103: ['Typ av brunn', 'Kaivotyyppi'], 105: ['Passar invändigt mått', 'Sopii sisämittaan'], 109: ['Utvändigt mått', 'Ulkomitta'], 111: ['Typ av betäckning', 'Kansityyppi'], 113: ['Låsbar', 'Lukittava'], 115: ['Låstyp', 'Lukkotyyppi'], 117: ['Egenskaper', 'Ominaisuudet'], 119: ['Storlek', 'Koko'],
+  103: ['Typ av brunn', 'Kaivotyyppi'], 105: ['Passar ring', 'Sopii renkaaseen'], 109: ['Utvändigt mått', 'Ulkomitta'], 111: ['Typ av betäckning', 'Kansityyppi'], 113: ['Låsbar', 'Lukittava'], 115: ['Låstyp', 'Lukkotyyppi'], 117: ['Egenskaper', 'Ominaisuudet'], 119: ['Storlek', 'Koko'],
   121: ['Placering', 'Sijainti'], 123: ['Form', 'Muoto'], 125: ['Fri öppning', 'Vapaa aukko'], 129: ['Yttermått', 'Ulkomitat'], 133: ['Montering', 'Asennus'], 135: ['Miljö', 'Ympäristö'], 137: ['Egenskaper', 'Ominaisuudet'], 139: ['Brandklass', 'Paloluokka'], 141: ['Justeringsmån', 'Säätövara'],
   143: ['Användning', 'Käyttö'], 145: ['Invändigt mått', 'Sisämitta'], 149: ['Höjd', 'Korkeus'], 151: ['Modulär', 'Modulaarinen'], 153: ['Max rörgenomföring', 'Suurin putkiläpivienti'], 155: ['Lock ingår', 'Kansi sisältyy'],
   157: ['Serie', 'Sarja'], 159: ['Modell', 'Malli'], 161: ['Höjd', 'Korkeus'], 163: ['Bottenmått', 'Pohjan mitat'], 167: ['Infästning', 'Kiinnitys'], 169: ['Storlek', 'Koko'],
@@ -493,7 +504,7 @@ const FAM = {
     guides: []
   }
 };
-const FACT = { ring: L2('Passar ring (innermått)', 'Sopii renkaaseen (sisämitta)'), open: L2('Fri öppning', 'Vapaa aukko'), inner: L2('Invändigt mått', 'Sisämitta'), h: L2('Höjd', 'Korkeus'), cls: L2('Belastningsklass', 'Kuormitusluokka'), kg: L2('Vikt', 'Paino'), mat: L2('Material', 'Materiaali'), art: L2('Art.nr', 'Tuotenro') };
+const FACT = { ring: L2('Passar ring', 'Sopii renkaaseen'), open: L2('Fri öppning', 'Vapaa aukko'), inner: L2('Invändigt mått', 'Sisämitta'), h: L2('Höjd', 'Korkeus'), cls: L2('Belastningsklass', 'Kuormitusluokka'), kg: L2('Vikt', 'Paino'), mat: L2('Material', 'Materiaali'), art: L2('Art.nr', 'Tuotenro') };
 
 // ---------- osoite: tuotteen oma slug osoiteriville (kuten nykyisessä kaupassa) ----------
 function syncUrl(it, mode) {
@@ -569,7 +580,7 @@ class Component extends DCLogic {
     const cmpHead = [T.size, FACT[P.cmp[0]], FACT[P.cmp[1]], L2('Pris', 'Hinta')].map((l, i) => ({ label: l, style: cellH + (i === 0 ? ' padding-left: 0;' : '') + (i === 3 ? ' padding-right: 0; text-align: right;' : '') }));
     // kuvat (T)
     const imgs = D.img || [], cur = imgs[Math.min(St.img, imgs.length - 1)];
-    const imgBox = 'aspect-ratio: 1 / 1; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #474747; font-size: 14px; background-color: #ececea; background-repeat: no-repeat; background-position: center; background-size: contain; background-blend-mode: multiply;';
+    const imgBox = 'aspect-ratio: 1 / 1; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #474747; font-size: 14px; background-color: #ececea; background-repeat: no-repeat; background-position: center; background-size: contain; background-blend-mode: multiply;';
     // avaintiedot (T + P)
     const facts = P.facts.map((k) => ({ k: FACT[k], v: k === 'cls' && fv.cls(it) ? fv.cls(it) : fv[k](it) })).filter((f) => f.v);
     // hinta, rahti (T + L)
@@ -656,7 +667,7 @@ class Component extends DCLogic {
     const related = accs.filter((x) => x.pid).map((x) => {
       const im = (PR[x.pid] && PR[x.pid].img || [])[0];
       return { name: x.name, href: PAGE + '?id=' + x.pid, meta: x.why[li], price: fmt(x.price), canAdd: true,
-        imgAlt: T.img + ': ' + x.name, imgStyle: 'aspect-ratio: 1; border-radius: 8px; background-color: #ececea; background-size: contain; background-repeat: no-repeat; background-position: center; background-blend-mode: multiply;' + (im ? ' background-image: url(' + im + ');' : ' border: 1.5px dashed #b9b9b7;'),
+        imgAlt: T.img + ': ' + x.name, imgStyle: 'aspect-ratio: 1; border-radius: 10px; background-color: #ececea; background-size: contain; background-repeat: no-repeat; background-position: center; background-blend-mode: multiply;' + (im ? ' background-image: url(' + im + ');' : ' border: 1.5px dashed #b9b9b7;'),
         add: () => { if (SB) SB.add(x.id, 1); } };
     });
     const addCart = () => { if (!SB) return; SB.add('w' + it.id, St.qty); addonDefs.forEach((a) => { if (St.addons[a.key]) SB.add(a.id, St.qty); }); };
@@ -666,8 +677,8 @@ class Component extends DCLogic {
       crumbs: crumbs, name: it.n,
       imgAlt: T.img + ': ' + it.n, imgPh: cur ? '' : T.imgPh, mainImgStyle: imgBox + (cur ? ' background-image: url(' + cur + ');' : ' border: 1.5px dashed #b9b9b7;'),
       hasThumbs: imgs.length > 1, thumbs: imgs.map((src, i) => ({ aria: T.imgN(i + 1), on: String(i === St.img), pick: () => this.setState({ img: i }),
-        style: 'aspect-ratio: 1; border-radius: 10px; cursor: pointer; background: #ececea url(' + src + ') center / contain no-repeat; background-blend-mode: multiply; ' + (i === St.img ? 'border: 2px solid #111111;' : 'border: 1px solid #d4d4d2;') })),
-      clsChips: okv('cls') && it.cls.length <= 3 ? it.cls : okv('cls') ? [it.cls[0] + L2(' till ', '-') + it.cls[it.cls.length - 1]] : [],
+        style: 'aspect-ratio: 1; border-radius: 10px; cursor: pointer; background: #ececea url(' + src + ') center / contain no-repeat; background-blend-mode: multiply; ' + (i === St.img ? 'border: 2px solid #111111;' : 'border: 1px solid #e2e2e0;') })),
+      clsChips: okv('cls') && it.cls.length <= 3 ? it.cls : okv('cls') ? [it.cls[0] + '-' + it.cls[it.cls.length - 1]] : [],
       hasArt: !!it.sku, artLabel: T.art + (it.sku || ''), copyLabel: St.copied ? T.copied : T.copy, copyArt: () => { try { navigator.clipboard.writeText(it.sku); } catch (e) {} this.setState({ copied: true }); },
       hasLead: lead.length > 0, lead: lead, leadLong: len(lead) > 360, leadOpen: String(St.leadOpen), leadStyle: len(lead) > 360 ? mask(St.leadOpen) : 'max-width: 68ch', leadLabel: St.leadOpen ? T.leadLess : T.leadMore, toggleLead: () => this.setState({ leadOpen: !St.leadOpen }),
       hasFacts: facts.length > 0, facts: facts,

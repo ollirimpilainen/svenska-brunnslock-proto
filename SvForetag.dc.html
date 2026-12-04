@@ -11,6 +11,11 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
+/* Lohkokirjasto 4.12. P2: FAQ (I11), På sidan (I12) */
+.sb-faq summary{list-style:none}.sb-faq summary::-webkit-details-marker{display:none}
+.sb-faq summary::after{content:"+";flex:none;font-size:22px;line-height:1;font-weight:400;color:#474747}.sb-faq[open] summary::after{content:"\2212"}
+.np-toc a[aria-current="true"]{background:#f5f5f4;font-weight:600}
+@media (max-width: 760px){.np-toc a[aria-current="true"]{background:#111111 !important;color:#ffffff !important;border-color:#111111 !important}}
 /* Lohkokirjasto 4.12.: I01 painikkeet, I15 kentat, I18 globaali fokusrengas */
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #111111;outline-offset:2px}
 .sb-b1:hover{background:#474747 !important;color:#ffffff !important}
@@ -19,15 +24,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .sb-b1:disabled,.sb-b1[aria-disabled="true"],.sb-b2:disabled,.sb-b2[aria-disabled="true"],.sb-b3:disabled,.sb-b3[aria-disabled="true"]{background:#f5f5f4 !important;border-color:#e2e2e0 !important;color:#a3a3a1 !important;cursor:not-allowed}
 body{margin:0}
 a{color:#111111}a:hover{color:#474747}
-.nf-dark a{color:#ffffff}.nf-dark a:hover{color:#cfcfcf}
 .nf-cat:hover b{text-decoration:underline}
 @media (max-width: 760px){
-.nf-h1{font-size:36px !important}
+.nf-h1{font-size:34px !important}
 .nf-sec{padding-top:40px !important;padding-bottom:40px !important}
 .nf-sec h2{font-size:26px !important}
 .nf-hero{padding-top:8px !important;padding-bottom:40px !important}
 .nf-heroimg{aspect-ratio:16 / 10 !important;max-height:none !important}
-.nf-steps{grid-template-columns:minmax(0, 1fr) !important}
 .nf-panel{padding:24px !important}
 .nf-cta a.nf-big{font-size:26px !important}
 }
@@ -37,7 +40,7 @@ a{color:#111111}a:hover{color:#474747}
 <dc-import name="SvHeader" cart="{{ cart }}" vat="{{ vat }}" on-vat="{{ setVat }}" hint-size="100%,180px"></dc-import>
 <main>
 
-<section class="nf-hero" aria-labelledby="hero-h" style="padding: 24px 0 72px">
+<section class="nf-hero" aria-labelledby="hero-h" style="padding: 24px 0 40px">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 16px">
 <nav aria-label="Du är här" style="font-size: 14px; color: #474747; display: flex; gap: 6px; flex-wrap: wrap">
 <a href="SvStartsida.dc.html" style="text-decoration: none; padding: 10px 0">Startsida</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
@@ -45,49 +48,49 @@ a{color:#111111}a:hover{color:#474747}
 </nav>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 32px 56px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 22px">
-<h1 id="hero-h" class="nf-h1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 52px; line-height: 1.06; letter-spacing: -0.02em; color: #111111; max-width: 14ch">Företag, kommuner och projekt</h1>
+<h1 id="hero-h" class="nf-h1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; color: #111111; max-width: 14ch">Företag, kommuner och projekt</h1>
 <p style="margin: 0; font-size: 19px; color: #474747; max-width: 32em">Beställ på faktura, samla projektet i en offert och hämta dokumenten du behöver. Visa oss ritningen tidigt, så kan vi hjälpa till innan produkterna är specificerade.</p>
 <div style="display: flex; gap: 12px 16px; flex-wrap: wrap; align-items: center">
 <a class="sb-b1" href="SvOffert.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 24px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none">Begär projektoffert</a>
 <a class="sb-b2" href="SvKonto.dc.html?typ=foretag#skapa-konto" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 24px; border-radius: 6px; border: 1.5px solid #111111; background: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none; color: #111111">Skapa företagskonto</a>
 </div>
-<p style="margin: 0; font-size: 15px; color: #474747">Hellre prata? Ring <a href="tel:+46920520056" style="font-weight: 600">0920-52 00 56</a> på vardagar.</p>
+<p style="margin: 0; font-size: 15px; color: #474747">Hellre prata? Ring <a href="tel:+46920520056" style="font-weight: 600; display: inline-block; padding: 12px 0; margin: -12px 0">0920-52 00 56</a> på vardagar.</p>
 </div>
-<div class="nf-heroimg" role="img" aria-label="Bild: leverans till en arbetsplats" style="aspect-ratio: 5 / 4; max-height: 520px; border: 1.5px dashed #b9b9b7; background: #ececea; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #474747; font-size: 14px; text-align: center; padding: 16px">Bild: leverans till en arbetsplats</div>
+<div class="nf-heroimg" role="img" aria-label="Bild: leverans till en arbetsplats" style="aspect-ratio: 4 / 3; max-height: 520px; border: 1.5px dashed #b9b9b7; background: #ececea; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #474747; font-size: 14px; text-align: center; padding: 16px">Bild: leverans till en arbetsplats</div>
 </div>
 </div>
 </section>
 
 <section class="nf-sec" aria-labelledby="satt-h" style="padding: 72px 0; background: #f5f5f4">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 28px">
-<h2 id="satt-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 34px; color: #111111">Två sätt att handla som företag</h2>
+<h2 id="satt-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Två sätt att handla som företag</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px">
-<div class="nf-panel" style="background: #ffffff; border: 1px solid #e2e2e0; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<div class="nf-panel" style="background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <small style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">När du vet vad du behöver</small>
-<h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111">Företagskonto</h3>
+<h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111; line-height: 1.15">Företagskonto</h3>
 </div>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid #e2e2e0">
-<li style="padding: 12px 0; border-bottom: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 2px"><b style="color: #111111">Faktura</b><span style="font-size: 15px; color: #474747">Betalningsvillkor [X dagar] <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></span></li>
+<li style="padding: 12px 0; border-bottom: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 2px"><b style="color: #111111">Faktura</b><span style="font-size: 15px; color: #474747">Betalningsvillkor <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6">[X dagar]</span></span></li>
 <li style="padding: 12px 0; border-bottom: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 2px"><b style="color: #111111">Priser exkl. moms</b><span style="font-size: 15px; color: #474747">Priser och frakt visas utan moms.</span></li>
 <li style="padding: 12px 0; border-bottom: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 2px"><b style="color: #111111">Projekt- och referensnummer på ordern</b><span style="font-size: 15px; color: #474747">Fakturan kommer med projektets referens.</span></li>
 <li style="padding: 12px 0; border-bottom: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 2px"><b style="color: #111111">Beställningar och fakturor i Mitt konto</b><span style="font-size: 15px; color: #474747">Se status och ladda ner fakturor.</span></li>
 </ul>
-<p style="margin: 0; font-size: 14px; color: #5c5c5c">Faktura kräver en kreditkontroll när du skapar kontot. Över kreditgränsen godkänner vi fakturan manuellt. <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></p>
+<p style="margin: 0; font-size: 14px; color: #5c5c5c">Faktura kräver en kreditkontroll när du skapar kontot. Över kreditgränsen godkänner vi fakturan manuellt. <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></p>
 <a class="sb-b2" href="SvKonto.dc.html?typ=foretag#skapa-konto" style="margin-top: auto; align-self: flex-start; min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; border: 1.5px solid #111111; font-weight: 600; text-decoration: none; color: #111111">Skapa företagskonto</a>
 </div>
-<div class="nf-panel nf-dark" style="background: #111111; color: #e6e6e6; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<div class="nf-panel" style="background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; flex-direction: column; gap: 6px">
-<small style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #c4c4c4">Större volymer och projekt</small>
-<h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #ffffff">Projektoffert</h3>
+<small style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">Större volymer och projekt</small>
+<h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111; line-height: 1.15">Projektoffert</h3>
 </div>
-<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.18)">
-<li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.18); display: flex; flex-direction: column; gap: 2px"><b style="color: #ffffff">Ladda upp ritning eller mängdförteckning</b><span style="font-size: 15px; color: #c4c4c4">PDF eller Excel. Du kan också skriva produkter och antal direkt.</span></li>
-<li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.18); display: flex; flex-direction: column; gap: 2px"><b style="color: #ffffff">En offert för hela förfrågan</b><span style="font-size: 15px; color: #c4c4c4">Även när produkterna kommer från flera leverantörer.</span></li>
-<li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.18); display: flex; flex-direction: column; gap: 2px"><b style="color: #ffffff">Frakt och leveransplan i offerten</b><span style="font-size: 15px; color: #c4c4c4">Leveransvecka, lossning och leveransplats.</span></li>
-<li style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.18); display: flex; flex-direction: column; gap: 2px"><b style="color: #ffffff">Svar inom [X] arbetsdagar</b><span style="font-size: 15px; color: #c4c4c4"><span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #c4c4c4; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #e6e6e6; line-height: 1.6">Bekräftas av SB</span></span></li>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid #e2e2e0">
+<li style="padding: 12px 0; border-bottom: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 2px"><b style="color: #111111">Ladda upp ritning eller mängdförteckning</b><span style="font-size: 15px; color: #474747">PDF eller Excel. Du kan också skriva produkter och antal direkt.</span></li>
+<li style="padding: 12px 0; border-bottom: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 2px"><b style="color: #111111">En offert för hela förfrågan</b><span style="font-size: 15px; color: #474747">Även när produkterna kommer från flera leverantörer.</span></li>
+<li style="padding: 12px 0; border-bottom: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 2px"><b style="color: #111111">Frakt och leveransplan i offerten</b><span style="font-size: 15px; color: #474747">Leveransvecka, lossning och leveransplats.</span></li>
+<li style="padding: 12px 0; border-bottom: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 2px"><b style="color: #111111">Svar inom <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6">[X]</span> arbetsdagar</b><span style="font-size: 15px; color: #474747"><span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></span></li>
 </ul>
-<a class="sb-b3" href="SvOffert.dc.html" style="margin-top: auto; align-self: flex-start; min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; background: #ffffff; color: #111111; font-weight: 600; text-decoration: none">Begär projektoffert</a>
+<a class="sb-b1" href="SvOffert.dc.html" style="margin-top: auto; align-self: flex-start; min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none">Begär projektoffert</a>
 </div>
 </div>
 </div>
@@ -95,28 +98,20 @@ a{color:#111111}a:hover{color:#474747}
 
 <section class="nf-sec" aria-labelledby="steg-h" style="padding: 72px 0">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 32px">
-<h2 id="steg-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 34px; color: #111111">Så går en projektoffert till</h2>
-<ol class="nf-steps" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 32px">
-<li style="display: flex; flex-direction: column; gap: 10px; border-top: 1.5px solid #111111; padding-top: 18px"><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #111111">1</span><b style="font-size: 17px; color: #111111">Skicka förfrågan</b><span style="font-size: 15px; color: #474747">Produkter, antal och leveransplats. Ritning eller mängdförteckning om du har.</span></li>
-<li style="display: flex; flex-direction: column; gap: 10px; border-top: 1.5px solid #111111; padding-top: 18px"><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #111111">2</span><b style="font-size: 17px; color: #111111">Vi går igenom den</b><span style="font-size: 15px; color: #474747">Är något oklart, som mått eller belastningsklass, ringer vi dig.</span></li>
-<li style="display: flex; flex-direction: column; gap: 10px; border-top: 1.5px solid #111111; padding-top: 18px"><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #111111">3</span><b style="font-size: 17px; color: #111111">Du får offerten</b><span style="font-size: 15px; color: #474747">Priser, frakt och leveransplan för hela projektet i ett dokument.</span></li>
-<li style="display: flex; flex-direction: column; gap: 10px; border-top: 1.5px solid #111111; padding-top: 18px"><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1; color: #111111">4</span><b style="font-size: 17px; color: #111111">Godkänn och beställ</b><span style="font-size: 15px; color: #474747">Direkt i offerten. <span title="Svenska Brunnslock bekräftar hur offerten blir en order" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></span></li>
-</ol>
+<h2 id="steg-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Så går en projektoffert till</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; max-width: 44em"><li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #e2e2e0"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #111111; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px">1</span><span><b style="color: #111111">Skicka förfrågan.</b> Produkter, antal och leveransplats. Ritning eller mängdförteckning om du har.</span></li><li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #e2e2e0"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #111111; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px">2</span><span><b style="color: #111111">Vi går igenom den.</b> Är något oklart, som mått eller belastningsklass, ringer vi dig.</span></li><li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #e2e2e0"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #111111; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px">3</span><span><b style="color: #111111">Du får offerten.</b> Priser, frakt och leveransplan för hela projektet i ett dokument.</span></li><li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #e2e2e0"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #111111; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px">4</span><span><b style="color: #111111">Godkänn och beställ.</b> Direkt i offerten. <span title="Svenska Brunnslock bekräftar hur offerten blir en order" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></span></li></ol>
 </div>
 </section>
 
 <section class="nf-sec" aria-labelledby="sort-h" style="padding: 72px 0; border-top: 1px solid #e2e2e0">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px 56px; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 id="sort-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 34px; color: #111111">Sortiment för projekt</h2>
+<h2 id="sort-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Sortiment för projekt</h2>
 <p style="margin: 0; color: #474747">Material för el, järnväg, mark och trafik. Många produkter har pris på offert, eftersom pris och frakt beror på volym och leveransplats.</p>
 </div>
 <div style="display: flex; flex-direction: column; border-top: 1.5px solid #111111">
 <sc-for list="{{ cats }}" as="c" hint-placeholder-count="5">
-<a class="nf-cat" href="{{ c.href }}" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; text-decoration: none; align-items: center">
-<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><b style="font-family: Archivo, Inter, sans-serif; font-size: 20px; color: #111111">{{ c.title }}</b><span style="font-size: 15px; color: #474747">{{ c.text }}</span></span>
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-</a>
+<a class="nf-cat" href="{{ c.href }}" style="display: flex; flex-direction: column; gap: 2px; padding: 16px 0; border-bottom: 1px solid #e2e2e0; text-decoration: none"><b style="font-family: Archivo, Inter, sans-serif; font-size: 18px; color: #111111">{{ c.title }}</b><span style="font-size: 14px; color: #474747">{{ c.text }}</span></a>
 </sc-for>
 </div>
 </div>
@@ -125,21 +120,21 @@ a{color:#111111}a:hover{color:#474747}
 <section class="nf-sec" aria-labelledby="dok-h" style="padding: 72px 0; background: #f5f5f4">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 32px 48px; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 id="dok-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 30px; color: #111111">Dokument och krav</h2>
+<h2 id="dok-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Dokument och krav</h2>
 <p style="margin: 0; color: #474747">Datablad, ritningar och monteringsanvisningar finns på produktsidan, när de finns för produkten. Behöver du något till upphandlingen eller relationshandlingarna, mejla oss.</p>
 <div style="display: flex; gap: 8px; flex-wrap: wrap">
-<span style="font-size: 13px; font-weight: 600; border: 1.5px solid #111111; border-radius: 999px; padding: 3px 12px; color: #111111">ISO 9001</span>
-<span style="font-size: 13px; font-weight: 600; border: 1.5px solid #111111; border-radius: 999px; padding: 3px 12px; color: #111111">TransQ</span>
-<span style="font-size: 13px; font-weight: 600; border: 1.5px solid #111111; border-radius: 999px; padding: 3px 12px; color: #111111">Sellihca</span>
+<span style="border: 1.5px solid #111111; border-radius: 6px; padding: 0 8px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 14px; line-height: 1.7; color: #111111">ISO 9001</span>
+<span style="border: 1.5px solid #111111; border-radius: 6px; padding: 0 8px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 14px; line-height: 1.7; color: #111111">TransQ</span>
+<span style="border: 1.5px solid #111111; border-radius: 6px; padding: 0 8px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 14px; line-height: 1.7; color: #111111">Sellihca</span>
 </div>
-<p style="margin: 0; font-size: 14px; color: #5c5c5c">TransQ och Sellihca är leverantörsregister, inte produktgodkännanden. Vilka koder vi är kvalificerade för <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></p>
+<p style="margin: 0; font-size: 14px; color: #5c5c5c">TransQ och Sellihca är leverantörsregister, inte produktgodkännanden. Vilka koder vi är kvalificerade för <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></p>
 <div style="display: flex; gap: 12px 24px; flex-wrap: wrap">
 <a href="SvKvalitet.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Kvalitet och certifieringar</a>
 <a href="SvGuider.dc.html#dokument" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Guider och dokument</a>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 30px; color: #111111">Leverans till arbetsplatsen</h2>
+<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Leverans till arbetsplatsen</h2>
 <p style="margin: 0; color: #474747">Varorna skickas direkt från våra leverantörer. Leverans till en arbetsplats, en avstängd väg eller ett banarbete planerar vi med dig: leveransvecka, lossning och vad som händer om något försenas.</p>
 <a href="SvFrakt.dc.html#projekt" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">Frakt och leverans</a>
 </div>
@@ -148,24 +143,15 @@ a{color:#111111}a:hover{color:#474747}
 
 <section class="nf-sec" aria-labelledby="kontakt-h" style="padding: 72px 0">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
-<div class="nf-cta" style="border: 1.5px solid #111111; border-radius: 14px; padding: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px 48px; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<h2 id="kontakt-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 28px; color: #111111">Prata med oss om projektet</h2>
+<div class="nf-cta" style="background: #f5f5f4; border-radius: 10px; padding: 32px; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 640px">
+<h2 id="kontakt-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111; line-height: 1.15">Prata med oss om projektet</h2>
 <p style="margin: 0; color: #474747">Du pratar med någon som kan produkterna. Ring på vardagar, eller mejla ritningen så hör vi av oss.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<a class="nf-big" href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 34px; color: #111111; text-decoration: none">0920-52 00 56</a>
 <span style="font-size: 15px; color: #474747">Produktfrågor och offerter: <a href="mailto:info@svenskabrunnslock.se" style="font-weight: 600">info@svenskabrunnslock.se</a></span>
 <span style="font-size: 15px; color: #474747">Fakturafrågor: <a href="mailto:ekonomi@svenskabrunnslock.se" style="font-weight: 600">ekonomi@svenskabrunnslock.se</a></span>
+<span style="font-size: 15px; color: #474747">Kontaktperson för företag och kommuner: <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6">[Namn, roll]</span></span>
 </div>
-<div style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: center">
-<div role="img" aria-label="Bild: kontaktperson" style="width: 72px; height: 72px; border-radius: 50%; border: 1.5px dashed #b9b9b7; background: #ececea; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #474747">Foto</div>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<b style="color: #111111">[Namn, roll]</b>
-<span style="font-size: 14px; color: #474747">Kontaktperson för företag och kommuner</span>
-<span title="Svenska Brunnslock bekräftar uppgiften" style="align-self: flex-start; display: inline-block; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span>
-</div>
-</div>
+<a class="nf-big" href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 34px; color: #111111; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">0920-52 00 56</a>
 </div>
 </div>
 </section>
@@ -174,7 +160,7 @@ a{color:#111111}a:hover{color:#474747}
 <dc-import name="SvFooter" hint-size="100%,420px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3889}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3836}}'>
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl') }; }
   renderVals() {

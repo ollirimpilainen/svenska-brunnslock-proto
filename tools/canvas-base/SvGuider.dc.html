@@ -12,6 +12,11 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
+/* Lohkokirjasto 4.12. P2: FAQ (I11), På sidan (I12) */
+.sb-faq summary{list-style:none}.sb-faq summary::-webkit-details-marker{display:none}
+.sb-faq summary::after{content:"+";flex:none;font-size:22px;line-height:1;font-weight:400;color:#474747}.sb-faq[open] summary::after{content:"\2212"}
+.np-toc a[aria-current="true"]{background:#f5f5f4;font-weight:600}
+@media (max-width: 760px){.np-toc a[aria-current="true"]{background:#111111 !important;color:#ffffff !important;border-color:#111111 !important}}
 /* Lohkokirjasto 4.12.: I01 painikkeet, I15 kentat, I18 globaali fokusrengas */
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #111111;outline-offset:2px}
 .sb-b1:hover{background:#474747 !important;color:#ffffff !important}
@@ -23,9 +28,6 @@ a{color:#111111}a:hover{color:#474747}
 .gkb:hover{border-color:#8a8a88}
 .gkb:hover .gkb-t{text-decoration:underline}
 .gkb:focus-visible{outline:3px solid #111111;outline-offset:2px}
-.nh-feat .gkb-media{aspect-ratio:21 / 9 !important}
-.nh-dark a{color:#ffffff}.nh-dark a:hover{color:#cfcfcf}
-.nh-row:hover b{text-decoration:underline}
 @media (max-width: 760px){
 .nh-h1{font-size:34px !important}
 .nh-sec{padding-top:40px !important;padding-bottom:40px !important}
@@ -61,18 +63,18 @@ a{color:#111111}a:hover{color:#474747}
 
 <section aria-label="Börja här" style="padding: 0 0 56px">
 <div class="nh-feat" style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px">
-<div class="nh-dark" style="background: #111111; color: #e6e6e6; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.15; color: #ffffff">Vet du inte vilken produkt du behöver?</h2>
-<p style="margin: 0; color: #cfcfcf; max-width: 32em">Svara på några frågor, samma som vi ställer i telefon, så ser du vad som passar.</p>
-<div style="display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.18); margin-top: auto">
-<a href="SvProduktguide.dc.html?g=brunnslock" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 60px; border-bottom: 1px solid rgba(255,255,255,0.18); text-decoration: none"><span><b style="font-family: Archivo, Inter, sans-serif; font-size: 19px">Brunnslock</b><span style="display: block; font-size: 14px; color: #c4c4c4">Brunnstyp, vad som kör över locket och ringens mått</span></span><span style="font-size: 14px; font-weight: 600; white-space: nowrap">3 frågor</span></a>
-<a href="SvProduktguide.dc.html?g=luckor" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 60px; border-bottom: 1px solid rgba(255,255,255,0.18); text-decoration: none"><span><b style="font-family: Archivo, Inter, sans-serif; font-size: 19px">Lucka</b><span style="display: block; font-size: 14px; color: #c4c4c4">Var luckan sitter, vad som passerar och öppningens mått</span></span><span style="font-size: 14px; font-weight: 600; white-space: nowrap">3 frågor</span></a>
+<div style="background: #f5f5f4; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.15; color: #111111">Vet du inte vilken produkt du behöver?</h2>
+<p style="margin: 0; color: #474747; max-width: 32em">Svara på några frågor, samma som vi ställer i telefon, så ser du vad som passar. För brunnslock frågar vi om brunnstyp, vad som kör över locket och ringens mått. För luckor om var luckan sitter, vad som passerar och öppningens mått.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: auto">
+<a class="sb-b1" href="SvProduktguide.dc.html?g=brunnslock" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none">Hitta rätt brunnslock</a>
+<a class="sb-b2" href="SvProduktguide.dc.html?g=luckor" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; border: 1.5px solid #111111; background: #ffffff; color: #111111; font-weight: 600; text-decoration: none">Hitta rätt lucka</a>
 </div>
 </div>
 <div style="display: grid; grid-template-rows: auto auto; gap: 16px">
-<a href="SvProduktguide.dc.html?g=brunnslock" style="background: #ececea; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 8px; text-decoration: none">
+<a class="gkb" href="SvProduktguide.dc.html?g=brunnslock" style="background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; padding: 18px 16px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #111111">
 <small style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">Mätguide</small>
-<b style="font-family: Archivo, Inter, sans-serif; font-size: 22px; line-height: 1.2; color: #111111">Mät brunnen: ett mått räcker</b>
+<b class="gkb-t" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25; color: #111111">Mät brunnen: ett mått räcker</b>
 <span style="font-size: 15px; color: #474747">Mät insidan eller utsidan av ringen. Bilden visar hur. Osäker ändå? Ring oss.</span>
 </a>
 <sc-for list="{{ start }}" as="g" hint-placeholder-count="1">
@@ -82,7 +84,7 @@ a{color:#111111}a:hover{color:#474747}
 <sc-if value="{{ g.ph }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{ g.ph }}" style="font-size: 13px; color: #474747; text-align: center; padding: 12px">{{ g.ph }}</span></sc-if>
 </div>
 <div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
-<span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 4px; background: #111111; color: #fafaf9; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Guide</span>{{ g.topic }}</span>
+<span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 6px; background: #111111; color: #ffffff; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Guide</span>{{ g.topic }}</span>
 <b class="gkb-t" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ g.title }}</b>
 <span style="font-size: 14px; line-height: 1.5; color: #474747; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ g.text }}</span>
 <span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #474747"><span style="display: inline-flex; gap: 6px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ g.meta }}</span><sc-if value="{{ g.cta }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 600; color: #111111" aria-hidden="true">{{ g.cta }} →</span></sc-if></span>
@@ -97,12 +99,12 @@ a{color:#111111}a:hover{color:#474747}
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 32px; flex-wrap: wrap">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<h2 id="latta-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Lätta brunnslock</h2>
+<h2 id="latta-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Lätta brunnslock</h2>
 <p style="margin: 0; color: #474747; max-width: 44em">Ett lätt brunnslock ersätter det tunga betonglocket och kan lyftas av en person. Två frågor avgör valet: vilken dimension brunnen har och vilken belastning locket ska klara.</p>
 </div>
 <a href="SvKategori-latta.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">Se lätta brunnslock</a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px 16px; align-items: stretch">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 24px 16px; align-items: stretch">
 <sc-for list="{{ latta }}" as="g" hint-placeholder-count="3">
 <a class="gkb" href="{{ g.href }}" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; text-decoration: none; color: #111111; min-width: 0">
 <div class="gkb-media" style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center; overflow: hidden">
@@ -110,7 +112,7 @@ a{color:#111111}a:hover{color:#474747}
 <sc-if value="{{ g.ph }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{ g.ph }}" style="font-size: 13px; color: #474747; text-align: center; padding: 12px">{{ g.ph }}</span></sc-if>
 </div>
 <div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
-<span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 4px; background: #111111; color: #fafaf9; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Guide</span>{{ g.topic }}</span>
+<span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 6px; background: #111111; color: #ffffff; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Guide</span>{{ g.topic }}</span>
 <b class="gkb-t" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ g.title }}</b>
 <span style="font-size: 14px; line-height: 1.5; color: #474747; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ g.text }}</span>
 <span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #474747"><span style="display: inline-flex; gap: 6px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ g.meta }}</span><sc-if value="{{ g.cta }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 600; color: #111111" aria-hidden="true">{{ g.cta }} →</span></sc-if></span>
@@ -125,12 +127,12 @@ a{color:#111111}a:hover{color:#474747}
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 32px; flex-wrap: wrap">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<h2 id="kabel-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Kabelbrunnar och kanalisation</h2>
+<h2 id="kabel-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Kabelbrunnar och kanalisation</h2>
 <p style="margin: 0; color: #474747; max-width: 44em">En kabelbrunn är skarv-, kopplings- och inspektionspunkt för el, fiber och styrkablar i mark. Valet styrs av var brunnen hamnar, vilken last den ska klara, vilken innerdiameter kablarna kräver och om den ska installeras med eller utan motgjutning.</p>
 </div>
 <a href="SvSortiment.dc.html?kat=el&amp;sub=kabelbrunn" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">Se kabelbrunnar</a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px 16px; align-items: stretch">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 24px 16px; align-items: stretch">
 <sc-for list="{{ kabel }}" as="g" hint-placeholder-count="6">
 <a class="gkb" href="{{ g.href }}" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; text-decoration: none; color: #111111; min-width: 0">
 <div class="gkb-media" style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center; overflow: hidden">
@@ -138,7 +140,7 @@ a{color:#111111}a:hover{color:#474747}
 <sc-if value="{{ g.ph }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{ g.ph }}" style="font-size: 13px; color: #474747; text-align: center; padding: 12px">{{ g.ph }}</span></sc-if>
 </div>
 <div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
-<span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 4px; background: #111111; color: #fafaf9; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Guide</span>{{ g.topic }}</span>
+<span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 6px; background: #111111; color: #ffffff; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Guide</span>{{ g.topic }}</span>
 <b class="gkb-t" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ g.title }}</b>
 <span style="font-size: 14px; line-height: 1.5; color: #474747; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ g.text }}</span>
 <span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #474747"><span style="display: inline-flex; gap: 6px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ g.meta }}</span><sc-if value="{{ g.cta }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 600; color: #111111" aria-hidden="true">{{ g.cta }} →</span></sc-if></span>
@@ -153,12 +155,12 @@ a{color:#111111}a:hover{color:#474747}
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
 <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
-<h2 id="pl-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Luckor, plintar och montering</h2>
-<span title="Planerade guider, Genero föreslår ämnen, Svenska Brunnslock bestämmer" style="display: inline-block; padding: 1px 8px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Planerade</span>
+<h2 id="pl-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Luckor, plintar och montering</h2>
+<span title="Planerade guider, Genero föreslår ämnen, Svenska Brunnslock bestämmer" style="display: inline-block; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Planerade</span>
 </div>
 <p style="margin: 0; color: #474747">Guider som utgår från situationen när behovet uppstår, och leder vidare till rätt produkt.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px 16px; align-items: stretch">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 24px 16px; align-items: stretch">
 <sc-for list="{{ plan }}" as="g" hint-placeholder-count="4">
 <a class="gkb" href="{{ g.href }}" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; text-decoration: none; color: #111111; min-width: 0">
 <div class="gkb-media" style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center; overflow: hidden">
@@ -166,7 +168,7 @@ a{color:#111111}a:hover{color:#474747}
 <sc-if value="{{ g.ph }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{ g.ph }}" style="font-size: 13px; color: #474747; text-align: center; padding: 12px">{{ g.ph }}</span></sc-if>
 </div>
 <div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
-<span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 4px; background: #111111; color: #fafaf9; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Guide</span>{{ g.topic }}</span>
+<span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 6px; background: #111111; color: #ffffff; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Guide</span>{{ g.topic }}</span>
 <b class="gkb-t" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ g.title }}</b>
 <span style="font-size: 14px; line-height: 1.5; color: #474747; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ g.text }}</span>
 <span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #474747"><span style="display: inline-flex; gap: 6px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ g.meta }}</span><sc-if value="{{ g.cta }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 600; color: #111111" aria-hidden="true">{{ g.cta }} →</span></sc-if></span>
@@ -180,15 +182,15 @@ a{color:#111111}a:hover{color:#474747}
 <section id="dokument" class="nh-sec" aria-labelledby="dok-h" style="padding: 56px 0; background: #f5f5f4">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 32px 56px; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 id="dok-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Dokument till projektet</h2>
+<h2 id="dok-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Dokument till projektet</h2>
 <p style="margin: 0; color: #474747">Datablad, ritningar och monteringsanvisningar finns på produktsidan, när de finns för produkten. Du laddar ner dem utan att logga in.</p>
 <p style="margin: 0; color: #474747">Saknar du ett dokument till upphandlingen eller relationshandlingarna? Mejla <a href="mailto:info@svenskabrunnslock.se" style="font-weight: 600">info@svenskabrunnslock.se</a> med produkt och vad du behöver.</p>
 </div>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1.5px solid #111111">
-<li style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #d6d6d4; flex-wrap: wrap"><b style="color: #111111">Datablad och ritningar</b><span style="font-size: 14px; color: #474747">På produktsidan</span></li>
-<li style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #d6d6d4; flex-wrap: wrap"><b style="color: #111111">Monteringsanvisningar</b><span style="font-size: 14px; color: #474747">På produktsidan</span></li>
-<li style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #d6d6d4; flex-wrap: wrap"><b style="color: #111111">Certifikat: ISO 9001, TransQ, Sellihca</b><a href="SvKvalitet.dc.html" style="font-size: 14px; font-weight: 600">Kvalitet och certifieringar</a></li>
-<li style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #d6d6d4; flex-wrap: wrap; align-items: center"><b style="color: #111111">Dokumentbank och EPD</b><span title="Svenska Brunnslock bekräftar vilka dokument som finns" style="display: inline-block; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></li>
+<li style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #e2e2e0; flex-wrap: wrap"><b style="color: #111111">Datablad och ritningar</b><span style="font-size: 14px; color: #474747">På produktsidan</span></li>
+<li style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #e2e2e0; flex-wrap: wrap"><b style="color: #111111">Monteringsanvisningar</b><span style="font-size: 14px; color: #474747">På produktsidan</span></li>
+<li style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #e2e2e0; flex-wrap: wrap"><b style="color: #111111">Certifikat: ISO 9001, TransQ, Sellihca</b><a href="SvKvalitet.dc.html" style="font-size: 14px; font-weight: 600">Kvalitet och certifieringar</a></li>
+<li style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #e2e2e0; flex-wrap: wrap; align-items: center"><b style="color: #111111">Dokumentbank och EPD</b><span title="Svenska Brunnslock bekräftar vilka dokument som finns" style="display: inline-block; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></li>
 </ul>
 </div>
 </section>
@@ -196,27 +198,22 @@ a{color:#111111}a:hover{color:#474747}
 <section id="fragor" class="nh-sec" aria-labelledby="fq-h" style="padding: 56px 0">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 24px 56px; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 id="fq-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Frågor och svar</h2>
+<h2 id="fq-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Frågor och svar</h2>
 <p style="margin: 0; color: #474747">De vanligaste frågorna om leverans, retur, betalning och beställning.</p>
 <a href="SvFragor.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">Alla frågor och svar</a>
 </div>
-<div style="display: flex; flex-direction: column; border-top: 1.5px solid #111111">
-<a class="nh-row" href="SvFrakt.dc.html#exempel" style="display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; text-decoration: none"><b style="font-weight: 600; color: #111111">Vad kostar frakten?</b><span style="font-size: 14px; color: #5c5c5c; white-space: nowrap">Frakt och leverans</span></a>
-<a class="nh-row" href="SvFrakt.dc.html#leveranstid" style="display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; text-decoration: none"><b style="font-weight: 600; color: #111111">Hur lång är leveranstiden?</b><span style="font-size: 14px; color: #5c5c5c; white-space: nowrap">Frakt och leverans</span></a>
-<a class="nh-row" href="SvReturer.dc.html" style="display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; text-decoration: none"><b style="font-weight: 600; color: #111111">Hur lång är er returrätt?</b><span style="font-size: 14px; color: #5c5c5c; white-space: nowrap">Returer</span></a>
-<a class="nh-row" href="SvFragor.dc.html#order" style="display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; text-decoration: none"><b style="font-weight: 600; color: #111111">Hur avbeställer jag min order?</b><span style="font-size: 14px; color: #5c5c5c; white-space: nowrap">Beställning</span></a>
-</div>
+<div class="sb-faqs" style="border-bottom: 1px solid #e2e2e0"><details class="sb-faq" style="border-top: 1px solid #e2e2e0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 12px 0; cursor: pointer; font-weight: 600; font-size: 16px; line-height: 1.4; color: #111111">Vad kostar frakten?</summary><p style="margin: 0 0 16px; color: #474747; max-width: 40em">Frakten räknas på hela ordern och syns på produktsidan och i varukorgen innan du beställer. Samma pris i hela Sverige. <a href="SvFrakt.dc.html#exempel" style="font-weight: 600">Frakt och leverans</a></p></details><details class="sb-faq" style="border-top: 1px solid #e2e2e0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 12px 0; cursor: pointer; font-weight: 600; font-size: 16px; line-height: 1.4; color: #111111">Hur lång är leveranstiden?</summary><p style="margin: 0 0 16px; color: #474747; max-width: 40em">Leveranstiden är 3 till 6 arbetsdagar för lagervaror. Ibland tar det längre tid, och för större beställningar får du leveranstiden i offerten.</p></details><details class="sb-faq" style="border-top: 1px solid #e2e2e0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 12px 0; cursor: pointer; font-weight: 600; font-size: 16px; line-height: 1.4; color: #111111">Hur lång är er returrätt?</summary><p style="margin: 0 0 16px; color: #474747; max-width: 40em">14 dagars ångerrätt från att du tog emot leveransen. <a href="SvReturer.dc.html" style="font-weight: 600">Returer och reklamationer</a></p></details><details class="sb-faq" style="border-top: 1px solid #e2e2e0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 12px 0; cursor: pointer; font-weight: 600; font-size: 16px; line-height: 1.4; color: #111111">Hur avbeställer jag min order?</summary><p style="margin: 0 0 16px; color: #474747; max-width: 40em">Mejla eller ring oss med ordernumret. Har ordern redan skickats tar du emot den och gör sedan en retur.</p></details></div>
 </div>
 </section>
 
 <section style="padding: 0 0 72px">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
-<div class="nh-cta" style="background: #f5f5f4; border-radius: 14px; padding: 32px; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between">
+<div class="nh-cta" style="background: #f5f5f4; border-radius: 10px; padding: 32px; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 6px; max-width: 640px">
-<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 28px; color: #111111">Hittar du inte svaret?</h2>
+<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111; line-height: 1.15">Hittar du inte svaret?</h2>
 <p style="margin: 0; color: #474747">Ring oss på vardagar. Vi går igenom mått, belastning och leverans med dig.</p>
 </div>
-<a class="nh-big" href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 34px; color: #111111; text-decoration: none">0920-52 00 56</a>
+<a class="nh-big" href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 34px; color: #111111; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">0920-52 00 56</a>
 </div>
 </div>
 </section>
@@ -225,7 +222,7 @@ a{color:#111111}a:hover{color:#474747}
 <dc-import name="SvFooter" hint-size="100%,420px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5675}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4947}}'>
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl') }; }
   renderVals() {

@@ -15,7 +15,7 @@
 body{margin:0}
 a{color:#111111}a:hover{color:#474747}
 .st-opt:hover{color:#111111}
-.st-opt:has(input:disabled):hover{color:#a3a3a1}
+.st-opt:has(input:disabled):hover{color:#5c5c5c}
 .st-chip:hover{border-color:#111111!important}
 .st-btn:focus-visible,.st-opt:focus-within{outline:3px solid #111111;outline-offset:2px}
 .ct-faq summary{list-style:none}.ct-faq summary::-webkit-details-marker{display:none}
@@ -27,6 +27,10 @@ a{color:#111111}a:hover{color:#474747}
 :is(a,button)[style*="background: #111111"][style*="min-height"]:hover{background:#333333 !important;color:#ffffff !important}
 :is(a,button)[style*="border: 1.5px solid #111111"][style*="background: #ffffff"][style*="min-height"]:hover{background:#f5f5f4 !important}
 :is(a,button)[aria-disabled="true"],button:disabled{background:#ececea !important;color:#5c5c5c !important;border-color:#ececea !important;cursor:not-allowed}
+
+/* Toteutuslista I02 ja I28 (4.12.2026): otsikot mobiilissa, summat tabular-nums */
+body{font-variant-numeric:tabular-nums}
+@media (max-width: 760px){h1{font-size:34px !important;line-height:1.1 !important}h2[style*="font-size: 32px"]{font-size:26px !important}}
 </style>
 </helmet>
 <div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
@@ -41,7 +45,7 @@ a{color:#111111}a:hover{color:#474747}
 </nav>
 
 <header style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
-<h1 class="st-h1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.08; letter-spacing: -0.015em; color: #111111">{{ title }}</h1>
+<h1 class="st-h1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.08; letter-spacing: -0.015em; color: #111111">{{ title }}</h1>
 <p style="margin: 0; font-size: 18px; color: #474747">{{ lead }}<sc-if value="{{ introDraft }}" hint-placeholder-val="{{ false }}"> <span title="{{ t.draftTitle }}" style="{{ badgeStyle }}">{{ t.draft }}</span></sc-if></p>
 <sc-if value="{{ hasGuide }}" hint-placeholder-val="{{ false }}"><a href="{{ guideHref }}" onClick="{{ openGuide }}" style="align-self: flex-start; display: flex; align-items: center; gap: 16px; min-height: 56px; margin-top: 6px; padding: 8px 12px 8px 16px; border-radius: 10px; border: 1.5px solid #111111; text-decoration: none; background: #f5f5f4"><span style="display: flex; flex-direction: column; line-height: 1.35"><b style="font-size: 16px; color: #111111">{{ guideTitle }}</b><span style="font-size: 14px; color: #474747">{{ guideText }}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></sc-if>
 </header>
@@ -49,7 +53,10 @@ a{color:#111111}a:hover{color:#474747}
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px">
 <sc-for list="{{ home }}" as="h" hint-placeholder-count="6">
-<a href="{{ h.href }}" style="border: 1px solid #e2e2e0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; background: #ffffff">
+<a href="{{ h.href }}" style="border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; background: #ffffff">
+<sc-if value="{{ h.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ h.img }}" alt="{{ h.imgAlt }}" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #ececea; border-bottom: 1px solid #e2e2e0"></sc-if>
+<sc-if value="{{ h.noImg }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="aspect-ratio: 4 / 3; background: #ececea; border-bottom: 1.5px dashed #b9b9b7"></div></sc-if>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 8px">
 <b style="font-family: Archivo, Inter, sans-serif; font-size: 22px; line-height: 1.2; color: #111111">{{ h.label }}</b>
 <span style="font-size: 14px; color: #5c5c5c">{{ h.count }}</span>
 <span style="font-size: 15px; color: #474747">{{ h.subs }}</span>
@@ -64,7 +71,7 @@ a{color:#111111}a:hover{color:#474747}
 <aside aria-label="{{ t.asideAria }}" style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
 
 <nav class="m-cats" data-kids="{{ hasKidsS }}" aria-labelledby="cat-h" style="border: 1px solid #e2e2e0; border-radius: 10px; padding: 24px">
-<sc-if value="{{ hasBack }}" hint-placeholder-val="{{ false }}"><a class="m-hide" href="{{ backHrefD }}" onClick="{{ backGoD }}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin: -8px 0 8px; font-size: 14px; font-weight: 600; text-decoration: none; color: #111111"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>{{ backLabelD }}</a><a class="m-back" href="{{ backHref }}" onClick="{{ backGo }}" style="display: none; align-items: center; gap: 6px; min-height: 40px; margin: -8px 0 8px; font-size: 14px; font-weight: 600; text-decoration: none; color: #111111"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>{{ backLabel }}</a></sc-if>
+<sc-if value="{{ hasBack }}" hint-placeholder-val="{{ false }}"><a class="m-hide" href="{{ backHrefD }}" onClick="{{ backGoD }}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: -8px 0 8px; font-size: 14px; font-weight: 600; text-decoration: none; color: #111111"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>{{ backLabelD }}</a><a class="m-back" href="{{ backHref }}" onClick="{{ backGo }}" style="display: none; align-items: center; gap: 6px; min-height: 44px; margin: -8px 0 8px; font-size: 14px; font-weight: 600; text-decoration: none; color: #111111"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>{{ backLabel }}</a></sc-if>
 <h2 id="cat-h" style="margin: 0 0 8px; padding-bottom: 14px; border-bottom: 1px solid #e2e2e0; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #111111"><a href="{{ catHref }}" onClick="{{ catGo }}" aria-current="{{ catCurrent }}" style="color: inherit; text-decoration: none">{{ catLabel }}</a></h2>
 <ul style="margin: 0; padding: 0; list-style: none">
 <sc-for list="{{ subs }}" as="s" hint-placeholder-count="8">
@@ -92,7 +99,7 @@ a{color:#111111}a:hover{color:#474747}
 </sc-for>
 </div>
 <sc-if value="{{ f.hasOther }}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{ f.toggleOther }}" aria-expanded="{{ f.otherOpen }}" style="align-self: flex-start; border: 0; background: none; padding: 0; min-height: 32px; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer">{{ t.otherSize }}</button>
+<button type="button" onClick="{{ f.toggleOther }}" aria-expanded="{{ f.otherOpen }}" style="align-self: flex-start; border: 0; background: none; padding: 0; min-height: 44px; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer">{{ t.otherSize }}</button>
 <sc-if value="{{ f.otherOpenB }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; gap: 6px; align-items: center">
 <sc-for list="{{ f.fields }}" as="x" hint-placeholder-count="1">
@@ -139,16 +146,16 @@ a{color:#111111}a:hover{color:#474747}
 <sc-if value="{{ hasActive }}" hint-placeholder-val="{{ false }}">
 <div role="group" aria-label="{{ t.activeAria }}" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
 <sc-for list="{{ active }}" as="a" hint-placeholder-count="2">
-<button type="button" onClick="{{ a.remove }}" aria-label="{{ a.aria }}" style="min-height: 36px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid #111111; border-radius: 999px; background: #ffffff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ a.label }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<button type="button" onClick="{{ a.remove }}" aria-label="{{ a.aria }}" style="min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid #111111; border-radius: 999px; background: #ffffff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{ a.label }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </sc-for>
-<button type="button" onClick="{{ reset }}" style="border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer; min-height: 36px">{{ t.clearAll }}</button>
+<button type="button" onClick="{{ reset }}" style="border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer; min-height: 44px">{{ t.clearAll }}</button>
 </div>
 </sc-if>
 <sc-if value="{{ hasMissing }}" hint-placeholder-val="{{ false }}">
-<p role="status" style="margin: 0; padding: 10px 14px; border: 1.5px dashed #bdbdbb; border-radius: 8px; font-size: 14px; color: #474747">{{ missingTxt }}</p>
+<p role="status" style="margin: 0; padding: 10px 14px; border: 1.5px dashed #bdbdbb; border-radius: 10px; font-size: 14px; color: #474747">{{ missingTxt }}</p>
 </sc-if>
 <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
-<div style="border: 1.5px dashed #bdbdbb; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+<div style="border: 1.5px dashed #bdbdbb; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
 <b style="font-size: 18px; color: #111111">{{ t.emptyH }}</b>
 <span style="color: #474747">{{ t.emptyT }}</span>
 <button type="button" onClick="{{ reset }}" style="min-height: 44px; padding: 0 18px; border-radius: 6px; border: 1.5px solid #111111; background: #ffffff; font: inherit; font-weight: 600; cursor: pointer; color: #111111">{{ t.clearF }}</button>
@@ -162,7 +169,7 @@ a{color:#111111}a:hover{color:#474747}
 <sc-if value="{{ hasMore }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ more }}" style="align-self: center; min-height: 48px; padding: 0 24px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; cursor: pointer">{{ moreLabel }}</button></sc-if>
 <sc-if value="{{ hasText }}" hint-placeholder-val="{{ false }}">
 <div class="ct" style="margin-top: 40px; padding-top: 32px; border-top: 1px solid #e2e2e0; max-width: 760px; display: flex; flex-direction: column; gap: 14px">
-<h2 class="ct-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; color: #111111">{{ ctH }}</h2>
+<h2 class="ct-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; letter-spacing: -0.01em; color: #111111">{{ ctH }}</h2>
 <div id="ct-body" style="display: flex; flex-direction: column; gap: 14px">
 <sc-for list="{{ ctBlocks }}" as="b" hint-placeholder-count="4">
 <sc-if value="{{ b.badge }}" hint-placeholder-val="{{ false }}"><span title="{{ t.draftTitle }}" style="{{ b.badgeStyle }}">{{ t.draftLong }}</span></sc-if>
@@ -175,7 +182,7 @@ a{color:#111111}a:hover{color:#474747}
 <sc-if value="{{ ctLong }}" hint-placeholder-val="{{ false }}"><button type="button" class="ct-more" aria-expanded="{{ ctOpenS }}" aria-controls="ct-body" onClick="{{ ctToggle }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; cursor: pointer">{{ ctMore }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="{{ ctChevron }}"><path d="m6 9 6 6 6-6"/></svg></button></sc-if>
 <sc-if value="{{ hasFaq }}" hint-placeholder-val="{{ false }}">
 <div class="ct-faq" style="margin-top: 24px; display: flex; flex-direction: column">
-<h3 style="margin: 0 0 8px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.25; color: #111111">{{ t.faqH }}</h3>
+<h3 style="margin: 0 0 8px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 21px; line-height: 1.25; color: #111111">{{ t.faqH }}</h3>
 <sc-for list="{{ faq }}" as="f" hint-placeholder-count="3">
 <details style="border-top: 1px solid #e2e2e0">
 <summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 12px 0; cursor: pointer; font-weight: 600; font-size: 16px; line-height: 1.4; color: #111111">{{ f.q }}</summary>
@@ -193,7 +200,7 @@ a{color:#111111}a:hover{color:#474747}
 <sc-if value="{{ gOpen }}" hint-placeholder-val="{{ false }}">
 <aside role="dialog" aria-modal="false" aria-labelledby="gp-h" style="position: fixed; top: 0; right: 0; bottom: 0; width: min(100%, 420px); z-index: 50; background: #ffffff; border-left: 1.5px solid #111111; box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12); display: flex; flex-direction: column; gap: 16px; padding: 24px; overflow-y: auto; box-sizing: border-box">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="font-size: 13px; font-weight: 600; color: #5c5c5c">{{ g.stepTxt }}</span><button type="button" onClick="{{ g.close }}" style="min-height: 44px; padding: 0 12px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; cursor: pointer; color: #111111">{{ t.close }}</button></div>
-<h2 id="gp-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; color: #111111">{{ g.title }}</h2>
+<h2 id="gp-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.2; color: #111111">{{ g.title }}</h2>
 <p style="margin: 0; font-size: 15px; color: #474747">{{ g.help }}</p>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="3">
@@ -225,9 +232,9 @@ const TXT = {
     missing: (n, f) => n + (n === 1 ? ' produkt saknar uppgift om ' : ' produkter saknar uppgift om ') + f.toLowerCase() + ' och visas inte med filtret.',
     emptyH: 'Inga produkter matchar.', emptyT: 'Ta bort något filter eller sök på något annat. Du kan också ringa oss på 0920-52 00 56.',
     sizes: (n) => n + ' storlekar', sizesList: (s) => 'Storlekar: ' + s, from: 'från ', quote: 'Pris på offert', someQuote: 'Vissa storlekar på offert', incl: 'inkl. moms', exkl: 'exkl. moms', noCls: 'Klass saknas',
-    f: { ring: 'Passar ring (innermått)', open: 'Fri öppning', inner: 'Invändigt mått', model: 'Modell', h: 'Höjd', mat: 'Material', cls: 'Belastningsklass' },
-    fit: { ring: (a, b) => 'Passar ring ' + (a === b ? a : a + ' till ' + b) + ' mm', open: (s) => 'Fri öppning ' + s + ' mm', inner: (s) => 'Invändigt ' + s + ' mm', h: (s) => 'Höjd ' + s + ' mm' },
-    kg: (a, b) => (a === b ? a : a + ' till ' + b) + ' kg', ph: { w: 'Bredd', l: 'Längd', mm: 'mm, t.ex. 600' }, chipH: (v) => 'Höjd ' + v + ' mm', chipRing: (v) => 'Passar ' + v + ' mm',
+    f: { ring: 'Passar ring', open: 'Fri öppning', inner: 'Invändigt mått', model: 'Modell', h: 'Höjd', mat: 'Material', cls: 'Belastningsklass' },
+    fit: { ring: (a, b) => 'Passar ring ' + (a === b ? a : a + '-' + b) + ' mm', open: (s) => 'Fri öppning ' + s + ' mm', inner: (s) => 'Invändigt ' + s + ' mm', h: (s) => 'Höjd ' + s + ' mm' },
+    kg: (a, b) => (a === b ? a : a + '-' + b) + ' kg', ph: { w: 'Bredd', l: 'Längd', mm: 'mm, t.ex. 600' }, chipH: (v) => 'Höjd ' + v + ' mm', chipRing: (v) => 'Passar ' + v + ' mm',
     removeAria: (x) => 'Ta bort filter ' + x,
     countCat: (n, s) => n + ' produkter i ' + s + ' produktgrupper', ctH: (x) => 'Om ' + x.toLowerCase(), more2: 'Läs mer', less: 'Visa mindre', faqH: 'Vanliga frågor',
     draft: 'Utkast', draftLong: 'Utkast (Genero)', draftTitle: 'Textutkast av Genero, granskas av Svenska Brunnslock' },
@@ -238,7 +245,7 @@ const TXT = {
     missing: (n, f) => n + ' tuotteelta puuttuu tieto: ' + f.toLowerCase() + '. Niitä ei näytetä suodattimen kanssa.',
     emptyH: 'Yksikään tuote ei vastaa valintoja.', emptyT: 'Poista jokin suodatin tai hae muulla sanalla. Voit myös soittaa meille: 0920-52 00 56.',
     sizes: (n) => n + ' kokoa', sizesList: (s) => 'Koot: ' + s, from: 'alkaen ', quote: 'Hinta tarjouksella', someQuote: 'Osa koista tarjouksella', incl: 'sis. alv', exkl: 'alv 0', noCls: 'Luokka puuttuu',
-    f: { ring: 'Sopii renkaaseen (sisämitta)', open: 'Vapaa aukko', inner: 'Sisämitta', model: 'Malli', h: 'Korkeus', mat: 'Materiaali', cls: 'Kuormitusluokka' },
+    f: { ring: 'Sopii renkaaseen', open: 'Vapaa aukko', inner: 'Sisämitta', model: 'Malli', h: 'Korkeus', mat: 'Materiaali', cls: 'Kuormitusluokka' },
     fit: { ring: (a, b) => 'Sopii renkaaseen ' + (a === b ? a : a + '-' + b) + ' mm', open: (s) => 'Vapaa aukko ' + s + ' mm', inner: (s) => 'Sisämitta ' + s + ' mm', h: (s) => 'Korkeus ' + s + ' mm' },
     kg: (a, b) => (a === b ? a : a + '-' + b) + ' kg', ph: { w: 'Leveys', l: 'Pituus', mm: 'mm, esim. 600' }, chipH: (v) => 'Korkeus ' + v + ' mm', chipRing: (v) => 'Sopii ' + v + ' mm',
     removeAria: (x) => 'Poista suodatin ' + x,
@@ -408,13 +415,13 @@ class Component extends DCLogic {
       const opts = uni.map((o) => ({ v: o.v, n: valCount(d, pool, o.v) }));
       const sel = Array.isArray(F[k]) ? F[k] : F[k] && typeof F[k] !== 'object' ? [String(F[k])] : [];
       const setF = (val) => this.setState({ f: Object.assign({}, F, { [k]: val }), limit: 24 });
-      const btn = (onB, off) => 'min-height: 36px; min-width: 48px; padding: 0 10px; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 600; ' + (onB ? 'cursor: pointer; border: 1.5px solid #111111; background: #111111; color: #ffffff;' : off ? 'cursor: not-allowed; border: 1.5px dashed #d4d4d2; background: #f7f7f6; color: #a3a3a1;' : 'cursor: pointer; border: 1.5px solid #bdbdbb; background: #ffffff; color: #111111;');
+      const btn = (onB, off) => 'min-height: 36px; min-width: 48px; padding: 0 10px; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 600; ' + (onB ? 'cursor: pointer; border: 1.5px solid #111111; background: #111111; color: #ffffff;' : off ? 'cursor: not-allowed; border: 1.5px dashed #e2e2e0; background: #ececea; color: #5c5c5c;' : 'cursor: pointer; border: 1.5px solid #bdbdbb; background: #ffffff; color: #111111;');
       const isButtons = d.kind !== 'list';
       const single = d.kind === 'size1' || d.kind === 'btn' || d.kind === 'size2';
       const otherOpen = !!O[k];
       filters.push({
         id: k, label: T.f[k], isButtons: isButtons, isList: !isButtons,
-        opts: opts.map((o) => { const onO = sel.indexOf(o.v) >= 0, off = o.n === 0 && !onO; return { label: d.kind === 'size1' ? o.v : d.label(o.v), text: d.text ? d.text(o.v) : '', count: '(' + o.n + ')', aria: (d.kind === 'size1' ? o.v + ' mm' : d.label(o.v)) + ', ' + T.count(o.n), on: onO, off: off, btnStyle: btn(onO, off), optStyle: off ? 'color: #a3a3a1; cursor: not-allowed;' : 'cursor: pointer;', subStyle: off ? 'color: #a3a3a1' : 'color: #5c5c5c',
+        opts: opts.map((o) => { const onO = sel.indexOf(o.v) >= 0, off = o.n === 0 && !onO; return { label: d.kind === 'size1' ? o.v : d.label(o.v), text: d.text ? d.text(o.v) : '', count: '(' + o.n + ')', aria: (d.kind === 'size1' ? o.v + ' mm' : d.label(o.v)) + ', ' + T.count(o.n), on: onO, off: off, btnStyle: btn(onO, off), optStyle: off ? 'color: #5c5c5c; cursor: not-allowed;' : 'cursor: pointer;', subStyle: off ? 'color: #5c5c5c' : 'color: #5c5c5c',
           toggle: () => off ? null : setF(single ? (onO ? null : o.v) : (onO ? sel.filter((x) => x !== o.v) : sel.concat([o.v]))) }; }),
         hasOther: d.kind === 'size2', otherOpen: String(otherOpen), otherOpenB: otherOpen, hasHow: false,
         toggleOther: () => this.setState({ other: Object.assign({}, O, { [k]: !otherOpen }) }),
@@ -527,7 +534,7 @@ class Component extends DCLogic {
     const tx = SEARCH ? null : TX[cat.id + (sub ? '/' + sub : '')];
     const tl = tx && tx[LANG] && tx[LANG].intro ? tx[LANG] : null;
     const wc = (b) => ((b.x || (b.items || []).join(' ')).match(/[0-9A-Za-zÅÄÖåäöÉé]+/g) || []).length;
-    const badgeStyle = 'display: inline-block; vertical-align: 2px; padding: 1px 8px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-family: Inter, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6';
+    const badgeStyle = 'display: inline-block; vertical-align: 2px; padding: 1px 8px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-family: Inter, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6';
     const ctBlocks = [];
     let ctLong = false;
     if (tl) {
@@ -556,7 +563,7 @@ class Component extends DCLogic {
         if (!S.gOpen || !GA) return {};
         const D = GDEF[S.gId], st = S.gStep || 0, q = D.qs[st];
         const setA = (v) => this.setState({ gA: Object.assign({}, GA, { [q.id]: v }), gStep: Math.min(st + 1, D.qs.length - 1) });
-        const ost = (on) => 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; min-height: 56px; padding: 10px 14px; border-radius: 8px; font: inherit; cursor: pointer; color: #111111; ' + (on ? 'border: 2px solid #111111; background: #f5f5f4' : 'border: 1px solid #bdbdbb; background: #ffffff');
+        const ost = (on) => 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; min-height: 56px; padding: 10px 14px; border-radius: 10px; font: inherit; cursor: pointer; color: #111111; ' + (on ? 'border: 2px solid #111111; background: #f5f5f4' : 'border: 1px solid #bdbdbb; background: #ffffff');
         const opts = q.sizes ? q.sizes(GA).map((v) => ({ v: v, l: v + ' mm', t: '' })) : q.opts;
         return { stepTxt: L2('Fråga ', 'Kysymys ') + (st + 1) + L2(' av ', ' / ') + D.qs.length, title: q.title, help: q.help,
           opts: opts.map((o) => ({ label: o.l, text: o.t, on: String(GA[q.id] === o.v), style: ost(GA[q.id] === o.v), pick: () => setA(GA[q.id] === o.v ? null : o.v) }))

@@ -11,6 +11,11 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
+/* Lohkokirjasto 4.12. P2: FAQ (I11), På sidan (I12) */
+.sb-faq summary{list-style:none}.sb-faq summary::-webkit-details-marker{display:none}
+.sb-faq summary::after{content:"+";flex:none;font-size:22px;line-height:1;font-weight:400;color:#474747}.sb-faq[open] summary::after{content:"\2212"}
+.np-toc a[aria-current="true"]{background:#f5f5f4;font-weight:600}
+@media (max-width: 760px){.np-toc a[aria-current="true"]{background:#111111 !important;color:#ffffff !important;border-color:#111111 !important}}
 /* Lohkokirjasto 4.12.: I01 painikkeet, I15 kentat, I18 globaali fokusrengas */
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #111111;outline-offset:2px}
 .sb-b1:hover{background:#474747 !important;color:#ffffff !important}
@@ -62,91 +67,46 @@ a{color:#111111}a:hover{color:#474747}
 <nav class="np-toc" aria-labelledby="toc-h" style="display: flex; flex-direction: column; gap: 8px">
 <h2 id="toc-h" style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">På sidan</h2>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px">
-<li><a href="#angra" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px; font-weight: 600">Ångra köpet</a></li><li><a href="#kostnad" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Vad returen kostar</a></li><li><a href="#reklamation" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Reklamation</a></li><li><a href="#transportskada" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Transportskada</a></li><li><a href="#kontakt" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Kontakt</a></li>
+<li><a href="#angra" aria-current="true" aria-current="true" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px; font-weight: 600">Ångra köpet</a></li><li><a href="#kostnad" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Vad returen kostar</a></li><li><a href="#reklamation" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Reklamation</a></li><li><a href="#transportskada" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Transportskada</a></li><li><a href="#kontakt" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Kontakt</a></li>
 </ul>
 </nav>
-<div class="np-hide" style="border: 1px solid #e2e2e0; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<div class="np-hide" style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
 <b style="font-family: Archivo, Inter, sans-serif; font-size: 17px; color: #111111">Retur eller reklamation?</b>
 <span style="font-size: 14px; color: #474747">Mejla med ordernummer, namn och vilken produkt det gäller.</span>
-<a href="tel:+46920520056" style="font-weight: 700; font-size: 18px; text-decoration: none">0920-52 00 56</a>
-<a href="mailto:kundservice@svenskabrunnslock.se" style="font-size: 14px; font-weight: 600">Mejla kundservice</a>
+<a href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">0920-52 00 56</a>
+<a href="mailto:kundservice@svenskabrunnslock.se" style="font-size: 14px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">Mejla kundservice</a>
 </div>
 </aside>
 
 <div style="flex: 999 1 560px; min-width: 0; max-width: 820px">
 
 <section id="angra" class="np-sec" aria-labelledby="angra-h" style="padding: 48px 0 56px; display: flex; flex-direction: column; gap: 18px">
-<h2 id="angra-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Ångra köpet inom 14 dagar</h2>
+<h2 id="angra-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #111111">Ångra köpet inom 14 dagar</h2>
 <p style="margin: 0; color: #474747; max-width: 40em">Som privatperson har du 14 dagars ångerrätt, räknat från dagen du tog emot leveransen.</p>
 <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; max-width: 40em"><li>Gäller inte beställningsvaror, måttbeställda eller kapade varor, eller varor där det står ett undantag.</li><li>Varan ska vara oanvänd och ligga i hel originalförpackning. Använd ett ytteremballage när du skickar tillbaka den.</li><li>Du betalar returfrakten själv. Har vi skickat fel vara står vi för den.</li></ul>
 <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; max-width: 44em"><li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #e2e2e0"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #111111; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px">1</span><span><b style="color: #111111">Mejla oss inom 14 dagar</b> med ordernummer, namn och vilken produkt det gäller.</span></li><li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #e2e2e0"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #111111; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px">2</span><span><b style="color: #111111">Du får fraktsedlar</b> för returen från oss.</span></li><li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #e2e2e0"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #111111; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px">3</span><span><b style="color: #111111">Skicka varan inom 14 dagar</b> från att du fick fraktsedlarna. Skicka som företagspaket, styckegods eller pall. Vi hämtar inte paket som lämnats hos ombud.</span></li><li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #e2e2e0"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #111111; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px">4</span><span><b style="color: #111111">Vi betalar tillbaka</b> inom 30 dagar när vi har fått och kontrollerat varan.</span></li></ol>
 </section>
 <section id="kostnad" class="np-sec" aria-labelledby="kostnad-h" style="padding: 56px 0; border-top: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 18px">
-<h2 id="kostnad-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Vad returen kostar</h2>
-<div style="border-top: 1.5px solid #111111"><div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; align-items: baseline">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<b style="font-family: Archivo, Inter, sans-serif; font-size: 19px; color: #111111">Paket</b>
-<span style="font-size: 15px; color: #474747">Lock och mindre brunnslock som inte är skrymmande.</span>
-</div>
-<div class="np-price" style="flex: 0 0 200px; text-align: right; display: flex; flex-direction: column; gap: 2px">
-<span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111">172 kr</span>
-<span style="font-size: 13px; color: #5c5c5c"></span>
-</div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; align-items: baseline">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<b style="font-family: Archivo, Inter, sans-serif; font-size: 19px; color: #111111">Styckegods</b>
-<span style="font-size: 15px; color: #474747">Större, skrymmande paket.</span>
-</div>
-<div class="np-price" style="flex: 0 0 200px; text-align: right; display: flex; flex-direction: column; gap: 2px">
-<span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111">725 kr</span>
-<span style="font-size: 13px; color: #5c5c5c"></span>
-</div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; align-items: baseline">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<b style="font-family: Archivo, Inter, sans-serif; font-size: 19px; color: #111111">Pall</b>
-<span style="font-size: 15px; color: #474747">Till exempel vattenmätarbrunnar och gjutjärnsbetäckningar.</span>
-</div>
-<div class="np-price" style="flex: 0 0 200px; text-align: right; display: flex; flex-direction: column; gap: 2px">
-<span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111">1 050 kr</span>
-<span style="font-size: 13px; color: #5c5c5c"></span>
-</div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; align-items: baseline">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<b style="font-family: Archivo, Inter, sans-serif; font-size: 19px; color: #111111">Specialtransport</b>
-<span style="font-size: 15px; color: #474747">Stora eller ovanliga leveranser.</span>
-</div>
-<div class="np-price" style="flex: 0 0 200px; text-align: right; display: flex; flex-direction: column; gap: 2px">
-<span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111">Offert</span>
-<span style="font-size: 13px; color: #5c5c5c">vi återkommer med pris</span>
-</div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; align-items: baseline">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<b style="font-family: Archivo, Inter, sans-serif; font-size: 19px; color: #111111">Outlöst gods</b>
-<span style="font-size: 15px; color: #474747">Försändelse som inte hämtats ut.</span>
-</div>
-<div class="np-price" style="flex: 0 0 200px; text-align: right; display: flex; flex-direction: column; gap: 2px">
-<span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111">195 kr</span>
-<span style="font-size: 13px; color: #5c5c5c">+ returfrakt</span>
-</div>
-</div></div>
-<p style="margin: 0; font-size: 14px; color: #474747; max-width: 40em">Returpriserna kommer från nuvarande villkor och ska stämmas av mot den nya fraktmodellen. <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></p>
+<h2 id="kostnad-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #111111">Vad returen kostar</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px"><div style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><b style="color: #111111">Paket</b><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111; font-variant-numeric: tabular-nums">{{ rPaket }}</span><span style="font-size: 13px; color: #5c5c5c">{{ vatL }}</span><span style="font-size: 14px; color: #474747">Lock och mindre brunnslock som inte är skrymmande.</span></div><div style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><b style="color: #111111">Styckegods</b><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111; font-variant-numeric: tabular-nums">{{ rStycke }}</span><span style="font-size: 13px; color: #5c5c5c">{{ vatL }}</span><span style="font-size: 14px; color: #474747">Större, skrymmande paket.</span></div><div style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><b style="color: #111111">Pall</b><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111; font-variant-numeric: tabular-nums">{{ rPall }}</span><span style="font-size: 13px; color: #5c5c5c">{{ vatL }}</span><span style="font-size: 14px; color: #474747">Till exempel vattenmätarbrunnar och gjutjärnsbetäckningar.</span></div><div style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><b style="color: #111111">Specialtransport</b><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111; font-variant-numeric: tabular-nums">Offert</span><span style="font-size: 13px; color: #5c5c5c">vi återkommer med pris</span><span style="font-size: 14px; color: #474747">Stora eller ovanliga leveranser.</span></div><div style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><b style="color: #111111">Outlöst gods</b><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111; font-variant-numeric: tabular-nums">{{ rOutlost }}</span><span style="font-size: 13px; color: #5c5c5c">{{ vatL }} + returfrakt</span><span style="font-size: 14px; color: #474747">Försändelse som inte hämtats ut.</span></div></div>
+<p style="margin: 0; font-size: 14px; color: #474747; max-width: 40em">{{ vatNote }} Returpriserna kommer från nuvarande villkor och ska stämmas av mot den nya fraktmodellen. <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></p>
 </section>
 <section id="reklamation" class="np-sec" aria-labelledby="reklamation-h" style="padding: 56px 0; border-top: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 18px">
-<h2 id="reklamation-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Reklamation: fel eller skadad vara</h2>
+<h2 id="reklamation-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #111111">Reklamation: fel eller skadad vara</h2>
 <p style="margin: 0; color: #474747; max-width: 40em">Kontakta oss så snart du upptäcker felet. Skicka en kort, skriftlig beskrivning av vad som är fel och hur det uppstod, och bifoga 4 till 5 bilder.</p>
-<h3 style="margin: 0; padding-top: 8px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 21px; color: #111111">Bilderna ska visa</h3>
+<h3 style="margin: 0; padding-top: 8px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 21px; line-height: 1.25; color: #111111">Bilderna ska visa</h3>
 <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; max-width: 40em"><li>felet tydligt på minst en bild</li><li>hela varan på minst en bild</li><li>emballaget från alla sidor, och etiketterna på emballaget</li></ul>
 <p style="margin: 0; color: #474747; max-width: 40em">Vi svarar inom några dagar. Konstaterar vi att varan är felaktig ersätter vi den med en ny eller likvärdig vara. Är du ändå inte nöjd får du pengarna tillbaka. Returfrakten betalar du tills reklamationen är godkänd.</p>
-<p style="margin: 0; color: #474747; max-width: 40em">Reklamationen hanteras av [namn, roll] <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></p>
+<p style="margin: 0; color: #474747; max-width: 40em">Reklamationen hanteras av <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6">[namn, roll]</span></p>
 </section>
 <section id="transportskada" class="np-sec" aria-labelledby="transportskada-h" style="padding: 56px 0; border-top: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 18px">
-<h2 id="transportskada-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Transportskada</h2>
-<div style="border: 1.5px solid #111111; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; max-width: 44em"><b style="color: #111111">Titta på godset innan chauffören åker</b><span style="color: #474747">En transportskada ska skrivas på fraktsedeln tillsammans med chauffören. Den kan inte anmälas i efterhand. Fotografera skadan, även om den syns först när emballaget är borta, och kontakta oss senast 14 dagar efter leveransen.</span></div>
+<h2 id="transportskada-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #111111">Transportskada</h2>
+<div style="border: 1.5px solid #111111; border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; max-width: 44em"><b style="color: #111111">Titta på godset innan chauffören åker</b><span style="color: #474747">En transportskada ska skrivas på fraktsedeln tillsammans med chauffören. Den kan inte anmälas i efterhand. Fotografera skadan, även om den syns först när emballaget är borta, och kontakta oss senast 14 dagar efter leveransen.</span></div>
 <div style="display: flex; gap: 12px 24px; flex-wrap: wrap; align-items: center"><a href="SvFrakt.dc.html#ta-emot" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Frakt och leverans</a></div>
 </section>
 <section id="kontakt" class="np-sec" aria-labelledby="kontakt-h" style="padding: 56px 0 72px; border-top: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 18px">
-<h2 id="kontakt-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Kontakta oss om en retur</h2>
-<div class="np-cta" style="background: #f5f5f4; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 14px"><h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111">Mejla eller ring kundservice</h3><p style="margin: 0; color: #474747; max-width: 40em">Uppge ordernummer, namn och vilken produkt det gäller. Ring oss på vardagar på 0920-52 00 56.</p><div style="display: flex; gap: 12px 24px; flex-wrap: wrap; align-items: center"><a class="sb-b1" href="mailto:kundservice@svenskabrunnslock.se" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none">Mejla kundservice</a><a href="SvKopvillkor.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Köpvillkor</a></div></div>
+<h2 id="kontakt-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #111111">Kontakta oss om en retur</h2>
+<div class="np-cta" style="background: #f5f5f4; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 14px"><h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.15; color: #111111">Mejla eller ring kundservice</h3><p style="margin: 0; color: #474747; max-width: 40em">Uppge ordernummer, namn och vilken produkt det gäller. Ring oss på vardagar på 0920-52 00 56.</p><div style="display: flex; gap: 12px 24px; flex-wrap: wrap; align-items: center"><a class="sb-b1" href="mailto:kundservice@svenskabrunnslock.se" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none">Mejla kundservice</a><a href="SvKopvillkor.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Köpvillkor</a></div></div>
 </section>
 
 </div>
@@ -165,11 +125,15 @@ a{color:#111111}a:hover{color:#474747}
 <dc-import name="SvFooter" hint-size="100%,420px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3727}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3509}}'>
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl'), tab: 'privat' }; }
   renderVals() {
-    return { cart: (typeof window !== 'undefined' && window.SBCart) ? window.SBCart.count() : 0, vat: this.state.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); } };
+    const ex = this.state.vat === 'exkl';
+    const kr = (n) => Math.round(ex ? n / 1.25 : n).toLocaleString('sv-SE').replace(/\s/g, '\u00a0') + '\u00a0kr';
+    return { cart: (typeof window !== 'undefined' && window.SBCart) ? window.SBCart.count() : 0, vat: this.state.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); },
+      rPaket: kr(172), rStycke: kr(725), rPall: kr(1050), rOutlost: kr(195), vatL: ex ? 'exkl. moms' : 'inkl. moms',
+      vatNote: ex ? 'Priserna visas exkl. moms.' : 'Priserna är inkl. moms.' };
   }
 }
 </script>

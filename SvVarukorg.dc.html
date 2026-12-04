@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Varukorg</title>
 <script src="./support.js"></script>
+<link rel="stylesheet" href="./mobile.css">
 <script src="./catalog.js"></script>
 <script src="./catalog-product.js"></script>
 </head>
@@ -20,13 +21,17 @@ a{color:#111111}a:hover{color:#474747}
 :is(a,button)[style*="background: #111111"][style*="min-height"]:hover{background:#333333 !important;color:#ffffff !important}
 :is(a,button)[style*="border: 1.5px solid #111111"][style*="background: #ffffff"][style*="min-height"]:hover{background:#f5f5f4 !important}
 :is(a,button)[aria-disabled="true"],button:disabled{background:#ececea !important;color:#5c5c5c !important;border-color:#ececea !important;cursor:not-allowed}
+
+/* Toteutuslista I02 ja I28 (4.12.2026): otsikot mobiilissa, summat tabular-nums */
+body{font-variant-numeric:tabular-nums}
+@media (max-width: 760px){h1{font-size:34px !important;line-height:1.1 !important}h2[style*="font-size: 32px"]{font-size:26px !important}}
 </style>
 </helmet>
 <div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
 <dc-import name="SvHeader" cart="{{ count }}" vat="{{ vat }}" on-vat="{{ setVat }}" hint-size="100%,180px"></dc-import>
 <main style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 80px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
-<h1 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 40px; color: #111111">Varukorg</h1>
+<h1 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.08; color: #111111">Varukorg</h1>
 <a href="SvSortiment.dc.html?kat=lock&amp;sub=latta" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Fortsätt handla</a>
 </div>
 
@@ -34,14 +39,14 @@ a{color:#111111}a:hover{color:#474747}
 
 <section aria-label="Produkter i varukorgen" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
 <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
-<div style="border: 1.5px dashed #bdbdbb; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<div role="status" style="border: 1.5px dashed #bdbdbb; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
 <b style="font-size: 18px; color: #111111">Varukorgen är tom.</b>
 <a href="SvSortiment.dc.html?kat=lock&amp;sub=latta" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 6px; border: 1.5px solid #111111; font-weight: 600; text-decoration: none; color: #111111; background: #ffffff">Till lätta brunnslock</a>
 </div>
 </sc-if>
 <sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
 <div style="display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 20px; align-items: start; padding: 20px 0; border-bottom: 1px solid #e2e2e0">
-<div role="img" aria-label="{{ l.img }}" style="aspect-ratio: 1; border: 1.5px dashed #b9b9b7; background: #ececea; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #474747">Bild</div>
+<div role="img" aria-label="{{ l.img }}" style="aspect-ratio: 1; border: 1.5px dashed #b9b9b7; background: #ececea; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #474747">Bild</div>
 <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
 <a href="{{ l.href }}" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 18px; text-decoration: none; color: #111111">{{ l.name }}</a>
 <span style="font-size: 14px; color: #474747">{{ l.meta }}</span>
@@ -59,12 +64,12 @@ a{color:#111111}a:hover{color:#474747}
 </sc-for>
 <sc-if value="{{ hasSugg }}" hint-placeholder-val="{{ true }}">
 <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 20px; color: #111111">{{ suggTitle }}</h2>
+<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 26px; color: #111111">{{ suggTitle }}</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px">
 <sc-for list="{{ sugg }}" as="g" hint-placeholder-count="2">
 <div style="border: 1px solid #e2e2e0; border-radius: 10px; padding: 14px; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 12px">
-<sc-if value="{{ g.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ g.img }}" alt="" style="width: 64px; height: 64px; object-fit: contain; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 8px; display: block"></sc-if>
-<sc-if value="{{ g.noImg }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 8px; background: #f5f5f4; border: 1px solid #e2e2e0; display: flex; align-items: center; justify-content: center"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#5c5c5c" stroke-width="1.8" aria-hidden="true"><circle cx="20" cy="20" r="15"/><circle cx="20" cy="20" r="11" stroke-dasharray="2 3"/><circle cx="26" cy="15" r="3.2" fill="#ffffff"/></svg></span></sc-if>
+<sc-if value="{{ g.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ g.img }}" alt="" style="width: 64px; height: 64px; object-fit: contain; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; display: block"></sc-if>
+<sc-if value="{{ g.noImg }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 10px; background: #f5f5f4; border: 1px solid #e2e2e0; display: flex; align-items: center; justify-content: center"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#5c5c5c" stroke-width="1.8" aria-hidden="true"><circle cx="20" cy="20" r="15"/><circle cx="20" cy="20" r="11" stroke-dasharray="2 3"/><circle cx="26" cy="15" r="3.2" fill="#ffffff"/></svg></span></sc-if>
 <span style="min-width: 0"><b style="display: block">{{ g.name }}</b><span style="font-size: 13px; color: #5c5c5c">{{ g.text }} {{ g.price }}</span></span>
 <button type="button" onClick="{{ g.add }}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; cursor: pointer; color: #111111">Lägg till</button>
 </div>
@@ -74,42 +79,43 @@ a{color:#111111}a:hover{color:#474747}
 </sc-if>
 </section>
 
-<aside aria-labelledby="sum-h" style="flex: 1 1 340px; min-width: 0; max-width: 420px; border: 1px solid #bdbdbb; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
-<h2 id="sum-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 22px; color: #111111">Sammanställning</h2>
+<aside aria-labelledby="sum-h" style="flex: 1 1 340px; min-width: 0; max-width: 420px; border: 1px solid #bdbdbb; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 id="sum-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 26px; color: #111111">Sammanställning</h2>
 <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px"><span>{{ prodLabel }}</span><b>{{ prodSum }}</b></div>
 <sc-if value="{{ hasFr }}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px"><span>{{ frLabel }}<small style="display: block; font-size: 13px; color: #5c5c5c">{{ frNote }}</small></span><b>{{ frSum }}</b></div></sc-if>
 <sc-if value="{{ incl }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: #474747"><span>Varav moms 25 %</span><span>{{ vatSum }}</span></div>
-<div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-weight: 700; font-size: 18px; color: #111111"><span>{{ totTitle }}</span><span>{{ totalLabel }}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-weight: 700; font-size: 18px; color: #111111"><span>Totalt inkl. moms</span><span>{{ totalLabel }}</span></div>
 </sc-if>
 <sc-if value="{{ ex }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-size: 15px"><span>{{ totExTitle }}</span><b>{{ totalLabel }}</b></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-size: 15px"><span>Totalt exkl. moms</span><b>{{ totalLabel }}</b></div>
 <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: #474747"><span>Moms 25 %</span><span>{{ vatSum }}</span></div>
-<div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-weight: 700; font-size: 18px; color: #111111"><span>{{ payTitle }}</span><span>{{ payLabel }}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-weight: 700; font-size: 18px; color: #111111"><span>Att betala</span><span>{{ payLabel }}</span></div>
 </sc-if>
 <sc-if value="{{ noQuote }}" hint-placeholder-val="{{ true }}">
 <a href="{{ checkoutHref }}" style="min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none">Till kassan</a>
-<!-- Rajan (esimerkkiarvo 5 000 kr) ylittävä kori: selvä toissijainen painike tarjouspyyntöön -->
+<!-- Rajan (esimerkkiarvo 5 000 kr) ylittävä kori: selvä toissijainen painike tarjouspyyntöön -->
 <sc-if value="{{ overLimit }}" hint-placeholder-val="{{ false }}">
 <a href="SvOffert.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 6px; border: 1.5px solid #111111; background: #ffffff; color: #111111; font-weight: 600; font-size: 16px; text-decoration: none">Skicka som offertförfrågan</a>
 <p style="margin: -6px 0 0; font-size: 13px; color: #5c5c5c; text-align: center">Offerten innehåller frakt och lossning</p>
 </sc-if>
 </sc-if>
-<!-- Yli 5 lavaa: rahti offeroidaan, joten kassan tilalla on tarjouspyyntö -->
+<!-- Yli 5 lavaa tai rahtia ei voi laskea (tilauspolku v3): rahti offeroidaan, joten kassan tilalla on tarjouspyyntö -->
 <sc-if value="{{ frQuoteOnly }}" hint-placeholder-val="{{ false }}">
 <a href="SvOffert.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none">Skicka som offertförfrågan</a>
 </sc-if>
 <sc-if value="{{ hasQuote }}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 14px; color: #1a1a1a; background: #f5f5f4; border-radius: 8px; padding: 12px">Varukorgen innehåller produkter med pris på offert. Vi skickar hela varukorgen som offertförfrågan, och offerten innehåller även frakt och lossning.</p>
+<p style="margin: 0; font-size: 14px; color: #1a1a1a; background: #f5f5f4; border-radius: 10px; padding: 12px">Varukorgen innehåller produkter med pris på offert. Vi skickar hela varukorgen som offertförfrågan, och offerten innehåller även frakt och lossning.</p>
 <a href="SvOffert.dc.html" style="min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none">Skicka offertförfrågan</a>
 <sc-if value="{{ hasPriced }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ stripQuote }}" style="border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer; min-height: 44px; padding: 0">Ta bort offertprodukterna och betala resten nu</button></sc-if>
 </sc-if>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #474747">
 <li>Klarna eller Qliro, faktura för företag</li>
 <li>14 dagars ångerrätt</li>
+<li>Leveranstiden är 3 till 6 arbetsdagar för lagervaror.</li>
 </ul>
 <sc-if value="{{ noQuote }}" hint-placeholder-val="{{ true }}">
-<sc-if value="{{ underLimit }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 14px; color: #474747; border-top: 1px solid #e2e2e0; padding-top: 12px">Över 5 000 kr kan du skicka varukorgen som offertförfrågan ({{ leftTxt }}).</p></sc-if>
+<sc-if value="{{ underLimit }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 14px; color: #474747; border-top: 1px solid #e2e2e0; padding-top: 12px">Över 5 000 kr kan du skicka varukorgen som offertförfrågan ({{ leftTxt }}).</p></sc-if>
 </sc-if>
 </aside>
 </div>
@@ -117,14 +123,14 @@ a{color:#111111}a:hover{color:#474747}
 <dc-import name="SvFooter" hint-size="100%,420px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1232}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
     const SB = typeof window !== 'undefined' ? window.SBCart : null;
     const z0 = SB ? SB.zip() : '';
     this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl'), zip: z0, zipDone: /^\d{5}$/.test(z0.replace(/\s/g, '')), zipErr: false, lines: [
-      { id: 'comp-1050', name: 'Lätt Brunnslock 1050 Composite', meta: 'Art.nr 1055 · Passar ring 870 till 930 mm', price: 2645, qty: 1, href: 'SvProdukt.dc.html?size=1050' },
+      { id: 'comp-1050', name: 'Lätt Brunnslock 1050 Composite', meta: 'Art.nr 1055 · Passar ring 870-930 mm', price: 2645, qty: 1, href: 'SvProdukt.dc.html?size=1050' },
       { id: 'ventil', name: 'Avluftningsventil', meta: 'Tillval till lätta lock', price: 569, qty: 1, href: '#' }
     ] };
     if (SB) this.state.lines = SB.lines('sv');
@@ -172,11 +178,8 @@ class Component extends DCLogic {
         // Rahti koko korille (support.js SBCart.freight). Yli 5 lavaa: rahti offeroidaan, eikä sitä lisätä summaan.
         const f = typeof window !== 'undefined' && window.SBCart && window.SBCart.freight ? window.SBCart.freight(priced.map((l) => { const c = CAT[l.id] || {}; return { id: l.id, name: l.name, fr: l.fr || c.fr || 'skrym', kg: l.kg != null ? l.kg : c.kg, pt: l.pt || c.pt, per: l.per || c.per, qty: l.qty }; }), 'sv') : { price: 590, label: '' };
         const fq = !!f.quote, gross = sum + (fq ? 0 : f.price), net = Math.round(gross / 1.25), kr = (n) => Math.round(n).toLocaleString('sv-SE') + ' kr';
-        // Frakt beräknas av oss (vikt saknas, D24 beslutat 1.12.2026): kunden skickar beställningen utan att betala, summan är utan frakt
-        const calc = !!f.later;
         return { hasFr: priced.length > 0, frLabel: 'Frakt' + (f.label ? ', ' + f.label.toLowerCase() : ''), frNote: f.note || 'Samma pris i hela Sverige.', frSum: fq ? f.priceTxt : fmt(f.price),
-          frQuoteOnly: fq && !f.later && !hasQuote, noQuote: !hasQuote && (!fq || !!f.later), incl: !ex, ex: ex,
-          totTitle: calc ? 'Totalt utan frakt' : 'Totalt', totExTitle: calc ? 'Totalt exkl. moms, utan frakt' : 'Totalt exkl. moms', payTitle: calc ? 'Totalt inkl. moms, utan frakt' : 'Att betala',
+          frQuoteOnly: fq && !hasQuote, noQuote: !hasQuote && !fq, incl: !ex, ex: ex,
           totalLabel: fmt(gross), payLabel: kr(gross), vatSum: ex ? kr(Math.round(gross) - net) : kr(gross - gross / 1.25) };
       })(),
       zip: S.zip, typeZip: (e) => this.setState({ zip: e.target.value, zipErr: false }),

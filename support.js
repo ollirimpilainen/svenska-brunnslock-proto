@@ -395,14 +395,14 @@
       var same = T('Samma pris i hela Sverige.', 'Sama hinta koko Ruotsiin.');
       // Sääntö 1: jos tuotteelta puuttuu paino tai rahtiprofiili, kauppa ei laske rahtia, vaan kori lähtee tarjouspyyntönä kuten
       // sääntö 0, ja SB tekee tarjouksen rahteineen Fortnoxissa (Olli 4.12., tilauspolku-v3-4-12.md, rahtimalli.md 3.2).
-      // Aiempi "Frakt beräknas av oss, betalningslänk" (D24 1.12.) poistui. Tarjoustuote (sääntö 0) ratkaistaan ennen tätä korisivulla.
+      // Aiempi maksulinkkipolku (D24 1.12.) poistui. Tarjoustuote (sääntö 0) ratkaistaan ennen tätä korisivulla.
       var KNOWN_FR = { ombud: 1, skrym: 1, pall: 1, plint: 1 };
       var missing = ls.filter(function (l) { return l.kg == null || !KNOWN_FR[l.fr]; });
       if (tr) step('1', 'Any line without weight or freight profile?', missing.length ? missing.map(function (l) { return l.qty + ' x ' + (l.name || l.id || l.fr); }).join(', ') : 'all lines have a weight and a profile', missing.length > 0);
       if (missing.length) {
-        var mn = T('Vi räknar frakten för de här produkterna i en offert. Skicka varukorgen som offertförfrågan, så får du offerten med frakt inom 1 arbetsdag.', 'Laskemme näiden tuotteiden rahdin tarjouksessa. Lähetä kori tarjouspyyntönä, niin saat tarjouksen rahteineen 1 arkipäivässä.');
-        return done({ price: null, quote: true, noKg: true, key: 'offert', label: T('i offerten', 'tarjouksessa'), priceTxt: T('Offereras', 'Tarjouksella'), note: mn,
-          options: [{ id: 'offert', label: T('Frakt offereras', 'Rahti tarjouksella'), text: mn, price: null }] });
+        var mn = T('Frakten för de här produkterna ingår i offerten. Skicka varukorgen som offertförfrågan, så får du offerten med frakt inom 1 arbetsdag.', 'Laskemme näiden tuotteiden rahdin tarjouksessa. Lähetä kori tarjouspyyntönä, niin saat tarjouksen rahteineen 1 arkipäivässä.');
+        return done({ price: null, quote: true, noKg: true, key: 'offert', label: T('i offerten', 'tarjouksessa'), priceTxt: T('Ingår i offerten', 'Sisältyy tarjoukseen'), note: mn,
+          options: [{ id: 'offert', label: T('Frakt ingår i offerten', 'Rahti sisältyy tarjoukseen'), text: mn, price: null }] });
       }
       var kgTxt = Math.round(W).toLocaleString('sv-SE') + ' kg';
       var money = function (n) { return Math.round(n).toLocaleString('sv-SE') + ' kr'; };
@@ -456,9 +456,9 @@
           : T('Ordern väger ' + kgTxt + ', så den skickas på pall. ', 'Tilaus painaa ' + kgTxt + ', joten se lähtee lavalla. ');
         // 3 Yli 5 lavaa: rahti offeroidaan, eikä sitä lisätä summaan
         if (pallets > MAX_PALL) {
-          var qn = T('Över ' + MAX_PALL + ' pallar räknar vi frakten i en offert.', 'Yli ' + MAX_PALL + ' lavan rahdin laskemme tarjouksessa.');
-          return done({ price: null, quote: true, key: 'offert', pallets: pallets, estimate: pp, label: pl, priceTxt: T('Offereras', 'Tarjouksella'), note: qn,
-            options: [{ id: 'offert', label: T('Frakt offereras, ', 'Rahti tarjouksella, ') + pl, text: qn + ' ' + same, price: null }] });
+          var qn = T('Över ' + MAX_PALL + ' pallar ingår frakten i offerten.', 'Yli ' + MAX_PALL + ' lavan rahdin laskemme tarjouksessa.');
+          return done({ price: null, quote: true, key: 'offert', pallets: pallets, estimate: pp, label: pl, priceTxt: T('Ingår i offerten', 'Sisältyy tarjoukseen'), note: qn,
+            options: [{ id: 'offert', label: T('Frakt ingår i offerten, ', 'Rahti sisältyy tarjoukseen, ') + pl, text: qn + ' ' + same, price: null }] });
         }
         return done({ price: pp, key: 'pall', pallets: pallets, label: T('Pall, ', 'Lava, ') + pl, note: same + nk, options: [{ id: 'pall', label: T('Pallfrakt, ', 'Lavarahti, ') + pl, text: why + same + nk, price: pp }] });
       }
@@ -484,7 +484,7 @@
     var pa = it.pt ? { type: it.pt, per: it.per } : palletOf({ fr: fr, n: n, perPall: it.perPall });
     var f = window.SBCart.freight([{ fr: fr, kg: it.kg, qty: 1, name: n, pt: pa && pa.type, per: pa && pa.per }], lang);
     // Paino puuttuu tai yli 5 lavaa jo yhdellä kappaleella: rahti tarjouksessa, kuten korissa (ei "Pallfrakt från 0 kr")
-    if (f.price == null || f.key === 'offert') return lang === 'sv' ? 'Frakt offereras' : 'Rahti tarjouksella';
+    if (f.price == null || f.key === 'offert') return FR.offert[lang];  // I09: aina "Frakt ingår i offerten"
     var kr = Math.round(ex ? f.price / 1.25 : f.price).toLocaleString('sv-SE') + ' kr';
     var sv = lang === 'sv';
     if (f.key === 'ombud') return (sv ? 'Frakt från ' : 'Rahti alkaen ') + kr;

@@ -12,6 +12,11 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
+/* Lohkokirjasto 4.12. P2: FAQ (I11), På sidan (I12) */
+.sb-faq summary{list-style:none}.sb-faq summary::-webkit-details-marker{display:none}
+.sb-faq summary::after{content:"+";flex:none;font-size:22px;line-height:1;font-weight:400;color:#474747}.sb-faq[open] summary::after{content:"\2212"}
+.np-toc a[aria-current="true"]{background:#f5f5f4;font-weight:600}
+@media (max-width: 760px){.np-toc a[aria-current="true"]{background:#111111 !important;color:#ffffff !important;border-color:#111111 !important}}
 /* Lohkokirjasto 4.12.: I01 painikkeet, I15 kentat, I18 globaali fokusrengas */
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #111111;outline-offset:2px}
 .sb-b1:hover{background:#474747 !important;color:#ffffff !important}
@@ -63,81 +68,36 @@ a{color:#111111}a:hover{color:#474747}
 <nav class="np-toc" aria-labelledby="toc-h" style="display: flex; flex-direction: column; gap: 8px">
 <h2 id="toc-h" style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">På sidan</h2>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px">
-<li><a href="#certifieringar" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px; font-weight: 600">Certifieringar</a></li><li><a href="#svets" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Svetskompetens</a></li><li><a href="#dokument" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Dokument</a></li><li><a href="#leverantorer" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Krav på leverantörer</a></li>
+<li><a href="#certifieringar" aria-current="true" aria-current="true" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px; font-weight: 600">Certifieringar</a></li><li><a href="#svets" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Svetskompetens</a></li><li><a href="#dokument" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Dokument</a></li><li><a href="#leverantorer" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Krav på leverantörer</a></li>
 </ul>
 </nav>
-<div class="np-hide" style="border: 1px solid #e2e2e0; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<div class="np-hide" style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
 <b style="font-family: Archivo, Inter, sans-serif; font-size: 17px; color: #111111">Behöver du ett certifikat?</b>
 <span style="font-size: 14px; color: #474747">Mejla oss vilket dokument du behöver.</span>
-<a href="tel:+46920520056" style="font-weight: 700; font-size: 18px; text-decoration: none">0920-52 00 56</a>
-<a href="mailto:info@svenskabrunnslock.se" style="font-size: 14px; font-weight: 600">Mejla oss</a>
+<a href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">0920-52 00 56</a>
+<a href="mailto:info@svenskabrunnslock.se" style="font-size: 14px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">Mejla oss</a>
 </div>
 </aside>
 
 <div style="flex: 999 1 560px; min-width: 0; max-width: 820px">
 
 <section id="certifieringar" class="np-sec" aria-labelledby="certifieringar-h" style="padding: 48px 0 56px; display: flex; flex-direction: column; gap: 18px">
-<h2 id="certifieringar-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Certifieringar och kvalifikationer</h2>
-<div style="border-top: 1.5px solid #111111"><div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; align-items: baseline">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<b style="font-family: Archivo, Inter, sans-serif; font-size: 19px; color: #111111">ISO 9001</b>
-<span style="font-size: 15px; color: #474747">Vi arbetar enligt kvalitetsstandarden ISO 9001.</span>
-</div>
-<div class="np-price" style="flex: 0 0 200px; text-align: right; display: flex; flex-direction: column; gap: 2px">
-<span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111">Certifikat</span>
-<span style="font-size: 13px; color: #5c5c5c">[PDF] <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></span>
-</div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; align-items: baseline">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<b style="font-family: Archivo, Inter, sans-serif; font-size: 19px; color: #111111">SS-EN 3834-2</b>
-<span style="font-size: 15px; color: #474747">Kvalitetskrav för smältsvetsning av metalliska material.</span>
-</div>
-<div class="np-price" style="flex: 0 0 200px; text-align: right; display: flex; flex-direction: column; gap: 2px">
-<span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111">Certifikat</span>
-<span style="font-size: 13px; color: #5c5c5c">[PDF] <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></span>
-</div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; align-items: baseline">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<b style="font-family: Archivo, Inter, sans-serif; font-size: 19px; color: #111111">TransQ</b>
-<span style="font-size: 15px; color: #474747">Kvalificerad leverantör i TransQ, leverantörsregistret för bland annat järnväg och transportinfrastruktur.</span>
-</div>
-<div class="np-price" style="flex: 0 0 200px; text-align: right; display: flex; flex-direction: column; gap: 2px">
-<span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111">Kvalificerad</span>
-<span style="font-size: 13px; color: #5c5c5c">[koder] <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></span>
-</div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; align-items: baseline">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<b style="font-family: Archivo, Inter, sans-serif; font-size: 19px; color: #111111">Sellihca</b>
-<span style="font-size: 15px; color: #474747">Kvalificerad leverantör i Sellihca. Det är ett krav hos bland annat företag inom kraftdistribution.</span>
-</div>
-<div class="np-price" style="flex: 0 0 200px; text-align: right; display: flex; flex-direction: column; gap: 2px">
-<span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111">Kvalificerad</span>
-<span style="font-size: 13px; color: #5c5c5c">[koder] <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></span>
-</div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; align-items: baseline">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<b style="font-family: Archivo, Inter, sans-serif; font-size: 19px; color: #111111">BASTA</b>
-<span style="font-size: 15px; color: #474747">BASTA-registrering: produkten klarar BASTA-kriterierna för miljö- och hälsofarliga egenskaper. Se bastaonline.se.</span>
-</div>
-<div class="np-price" style="flex: 0 0 200px; text-align: right; display: flex; flex-direction: column; gap: 2px">
-<span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111">Registrerad</span>
-<span style="font-size: 13px; color: #5c5c5c">[vilka produkter] <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></span>
-</div>
-</div></div>
+<h2 id="certifieringar-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #111111">Certifieringar och kvalifikationer</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px"><div style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><b style="color: #111111">ISO 9001</b><span style="font-size: 13px; color: #5c5c5c">Certifikat <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6">[PDF]</span></span><span style="font-size: 14px; color: #474747">Vi arbetar enligt kvalitetsstandarden ISO 9001.</span></div><div style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><b style="color: #111111">SS-EN 3834-2</b><span style="font-size: 13px; color: #5c5c5c">Certifikat <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6">[PDF]</span></span><span style="font-size: 14px; color: #474747">Kvalitetskrav för smältsvetsning av metalliska material.</span></div><div style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><b style="color: #111111">TransQ</b><span style="font-size: 13px; color: #5c5c5c">Kvalificerad, <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6">[koder]</span></span><span style="font-size: 14px; color: #474747">Kvalificerad leverantör i TransQ, leverantörsregistret för bland annat järnväg och transportinfrastruktur.</span></div><div style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><b style="color: #111111">Sellihca</b><span style="font-size: 13px; color: #5c5c5c">Kvalificerad, <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6">[koder]</span></span><span style="font-size: 14px; color: #474747">Kvalificerad leverantör i Sellihca. Det är ett krav hos bland annat företag inom kraftdistribution.</span></div><div style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><b style="color: #111111">BASTA</b><span style="font-size: 13px; color: #5c5c5c">Registrerad, <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6">[vilka produkter]</span></span><span style="font-size: 14px; color: #474747">BASTA-registrering: produkten klarar BASTA-kriterierna för miljö- och hälsofarliga egenskaper. Se bastaonline.se.</span></div></div>
 <p style="margin: 0; font-size: 14px; color: #474747; max-width: 40em">TransQ och Sellihca är leverantörsregister. De godkänner leverantören, inte enskilda produkter.</p>
 </section>
 <section id="svets" class="np-sec" aria-labelledby="svets-h" style="padding: 56px 0; border-top: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 18px">
-<h2 id="svets-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Svetskompetens</h2>
-<p style="margin: 0; color: #474747; max-width: 40em">Samtliga våra svetsare har svetskompetens enligt SS-EN 287-1. <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></p>
+<h2 id="svets-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #111111">Svetskompetens</h2>
+<p style="margin: 0; color: #474747; max-width: 40em">Samtliga våra svetsare har svetskompetens enligt SS-EN 287-1. <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></p>
 </section>
 <section id="dokument" class="np-sec" aria-labelledby="dokument-h" style="padding: 56px 0; border-top: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 18px">
-<h2 id="dokument-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Dokument till upphandling och relationshandlingar</h2>
+<h2 id="dokument-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #111111">Dokument till upphandling och relationshandlingar</h2>
 <p style="margin: 0; color: #474747; max-width: 40em">Datablad, ritningar och monteringsanvisningar finns på produktsidan, när de finns för produkten. Certifikat och andra dokument mejlar vi på begäran.</p>
 <div style="display: flex; gap: 12px 24px; flex-wrap: wrap; align-items: center"><a href="SvGuider.dc.html#dokument" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Guider och dokument</a><a href="mailto:info@svenskabrunnslock.se" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Mejla info@svenskabrunnslock.se</a></div>
 </section>
 <section id="leverantorer" class="np-sec" aria-labelledby="leverantorer-h" style="padding: 56px 0 72px; border-top: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 18px">
-<h2 id="leverantorer-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Krav på våra leverantörer</h2>
-<p style="margin: 0; color: #474747; max-width: 40em">[Hur vi väljer leverantörer och vad vi kräver av dem] <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></p>
+<h2 id="leverantorer-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #111111">Krav på våra leverantörer</h2>
+<p style="margin: 0; color: #474747; max-width: 40em">[Hur vi väljer leverantörer och vad vi kräver av dem] <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></p>
 </section>
 
 </div>
@@ -156,7 +116,7 @@ a{color:#111111}a:hover{color:#474747}
 <dc-import name="SvFooter" hint-size="100%,420px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2495}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2272}}'>
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl'), tab: 'privat' }; }
   renderVals() {

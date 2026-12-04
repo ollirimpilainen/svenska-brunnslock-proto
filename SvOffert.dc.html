@@ -24,6 +24,10 @@ a{color:#111111}a:hover{color:#474747}
 .sb-dz:hover{border-color:#111111 !important}
 .sb-dz:focus-within{outline:3px solid #111111;outline-offset:2px}
 @media (max-width: 760px){.sb-dz-d{display:none !important}.sb-dz-m{display:inline !important}}
+
+/* Toteutuslista I02 ja I28 (4.12.2026): otsikot mobiilissa, summat tabular-nums */
+body{font-variant-numeric:tabular-nums}
+@media (max-width: 760px){h1{font-size:34px !important;line-height:1.1 !important}h2[style*="font-size: 32px"]{font-size:26px !important}}
 </style>
 </helmet>
 <div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
@@ -39,7 +43,7 @@ a{color:#111111}a:hover{color:#474747}
 
 <sc-if value="{{ isForm }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
-<h1 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 40px; color: #111111">Offertförfrågan</h1>
+<h1 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.08; color: #111111">Offertförfrågan</h1>
 <p style="margin: 0; font-size: 18px; color: #474747">Du får en offert med produkter, frakt och lossning på e-post, och du godkänner offerten med ett klick.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
@@ -47,7 +51,7 @@ a{color:#111111}a:hover{color:#474747}
 <form onSubmit="{{ submit }}" novalidate style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
 <sc-if value="{{ errTop }}" hint-placeholder-val="{{ false }}"><div role="alert" style="border: 1.5px solid #b3261e; border-radius: 10px; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px"><b style="display: flex; gap: 8px; align-items: center; color: #b3261e"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>{{ errTitle }}</b><ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px; font-size: 15px"><sc-for list="{{ errList }}" as="e" hint-placeholder-count="2"><li><a href="{{ e.href }}" style="color: #b3261e; font-weight: 600">{{ e.label }}</a></li></sc-for></ul></div></sc-if>
 <section aria-labelledby="t1" style="display: flex; flex-direction: column; gap: 16px">
-<h2 id="t1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 22px; color: #111111">1. Dina uppgifter</h2>
+<h2 id="t1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 26px; color: #111111">1. Dina uppgifter</h2>
 <div role="group" aria-label="Jag frågar som" style="display: inline-flex; align-self: flex-start; border: 1.5px solid #bdbdbb; border-radius: 999px; padding: 3px">
 <button type="button" onClick="{{ setPrivat }}" aria-pressed="{{ privatPressed }}" style="{{ privatStyle }}">Privatperson</button>
 <button type="button" onClick="{{ setForetag }}" aria-pressed="{{ foretagPressed }}" style="{{ foretagStyle }}">Företag</button>
@@ -78,7 +82,7 @@ a{color:#111111}a:hover{color:#474747}
 </section>
 
 <section aria-labelledby="t2" style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid #e2e2e0; padding-top: 28px">
-<h2 id="t2" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 22px; color: #111111">2. Leverans</h2>
+<h2 id="t2" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 26px; color: #111111">2. Leverans</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; grid-column: 1 / -1">Leveransadress eller arbetsplats (valfritt)
 <input value="{{ f.street }}" onInput="{{ inp.street }}" autocomplete="street-address" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit">
@@ -106,7 +110,7 @@ a{color:#111111}a:hover{color:#474747}
 </section>
 
 <section aria-labelledby="t3" style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid #e2e2e0; padding-top: 28px">
-<h2 id="t3" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 22px; color: #111111">3. Mer information</h2>
+<h2 id="t3" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 26px; color: #111111">3. Mer information</h2>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Projektreferens (valfritt) <span style="font-weight: 400; font-size: 13px; color: #5c5c5c">syns på offerten och fakturan</span>
 <input value="{{ f.ref }}" onInput="{{ inp.ref }}" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit">
 </label>
@@ -124,12 +128,12 @@ a{color:#111111}a:hover{color:#474747}
 </section>
 </form>
 
-<aside aria-labelledby="ts-h" style="flex: 1 1 340px; min-width: 0; max-width: 420px; border: 1px solid #bdbdbb; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<aside aria-labelledby="ts-h" style="flex: 1 1 340px; min-width: 0; max-width: 420px; border: 1px solid #bdbdbb; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
-<h2 id="ts-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 22px; color: #111111">Produkter i förfrågan</h2>
+<h2 id="ts-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 26px; color: #111111">Produkter i förfrågan</h2>
 <a href="SvVarukorg.dc.html" style="font-size: 14px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Ändra</a>
 </div>
-<sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; color: #474747">Inga produkter i varukorgen. Beskriv vad du behöver i meddelandet eller bifoga en mängdförteckning.</p></sc-if>
+<sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}"><div style="border: 1.5px dashed #bdbdbb; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><b style="font-size: 18px; color: #111111">Inga produkter i varukorgen.</b><span style="font-size: 15px; color: #474747">Beskriv vad du behöver i meddelandet eller bifoga en mängdförteckning.</span></div></sc-if>
 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="2">
 <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px"><span>{{ r.name }}<span style="display: block; font-size: 13px; color: #5c5c5c">{{ r.qtyLabel }}</span></span><b style="white-space: nowrap">{{ r.price }}</b></div>
 </sc-for>
@@ -143,12 +147,12 @@ a{color:#111111}a:hover{color:#474747}
 <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 12px">
 <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: #111111; color: #ffffff; font-size: 14px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Offertförfrågan är skickad</span>
-<h1 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 40px; line-height: 1.1; color: #111111">Tack, vi räknar på din förfrågan</h1>
+<h1 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.08; color: #111111">Tack, vi räknar på din förfrågan</h1>
 <p style="margin: 0; font-size: 18px; color: #474747">Förfrågans nummer <b style="color: #111111">OF-1042</b> (exempelnummer). Bekräftelsen skickades till {{ f.email }}.</p>
 </div>
 <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
 <li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid #e2e2e0"><span style="width: 32px; height: 32px; border-radius: 50%; background: #111111; color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: Archivo, Inter, sans-serif; font-weight: 700">1</span><span><b style="display: block; color: #111111">Vi kontrollerar mått och tillgång</b><span style="color: #474747">Vi ringer om något mått eller önskemål behöver bekräftas.</span></span></li>
-<li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid #e2e2e0"><span style="width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid #111111; display: flex; align-items: center; justify-content: center; font-family: Archivo, Inter, sans-serif; font-weight: 700">2</span><span><b style="display: block; color: #111111">Offert på e-post inom [X] arbetsdagar</b><span style="color: #474747">Den innehåller priser, frakt, lossning och leveransvecka.</span></span></li>
+<li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid #e2e2e0"><span style="width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid #111111; display: flex; align-items: center; justify-content: center; font-family: Archivo, Inter, sans-serif; font-weight: 700">2</span><span><b style="display: block; color: #111111">Offert på e-post inom <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6">[X]</span> arbetsdagar</b><span style="color: #474747">Den innehåller priser, frakt, lossning och leveransvecka.</span></span></li>
 <li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid #e2e2e0"><span style="width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid #111111; display: flex; align-items: center; justify-content: center; font-family: Archivo, Inter, sans-serif; font-weight: 700">3</span><span><b style="display: block; color: #111111">Du godkänner med ett klick</b><span style="color: #474747">Beställningen går till kassan med avtalade priser. Som företag kan du betala mot faktura.</span></span></li>
 </ol>
 <a href="SvStartsida.dc.html" style="align-self: flex-start; min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; border: 1.5px solid #111111; font-weight: 600; text-decoration: none; color: #111111; background: #ffffff">Till startsidan</a>
@@ -156,15 +160,15 @@ a{color:#111111}a:hover{color:#474747}
 
 <aside aria-labelledby="demo-h" style="flex: 1 1 380px; min-width: 0; max-width: 460px; display: flex; flex-direction: column; gap: 8px">
 <span style="font-size: 13px; font-weight: 600; color: #5c5c5c">Exempel: så här ser offerten ut när den kommer</span>
-<div style="border: 1px solid #111111; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px; background: #ffffff">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="demo-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 22px; color: #111111">Offert OF-1042</h2><span style="font-size: 13px; color: #5c5c5c">Giltig i 30 dagar</span></div>
+<div style="border: 1px solid #111111; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 14px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="demo-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 26px; color: #111111">Offert OF-1042</h2><span style="font-size: 13px; color: #5c5c5c">Giltig i 30 dagar</span></div>
 <sc-for list="{{ offer }}" as="o" hint-placeholder-count="2">
 <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px"><span>{{ o.name }}<span style="display: block; font-size: 13px; color: #5c5c5c">{{ o.qtyLabel }}</span></span><b style="white-space: nowrap">{{ o.sum }}</b></div>
 </sc-for>
 <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; border-top: 1px solid #e2e2e0; padding-top: 12px"><span>Frakt och lossning, {{ unloadShort }}<span style="display: block; font-size: 13px; color: #5c5c5c">till postnummer {{ f.zip }}, {{ weekLabel }}</span></span><b>Anges i offerten</b></div>
 <div style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #bdbdbb; padding-top: 12px; font-weight: 700; font-size: 18px; color: #111111"><span>Produkter totalt</span><span>{{ offerTotal }}</span></div>
 <a href="SvKassa.dc.html" onClick="{{ accept }}" style="min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none">Godkänn och beställ</a>
-<a href="tel:+46920520056" style="align-self: center; font-size: 14px; font-weight: 600">Be om ändring</a>
+<a href="tel:+46920520056" style="align-self: center; font-size: 14px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Be om ändring</a>
 </div>
 </aside>
 </div>
@@ -206,14 +210,14 @@ class Component extends DCLogic {
     const base = 'min-height: 48px; border-radius: 6px; padding: 0 12px; font: inherit; ';
     const st = {};
     ['company', 'name', 'phone', 'email', 'zip'].forEach((k) => { st[k] = base + (er[k] ? 'border: 2px solid #b3261e' : 'border: 1.5px solid #8a8a88'); });
-    const opt = (on) => 'display: flex; gap: 10px; align-items: center; min-height: 56px; padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 15px; ' + (on ? 'border: 2px solid #111111; background: #f5f5f4' : 'border: 1px solid #e2e2e0; background: #ffffff');
+    const opt = (on) => 'display: flex; gap: 10px; align-items: center; min-height: 56px; padding: 10px 14px; border-radius: 10px; cursor: pointer; font-size: 15px; ' + (on ? 'border: 2px solid #111111; background: #f5f5f4' : 'border: 1px solid #e2e2e0; background: #ffffff');
     const unloadDefs = [
       { id: 'crane', label: 'Vi behöver kranbil', text: 'Vi väljer åkeri med kran eller bakgavellyft.', short: 'kranbil' },
       { id: 'own', label: 'Vi har truck eller teleskoplastare', text: 'Vanlig pallfrakt räcker.', short: 'egen lossning' },
       { id: 'hand', label: 'Lossas för hand', text: 'Passar paket och lätta produkter.', short: 'för hand' }
     ];
     const weekLabels = { asap: 'så snart som möjligt', w50: 'vecka 50', w51: 'vecka 51', w2: 'vecka 2', later: 'vecka bestäms' };
-    // Esimerkkioffertti: webbhintaiset 8 % alennuksella; offertituotteista vain Durkplåtslucka 400×400 saa hinnan (nykyinen listahinta 2 716 kr), muut "Pris i offerten"
+    // Esimerkkioffertti: webbhintaiset 8 % alennuksella; offertituotteista vain Durkplåtslucka 400×400 saa hinnan (nykyinen listahinta 2 716 kr), muut "Pris i offerten"
     const agreedPrice = (l) => l.price == null ? (/400×400/.test(l.name) ? 2716 : null) : Math.round(l.price * 0.92 / 5) * 5;
     const offer = lines.map((l) => ({ ...l, agreedP: agreedPrice(l) }));
     return {
