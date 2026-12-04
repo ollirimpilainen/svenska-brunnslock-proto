@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Sidan hittades inte</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./mobile.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+/* Lohkokirjasto 4.12.: I01 painikkeet, I15 kentat, I18 globaali fokusrengas */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #111111;outline-offset:2px}
+.sb-b1:hover{background:#474747 !important;color:#ffffff !important}
+.sb-b2:hover{background:#f5f5f4 !important;color:#111111 !important}
+.sb-b3:hover{background:#e6e6e6 !important;color:#111111 !important}
+.sb-b1:disabled,.sb-b1[aria-disabled="true"],.sb-b2:disabled,.sb-b2[aria-disabled="true"],.sb-b3:disabled,.sb-b3[aria-disabled="true"]{background:#f5f5f4 !important;border-color:#e2e2e0 !important;color:#a3a3a1 !important;cursor:not-allowed}
+body{margin:0}
+a{color:#111111}a:hover{color:#474747}
+.n4-row:hover b{text-decoration:underline}
+@media (max-width: 760px){
+.n4-h1{font-size:36px !important}
+.n4-sec{padding-top:40px !important;padding-bottom:40px !important}
+.n4-sec h2{font-size:24px !important}
+.n4-cta a.n4-big{font-size:26px !important}
+}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+<dc-import name="SvHeader" cart="{{ cart }}" vat="{{ vat }}" on-vat="{{ setVat }}" hint-size="100%,180px"></dc-import>
+<main>
+
+<section class="n4-sec" aria-labelledby="h404" style="padding: 72px 0 56px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 20px; max-width: 1240px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">Fel 404</span>
+<h1 id="h404" class="n4-h1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 52px; line-height: 1.06; letter-spacing: -0.02em; color: #111111">Sidan hittades inte</h1>
+<p style="margin: 0; font-size: 19px; color: #474747; max-width: 36em">Länken kan vara gammal. Vi har bytt webbplats, och vissa sidor och produkter har flyttat eller utgått. Sök i fältet högst upp, eller börja nedan.</p>
+</div>
+</section>
+
+<section class="n4-sec" aria-labelledby="sort-h" style="padding: 0 0 56px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 16px">
+<h2 id="sort-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 28px; color: #111111">Sortiment</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0 32px; border-top: 1.5px solid #111111">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
+<a class="n4-row" href="{{ c.href }}" style="display: flex; flex-direction: column; gap: 2px; padding: 16px 0; border-bottom: 1px solid #e2e2e0; text-decoration: none"><b style="font-family: Archivo, Inter, sans-serif; font-size: 18px; color: #111111">{{ c.title }}</b><span style="font-size: 14px; color: #474747">{{ c.text }}</span></a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="n4-sec" aria-label="Hjälp" style="padding: 0 0 72px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px">
+<a href="SvProduktguide.dc.html" style="background: #111111; color: #ffffff; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px; text-decoration: none"><b style="font-family: Archivo, Inter, sans-serif; font-size: 20px">Hitta rätt produkt</b><span style="font-size: 15px; color: #cfcfcf">Svara på några frågor om brunnslock eller lucka.</span></a>
+<a href="SvGuider.dc.html" style="background: #ececea; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px; text-decoration: none"><b style="font-family: Archivo, Inter, sans-serif; font-size: 20px; color: #111111">Guider och dokument</b><span style="font-size: 15px; color: #474747">Belastningsklasser, mätning och montering.</span></a>
+<a href="SvFrakt.dc.html" style="border: 1px solid #e2e2e0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px; text-decoration: none"><b style="font-family: Archivo, Inter, sans-serif; font-size: 20px; color: #111111">Frakt och leverans</b><span style="font-size: 15px; color: #474747">Vad frakten kostar och hur leveransen går till.</span></a>
+</div>
+<div style="max-width: 1240px; margin: 40px auto 0; padding: 0 24px">
+<div class="n4-cta" style="background: #f5f5f4; border-radius: 14px; padding: 32px; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 640px">
+<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 28px; color: #111111">Letar du efter en produkt du köpt förut?</h2>
+<p style="margin: 0; color: #474747">Ring oss med artikelnumret eller ordernumret, så hittar vi den eller en ersättare.</p>
+</div>
+<a class="n4-big" href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 34px; color: #111111; text-decoration: none">0920-52 00 56</a>
+</div>
+</div>
+</section>
+
+</main>
+<dc-import name="SvFooter" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1576}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl') }; }
+  renderVals() {
+    return {
+      cart: (typeof window !== 'undefined' && window.SBCart) ? window.SBCart.count() : 0,
+      vat: this.state.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); },
+      cats: [
+        { title: 'Brunnslock och luckor', text: 'Lätta lock, betonglock och luckor.', href: 'SvSortiment.dc.html?kat=lock' },
+        { title: 'Elinfrastruktur', text: 'Kabelbrunnar, kabelrännor och skyddsrör.', href: 'SvSortiment.dc.html?kat=el' },
+        { title: 'Järnväg', text: 'Material för järnväg och ställverk.', href: 'SvSortiment.dc.html?kat=jvg' },
+        { title: 'Entreprenad och mark', text: 'Brunnar, pumpar, avskiljare och stödmurar.', href: 'SvSortiment.dc.html?kat=ent' },
+        { title: 'Bygg', text: 'Betongplintar, markskruvar och fallskydd.', href: 'SvSortiment.dc.html?kat=bygg' },
+        { title: 'Trafik', text: 'Gatugods, kanalgaller och fundament.', href: 'SvSortiment.dc.html?kat=trafik' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

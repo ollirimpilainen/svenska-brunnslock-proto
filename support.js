@@ -44,6 +44,31 @@
   DCLogic.prototype.renderVals = function () { return {}; };
   window.DCLogic = DCLogic;
 
+  // ---------- canvaksen apufunktiot protossa ----------
+  // Canvaksen sivut (sb-shop.js) käyttävät näitä, koska canvaksen artboardilla ei ole osoiteriviä.
+  // Protossa (GitHub Pages) selain hoitaa osoitteet itse, joten vastineet ovat suoria.
+  window.SBCanvas = false;
+  window.SBSearch = function () { return location.search; };
+  window.SBPage = function () { var m = location.pathname.match(/([^\/]+)\.dc\.html$/); return m ? m[1] : ''; };
+  window.SBArrived = function () { return true; };
+  window.SBGo = function (u) { location.href = u; };
+  window.SBAlias = function () { return null; };
+  window.SBRefresh = function () { schedule(); };
+
+  // ---------- kommentointikerros (comments.js, asetukset SBC_CONFIG) ----------
+  // Ladataan täältä, jotta canvas-synkka ei poista sitä sivuilta. ?kommentit=0 piilottaa kerroksen.
+  if (!/[?&]kommentit=0\b/.test(location.search) && !document.querySelector('script[src$="comments.js"]')) {
+    window.SBC_CONFIG = Object.assign({
+      project: 'svenska-brunnslock-proto',
+      doc: window.SBPage() + '.dc',  // avattu sivu, ennen kuin tuotesivu vaihtaa osoitteen kaupan poluksi
+      store: 'local'           // kommenttien säilö: 'local' (tämä selain) tai 'remote' + endpoint (odottaa Ollin päätöstä)
+    }, window.SBC_CONFIG || {});
+    var cjs = document.createElement('script');
+    cjs.src = 'comments.js';
+    cjs.defer = true;
+    document.head.appendChild(cjs);
+  }
+
 
 
   // ---------- kansidata (oikea kauppa, tuotedata-master.xlsx 25.11.2026) ----------
@@ -182,9 +207,9 @@
   var FREIGHT_HOME_MAX_KG = 30;     // koko kori enintään 30 kg: kotiinkuljetus pakettina (DSV 30, DHL Parcel Connect 31,5, PostNord 35)
   var FREIGHT_HEAVY_MAX_KG = 150;   // koko kori enintään 150 kg: tung kotiinkuljetus rahtina kotiovelle (uusi porras, SB päättää)
   var FREIGHT_RIDER_MAX_KG = 1000;  // muut tuotteet kulkevat lavojen mukana enintään 1 000 kg, sen yli lisää yleislavoja
-  var FREIGHT_PALLET_MAX_KG = 1000; // yleislava enintään 1 000 kg
-  var FREIGHT_LARGE_PER_PALLET = 10; // isoja tuotteita (esim. Composite-kannet) enintään 10 per lava (esimerkki, SB vahvistaa)
-  var FREIGHT_MAX_PALLETS = 5;      // yli 5 lavaa: rahti offeroidaan, ei lisätä summaan
+  var FREIGHT_PALLET_MAX_KG = 1000; // yleislava enintään 1 000 kg (SB vahvisti 4.12., F10)
+  var FREIGHT_LARGE_PER_PALLET = 10; // isoja tuotteita (esim. Composite-kannet) enintään 10 per lava (SB vahvisti 4.12., F10)
+  var FREIGHT_MAX_PALLETS = 5;      // yli 5 lavaa: rahti offeroidaan, ei lisätä summaan (Olli 4.12., F11)
   var FREIGHT_OMBUD_PRICE = 172, FREIGHT_HOME_PRICE = 590;
   var FREIGHT_HEAVY_PRICE = 1240;   // nykyisen "Hemleverans pall" -tavan hinta
 
@@ -211,7 +236,8 @@
     if (!it || (it.fr !== 'pall' && it.fr !== 'plint')) return null;
     var n = String(Array.isArray(it.n) ? it.n[0] : (it.n || it.name || ''));
     var r = PALLET_RULES.filter(function (x) { return x.name.test(n); })[0];
-    if (r) return { type: r.type, per: r.per };
+    // Sheetin Antal per pall (catalog.js perPall) voittaa säännön kappalemäärän; sääntö kertoo lavatyypin
+    if (r) return { type: r.type, per: it.perPall || r.per };
     return { type: PALLET_DEFAULT.type, per: it.perPall || PALLET_DEFAULT.per };
   }
   window.SBFreight.pallets = { types: PALLET_TYPES, rules: PALLET_RULES, of: palletOf };
@@ -283,11 +309,11 @@
     L.acc.forEach(function (a) { c[a.id] = { price: a.price, fr: 'ombud', kg: 1, fi: [a.fi, 'Lisävaruste kevyisiin kansiin', '#'], sv: [a.sv, 'Tillval till lätta lock', '#'] }; });
     // Kaikki siirrettävät tuotteet (catalog.js), tunniste w<WooCommerce-id>
     if (window.SB_CATALOG) window.SB_CATALOG.items.forEach(function (it) {
-      c['w' + it.id] = { price: it.price, fr: it.fr, kg: it.kg,
+      c['w' + it.id] = { price: it.price, fr: it.fr, kg: it.kg, perPall: it.perPall,
         sv: [it.n, 'Art.nr ' + (it.sku || ''), 'SvProdukt.dc.html?id=' + it.id], fi: [it.n, 'Tuotenro ' + (it.sku || ''), 'FiTuote.dc.html?id=' + it.id] };
     });
     // lavatyyppi ja kapasiteetti jokaiselle lavatuotteelle (PALLET_RULES)
-    Object.keys(c).forEach(function (k) { var pa = palletOf({ fr: c[k].fr, n: c[k].sv[0] }); if (pa) { c[k].pt = pa.type; c[k].per = pa.per; } });
+    Object.keys(c).forEach(function (k) { var pa = palletOf({ fr: c[k].fr, n: c[k].sv[0], perPall: c[k].perPall }); if (pa) { c[k].pt = pa.type; c[k].per = pa.per; } });
     return c;
   }
   function readCart() {

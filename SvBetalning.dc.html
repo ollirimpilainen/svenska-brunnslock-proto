@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Betalning</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./mobile.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+/* Lohkokirjasto 4.12.: I01 painikkeet, I15 kentat, I18 globaali fokusrengas */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #111111;outline-offset:2px}
+.sb-b1:hover{background:#474747 !important;color:#ffffff !important}
+.sb-b2:hover{background:#f5f5f4 !important;color:#111111 !important}
+.sb-b3:hover{background:#e6e6e6 !important;color:#111111 !important}
+.sb-b1:disabled,.sb-b1[aria-disabled="true"],.sb-b2:disabled,.sb-b2[aria-disabled="true"],.sb-b3:disabled,.sb-b3[aria-disabled="true"]{background:#f5f5f4 !important;border-color:#e2e2e0 !important;color:#a3a3a1 !important;cursor:not-allowed}
+body{margin:0}
+a{color:#111111}a:hover{color:#474747}
+.np-toc a:hover{background:#f5f5f4}
+.sb-dz:hover{border-color:#111111 !important}
+.sb-dz:focus-within{outline:3px solid #111111;outline-offset:2px}
+@media (max-width: 600px) {
+.sb-dz-d{display:none !important}.sb-dz-m{display:inline !important}
+}
+
+@media (max-width: 760px){
+.np-h1{font-size:34px !important}
+.np-sec{padding-top:32px !important;padding-bottom:32px !important}
+.np-sec h2{font-size:26px !important}
+.np-side{flex:1 1 100% !important;position:static !important;padding-top:20px !important}
+.np-toc ul{flex-direction:row !important;overflow-x:auto;gap:8px !important;padding-bottom:4px !important}
+.np-toc li a{white-space:nowrap;border:1px solid #bdbdbb !important;border-radius:999px !important;padding:0 14px !important;min-height:40px !important}
+.np-toc h2{display:none !important}
+.np-hide{display:none !important}
+.np-price{flex:1 1 100% !important;text-align:left !important}
+.np-cta{padding:24px !important}
+}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+<dc-import name="SvHeader" cart="{{ cart }}" vat="{{ vat }}" on-vat="{{ setVat }}" hint-size="100%,180px"></dc-import>
+<main>
+
+<section style="padding: 24px 0 40px; border-bottom: 1px solid #e2e2e0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 16px">
+<nav aria-label="Du är här" style="font-size: 14px; color: #474747; display: flex; gap: 6px; flex-wrap: wrap">
+<a href="SvStartsida.dc.html" style="text-decoration: none; padding: 10px 0">Startsida</a><span style="padding: 10px 0; color: #bdbdbb">/</span><a href="SvKundservice.dc.html" style="text-decoration: none; padding: 10px 0">Kundservice</a><span style="padding: 10px 0; color: #bdbdbb">/</span><span aria-current="page" style="padding: 10px 0; color: #111111">Betalning</span>
+</nav>
+<h1 class="np-h1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; color: #111111">Betalning</h1>
+<p style="margin: 0; font-size: 19px; color: #474747; max-width: 40em">Hur du betalar beror på om du handlar som privatperson eller som företag. Du väljer betalsätt i kassan, och du ser alla avgifter innan du beställer.</p>
+<div style="display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; background: #f5f5f4; border-radius: 10px; padding: 14px 16px; max-width: 760px">
+<span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; padding: 1px 8px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6; flex: none">Bekräftas av SB</span>
+<p style="margin: 0; font-size: 14px; color: #474747; flex: 1 1 240px">Betalningsleverantören är inte vald ännu. Betalsätt, avgifter och villkor på sidan bekräftas när avtalet är klart.</p>
+</div>
+</div>
+</section>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start">
+
+<aside class="np-side" style="flex: 0 1 250px; min-width: 0; padding-top: 48px; position: sticky; top: 0; display: flex; flex-direction: column; gap: 24px">
+<nav class="np-toc" aria-labelledby="toc-h" style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="toc-h" style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">På sidan</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px">
+<li><a href="#betalsatt" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px; font-weight: 600">Betalsätt</a></li><li><a href="#passar" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Vilket betalsätt passar dig?</a></li><li><a href="#lank" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Betalningslänk</a></li><li><a href="#priser" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Priser och moms</a></li><li><a href="#fragor" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Vanliga frågor</a></li>
+</ul>
+</nav>
+<div class="np-hide" style="border: 1px solid #e2e2e0; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<b style="font-family: Archivo, Inter, sans-serif; font-size: 17px; color: #111111">Frågor om en faktura?</b>
+<span style="font-size: 14px; color: #474747">Mejla ekonomi med fakturanumret.</span>
+<a href="tel:+46920520056" style="font-weight: 700; font-size: 18px; text-decoration: none">0920-52 00 56</a>
+<a href="mailto:ekonomi@svenskabrunnslock.se" style="font-size: 14px; font-weight: 600">Mejla ekonomi</a>
+</div>
+</aside>
+
+<div style="flex: 999 1 560px; min-width: 0; max-width: 820px">
+
+<section id="betalsatt" class="np-sec" aria-labelledby="betalsatt-h" style="padding: 48px 0 56px; display: flex; flex-direction: column; gap: 18px">
+<h2 id="betalsatt-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Betalsätt</h2>
+<p style="margin: 0; color: #474747; max-width: 40em">Alla betalsätt finns i kassan. Avgifter visas där innan du beställer.</p>
+<div style="border-top: 1.5px solid #111111"><div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; align-items: baseline">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<b style="font-family: Archivo, Inter, sans-serif; font-size: 19px; color: #111111">Kort eller Swish</b>
+<span style="font-size: 15px; color: #474747">Betala direkt i kassan. [Vilka kort och om Swish ingår] <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></span>
+</div>
+<div class="np-price" style="flex: 0 0 200px; text-align: right; display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111">Ingen avgift</span>
+<span style="font-size: 13px; color: #5c5c5c"></span>
+</div>
+</div><div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; align-items: baseline">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<b style="font-family: Archivo, Inter, sans-serif; font-size: 19px; color: #111111">Faktura eller delbetalning, privatperson</b>
+<span style="font-size: 15px; color: #474747">Betala senare. En fakturaavgift tillkommer och syns i kassan innan du beställer.</span>
+</div>
+<div class="np-price" style="flex: 0 0 200px; text-align: right; display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111">[X kr]</span>
+<span style="font-size: 13px; color: #5c5c5c">fakturaavgift <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></span>
+</div>
+</div><div style="display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; align-items: baseline">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<b style="font-family: Archivo, Inter, sans-serif; font-size: 19px; color: #111111">Faktura, företag</b>
+<span style="font-size: 15px; color: #474747">Ingen fakturaavgift. Priser och frakt visas utan moms.</span>
+</div>
+<div class="np-price" style="flex: 0 0 200px; text-align: right; display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111">Utan avgift</span>
+<span style="font-size: 13px; color: #5c5c5c">betalningsvillkor [X dagar] <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></span>
+</div>
+</div></div>
+</section>
+<section id="passar" class="np-sec" aria-labelledby="passar-h" style="padding: 56px 0; border-top: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 18px">
+<h2 id="passar-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Vilket betalsätt passar dig?</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px"><div style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><b style="color: #111111">Privatperson</b><span style="font-size: 14px; color: #474747">Kort eller Swish om du vill betala direkt. Faktura eller delbetalning om du vill betala senare.</span></div><div style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><b style="color: #111111">Företag</b><span style="font-size: 14px; color: #474747">Faktura utan avgift. Med företagskonto får du projekt- och referensnummer på ordern.</span></div><div style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><b style="color: #111111">Offert och projekt</b><span style="font-size: 14px; color: #474747">Godkänner du en offert betalar du med betalningslänk eller faktura. <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></span></div></div>
+<div style="display: flex; gap: 12px 24px; flex-wrap: wrap; align-items: center"><a href="SvForetag.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Företag och projekt</a><a href="SvKonto.dc.html?typ=foretag#skapa-konto" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Skapa företagskonto</a></div>
+</section>
+<section id="lank" class="np-sec" aria-labelledby="lank-h" style="padding: 56px 0; border-top: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 18px">
+<h2 id="lank-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Betalningslänk när vi räknar frakten</h2>
+<p style="margin: 0; color: #474747; max-width: 40em">Saknas vikt för någon produkt räknar vi frakten själva i stället för att gissa. Då skickar du beställningen utan att betala.</p>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; max-width: 44em"><li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #e2e2e0"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #111111; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px">1</span><span><b style="color: #111111">Skicka beställningen.</b> I kassan står det Skicka beställning. Du betalar inget nu.</span></li><li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #e2e2e0"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #111111; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px">2</span><span><b style="color: #111111">Vi räknar frakten</b> inom 1 arbetsdag.</span></li><li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #e2e2e0"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #111111; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px">3</span><span><b style="color: #111111">Du får en betalningslänk via mejl</b> för hela beställningen: produkter och frakt tillsammans.</span></li><li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #e2e2e0"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #111111; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px">4</span><span><b style="color: #111111">Betala med länken.</b> Därefter skickar vi beställningen.</span></li></ol>
+<p style="margin: 0; font-size: 14px; color: #474747; max-width: 40em">Produkterna betalas inte separat från frakten.</p>
+</section>
+<section id="priser" class="np-sec" aria-labelledby="priser-h" style="padding: 56px 0; border-top: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 18px">
+<h2 id="priser-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Priser och moms</h2>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; max-width: 40em"><li>Välj inkl. eller exkl. moms högst upp på sidan. Valet gäller priser och frakt på hela webbplatsen.</li><li>Det pris som gäller är priset när du beställer, även om priset ändras senare.</li><li>Kreditupplysning: [när den görs och av vem] <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></li></ul>
+</section>
+<section id="fragor" class="np-sec" aria-labelledby="fragor-h" style="padding: 56px 0 72px; border-top: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 18px">
+<h2 id="fragor-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Vanliga frågor</h2>
+<div style="border-top: 1px solid #bdbdbb"><details open style="border-bottom: 1px solid #bdbdbb"><summary style="cursor: pointer; min-height: 56px; display: flex; align-items: center; font-weight: 600; font-size: 17px; color: #111111">Hur får jag fakturan?</summary><div style="margin: 0 0 18px; color: #474747; max-width: 40em; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; color: #474747; max-width: 40em">Fakturan mejlas till adressen du anger i kassan. Vill du ha den på papper, kontakta oss. Pappersfaktura kostar 45 kr. <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></p></div></details><details open style="border-bottom: 1px solid #bdbdbb"><summary style="cursor: pointer; min-height: 56px; display: flex; align-items: center; font-weight: 600; font-size: 17px; color: #111111">Vem kontaktar jag om en faktura?</summary><div style="margin: 0 0 18px; color: #474747; max-width: 40em; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; color: #474747; max-width: 40em">Mejla <a href="mailto:ekonomi@svenskabrunnslock.se" style="font-weight: 600">ekonomi@svenskabrunnslock.se</a> med fakturanumret.</p></div></details><details open style="border-bottom: 1px solid #bdbdbb"><summary style="cursor: pointer; min-height: 56px; display: flex; align-items: center; font-weight: 600; font-size: 17px; color: #111111">Jag är företag i ett annat EU-land. Kan jag handla utan svensk moms?</summary><div style="margin: 0 0 18px; color: #474747; max-width: 40em; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; color: #474747; max-width: 40em">Momsregistrerade företag inom EU kan handla utan svensk moms mot förskottsfaktura. Det kräver ett giltigt momsregistreringsnummer. Varorna skickas när betalningen har kommit in. <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></p></div></details></div>
+</section>
+
+</div>
+</div>
+</div>
+
+<section aria-label="Mer i kundservice" style="background: #f5f5f4; padding: 40px 0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center">
+<a href="SvKundservice.dc.html" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; color: #111111; min-height: 44px; display: inline-flex; align-items: center">Mer i kundservice</a>
+<a href="SvFrakt.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Frakt och leverans</a><a href="SvReturer.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Returer och reklamationer</a><a href="SvKopvillkor.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Köpvillkor</a><a href="SvFragor.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Frågor och svar</a><a href="SvKontakt.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Kontakt</a>
+<a href="tel:+46920520056" style="margin-left: auto; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 22px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Ring 0920-52 00 56</a>
+</div>
+</section>
+
+</main>
+<dc-import name="SvFooter" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3413}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl'), tab: 'privat' }; }
+  renderVals() {
+    return { cart: (typeof window !== 'undefined' && window.SBCart) ? window.SBCart.count() : 0, vat: this.state.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); } };
+  }
+}
+</script>
+</body>
+</html>

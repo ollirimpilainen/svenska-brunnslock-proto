@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Guider och dokument</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./mobile.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+/* Lohkokirjasto 4.12.: I01 painikkeet, I15 kentat, I18 globaali fokusrengas */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #111111;outline-offset:2px}
+.sb-b1:hover{background:#474747 !important;color:#ffffff !important}
+.sb-b2:hover{background:#f5f5f4 !important;color:#111111 !important}
+.sb-b3:hover{background:#e6e6e6 !important;color:#111111 !important}
+.sb-b1:disabled,.sb-b1[aria-disabled="true"],.sb-b2:disabled,.sb-b2[aria-disabled="true"],.sb-b3:disabled,.sb-b3[aria-disabled="true"]{background:#f5f5f4 !important;border-color:#e2e2e0 !important;color:#a3a3a1 !important;cursor:not-allowed}
+body{margin:0}
+a{color:#111111}a:hover{color:#474747}
+.gkb:hover{border-color:#8a8a88}
+.gkb:hover .gkb-t{text-decoration:underline}
+.gkb:focus-visible{outline:3px solid #111111;outline-offset:2px}
+.nh-feat .gkb-media{aspect-ratio:21 / 9 !important}
+.nh-dark a{color:#ffffff}.nh-dark a:hover{color:#cfcfcf}
+.nh-row:hover b{text-decoration:underline}
+@media (max-width: 760px){
+.nh-h1{font-size:34px !important}
+.nh-sec{padding-top:40px !important;padding-bottom:40px !important}
+.nh-sec h2{font-size:26px !important}
+.nh-chips{flex-wrap:nowrap !important;overflow-x:auto;padding-bottom:4px}
+.nh-chips a{flex:none}
+.nh-feat{grid-template-columns:minmax(0, 1fr) !important}
+.nh-cta a.nh-big{font-size:26px !important}
+}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+<dc-import name="SvHeader" cart="{{ cart }}" vat="{{ vat }}" on-vat="{{ setVat }}" hint-size="100%,180px"></dc-import>
+<main>
+
+<section style="padding: 24px 0 40px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 16px">
+<nav aria-label="Du är här" style="font-size: 14px; color: #474747; display: flex; gap: 6px; flex-wrap: wrap">
+<a href="SvStartsida.dc.html" style="text-decoration: none; padding: 10px 0">Startsida</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
+<span aria-current="page" style="padding: 10px 0; color: #111111">Guider och dokument</span>
+</nav>
+<h1 class="nh-h1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; color: #111111">Guider och dokument</h1>
+<p style="margin: 0; font-size: 19px; color: #474747; max-width: 38em">Hjälp att välja, mäta och montera, och dokumenten du behöver till projektet. Hittar du inte svaret? Ring oss, du pratar med någon som kan produkterna.</p>
+<nav class="nh-chips" aria-label="Ämnen" style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px">
+<a href="#latta" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid #bdbdbb; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 600">Lätta brunnslock</a>
+<a href="#kabel" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid #bdbdbb; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 600">Kabelbrunnar och kanalisation</a>
+<a href="#planerade" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid #bdbdbb; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 600">Luckor, plintar och montering</a>
+<a href="#dokument" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid #bdbdbb; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 600">Dokument</a>
+<a href="#fragor" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid #bdbdbb; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 600">Frågor och svar</a>
+</nav>
+</div>
+</section>
+
+<section aria-label="Börja här" style="padding: 0 0 56px">
+<div class="nh-feat" style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px">
+<div class="nh-dark" style="background: #111111; color: #e6e6e6; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.15; color: #ffffff">Vet du inte vilken produkt du behöver?</h2>
+<p style="margin: 0; color: #cfcfcf; max-width: 32em">Svara på några frågor, samma som vi ställer i telefon, så ser du vad som passar.</p>
+<div style="display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.18); margin-top: auto">
+<a href="SvProduktguide.dc.html?g=brunnslock" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 60px; border-bottom: 1px solid rgba(255,255,255,0.18); text-decoration: none"><span><b style="font-family: Archivo, Inter, sans-serif; font-size: 19px">Brunnslock</b><span style="display: block; font-size: 14px; color: #c4c4c4">Brunnstyp, vad som kör över locket och ringens mått</span></span><span style="font-size: 14px; font-weight: 600; white-space: nowrap">3 frågor</span></a>
+<a href="SvProduktguide.dc.html?g=luckor" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 60px; border-bottom: 1px solid rgba(255,255,255,0.18); text-decoration: none"><span><b style="font-family: Archivo, Inter, sans-serif; font-size: 19px">Lucka</b><span style="display: block; font-size: 14px; color: #c4c4c4">Var luckan sitter, vad som passerar och öppningens mått</span></span><span style="font-size: 14px; font-weight: 600; white-space: nowrap">3 frågor</span></a>
+</div>
+</div>
+<div style="display: grid; grid-template-rows: auto auto; gap: 16px">
+<a href="SvProduktguide.dc.html?g=brunnslock" style="background: #ececea; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 8px; text-decoration: none">
+<small style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">Mätguide</small>
+<b style="font-family: Archivo, Inter, sans-serif; font-size: 22px; line-height: 1.2; color: #111111">Mät brunnen: ett mått räcker</b>
+<span style="font-size: 15px; color: #474747">Mät insidan eller utsidan av ringen. Bilden visar hur. Osäker ändå? Ring oss.</span>
+</a>
+<sc-for list="{{ start }}" as="g" hint-placeholder-count="1">
+<a class="gkb" href="{{ g.href }}" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; text-decoration: none; color: #111111; min-width: 0">
+<div class="gkb-media" style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<sc-if value="{{ g.img }}" hint-placeholder-val="{{ true }}"><img src="{{ g.img }}" alt="" style="width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; mix-blend-mode: multiply; display: block"></sc-if>
+<sc-if value="{{ g.ph }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{ g.ph }}" style="font-size: 13px; color: #474747; text-align: center; padding: 12px">{{ g.ph }}</span></sc-if>
+</div>
+<div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 4px; background: #111111; color: #fafaf9; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Guide</span>{{ g.topic }}</span>
+<b class="gkb-t" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ g.title }}</b>
+<span style="font-size: 14px; line-height: 1.5; color: #474747; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ g.text }}</span>
+<span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #474747"><span style="display: inline-flex; gap: 6px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ g.meta }}</span><sc-if value="{{ g.cta }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 600; color: #111111" aria-hidden="true">{{ g.cta }} →</span></sc-if></span>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="latta" class="nh-sec" aria-labelledby="latta-h" style="padding: 56px 0; border-top: 1px solid #e2e2e0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 32px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 id="latta-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Lätta brunnslock</h2>
+<p style="margin: 0; color: #474747; max-width: 44em">Ett lätt brunnslock ersätter det tunga betonglocket och kan lyftas av en person. Två frågor avgör valet: vilken dimension brunnen har och vilken belastning locket ska klara.</p>
+</div>
+<a href="SvSortiment.dc.html?kat=lock&sub=latta" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">Se lätta brunnslock</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px 16px; align-items: stretch">
+<sc-for list="{{ latta }}" as="g" hint-placeholder-count="3">
+<a class="gkb" href="{{ g.href }}" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; text-decoration: none; color: #111111; min-width: 0">
+<div class="gkb-media" style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<sc-if value="{{ g.img }}" hint-placeholder-val="{{ true }}"><img src="{{ g.img }}" alt="" style="width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; mix-blend-mode: multiply; display: block"></sc-if>
+<sc-if value="{{ g.ph }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{ g.ph }}" style="font-size: 13px; color: #474747; text-align: center; padding: 12px">{{ g.ph }}</span></sc-if>
+</div>
+<div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 4px; background: #111111; color: #fafaf9; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Guide</span>{{ g.topic }}</span>
+<b class="gkb-t" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ g.title }}</b>
+<span style="font-size: 14px; line-height: 1.5; color: #474747; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ g.text }}</span>
+<span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #474747"><span style="display: inline-flex; gap: 6px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ g.meta }}</span><sc-if value="{{ g.cta }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 600; color: #111111" aria-hidden="true">{{ g.cta }} →</span></sc-if></span>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="kabel" class="nh-sec" aria-labelledby="kabel-h" style="padding: 56px 0; border-top: 1px solid #e2e2e0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 32px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 id="kabel-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Kabelbrunnar och kanalisation</h2>
+<p style="margin: 0; color: #474747; max-width: 44em">En kabelbrunn är skarv-, kopplings- och inspektionspunkt för el, fiber och styrkablar i mark. Valet styrs av var brunnen hamnar, vilken last den ska klara, vilken innerdiameter kablarna kräver och om den ska installeras med eller utan motgjutning.</p>
+</div>
+<a href="SvSortiment.dc.html?kat=el&amp;sub=kabelbrunn" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">Se kabelbrunnar</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px 16px; align-items: stretch">
+<sc-for list="{{ kabel }}" as="g" hint-placeholder-count="6">
+<a class="gkb" href="{{ g.href }}" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; text-decoration: none; color: #111111; min-width: 0">
+<div class="gkb-media" style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<sc-if value="{{ g.img }}" hint-placeholder-val="{{ true }}"><img src="{{ g.img }}" alt="" style="width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; mix-blend-mode: multiply; display: block"></sc-if>
+<sc-if value="{{ g.ph }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{ g.ph }}" style="font-size: 13px; color: #474747; text-align: center; padding: 12px">{{ g.ph }}</span></sc-if>
+</div>
+<div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 4px; background: #111111; color: #fafaf9; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Guide</span>{{ g.topic }}</span>
+<b class="gkb-t" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ g.title }}</b>
+<span style="font-size: 14px; line-height: 1.5; color: #474747; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ g.text }}</span>
+<span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #474747"><span style="display: inline-flex; gap: 6px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ g.meta }}</span><sc-if value="{{ g.cta }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 600; color: #111111" aria-hidden="true">{{ g.cta }} →</span></sc-if></span>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="planerade" class="nh-sec" aria-labelledby="pl-h" style="padding: 56px 0; border-top: 1px solid #e2e2e0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+<h2 id="pl-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Luckor, plintar och montering</h2>
+<span title="Planerade guider, Genero föreslår ämnen, Svenska Brunnslock bestämmer" style="display: inline-block; padding: 1px 8px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Planerade</span>
+</div>
+<p style="margin: 0; color: #474747">Guider som utgår från situationen när behovet uppstår, och leder vidare till rätt produkt.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px 16px; align-items: stretch">
+<sc-for list="{{ plan }}" as="g" hint-placeholder-count="4">
+<a class="gkb" href="{{ g.href }}" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; text-decoration: none; color: #111111; min-width: 0">
+<div class="gkb-media" style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<sc-if value="{{ g.img }}" hint-placeholder-val="{{ true }}"><img src="{{ g.img }}" alt="" style="width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; mix-blend-mode: multiply; display: block"></sc-if>
+<sc-if value="{{ g.ph }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{ g.ph }}" style="font-size: 13px; color: #474747; text-align: center; padding: 12px">{{ g.ph }}</span></sc-if>
+</div>
+<div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 4px; background: #111111; color: #fafaf9; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Guide</span>{{ g.topic }}</span>
+<b class="gkb-t" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ g.title }}</b>
+<span style="font-size: 14px; line-height: 1.5; color: #474747; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ g.text }}</span>
+<span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #474747"><span style="display: inline-flex; gap: 6px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ g.meta }}</span><sc-if value="{{ g.cta }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 600; color: #111111" aria-hidden="true">{{ g.cta }} →</span></sc-if></span>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="dokument" class="nh-sec" aria-labelledby="dok-h" style="padding: 56px 0; background: #f5f5f4">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 32px 56px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 id="dok-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Dokument till projektet</h2>
+<p style="margin: 0; color: #474747">Datablad, ritningar och monteringsanvisningar finns på produktsidan, när de finns för produkten. Du laddar ner dem utan att logga in.</p>
+<p style="margin: 0; color: #474747">Saknar du ett dokument till upphandlingen eller relationshandlingarna? Mejla <a href="mailto:info@svenskabrunnslock.se" style="font-weight: 600">info@svenskabrunnslock.se</a> med produkt och vad du behöver.</p>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1.5px solid #111111">
+<li style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #d6d6d4; flex-wrap: wrap"><b style="color: #111111">Datablad och ritningar</b><span style="font-size: 14px; color: #474747">På produktsidan</span></li>
+<li style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #d6d6d4; flex-wrap: wrap"><b style="color: #111111">Monteringsanvisningar</b><span style="font-size: 14px; color: #474747">På produktsidan</span></li>
+<li style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #d6d6d4; flex-wrap: wrap"><b style="color: #111111">Certifikat: ISO 9001, TransQ, Sellihca</b><a href="SvKvalitet.dc.html" style="font-size: 14px; font-weight: 600">Kvalitet och certifieringar</a></li>
+<li style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid #d6d6d4; flex-wrap: wrap; align-items: center"><b style="color: #111111">Dokumentbank och EPD</b><span title="Svenska Brunnslock bekräftar vilka dokument som finns" style="display: inline-block; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></li>
+</ul>
+</div>
+</section>
+
+<section id="fragor" class="nh-sec" aria-labelledby="fq-h" style="padding: 56px 0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 24px 56px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 id="fq-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111">Frågor och svar</h2>
+<p style="margin: 0; color: #474747">De vanligaste frågorna om leverans, retur, betalning och beställning.</p>
+<a href="SvFragor.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start">Alla frågor och svar</a>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1.5px solid #111111">
+<a class="nh-row" href="SvFrakt.dc.html#exempel" style="display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; text-decoration: none"><b style="font-weight: 600; color: #111111">Vad kostar frakten?</b><span style="font-size: 14px; color: #5c5c5c; white-space: nowrap">Frakt och leverans</span></a>
+<a class="nh-row" href="SvFrakt.dc.html#leveranstid" style="display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; text-decoration: none"><b style="font-weight: 600; color: #111111">Hur lång är leveranstiden?</b><span style="font-size: 14px; color: #5c5c5c; white-space: nowrap">Frakt och leverans</span></a>
+<a class="nh-row" href="SvReturer.dc.html" style="display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; text-decoration: none"><b style="font-weight: 600; color: #111111">Hur lång är er returrätt?</b><span style="font-size: 14px; color: #5c5c5c; white-space: nowrap">Returer</span></a>
+<a class="nh-row" href="SvFragor.dc.html#order" style="display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid #e2e2e0; text-decoration: none"><b style="font-weight: 600; color: #111111">Hur avbeställer jag min order?</b><span style="font-size: 14px; color: #5c5c5c; white-space: nowrap">Beställning</span></a>
+</div>
+</div>
+</section>
+
+<section style="padding: 0 0 72px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
+<div class="nh-cta" style="background: #f5f5f4; border-radius: 14px; padding: 32px; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 640px">
+<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 28px; color: #111111">Hittar du inte svaret?</h2>
+<p style="margin: 0; color: #474747">Ring oss på vardagar. Vi går igenom mått, belastning och leverans med dig.</p>
+</div>
+<a class="nh-big" href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 34px; color: #111111; text-decoration: none">0920-52 00 56</a>
+</div>
+</div>
+</section>
+
+</main>
+<dc-import name="SvFooter" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5675}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl') }; }
+  renderVals() {
+    // Guiderna och ingresserna finns på nuvarande /guider/latta-brunnslock och /guider/kabelbrunnar. Planerade ämnen: service-design/sisaltorungot.md 7.
+    const G = (o) => Object.assign({ cls: (o.img || o.ph) ? 'gk' : 'gk gk-noimg', cols: (o.img || o.ph) ? '200px minmax(0, 1fr)' : 'minmax(0, 1fr)', img: '', ph: '', cta: 'Läs guiden' }, o);
+    return {
+      cart: (typeof window !== 'undefined' && window.SBCart) ? window.SBCart.count() : 0,
+      vat: this.state.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); },
+      start: [G({ href: 'SvArtikel-belastningsklasser.dc.html', img: 'https://www.svenskabrunnslock.se/wp-content/uploads/PLASTLOCK1050-RAK-BRUNN-STÄNGD.jpg', cols: '132px minmax(0, 1fr)', topic: 'Lätta brunnslock', title: 'Belastningsklasser för brunnslock: A15 till D400 förklarat', text: 'Vilken klass som gäller var, och vad som krävs vid upphandling.', meta: 'Lästid 8 min' })],
+      latta: [
+        G({ img: 'https://www.svenskabrunnslock.se/wp-content/uploads/PLASTLOCK1050-RAK-BRUNN-STÄNGD.jpg', href: 'SvArtikel-belastningsklasser.dc.html', topic: 'Lätta brunnslock', title: 'Belastningsklasser för brunnslock: A15 till D400 förklarat', text: 'Vilken klass som gäller var, från trädgård till kommunal gata, och vad som krävs vid upphandling.', meta: 'Lästid 8 min' }),
+        G({ img: 'https://www.svenskabrunnslock.se/wp-content/uploads/PLASTLOCK1150-RAK-BRUNN-ÖPPEN.jpg', href: null, topic: 'Lätta brunnslock', title: 'Vilket brunnslock ska du välja?', text: 'Plast, betong, gjutjärn, komposit, aluminium och trä jämförda på vikt, livslängd och belastningsklass.', meta: 'Lästid 7 min' }),
+        G({ img: 'https://www.svenskabrunnslock.se/wp-content/uploads/PLASTLOCK1050-RAK-BRUNN-ÖPPEN.jpg', href: null, topic: 'Steg för steg', title: 'Byta lock på trekammarbrunn och slambrunn', text: 'Mät rätt, välj locktyp och byt locket själv.', meta: 'Lästid 6 min' })
+      ],
+      kabel: [
+        G({ img: 'https://www.svenskabrunnslock.se/wp-content/uploads/oxpro_2.jpg', href: null, topic: 'Kabelbrunnar', title: 'Allt du behöver veta om kabelbrunnar', text: 'Funktion, miljöer, dimensioner från 500 till 3 000 mm, säkerhet och arbetsmiljö.', meta: 'Lästid 9 min' }),
+        G({ img: 'https://www.svenskabrunnslock.se/wp-content/uploads/oxpro_2.jpg', href: null, topic: 'Kabelbrunnar', title: 'Hur väljer du rätt kabelbrunn för olika projekt?', text: 'Placering, trafik, markförhållanden, brunnstyp och checklista för upphandling.', meta: 'Lästid 11 min' }),
+        G({ img: 'https://www.svenskabrunnslock.se/wp-content/uploads/oxpro_2.jpg', href: null, topic: 'Kabelbrunnar', title: 'Bärighet och belastningsklasser för kabelbrunnar', text: 'EN 124-klasserna A15 till F900 och hur du läser dokumenterad lastprovning.', meta: 'Lästid 13 min' }),
+        G({ img: 'https://www.svenskabrunnslock.se/wp-content/uploads/oxpro_2.jpg', href: null, topic: 'Jämförelse', title: 'Kabelbrunn i komposit eller betong?', text: 'Vikt, bärighet, kemisk resistens, livslängd och monteringstid jämförda.', meta: 'Lästid 11 min' }),
+        G({ img: 'https://www.svenskabrunnslock.se/wp-content/uploads/oxpro_2.jpg', href: null, topic: 'Montering', title: 'Installera kabelbrunn utan motgjutning', text: 'Montage, återfyllning, packning och återställning i vägområde.', meta: 'Lästid 15 min' }),
+        G({ img: 'https://www.svenskabrunnslock.se/wp-content/uploads/oxpro_2.jpg', href: null, topic: 'Kabelbrunnar', title: 'Val av kabelbrunn för infrastrukturlösningar', text: 'Vad brunnen behöver klara i infraprojekt.', meta: 'Lästid 8 min' })
+      ],
+      plan: [
+        G({ href: null, img: 'https://www.svenskabrunnslock.se/wp-content/uploads/overfalsad_lucka_1.png', topic: 'Luckor', title: 'Besiktningen anmärkte: krypgrunden saknar lucka', text: 'Vad besiktningen kräver, och vilken lucka som passar krypgrunden.', meta: 'Planerad', cta: '' }),
+        G({ href: null, ph: 'Bild: locket lyfts av vid tömning', topic: 'Lätta brunnslock', title: 'Slamtömning: så klarar locket kommunens viktgräns', text: 'Viktgränsen vid tömning, och lock som en person lyfter.', meta: 'Planerad', cta: '' }),
+        G({ href: null, img: 'https://www.svenskabrunnslock.se/wp-content/uploads/Betongplint-TP-400-1.jpg', topic: 'Plintar', title: 'Plintar till altan: hur många och vilken modell?', text: 'Antal, modell och höjd för altanen.', meta: 'Planerad', cta: '' }),
+        G({ href: null, ph: 'Bild: montering av lätt lock', topic: 'Montering', title: 'Montering och skötsel per produktfamilj', text: 'Monteringsanvisningar samlade per produktfamilj.', meta: 'Planerad', cta: '' })
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
