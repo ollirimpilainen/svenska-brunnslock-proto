@@ -16,7 +16,7 @@ Kevyiden kaivonkansien ostopolku: etusivu, kategoria, tuote, ostoskori, kassa ja
 
 ## Kommentit
 
-`comments.js` on kommentointikerros (sama malli kuin Finmatecin protossa). `support.js` lataa sen jokaiselle sivulle, joten canvas-synkka ei poista sitä. Paina Kommentoi tai C, klikkaa kohtaa ja kirjoita; ketjuun voi vastata ja sen voi ratkaista. `?kommentit=0` piilottaa kerroksen. Säilö asetetaan yhdellä rivillä `support.js`:n `SBC_CONFIG`-kohdassa: `store: 'local'` tallentaa vain tähän selaimeen, `store: 'remote', endpoint: '...'` jaettuun palvelimeen.
+`comments.js` on kommentointikerros (sama malli kuin Finmatecin protossa). `support.js` lataa sen jokaiselle sivulle, joten canvas-synkka ei poista sitä. Paina Kommentoi tai C, klikkaa kohtaa ja kirjoita; ketjuun voi vastata ja sen voi ratkaista. `?kommentit=0` piilottaa kerroksen. Säilö asetetaan yhdellä rivillä `support.js`:ssä (`SBC_REMOTE`): tyhjä `endpoint` tallentaa vain tähän selaimeen, WP:n osoite jaettuun säilöön. Päätös 4.12.: uusi WP-asennus, lisäosa `tools/wp-plugin/sb-proto-comments.php`, pystytysohje [docs/kommentit-wp.md](docs/kommentit-wp.md).
 
 ## Testit
 

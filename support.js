@@ -58,10 +58,15 @@
   // ---------- kommentointikerros (comments.js, asetukset SBC_CONFIG) ----------
   // Ladataan täältä, jotta canvas-synkka ei poista sitä sivuilta. ?kommentit=0 piilottaa kerroksen.
   if (!/[?&]kommentit=0\b/.test(location.search) && !document.querySelector('script[src$="comments.js"]')) {
+    // Kommenttien säilö (Olli 4.12.: uusi WP-asennus, ohje docs/kommentit-wp.md). Tyhjä = vain tämä selain (localStorage).
+    // Kun WP on pystytetty, vaihto on tämä yksi rivi: säilön osoite ja projektitunnus.
+    var SBC_REMOTE = { endpoint: '', project: 'svenska-brunnslock-proto', token: '' };  // esim. endpoint: 'https://<sb-wp>/wp-json/sbc/v1/comments'
     window.SBC_CONFIG = Object.assign({
-      project: 'svenska-brunnslock-proto',
+      project: SBC_REMOTE.project,
       doc: window.SBPage() + '.dc',  // avattu sivu, ennen kuin tuotesivu vaihtaa osoitteen kaupan poluksi
-      store: 'local'           // kommenttien säilö: 'local' (tämä selain) tai 'remote' + endpoint (odottaa Ollin päätöstä)
+      store: SBC_REMOTE.endpoint ? 'remote' : 'local',
+      endpoint: SBC_REMOTE.endpoint,
+      token: SBC_REMOTE.token
     }, window.SBC_CONFIG || {});
     var cjs = document.createElement('script');
     cjs.src = 'comments.js';
