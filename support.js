@@ -236,6 +236,39 @@
     }
   };
 
+  // ---------- belastningsklass som piktogram (Johns kommentar 7.12.: ikon i kortets vänstra hörn) ----------
+  // EN 124: A15 gående, B125 personbil, C250 bil vid kantsten, D400 lastbil, E600 truck, F900 flygplan. Samma linjestil i alla: 24 x 24, streck 2.
+  var LC_ORDER = ['A15', 'B125', 'C250', 'D400', 'E600', 'F900'];
+  var LC_TXT = { A15: ['gående och cyklister', 'kävely ja pyöräily'], B125: ['personbil', 'henkilöauto'], C250: ['bil vid kantsten', 'auto reunakiven vieressä'],
+    D400: ['tung trafik', 'raskas liikenne'], E600: ['truck och industri', 'trukki ja teollisuus'], F900: ['flygplats och hamn', 'lentokenttä ja satama'] };
+  var CAR = '<path d="M2.5 16.5v-4l2.6-1 2.4-4h7.6l3.4 4 2.5.7v4.3M2.5 16.5h2.3M9.2 16.5h5.6M19.2 16.5h1.8M5.5 11.5h13"/><circle cx="7" cy="16.5" r="2.2" fill="#fff"/><circle cx="17" cy="16.5" r="2.2" fill="#fff"/>';
+  var LC_SVG = {
+    A15: '<circle cx="13.6" cy="4" r="2"/><path d="M13 8l-2 6.5M12.8 8.3l-3.2 2.2-1 2.6M12.8 8.3l2.3 2.8 2.4.6M11 14.5l-1.9 3.4L7 21M11 14.5l2.4 2.7.4 4"/>',
+    B125: CAR,
+    C250: '<path d="M1.5 17.4v-3.8l2.2-.9 2-3.2h6.4l2.8 3.2 1.8.6v4.1M1.5 17.4h1.9M7.1 17.4h4.2M15 17.4h1.7M3.6 12.7h11.3M1 20.5h18.8v-3.6H23"/><circle cx="5.25" cy="17.4" r="1.9" fill="#fff"/><circle cx="13.15" cy="17.4" r="1.9" fill="#fff"/>',
+    D400: '<path d="M2 6.5h11.5v10H2zM13.5 9.5h4.3l3.2 3.7v3.3h-7.5"/><circle cx="6" cy="17.5" r="2" fill="#fff"/><circle cx="17.5" cy="17.5" r="2" fill="#fff"/>',
+    E600: '<path d="M3 17.5v-5h10v5M5 12.5V6h6l2 6.5M13 15.5h3M16 3v15.5h6"/><circle cx="6" cy="18" r="2" fill="#fff"/><circle cx="12" cy="18.5" r="1.5" fill="#fff"/>',
+    F900: '<path d="M12 2.5c.9 0 1.5.8 1.5 1.8v5.2l7.5 4.3V16l-7.5-2.3v4.6l2.3 1.7v1.8L12 20.6l-3.8 1.2V20l2.3-1.7v-4.6L3 16v-2.2l7.5-4.3V4.3c0-1 .6-1.8 1.5-1.8z"/>'
+  };
+  window.SBLoadClass = {
+    order: LC_ORDER,
+    icon: function (k) {
+      if (!LC_SVG[k]) return '';
+      return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + LC_SVG[k] + '</svg>');
+    },
+    // Kuva taustana (style), ei <img src>: sivupohjan {{ }}-osoitetta ei ladata ennen renderöintiä
+    iconStyle: function (k, px) { var u = this.icon(k); return u ? 'display: block; flex: none; width: ' + px + 'px; height: ' + px + 'px; background: url(\'' + u + '\') center / contain no-repeat' : 'display: none'; },
+    // Merkki tuotteelle: yksi luokka = sen kuva ja koodi, useampi = korkeimman luokan kuva ja väli (A15-F900). Ei merkkiä, jos luokkaa ei ole tai sitä ei ole tarkistettu (nc).
+    badge: function (it, lang) {
+      if (!it || (it.nc || []).indexOf('cls') >= 0) return null;
+      var c = (it.cls || []).filter(function (k) { return LC_SVG[k]; }).sort(function (a, b) { return LC_ORDER.indexOf(a) - LC_ORDER.indexOf(b); });
+      if (!c.length) return null;
+      var li = lang === 'fi' ? 1 : 0, top = c[c.length - 1], one = c.length === 1, W = li ? 'Kuormitusluokka ' : 'Belastningsklass ';
+      return { code: one ? top : c[0] + '-' + top, icon: this.icon(top), style16: this.iconStyle(top, 16), style18: this.iconStyle(top, 18), label: one ? W + top + ': ' + LC_TXT[top][li] : W + c[0] + (li ? '-' : ' till ') + top };
+    },
+    chip: function (k, lang) { var li = lang === 'fi' ? 1 : 0; return { code: k, icon: this.icon(k), style16: this.iconStyle(k, 16), style18: this.iconStyle(k, 18), label: (li ? 'Kuormitusluokka ' : 'Belastningsklass ') + k + (LC_TXT[k] ? ': ' + LC_TXT[k][li] : '') }; }
+  };
+
   // ---------- rahtiprofiili (service-design/rahtimalli.md, kohdat 3.1 ja 3.3) ----------
   // Rahti määräytyy tuotteen profiilin mukaan ja on sama koko Ruotsissa, joten postinumeroa ei tarvita.
   // Hinnat ovat nykyisen kaupan esimerkkejä: Ombud 172 kr, Skrymmande 590 kr, yleislava 1 480 kr / 8 kpl, plinttilava 2 400 kr.

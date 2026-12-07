@@ -123,6 +123,12 @@ body{font-variant-numeric:tabular-nums}
 <span style="display: flex; gap: 10px; align-items: center"><input type="radio" name="pay" checked="{{ p.on }}" onChange="{{ p.pick }}" style="width: 18px; height: 18px; margin: 0; accent-color: #111111"><span><b style="display: block">{{ p.label }}</b><span style="font-size: 13px; color: #5c5c5c">{{ p.text }}</span></span></span>
 </label>
 </sc-for>
+<!-- Faktura för företag: egen e-post för fakturan (Johns kommentar 7.12.), förifylld med beställarens e-post -->
+<sc-if value="{{ showInv }}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; flex-direction: column; gap: 6px; margin: -4px 0 0 42px; font-size: 14px; font-weight: 600">E-post för faktura (valfritt) <span id="inv-hint" style="font-weight: 400; font-size: 13px; color: #5c5c5c">Om fakturan ska till en annan adress, till exempel ekonomi@företaget.se</span>
+<input id="f-invEmail" value="{{ invEmail }}" onInput="{{ inp.invEmail }}" type="email" autocomplete="off" aria-describedby="inv-hint" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit">
+</label>
+</sc-if>
 <label style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 15px; cursor: pointer">
 <input id="f-terms" type="checkbox" checked="{{ f.terms }}" onChange="{{ toggleTerms }}" aria-invalid="{{ er.terms }}" aria-describedby="err-terms" style="width: 18px; height: 18px; margin: 3px 0 0; accent-color: #111111">
 <span>Jag har läst och godkänner <a href="SvKopvillkor.dc.html" style="font-weight: 600">köpvillkoren</a>.<sc-if value="{{ er.terms }}" hint-placeholder-val="{{ false }}"><span id="err-terms" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e; margin-top: 4px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Godkänn köpvillkoren för att slutföra beställningen.</span></sc-if></span>
@@ -173,7 +179,7 @@ class Component extends DCLogic {
     const z0 = SB ? SB.zip() : '';
     // Hintanäkymä (exkl. moms) muistetaan muilta sivuilta: exkl. avaa kassan yritysnäkymässä
     this.state = { who: typeof window !== 'undefined' && window.SBVat && window.SBVat.get() === 'exkl' ? 'foretag' : 'privat', ship: 'ombud', pay: 'klarna', showErr: false, f: {
-      company: '', orgnr: '', ref: '', email: 'anna@exempel.se', phone: '070-123 45 67', name: 'Anna Exempel', street: 'Exempelvägen 1', zip: z0 || '123 45', city: 'Exempelstad', msg: '', noSign: false, terms: false } };
+      company: '', orgnr: '', ref: '', email: 'anna@exempel.se', phone: '070-123 45 67', name: 'Anna Exempel', street: 'Exempelvägen 1', zip: z0 || '123 45', city: 'Exempelstad', msg: '', invEmail: null, noSign: false, terms: false } };
     // Inloggad kund (prototyp: SBAccount): kassan förifylls från kontot (WooCommerce fyller billing/shipping från kundens adresser)
     const acc = typeof window !== 'undefined' && window.SBAccount ? window.SBAccount.profile() : null;
     this.acc = acc;
@@ -217,7 +223,9 @@ class Component extends DCLogic {
     const fq = !!fr.quote, frPrice = fq || ship.price == null ? 0 : ship.price, gross = sum + frPrice, net = Math.round(gross / 1.25);
     const payLabel = (pays.find((p) => p.id === payNow) || pays[0]).label;
     const inp = {};
-    ['company', 'orgnr', 'ref', 'email', 'phone', 'name', 'street', 'zip', 'city', 'msg'].forEach((k) => { inp[k] = set(k); });
+    ['company', 'orgnr', 'ref', 'email', 'phone', 'name', 'street', 'zip', 'city', 'msg', 'invEmail'].forEach((k) => { inp[k] = set(k); });
+    // E-post för faktura: följer beställarens e-post tills kunden skriver en egen, tomt fält = beställarens e-post
+    const invField = F.invEmail != null ? F.invEmail : F.email, invTo = String(F.invEmail || F.email || '').trim();
     return {
       errTop: S.showErr && !valid, errTitle: 'Några uppgifter saknas eller behöver rättas',
       errList: Object.keys({ company: 'Företagsnamn', orgnr: 'Organisationsnummer', email: 'E-post', phone: 'Mobilnummer', name: 'Namn', street: 'Adress', zip: 'Postnummer', city: 'Ort', terms: 'Köpvillkor' }).filter((k) => er[k]).map((k) => ({ href: '#f-' + k, label: { company: 'Företagsnamn', orgnr: 'Organisationsnummer', email: 'E-post', phone: 'Mobilnummer', name: 'Namn', street: 'Adress', zip: 'Postnummer', city: 'Ort', terms: 'Köpvillkor' }[k] })),
@@ -229,7 +237,8 @@ class Component extends DCLogic {
       ships: ships.map((s) => ({ ...s, priceTxt: s.price == null ? fr.priceTxt : fmt(s.price), on: ship.id === s.id, style: opt(ship.id === s.id), pick: () => this.setState({ ship: s.id }) })),
       empty: empty, quoteOnly: quoteOnly, noAcc: !this.acc, accName: this.acc ? (this.acc.company || (this.acc.first + ' ' + this.acc.last)) : '',
       frLabel: ((l) => ship.id === 'none' || !l ? 'Frakt' : 'Frakt, ' + l.toLowerCase())((ship.id === 'pall' || ship.id === 'offert' ? fr.label : ship.label) || ''), frSum: ship.id === 'none' ? (quoteOnly ? 'Ingår i offerten' : '0 kr') : fq ? fr.priceTxt : fmt(ship.price), totalSum: fmt(gross), paySum: kr(gross), frQuote: fq, frNote: fr.note || '', notForetag: !fo,
-      finish: () => { if (SBc && SBc.setMeta) { SBc.setMeta('pay', payLabel); SBc.setMeta('ship', ship.id); SBc.setMeta('vat', fo ? 'exkl' : 'inkl'); } },
+      finish: () => { if (SBc && SBc.setMeta) { SBc.setMeta('pay', payLabel); SBc.setMeta('ship', ship.id); SBc.setMeta('vat', fo ? 'exkl' : 'inkl'); SBc.setMeta('invEmail', payNow === 'faktura' ? invTo : ''); } },
+      showInv: payNow === 'faktura', invEmail: invField,
       pays: pays.map((p) => ({ ...p, on: payNow === p.id, style: opt(payNow === p.id), pick: () => this.setState({ pay: p.id }) })),
       toggleNoSign: () => this.setState({ f: { ...F, noSign: !F.noSign } }),
       toggleTerms: () => this.setState({ f: { ...F, terms: !F.terms } }),

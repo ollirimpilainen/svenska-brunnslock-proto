@@ -69,7 +69,7 @@ body{font-variant-numeric:tabular-nums}
 <h1 id="p-title" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.08; letter-spacing: -0.015em; color: #111111">{{ name }}</h1>
 <!-- 5 Kuormitusluokka ja Art.nr (T) -->
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 14px; color: #5c5c5c">
-<sc-for list="{{ clsChips }}" as="k" hint-placeholder-count="1"><span style="border: 1.5px solid #111111; border-radius: 6px; padding: 0 8px; font-family: Archivo, Inter, sans-serif; font-weight: 700; color: #111111">{{ k }}</span></sc-for>
+<sc-for list="{{ clsChips }}" as="k" hint-placeholder-count="1"><span title="{{ k.label }}" style="display: inline-flex; align-items: center; gap: 5px; border: 1.5px solid #111111; border-radius: 6px; padding: 0 8px 0 5px; font-family: Archivo, Inter, sans-serif; font-weight: 700; color: #111111"><span aria-hidden="true" style="{{ k.style16 }}"></span>{{ k.code }}</span></sc-for>
 <sc-if value="{{ hasArt }}" hint-placeholder-val="{{ true }}"><span>{{ artLabel }}</span>
 <button type="button" onClick="{{ copyArt }}" style="border: 0; background: none; font: inherit; font-weight: 600; color: #111111; text-decoration: underline; cursor: pointer; min-height: 44px">{{ copyLabel }}</button></sc-if>
 </div>
@@ -117,27 +117,13 @@ body{font-variant-numeric:tabular-nums}
 </div>
 </sc-if>
 
-<!-- 8-10 Hinta, lisävalinnat, määrä ja painike (T + P + L) -->
+<!-- 8-10 Hinta, määrä ja painike (T + L). Lisävalinnat siirretty Passar ihop med -osioon (Johns kommentar 7.12.: köpboxen blir för trång) -->
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap">
 <span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 38px; line-height: 1; color: #111111">{{ price }}</span>
 <span style="font-size: 15px; color: #474747">{{ vatLabel }}</span>
 <span style="width: 100%; font-size: 13px; color: #5c5c5c">{{ altPrice }}</span>
 </div>
-<sc-if value="{{ hasAddons }}" hint-placeholder-val="{{ false }}">
-<details style="border: 1px solid #e2e2e0; border-radius: 6px">
-<summary style="cursor: pointer; min-height: 44px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 15px">{{ addonsTitle }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<div style="padding: 0 8px 8px; display: flex; flex-direction: column; gap: 2px">
-<sc-for list="{{ addons }}" as="a" hint-placeholder-count="3">
-<label style="display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 44px; padding: 4px 6px; border-radius: 6px; cursor: pointer; font-size: 15px">
-<input type="checkbox" checked="{{ a.on }}" onChange="{{ a.toggle }}" style="width: 18px; height: 18px; margin: 0; accent-color: #111111">
-<span>{{ a.label }}</span>
-<b style="font-weight: 600">{{ a.price }}</b>
-</label>
-</sc-for>
-</div>
-</details>
-</sc-if>
 <div style="display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px">
 <div style="display: inline-flex; align-items: center; border: 1.5px solid #bdbdbb; border-radius: 6px">
 <button type="button" onClick="{{ less }}" aria-label="{{ t.less }}" style="width: 44px; min-height: 48px; border: 0; background: transparent; font: inherit; font-size: 20px; cursor: pointer">−</button>
@@ -154,9 +140,9 @@ body{font-variant-numeric:tabular-nums}
 <button type="button" onClick="{{ addQuoteStay }}" style="min-height: 48px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; font-size: 16px; color: #111111; cursor: pointer">{{ t.qAdd }}</button>
 </div>
 </sc-if>
-<!-- 9b Tuoteapuri: Passar det här locket? avaa saman sivupaneelin kuin kategoriasivu (finder.js, SvGuidePanel) -->
+<!-- 9b Tuoteapuri: Passar det här locket? avaa saman sivupaneelin kuin kategoriasivu (finder.js, SvGuidePanel). Hiljainen tekstilinkki ikonilla (Johns kommentar 7.12.) -->
 <sc-if value="{{ hasGuide }}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{ gCta.open }}" aria-haspopup="dialog" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 56px; padding: 8px 12px 8px 16px; border-radius: 10px; border: 1.5px solid #111111; background: #f5f5f4; font: inherit; text-align: left; cursor: pointer; color: #111111"><span style="display: flex; flex-direction: column; line-height: 1.35"><b style="font-size: 16px">{{ gCta.title }}</b><span style="font-size: 14px; color: #474747">{{ gCta.sub }}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="flex: none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button type="button" onClick="{{ gCta.open }}" aria-haspopup="dialog" style="align-self: flex-start; display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; min-height: 44px; margin: -4px 0; padding: 0; border: 0; background: none; font: inherit; font-size: 15px; text-align: left; cursor: pointer; color: #111111"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/></svg><b style="font-weight: 600; text-decoration: underline; text-underline-offset: 3px">{{ gCta.title }}</b><span style="font-size: 14px; color: #474747">{{ gCta.sub }}</span></button>
 </sc-if>
 <!-- 10 Rahtirivi ja yhteensä (L) -->
 <sc-if value="{{ isBuy }}" hint-placeholder-val="{{ true }}">
@@ -164,12 +150,14 @@ body{font-variant-numeric:tabular-nums}
 <div style="display: flex; justify-content: space-between; gap: 10px"><span>{{ prodLabel }}</span><b>{{ prodSum }}</b></div>
 <div style="display: flex; justify-content: space-between; gap: 10px"><span>{{ frLabel }}<small style="display: block; font-size: 13px; color: #5c5c5c">{{ frSameTxt }}</small></span><b>{{ frSum }}</b></div>
 <div style="display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #bdbdbb; padding-top: 10px; font-weight: 700; color: #111111"><span>{{ totalLbl }}</span><span>{{ totalSum }}</span></div>
+<a href="{{ termsHref }}" style="align-self: flex-start; font-size: 14px; color: #474747">{{ t.terms }}</a>
 </div>
 </sc-if>
 <sc-if value="{{ isQuote }}" hint-placeholder-val="{{ false }}">
 <div style="background: #f5f5f4; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 15px">
 <b style="color: #111111">{{ t.frQ }}</b>
 <span style="font-size: 14px; color: #474747">{{ t.frQn }}</span>
+<a href="{{ termsHref }}" style="align-self: flex-start; font-size: 14px; color: #474747">{{ t.terms }}</a>
 <sc-if value="{{ quoteAdded }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 6px 0 0; font-weight: 600; color: #111111">{{ t.qAdded }} <a href="{{ cartHref }}">{{ t.qView }}</a></p></sc-if>
 </div>
 </sc-if>
@@ -194,6 +182,26 @@ body{font-variant-numeric:tabular-nums}
 </div>
 </div>
 </section>
+
+<!-- 21 Passar ihop med (P): sopivat lisävarusteet ja lisävalinnat heti köpboxin alla (siirretty köpboxista 7.12., Johns kommentar) -->
+<sc-if value="{{ hasRelated }}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="rel-h" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 64px; display: flex; flex-direction: column; gap: 20px">
+<h2 id="rel-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.15; color: #111111">{{ t.relH }}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px">
+<sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
+<div style="border: 1px solid #e2e2e0; border-radius: 10px; padding: 14px; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center">
+<div role="img" aria-label="{{ r.imgAlt }}" style="{{ r.imgStyle }}"></div>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<sc-if value="{{ r.hasHref }}" hint-placeholder-val="{{ true }}"><a href="{{ r.href }}" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 16px; line-height: 1.3; text-decoration: none">{{ r.name }}</a></sc-if>
+<sc-if value="{{ r.noHref }}" hint-placeholder-val="{{ false }}"><b style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 16px; line-height: 1.3; color: #111111">{{ r.name }}</b></sc-if>
+<span style="font-size: 13px; color: #5c5c5c">{{ r.meta }}</span>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 4px"><b>{{ r.price }}</b><button type="button" onClick="{{ r.add }}" aria-live="polite" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-size: 14px; font-weight: 600; color: #111111; cursor: pointer; white-space: nowrap">{{ r.addLbl }}</button></div>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
 
 <!-- 12 Om: nykyinen tuotekuvaus sellaisenaan (T) -->
 <sc-if value="{{ hasAbout }}" hint-placeholder-val="{{ true }}">
@@ -337,16 +345,7 @@ body{font-variant-numeric:tabular-nums}
 </details>
 </sc-if>
 
-<!-- 18 Leverans och retur (Y + L) -->
-<details open class="tp-sec" style="border-bottom: 1px solid #bdbdbb">
-<summary style="cursor: pointer; min-height: 64px; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111">{{ t.delH }}</h2><span aria-hidden="true" style="font-size: 26px">+</span></summary>
-<div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px">
-<sc-for list="{{ delivery }}" as="d" hint-placeholder-count="3">
-<div><b style="display: block; color: #111111">{{ d.h }}</b><span style="font-size: 15px; color: #474747">{{ d.t }}</span></div>
-</sc-for>
-</div>
-</details>
-
+<!-- 18 Leverans och retur poistettu 7.12. (John: kuuluu köpvillkoriin). Köpboxissa linkki SvKopvillkor#frakt -->
 <!-- 19 Vanliga frågor (P) -->
 <sc-if value="{{ hasFaq }}" hint-placeholder-val="{{ true }}">
 <details open class="tp-sec" style="border-bottom: 1px solid #bdbdbb">
@@ -379,24 +378,6 @@ body{font-variant-numeric:tabular-nums}
 </section>
 </sc-if>
 
-<!-- 21 Passar ihop med (P) -->
-<sc-if value="{{ hasRelated }}" hint-placeholder-val="{{ true }}">
-<section aria-labelledby="rel-h" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 80px; display: flex; flex-direction: column; gap: 24px">
-<h2 id="rel-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #111111">{{ t.relH }}</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px">
-<sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
-<div style="border: 1px solid #e2e2e0; border-radius: 10px; padding: 16px; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center">
-<div role="img" aria-label="{{ r.imgAlt }}" style="{{ r.imgStyle }}"></div>
-<div style="display: flex; flex-direction: column; gap: 2px">
-<a href="{{ r.href }}" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 16px; text-decoration: none">{{ r.name }}</a>
-<span style="font-size: 13px; color: #5c5c5c">{{ r.meta }}</span>
-<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px"><b>{{ r.price }}</b><sc-if value="{{ r.canAdd }}" hint-placeholder-val="{{ true }}"><a href="{{ cartHref }}" onClick="{{ r.add }}" style="font-size: 14px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">{{ t.add }}</a></sc-if></div>
-</div>
-</div>
-</sc-for>
-</div>
-</section>
-</sc-if>
 
 </main>
 <sc-if value="{{ gOpen }}" hint-placeholder-val="{{ false }}"><dc-import name="SvGuidePanel" g="{{ g }}" hint-size="420px,100%"></dc-import></sc-if>
@@ -441,9 +422,8 @@ const TXT = {
     incl: 'inkl. moms', exkl: 'exkl. moms', copy: 'Kopiera', copied: 'Kopierat', art: 'Art.nr ', imgPh: 'Produktbild', img: 'Produktbild', imgN: (n) => 'Bild ' + n,
     leadMore: 'Visa mer', leadLess: 'Visa mindre', about: (n) => 'Om ' + n, aboutMore: 'Läs hela beskrivningen', aboutLess: 'Visa mindre', moreAria: 'Mer om produkten',
     checkH: 'Kontrollera dina mått', figAlt: 'Ring ovanifrån. Innermått mäts rakt över hålet. Yttermått är ringens hela bredd.', checkBtn: 'Kontrollera', checkNone: 'Skriv minst ett mått i millimeter.', clsH: 'Belastningsklass', clsLink: 'Belastningsklasser förklarade',
-    techH: 'Teknisk data', docsH: 'Dokument', delH: 'Leverans och retur', faqH: 'Vanliga frågor', guidesH: 'Guider', allGuides: 'Alla guider', relH: 'Passar ihop med', fitDefault: 'Belastningsklass', altH: 'Andra alternativ',
+    techH: 'Teknisk data', docsH: 'Dokument', terms: 'Leverans och retur enligt våra köpvillkor', added: 'Tillagd i varukorgen', faqH: 'Vanliga frågor', guidesH: 'Guider', allGuides: 'Alla guider', relH: 'Passar ihop med', fitDefault: 'Belastningsklass', altH: 'Andra alternativ',
     docs: { datablad: 'Datablad', ritning: 'Måttritning', montering: 'Monteringsanvisning', certifikat: 'Certifikat', epd: 'EPD, miljövarudeklaration' },
-    del: { time: ['Leveranstid', 'Leveranstiden är 3 till 6 arbetsdagar för lagervaror.'], ret: ['Ångra köpet inom 14 dagar', 'Som privatperson har du 14 dagars ångerrätt.'], fr: 'Frakt', same: ', samma pris i hela Sverige.' },
     range: (a, b) => (a === b ? a : a + '-' + b) + ' mm', mm: ' mm', kg: ' kg' },
   fi: { crumbAria: 'Olet tässä', home: 'Etusivu', size: 'Koko', howMeasure: 'Näin mittaat', compare: 'Vertaa kokoja', less: 'Vähennä määrää', more: 'Lisää määrää', addCart: 'Lisää ostoskoriin', add: 'Lisää',
     qCta: 'Pyydä tarjous', qAdd: 'Lisää tarjouspyyntöön', qAdded: 'Lisätty tarjouspyyntöön.', qView: 'Näytä pyyntö', qPrice: 'Hinta tarjouksella', qAlt: 'Tätä tuotetta myydään tarjouksella. Saat hinnan ja toimitusajan tarjouksessa.',
@@ -452,9 +432,8 @@ const TXT = {
     incl: 'sis. alv', exkl: 'alv 0', copy: 'Kopioi', copied: 'Kopioitu', art: 'Tuotenro ', imgPh: 'Tuotekuva', img: 'Tuotekuva', imgN: (n) => 'Kuva ' + n,
     leadMore: 'Näytä lisää', leadLess: 'Näytä vähemmän', about: (n) => 'Tietoa tuotteesta ' + n, aboutMore: 'Lue koko kuvaus', aboutLess: 'Näytä vähemmän', moreAria: 'Lisää tuotteesta',
     checkH: 'Tarkista mittasi', figAlt: 'Rengas ylhäältä. Sisämitta mitataan suoraan aukon yli. Ulkomitta on renkaan koko leveys.', checkBtn: 'Tarkista', checkNone: 'Kirjoita vähintään yksi mitta millimetreinä.', clsH: 'Kuormitusluokka', clsLink: 'Kuormitusluokat selitettynä',
-    techH: 'Tekniset tiedot', docsH: 'Dokumentit', delH: 'Toimitus ja palautus', faqH: 'Usein kysytyt', guidesH: 'Oppaat', allGuides: 'Kaikki oppaat', relH: 'Sopii yhteen', fitDefault: 'Kuormitusluokka', altH: 'Muut vaihtoehdot',
+    techH: 'Tekniset tiedot', docsH: 'Dokumentit', terms: 'Toimitus ja palautus toimitusehtojen mukaan', added: 'Lisätty ostoskoriin', faqH: 'Usein kysytyt', guidesH: 'Oppaat', allGuides: 'Kaikki oppaat', relH: 'Sopii yhteen', fitDefault: 'Kuormitusluokka', altH: 'Muut vaihtoehdot',
     docs: { datablad: 'Tuote-esite', ritning: 'Mittapiirustus', montering: 'Asennusohje', certifikat: 'Sertifikaatti', epd: 'EPD, ympäristöseloste' },
-    del: { time: ['Toimitusaika', 'Toimitusaika on varastotuotteille 3-6 arkipäivää.'], ret: ['Peru ostos 14 päivän sisällä', 'Yksityisenä sinulla on 14 päivän peruutusoikeus.'], fr: 'Rahti', same: ', sama hinta koko Ruotsiin.' },
     range: (a, b) => (a === b ? a : a + '-' + b) + ' mm', mm: ' mm', kg: ' kg' }
 };
 // EN 124 -kuormitusluokat, kerran per luokka (Y)
@@ -487,7 +466,7 @@ const tv = (v) => String(v).split(' | ').map((x) => (VAL[x] ? VAL[x][li] : x)).j
 
 // ---------- P: tuoteperheiden pohjat (kerran per tuoteperhe, ei tuotekohtaisia väitteitä) ----------
 // facts = avaintiedot järjestyksessä; cmp = Jämför storlekar -sarakkeet; check = Passar den min brunn? -kentät; alt = Välj ett annat om;
-// faq; guides. Lisävalinnat ja Passar ihop med tulevat lisävarusteiden Passar till -tiedosta (support.js SB_ACCESSORIES).
+// faq; guides. Passar ihop med (myös entiset lisävalinnat) tulee lisävarusteiden Passar till -tiedosta (support.js SB_ACCESSORIES).
 const S = (q) => SORT + '?' + q;
 const FAM = {
   kannet: {
@@ -497,7 +476,6 @@ const FAM = {
       [L2('bil kör över brunnen', 'kaivon yli ajetaan autolla'), L2('körbart lock B125', 'ajettava kansi B125'), S('kat=brunnslock&sub=betongbrunnar&klass=B125')],
       [L2('brunnen är av plast', 'kaivo on muovia'), L2('lock för plastbrunn', 'kansi muovikaivoon'), S('kat=brunnslock&sub=plastbrunnar')],
       [L2('brunnen inte töms och locket får vara tungt', 'kaivoa ei tyhjennetä ja kansi saa olla painava'), L2('betonglock', 'betonikansi'), S('kat=betonglock')]] },
-    addonsTitle: L2('Lägg till tätningsring eller ventil', 'Lisää tiivisterengas tai venttiili'),
     faq: [[L2('Behöver locket ventilation?', 'Tarvitseeko kansi tuuletuksen?'), L2('Det beror på kommunen och brunnstypen. Slambrunnar behöver ofta luftning. Välj ventil som tillval, eller ring oss så kollar vi.', 'Se riippuu kunnasta ja kaivotyypistä. Sakokaivot tarvitsevat usein tuuletuksen. Valitse venttiili lisävarusteeksi tai soita meille, niin tarkistamme.')],
       [L2('Kan slambilen öppna locket om det är låst?', 'Saako sakoauto kannen auki, jos se on lukittu?'), L2('Nej. Lämna låset öppet inför tömningen, eller kom överens med kommunen om var nyckeln finns.', 'Ei. Jätä lukko auki tyhjennystä varten tai sovi kunnan kanssa, missä avain on.')],
       [L2('Behöver jag borra i betongen?', 'Pitääkö betoniin porata?'), L2('Nej. Locket ligger an mot ringen, och låset fästs i lockets egen ram.', 'Ei. Kansi asettuu renkaan päälle, ja lukko kiinnitetään kannen omaan kehykseen.')]],
@@ -578,14 +556,14 @@ class Component extends DCLogic {
     super(props);
     const C = (typeof window !== 'undefined' && window.SB_CATALOG) || { items: [], cats: [], fams: {} };
     const it = findItem(C) || { id: '' };
-    this.state = { id: it.id, vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl'), qty: 1, addons: {}, img: 0, copied: false, leadOpen: false, aboutOpen: false, chk: {}, checkMsg: '', quoteAdded: false, gOpen: false, gA: {}, gStep: 0 };
+    this.state = { id: it.id, vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl'), qty: 1, relAdded: {}, img: 0, copied: false, leadOpen: false, aboutOpen: false, chk: {}, checkMsg: '', quoteAdded: false, gOpen: false, gA: {}, gStep: 0 };
     // Tuoteapurin vastaukset toiselta sivulta (paneelin vaihtoehtolinkit): ?id=..&gpanel=brunnslock&typ=betong&mm=600 avaa paneelin tulokseen
     try {
       const F = window.SBFinder, gp = F && F.fromParams(location.search);
       if (gp && gp.gid === F.forItem(it)) Object.assign(this.state, { gA: gp.A, gOpen: true, gStep: Object.keys(gp.A).length ? 'result' : gp.step });
     } catch (e) {}
     this.__url = false;
-    if (typeof window !== 'undefined') window.addEventListener('popstate', () => { const n = findItem(C); if (n) this.setState({ id: n.id, img: 0, addons: {}, checkMsg: '', chk: {}, quoteAdded: false }); });
+    if (typeof window !== 'undefined') window.addEventListener('popstate', () => { const n = findItem(C); if (n) this.setState({ id: n.id, img: 0, relAdded: {}, checkMsg: '', chk: {}, quoteAdded: false }); });
   }
   renderVals() {
     const St = this.state, T = TXT[LANG];
@@ -613,7 +591,7 @@ class Component extends DCLogic {
     const crumbs = [{ label: T.home, href: HOME }].concat(cat ? [{ label: cat[LANG], href: SORT + '?kat=' + cat.id }] : []).concat(sub ? [{ label: sub[LANG], href: SORT + '?kat=' + cat.id + '&sub=' + sub.id }] : []);
     // kokoperhe (L)
     const fam = it.fam ? C.items.filter((i) => i.fam === it.fam).sort(bySize) : [it];
-    const pick = (z) => (e) => { if (e && e.preventDefault) e.preventDefault(); if (z.id === it.id) return; syncUrl(z, 'push'); this.setState({ id: z.id, img: 0, addons: {}, checkMsg: '', quoteAdded: false }); };
+    const pick = (z) => (e) => { if (e && e.preventDefault) e.preventDefault(); if (z.id === it.id) return; syncUrl(z, 'push'); this.setState({ id: z.id, img: 0, relAdded: {}, checkMsg: '', quoteAdded: false }); };
     const cellH = 'padding: 8px 10px; font-weight: 600; color: #474747; border-bottom: 1px solid #e2e2e0;';
     const sizes = fam.map((z) => { const on = z.id === it.id, cell = 'padding: 8px 10px; border-bottom: 1px solid #e2e2e0;' + (on ? ' background: #f5f5f4; font-weight: 600;' : '');
       return { label: z.sz || z.n, href: PAGE + '?id=' + z.id, cur: on ? 'page' : 'false', pick: pick(z), price: z.price == null ? L2('Pris på offert', 'Hinta tarjouksella') : fmt(z.price),
@@ -630,11 +608,10 @@ class Component extends DCLogic {
     const q = it.price == null;
     const SB = W.SBCart || null, FRP = W.SBFreight ? W.SBFreight.profiles : {};
     // Lisävarusteet (support.js SB_ACCESSORIES): suositus määritellään lisävarusteelle ("Passar till"), ei päätuotteelle.
-    // Näytetään vain varusteet, joiden Passar till kattaa tämän kokoperheen ja koon. Lisävalinnat = addon-varusteet, kun tuote on ostettava.
+    // Näytetään vain varusteet, joiden Passar till kattaa tämän kokoperheen ja koon. 7.12.: ei enää köpboxissa, vaan Passar ihop med -osiossa.
     const accs = W.SBAcc ? W.SBAcc.forItem(it) : [];
-    const addonDefs = q ? [] : accs.filter((x) => x.addon).map((x) => ({ key: x.id, id: x.id, label: LANG === 'fi' ? x.nameFi : x.name, price: x.price }));
-    const unit = (it.price || 0) + addonDefs.reduce((s, a) => s + (St.addons[a.key] ? a.price : 0), 0);
-    const lines = [{ id: 'w' + it.id, name: it.n, fr: it.fr, kg: it.kg, qty: St.qty }].concat(addonDefs.filter((a) => St.addons[a.key]).map(() => ({ fr: 'ombud', kg: 1, qty: St.qty })));
+    const unit = it.price || 0;
+    const lines = [{ id: 'w' + it.id, name: it.n, fr: it.fr, kg: it.kg, qty: St.qty }];
     const f = !q && SB && SB.freight ? SB.freight(lines, LANG) : { price: 590, label: '' };
     // kuvaus (T)
     const lead = D.s || [], about = D.d || [];
@@ -707,16 +684,15 @@ class Component extends DCLogic {
     const docN = {}; (D.doc || []).forEach((d) => { docN[d[0]] = (docN[d[0]] || 0) + 1; });
     const docI = {};
     const docs = (D.doc || []).map((d) => { docI[d[0]] = (docI[d[0]] || 0) + 1; return { label: (T.docs[d[0]] || d[0]) + (docN[d[0]] > 1 ? ' ' + docI[d[0]] + ', ' + decodeURIComponent(String(d[1]).split('/').pop()) : ''), url: d[1] }; });
-    // leverans (Y + L)
-    const delivery = [{ h: T.del.fr, t: (q || f.quote) ? T.frQ + '. ' + T.frQn : (W.SBFreight && W.SBFreight.unit ? W.SBFreight.unit(it, LANG, St.vat) : '') + T.del.same }, { h: T.del.time[0], t: T.del.time[1] }, { h: T.del.ret[0], t: T.del.ret[1] }];
-    // Passar ihop med: samat sopivat lisävarusteet, joilla on oma tuotesivu
-    const related = accs.filter((x) => x.pid).map((x) => {
-      const im = (PR[x.pid] && PR[x.pid].img || [])[0];
-      return { name: x.name, href: PAGE + '?id=' + x.pid, meta: x.why[li], price: fmt(x.price), canAdd: true,
-        imgAlt: T.img + ': ' + x.name, imgStyle: 'aspect-ratio: 1; border-radius: 10px; background-color: #ececea; background-size: contain; background-repeat: no-repeat; background-position: center; background-blend-mode: multiply;' + (im ? ' background-image: url(' + im + ');' : ' border: 1.5px dashed #b9b9b7;'),
-        add: () => { if (SB) SB.add(x.id, 1); } };
+    // Passar ihop med: kaikki sopivat lisävarusteet, entiset lisävalinnat (tätningsring, ventil, hål) ensin. Lägg till lisää koriin ja jää sivulle.
+    const relAdded = St.relAdded || {};
+    const related = accs.slice().sort((a, b) => b.addon - a.addon).map((x) => {
+      const im = x.pid ? (PR[x.pid] && PR[x.pid].img || [])[0] : null, nm = LANG === 'fi' ? x.nameFi : x.name;
+      return { name: nm, hasHref: !!x.pid, noHref: !x.pid, href: x.pid ? PAGE + '?id=' + x.pid : '#', meta: x.why[li], price: '+ ' + fmt(x.price), addLbl: relAdded[x.id] ? T.added : T.add,
+        imgAlt: T.img + ': ' + nm, imgStyle: 'aspect-ratio: 1; border-radius: 10px; background-color: #ececea; background-size: contain; background-repeat: no-repeat; background-position: center; background-blend-mode: multiply;' + (im ? ' background-image: url(' + im + ');' : ' border: 1.5px dashed #b9b9b7;'),
+        add: () => { if (SB) SB.add(x.id, 1); this.setState({ relAdded: Object.assign({}, relAdded, { [x.id]: true }) }); } };
     });
-    const addCart = () => { if (!SB) return; SB.add('w' + it.id, St.qty); addonDefs.forEach((a) => { if (St.addons[a.key]) SB.add(a.id, St.qty); }); };
+    const addCart = () => { if (SB) SB.add('w' + it.id, St.qty); };
     const addQ = () => { if (SB) SB.add('w' + it.id, St.qty); };
     // Tuoteapurin paneeli (SvGuidePanel): samat kysymykset kuin kategoriasivulla, tulos = sopiiko tämä tuote ja mitkä sopivat
     const gA = St.gA || {};
@@ -729,7 +705,7 @@ class Component extends DCLogic {
       set: (p) => this.setState(Object.assign({}, p.A ? { gA: p.A } : {}, p.step != null ? { gStep: p.step } : {})), close: () => this.setState({ gOpen: false }),
       fit: { item: it, items: C.items, fmt: fmt,
         // Sama tuote toisessa koossa: vaihdetaan koko sivulla, vastaukset ja paneeli säilyvät
-        pick: (z) => { syncUrl(z, 'push'); this.setState({ id: z.id, img: 0, addons: {}, checkMsg: '', quoteAdded: false, gStep: 'result' }); },
+        pick: (z) => { syncUrl(z, 'push'); this.setState({ id: z.id, img: 0, relAdded: {}, checkMsg: '', quoteAdded: false, gStep: 'result' }); },
         buy: q ? { href: OFFERT, onClick: addQ, label: T.qCta } : { href: CART, onClick: addCart, label: T.addCart } } });
     return {
       cart: 0, vat: St.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); }, t: T,
@@ -737,15 +713,15 @@ class Component extends DCLogic {
       imgAlt: T.img + ': ' + it.n + (mf ? ' (' + mfrTxt(mf[1]) + ')' : ''), hasMfr: !!mf, mfrTxt: mf ? mfrTxt(mf[1]) : '', mfrTitle: MFR_TITLE, hasMfrSrc: !!(mf && mf[2]), mfrSrc: mf && mf[2] ? mf[2] : '#', mfrSrcLbl: MFR_SRC, imgPh: cur ? '' : T.imgPh, mainImgStyle: imgBox + (mf ? ' background-color: #ffffff;' : '') + (cur ? ' background-image: url(' + cur + ');' : ' border: 1.5px dashed #b9b9b7;'),
       hasThumbs: imgs.length > 1, thumbs: imgs.map((src, i) => ({ aria: T.imgN(i + 1), on: String(i === St.img), pick: () => this.setState({ img: i }),
         style: 'aspect-ratio: 1; border-radius: 10px; cursor: pointer; background: #ececea url(' + src + ') center / contain no-repeat; background-blend-mode: multiply; ' + (i === St.img ? 'border: 2px solid #111111;' : 'border: 1px solid #e2e2e0;') })),
-      clsChips: okv('cls') && it.cls.length <= 3 ? it.cls : okv('cls') ? [it.cls[0] + '-' + it.cls[it.cls.length - 1]] : [],
+      // Belastningsklass med samma piktogram som kategorisidans kort (support.js SBLoadClass)
+      clsChips: !okv('cls') || !W.SBLoadClass ? [] : it.cls.length <= 3 ? it.cls.slice().sort((a, b) => CLS_ORDER.indexOf(a) - CLS_ORDER.indexOf(b)).map((k) => W.SBLoadClass.chip(k, LANG)) : [W.SBLoadClass.badge(it, LANG)].filter(Boolean),
       hasArt: !!it.sku, artLabel: T.art + (it.sku || ''), copyLabel: St.copied ? T.copied : T.copy, copyArt: () => { try { navigator.clipboard.writeText(it.sku); } catch (e) {} this.setState({ copied: true }); },
       hasLead: lead.length > 0, lead: lead, leadLong: len(lead) > 360, leadOpen: String(St.leadOpen), leadStyle: len(lead) > 360 ? mask(St.leadOpen) : 'max-width: 68ch', leadLabel: St.leadOpen ? T.leadLess : T.leadMore, toggleLead: () => this.setState({ leadOpen: !St.leadOpen }),
       hasFacts: facts.length > 0, facts: facts,
       hasSizes: fam.length > 1, sizes: sizes, cmpHead: cmpHead,
       price: q ? T.qPrice : fmt(it.price), vatLabel: q ? '' : (ex ? T.exkl : T.incl), altPrice: q ? T.qAlt : (ex ? fmtRaw(it.price) + ' ' + T.incl : fmtRaw(it.price / 1.25) + ' ' + T.exkl),
-      hasAddons: addonDefs.length > 0, addonsTitle: P.addonsTitle || L2('Lägg till tillbehör', 'Lisää lisävaruste'), addons: addonDefs.map((a) => ({ label: a.label, price: '+ ' + fmt(a.price), on: !!St.addons[a.key], toggle: () => this.setState({ addons: Object.assign({}, St.addons, { [a.key]: !St.addons[a.key] }) }) })),
       qty: St.qty, less: () => this.setState({ qty: Math.max(1, St.qty - 1) }), more: () => this.setState({ qty: St.qty + 1 }),
-      isBuy: !q, isQuote: q, showFrUsp: !(q || f.quote), frSameTxt: f.quote ? '' : T.frSame, cartHref: CART, offertHref: OFFERT, addToCart: addCart, addQuote: addQ, addQuoteStay: () => { addQ(); this.setState({ quoteAdded: true }); }, quoteAdded: St.quoteAdded,
+      isBuy: !q, isQuote: q, showFrUsp: !(q || f.quote), frSameTxt: f.quote ? '' : T.frSame, cartHref: CART, offertHref: OFFERT, termsHref: L2('SvKopvillkor.dc.html#frakt', '#'), addToCart: addCart, addQuote: addQ, addQuoteStay: () => { addQ(); this.setState({ quoteAdded: true }); }, quoteAdded: St.quoteAdded,
       totalLbl: St.vat === 'exkl' ? L2('Totalt exkl. moms', 'Yhteensä alv 0') : L2('Totalt inkl. moms', 'Yhteensä sis. alv'),
       prodLabel: T.prod(St.qty), prodSum: q ? '' : fmt(unit * St.qty), frLabel: T.fr + (f.label ? ', ' + f.label.toLowerCase() : ''), frSum: f.quote ? f.priceTxt : fmt(f.price), totalSum: q ? '' : fmt(unit * St.qty + (f.quote ? 0 : f.price)),
       hasAbout: about.length > 0, aboutH: T.about(it.n), about: about, aboutLong: len(about) > 600, aboutOpen: String(St.aboutOpen), aboutStyle: len(about) > 600 ? mask(St.aboutOpen) : 'max-width: 68ch', aboutLabel: St.aboutOpen ? T.aboutLess : T.aboutMore, toggleAbout: () => this.setState({ aboutOpen: !St.aboutOpen }),
@@ -759,13 +735,13 @@ class Component extends DCLogic {
       checkFields: chkOk ? P.check.fields.map((fd) => ({ label: fd[1], ph: fd[2], value: St.chk[fd[0]] || '', onInput: (e) => this.setState({ chk: Object.assign({}, St.chk, { [fd[0]]: e.target.value }) }) })) : [],
       fitQs: fitQs, fitRows: fitRows, fitSummary: fitSummary, fitAlts: fitAlts, fitAltH: fitAltH, hasFitAlts: anyNo,
       hasAlt: alt.length > 0 && !isRing && !gid, altTitle: P.alt ? P.alt.title : '', alt: alt, hasClsInfo: clsInfo.length > 0 && !isRing, clsInfo: clsInfo,
-      hasTech: tech.length > 0, tech: tech, hasDocs: docs.length > 0, docs: docs, delivery: delivery,
+      hasTech: tech.length > 0, tech: tech, hasDocs: docs.length > 0, docs: docs,
       hasFaq: (P.faq || []).length > 0, faq: (P.faq || []).map((x) => ({ q: x[0], a: x[1] })),
       hasGuides: (P.guides || []).length > 0, // Oppaskortti B (Lohkokirjasto B16, Olli 4.12.2026): oma pinta, kuva 4:3, GUIDE-merkki ja aihe, otsikko, ingressi enintään 2 riviä, lukuaika, koko kortti linkki. Suunnitelluilla oppailla ei vielä ole ingressiä eikä lukuaikaa.
       clsHref: L2('SvArtikel-belastningsklasser.dc.html', '#'), guidesHref: L2('SvGuider.dc.html', '#'),
       guides: (P.guides || []).map((g) => ({ k: g[0], t: g[1], href: L2(/belastningsklass/i.test(g[1]) ? 'SvArtikel-belastningsklasser.dc.html' : 'SvGuider.dc.html', '#'), img: L2('Bild', 'Kuva'), imgAlt: L2('Bild: ', 'Kuva: ') + g[1], tag: L2('Guide', 'Opas'), lead: g[2] || '', time: g[3] || '', cta: L2('Läs guiden', 'Lue opas') })),
-      // Passar ihop med poistettu 26.11.: samat lisävarusteet näkyvät jo lisävalinnoissa (osa 9), turhaa toistoa
-      hasRelated: false, related: related
+      // Passar ihop med palautettu 7.12.: lisävalinnat siirrettiin köpboxista tänne (26.11. poisto oli toiston takia)
+      hasRelated: related.length > 0, related: related
     };
   }
 }
