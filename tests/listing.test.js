@@ -76,5 +76,21 @@ check('brunnstillbehor ilman valintoja', 'brunnstillbehor', '', {});
 const g = listing({ kat: 'brunnslock', sub: '', f: {}, gId: 'brunnslock', gA: { typ: 'betong', last: 'B125' }, gOpen: true, gStep: 2 });
 ok(g.g.countTxt === g.cards.length + ' produkter passar' && g.countLabel === g.cards.length + ' produkter', 'apurin paneeli: ' + g.g.countTxt + ' / ' + g.countLabel);
 
+// 6. Yhteinen tuoteapuri (finder.js): tuotesivun tulos "passar" = tuote on kategorian listassa samoilla vastauksilla
+const fctx = {}; fctx.window = fctx; vm.createContext(fctx);
+for (const f of ['catalog.js', 'finder.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), fctx);
+const SBF = fctx.SBFinder;
+const ANS = { brunnslock: [{ typ: 'betong' }, { typ: 'betong', last: 'B125', mm: 600 }, { typ: 'plast', mm: 400 }, { last: 'D400', mm: 900 }],
+  luckor: [{ plats: 'mark' }, { plats: 'mark', last: 'B125', mm: 600 }, { plats: 'golv', mm: 600 }, { last: 'E600' }] };
+Object.keys(ANS).forEach((gid) => ANS[gid].forEach((A) => {
+  const lv = listing({ kat: gid, sub: '', f: {}, gId: gid, gA: A, gOpen: true, gStep: 0 });
+  const inList = new Set(SBF.matches(gid, A, C.items).map((i) => i.id));
+  ok(lv.cards.length === new Set(SBF.matches(gid, A, C.items).map((i) => i.fam || 'p' + i.id)).size, 'apuri ' + gid + ' ' + JSON.stringify(A) + ': listan kortit = apurin osumat');
+  C.items.filter((i) => SBF.forItem(i) === gid).forEach((i) => {
+    const v = SBF.verdict(gid, i, A, {});
+    ok(v.yes === inList.has(i.id), 'apuri ' + gid + ' ' + JSON.stringify(A) + ': tuote ' + i.id + ' tulos ' + v.st + ', listassa ' + inList.has(i.id));
+  });
+}));
+
 console.log(fail ? fail + ' epäonnistui, ' + pass + ' ok' : 'Kaikki ' + pass + ' tarkistusta ok');
 process.exit(fail ? 1 : 0);

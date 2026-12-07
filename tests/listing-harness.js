@@ -9,7 +9,7 @@ function load(page) {
   const ctx = { console, URLSearchParams, location: { search: '' }, history: { replaceState() {} } };
   ctx.window = ctx;
   vm.createContext(ctx);
-  for (const f of ['catalog.js', 'category-texts.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx);
+  for (const f of ['catalog.js', 'category-texts.js', 'finder.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx);
   vm.runInContext('class DCLogic { constructor(p) { this.props = p; this.state = {}; } setState(p) { Object.assign(this.state, p); } }\n' + m[1] + '\nthis.Component = Component;', ctx);
   return ctx;
 }
