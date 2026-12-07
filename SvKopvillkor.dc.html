@@ -5,6 +5,7 @@
 <title>Köpvillkor</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="./mobile.css">
+<script src="./catalog.js"></script>
 </head>
 <body>
 <x-dc>
@@ -25,6 +26,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 body{margin:0}
 a{color:#111111}a:hover{color:#474747}
 .np-toc a:hover{background:#f5f5f4}
+.np-sub{scroll-margin-top:16px}
+@media (min-width: 761px){.np-side{max-height:100vh;overflow-y:auto;box-sizing:border-box;padding-bottom:16px}.np-side a:focus-visible{outline-offset:-3px}}
 .sb-dz:hover{border-color:#111111 !important}
 .sb-dz:focus-within{outline:3px solid #111111;outline-offset:2px}
 @media (max-width: 600px) {
@@ -42,6 +45,14 @@ a{color:#111111}a:hover{color:#474747}
 .np-hide{display:none !important}
 .np-price{flex:1 1 100% !important;text-align:left !important}
 .np-cta{padding:24px !important}
+.np-toc-sub{display:none !important}
+.np-sec h3{font-size:21px !important}
+.np-sub{padding-top:20px !important}
+.np-exrow{grid-template-columns:minmax(0, 1fr) auto !important;gap:6px 16px !important;align-items:end !important}
+.np-exname{grid-column:1 / -1}
+.np-excell{display:none !important}
+.np-exsum{display:block !important}
+.np-extot{display:block !important}
 }
 </style>
 </helmet>
@@ -67,7 +78,7 @@ a{color:#111111}a:hover{color:#474747}
 <nav class="np-toc" aria-labelledby="toc-h" style="display: flex; flex-direction: column; gap: 8px">
 <h2 id="toc-h" style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5c5c">På sidan</h2>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px">
-<li><a href="#allmant" aria-current="true" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px; font-weight: 600">Allmänt</a></li><li><a href="#priser" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Priser</a></li><li><a href="#betalning" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Betalning</a></li><li><a href="#offert" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Offert</a></li><li><a href="#frakt" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Frakt och leverans</a></li><li><a href="#avbestallning" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Avbeställning</a></li><li><a href="#angerratt" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Ångerrätt</a></li><li><a href="#reklamation" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Reklamation</a></li><li><a href="#personuppgifter" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Personuppgifter</a></li><li><a href="#lagar" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Lagar och tvister</a></li><li><a href="#forcemajeure" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Force majeure</a></li>
+<li><a href="#allmant" aria-current="true" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px; font-weight: 600">Allmänt</a></li><li><a href="#priser" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Priser</a></li><li><a href="#betalning" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Betalning</a></li><li><a href="#offert" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Offert</a></li><li><a href="#frakt" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Frakt och leverans</a></li><li class="np-toc-sub"><a href="#frakt-satt" style="display: flex; align-items: center; min-height: 34px; padding: 0 10px 0 24px; border-radius: 6px; text-decoration: none; font-size: 14px; color: #474747">Så räknas frakten</a></li><li class="np-toc-sub"><a href="#frakt-pallar" style="display: flex; align-items: center; min-height: 34px; padding: 0 10px 0 24px; border-radius: 6px; text-decoration: none; font-size: 14px; color: #474747">Pallar</a></li><li class="np-toc-sub"><a href="#frakt-exempel" style="display: flex; align-items: center; min-height: 34px; padding: 0 10px 0 24px; border-radius: 6px; text-decoration: none; font-size: 14px; color: #474747">Vad kostar det?</a></li><li class="np-toc-sub"><a href="#leveranstid" style="display: flex; align-items: center; min-height: 34px; padding: 0 10px 0 24px; border-radius: 6px; text-decoration: none; font-size: 14px; color: #474747">Leveranstid</a></li><li class="np-toc-sub"><a href="#leveransadress" style="display: flex; align-items: center; min-height: 34px; padding: 0 10px 0 24px; border-radius: 6px; text-decoration: none; font-size: 14px; color: #474747">Leveransadress</a></li><li class="np-toc-sub"><a href="#lossning" style="display: flex; align-items: center; min-height: 34px; padding: 0 10px 0 24px; border-radius: 6px; text-decoration: none; font-size: 14px; color: #474747">Lossning av tungt gods</a></li><li class="np-toc-sub"><a href="#ta-emot" style="display: flex; align-items: center; min-height: 34px; padding: 0 10px 0 24px; border-radius: 6px; text-decoration: none; font-size: 14px; color: #474747">Ta emot leveransen</a></li><li class="np-toc-sub"><a href="#projekt" style="display: flex; align-items: center; min-height: 34px; padding: 0 10px 0 24px; border-radius: 6px; text-decoration: none; font-size: 14px; color: #474747">Projekt och stora leveranser</a></li><li class="np-toc-sub"><a href="#frakt-fragor" style="display: flex; align-items: center; min-height: 34px; padding: 0 10px 0 24px; border-radius: 6px; text-decoration: none; font-size: 14px; color: #474747">Vanliga frågor</a></li><li><a href="#avbestallning" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Avbeställning</a></li><li><a href="#angerratt" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Ångerrätt</a></li><li><a href="#reklamation" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Reklamation</a></li><li><a href="#personuppgifter" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Personuppgifter</a></li><li><a href="#lagar" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Lagar och tvister</a></li><li><a href="#forcemajeure" style="display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 15px">Force majeure</a></li>
 </ul>
 </nav>
 <div class="np-hide" style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
@@ -104,11 +115,127 @@ a{color:#111111}a:hover{color:#474747}
 </section>
 <section id="frakt" class="np-sec" aria-labelledby="frakt-h" style="padding: 56px 0; border-top: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 18px">
 <h2 id="frakt-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #111111">Frakt och leverans</h2>
-<p style="margin: 0; color: #474747; max-width: 40em">Frakten räknas ut i kassan efter vad varukorgen innehåller: leverans till ombud, hemleverans eller leverans på pall. Du ser fraktkostnaden innan du betalar.</p>
-<p style="margin: 0; color: #474747; max-width: 40em">Leveranstiden är 3 till 6 arbetsdagar för lagervaror. Vi lovar inget exakt leveransdatum.</p>
-<p style="margin: 0; color: #474747; max-width: 40em">När varorna har skickats får du en spårningslänk via e-post. Många varor skickas direkt från våra leverantörer, så en beställning kan komma i två delar.</p>
-<p style="margin: 0; color: #474747; max-width: 40em">Vi levererar till valfri adress i Sverige. Fakturan skickas alltid till beställarens adress. Hämtar du inte ut ett paket debiterar vi frakt och administration för det.</p>
-<p style="margin: 0; color: #474747; max-width: 40em">Momsregistrerade företag inom EU kan handla utan svensk moms mot förskottsfaktura. Det kräver ett godkänt momsregistreringsnummer, och varorna skickas när hela betalningen har kommit in.</p>
+<p style="margin: 0; color: #474747; max-width: 40em">Frakten räknas på hela ordern: vilka produkter du köper och vad de väger tillsammans. Du ser frakten på produktsidan och i varukorgen, innan du går till kassan. Samma pris i hela Sverige.</p>
+<p style="margin: 0; font-size: 14px; color: #474747; max-width: 44em"><span title="Textutkast av Genero, granskas av Svenska Brunnslock" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Utkast</span> Fraktpriser och viktgränser i det här avsnittet är exempel. Svenska Brunnslock bekräftar dem med sin transportör innan sidan publiceras.</p>
+
+<div id="frakt-satt" class="np-sub" style="display: flex; flex-direction: column; gap: 14px; padding-top: 12px">
+<h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 23px; color: #111111; line-height: 1.2">Så räknas frakten</h3>
+<p style="margin: 0; color: #474747; max-width: 36em">Ordern får alltid ett leveranssätt. Det första som stämmer på din order gäller.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+<div style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><b style="color: #111111">{{ r.name }}</b><span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111; font-variant-numeric: tabular-nums">{{ r.price }}</span><span style="font-size: 13px; color: #5c5c5c">{{ r.note }}</span><span style="font-size: 14px; color: #474747">{{ r.when }}</span></div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 14px; color: #5c5c5c">{{ vatNote }}</p>
+</div>
+
+<div id="frakt-pallar" class="np-sub" style="display: flex; flex-direction: column; gap: 14px; padding-top: 28px">
+<h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 23px; color: #111111; line-height: 1.2">Pallar</h3>
+<p style="margin: 0; color: #474747; max-width: 36em">Plintar och betonglock har egna pallar. Lättare produkter i samma order följer med pallen utan extra kostnad, upp till {{ riderKg }} kg.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px">
+<div style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<b style="color: #111111">Plintpall</b>
+<span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111; font-variant-numeric: tabular-nums">{{ pPlint }}</span>
+<span style="font-size: 14px; color: #474747">TP 200 och 300: {{ perTp23 }} st per pall. TP 400 till 600: {{ perTp46 }} st. KP: {{ perKp }} st. KP+: {{ perKpp }} st.</span>
+</div>
+<div style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<b style="color: #111111">Allmän pall</b>
+<span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111; font-variant-numeric: tabular-nums">{{ pAllman }}</span>
+<span style="font-size: 14px; color: #474747">Upp till {{ palletKg }} kg eller {{ largePer }} stora produkter, till exempel kompositlock, per pall.</span>
+</div>
+<div style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<b style="color: #111111">Pall för betonglock</b>
+<span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 20px; color: #111111; font-variant-numeric: tabular-nums">{{ pBetong }}</span>
+<span style="font-size: 14px; color: #474747">Betonglock 1000/600 och 1200/600 för gårdspump, {{ perBetong }} st per pall.</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #5c5c5c"><span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span> Antal per pall bekräftas per produktfamilj.</p>
+</div>
+
+<div id="frakt-exempel" class="np-sub" style="display: flex; flex-direction: column; gap: 14px; padding-top: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 23px; color: #111111; line-height: 1.2">Vad kostar det hem till dig?</h3>
+<p style="margin: 0; color: #474747; max-width: 36em">Vanliga köp med frakt, räknat på samma sätt som i varukorgen.</p>
+</div>
+<div role="table" aria-label="Pris med frakt för vanliga köp" style="border-top: 1.5px solid #111111">
+<div role="row" class="np-hide" style="display: grid; grid-template-columns: minmax(0, 1fr) 120px 170px 130px; gap: 16px; padding: 10px 0; border-bottom: 1px solid #e2e2e0; font-size: 13px; font-weight: 700; color: #474747">
+<span role="columnheader">Produkt</span><span role="columnheader" style="text-align: right">Pris</span><span role="columnheader" style="text-align: right">Frakt</span><span role="columnheader" style="text-align: right">{{ totH }}</span>
+</div>
+<sc-for list="{{ ex }}" as="e" hint-placeholder-count="6">
+<div role="row" class="np-exrow" style="display: grid; grid-template-columns: minmax(0, 1fr) 120px 170px 130px; gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid #e2e2e0; align-items: baseline">
+<span role="cell" class="np-exname" style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><a href="{{ e.href }}" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.3; color: #111111">{{ e.name }}</a><span style="font-size: 13px; color: #5c5c5c">{{ e.meta }}</span></span>
+<span class="np-exsum" style="display: none; font-size: 14px; color: #474747">{{ e.price }} + frakt {{ e.fr }}, {{ e.howL }}</span>
+<span role="cell" data-l="Pris" class="np-excell" style="text-align: right; font-size: 15px; color: #111111; font-variant-numeric: tabular-nums">{{ e.price }}</span>
+<span role="cell" data-l="Frakt" class="np-excell" style="text-align: right; font-size: 15px; color: #111111; font-variant-numeric: tabular-nums">{{ e.fr }}<span style="display: block; font-size: 12px; color: #5c5c5c">{{ e.how }}</span></span>
+<span role="cell" data-l="{{ totH }}" class="np-extot" style="text-align: right; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 19px; color: #111111; font-variant-numeric: tabular-nums">{{ e.total }}</span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 14px; color: #5c5c5c">{{ vatNote2 }} Frakten är ett exempel tills Svenska Brunnslock har bekräftat priserna. <span title="Textutkast av Genero, granskas av Svenska Brunnslock" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Utkast</span></p>
+<p style="margin: 0; font-size: 16px; color: #111111; font-weight: 600">Frakten syns på varje produktsida och i <a href="SvVarukorg.dc.html">varukorgen</a> innan du beställer.</p>
+</div>
+
+<div id="leveranstid" class="np-sub" style="display: flex; flex-direction: column; gap: 14px; padding-top: 28px">
+<h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 23px; color: #111111; line-height: 1.2">Leveranstid</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline">
+<span style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.1; color: #111111">3 till 6 arbetsdagar</span>
+<span style="font-size: 15px; color: #474747">för lagervaror <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></span>
+</div>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; max-width: 40em">
+<li>Varorna skickas direkt från våra leverantörer i Sverige och Europa. Ibland tar det längre tid, och för större beställningar får du leveranstiden i offerten. Vi lovar inget exakt leveransdatum.</li>
+<li>När ordern skickas får du mejl och sms med sändningsnummer och en länk för att spåra den. Det kan ta upp till ett dygn innan sändningen går att spåra.</li>
+<li>Kommer produkterna från flera leverantörer kan ordern komma i flera leveranser. Du betalar en frakt. <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></li>
+</ul>
+</div>
+
+<div id="leveransadress" class="np-sub" style="display: flex; flex-direction: column; gap: 14px; padding-top: 28px">
+<h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 23px; color: #111111; line-height: 1.2">Leveransadress</h3>
+<p style="margin: 0; color: #474747; max-width: 40em">Vi levererar till valfri adress i Sverige. Ska varorna till en annan adress än fakturaadressen väljer du Annan leveransadress i kassan. Fakturan skickas alltid till beställarens adress. Hämtar du inte ut ett paket debiterar vi frakt och administration för det.</p>
+<p style="margin: 0; color: #474747; max-width: 40em"><b style="color: #111111">Utanför Sverige.</b> [Vilka länder och till vilket pris] <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span> Momsregistrerade företag inom EU kan handla utan svensk moms mot förskottsfaktura. Det kräver ett godkänt momsregistreringsnummer, och varorna skickas när hela betalningen har kommit in.</p>
+</div>
+
+<div id="lossning" class="np-sub" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px 40px; align-items: start; padding-top: 28px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 23px; color: #111111; line-height: 1.2">Lossning av tungt gods</h3>
+<p style="margin: 0; color: #474747">Tungt gods och pallar körs till närmaste port, grind eller garageuppfart på vardagar. Transportören aviserar dig dagarna innan med dag och tidsintervall.</p>
+<p style="margin: 0; color: #474747">Alla bilar har inte bakgavellyft. Ska pallen lyftas av med kran eller med din egen maskin? Skriv det i kassan eller ring oss innan du beställer, så planerar vi leveransen med dig.</p>
+</div>
+<div class="np-hide" role="img" aria-label="Bild: pall med betongplintar lyfts av vid en tomt" style="aspect-ratio: 4 / 3; border: 1.5px dashed #b9b9b7; background: #ececea; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #474747; font-size: 14px; text-align: center; padding: 16px">Bild: pall med betongplintar lyfts av vid en tomt</div>
+<div style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px">
+<div style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><b style="color: #111111">Bakgavellyft</b><span style="font-size: 14px; color: #474747">Pallen sänks ner vid bilen. Du flyttar den själv sista biten.</span></div>
+<div style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><b style="color: #111111">Kranbil</b><span style="font-size: 14px; color: #474747">Pris <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6">[X kr]</span></span></div>
+<div style="background: #f5f5f4; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><b style="color: #111111">Egen maskin på plats</b><span style="font-size: 14px; color: #474747">Berätta vilken maskin som lossar, så vet transportören.</span></div>
+</div>
+</div>
+
+<div id="ta-emot" class="np-sub" style="display: flex; flex-direction: column; gap: 14px; padding-top: 28px">
+<h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 23px; color: #111111; line-height: 1.2">Ta emot leveransen</h3>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0; max-width: 44em">
+<li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #e2e2e0"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #111111; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px">1</span><span><b style="color: #111111">Visa legitimation.</b> Vid hemleverans kontrollerar chauffören id. Tar någon annan emot behöver hen kunna legitimera både sig själv och dig.</span></li>
+<li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #e2e2e0"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #111111; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px">2</span><span><b style="color: #111111">Titta på godset innan chauffören åker.</b> En transportskada ska skrivas på fraktsedeln tillsammans med chauffören. Den kan inte anmälas i efterhand.</span></li>
+<li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #e2e2e0"><span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #111111; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px">3</span><span><b style="color: #111111">Fotografera skadan</b>, även om den syns först när emballaget är borta, och kontakta oss senast 14 dagar efter leveransen. Hur du reklamerar står under <a href="#reklamation" style="font-weight: 600">Reklamation</a>.</span></li>
+</ol>
+<a href="SvReturer.dc.html" style="align-self: flex-start; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Returer och reklamationer</a>
+</div>
+
+<div id="projekt" class="np-sub" style="padding-top: 28px">
+<div class="np-cta" style="background: #f5f5f4; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 23px; color: #111111; line-height: 1.2">Projekt och stora leveranser</h3>
+<p style="margin: 0; color: #474747; max-width: 40em">Leverans till en arbetsplats, en avstängd väg eller ett banarbete planerar vi med dig: leveransvecka, lossning och vad som händer om något försenas. Över {{ maxPall }} pallar räknar vi frakten i <a href="#offert" style="font-weight: 600">offerten</a>.</p>
+<div style="display: flex; gap: 12px 24px; flex-wrap: wrap; align-items: center">
+<a class="sb-b1" href="SvOffert.dc.html" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; text-decoration: none">Begär projektoffert</a>
+<a href="SvForetag.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Företag och projekt</a>
+</div>
+</div>
+</div>
+
+<div id="frakt-fragor" class="np-sub" style="display: flex; flex-direction: column; gap: 14px; padding-top: 28px">
+<h3 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 23px; color: #111111; line-height: 1.2">Vanliga frågor om leveransen</h3>
+<div class="sb-faqs" style="border-bottom: 1px solid #e2e2e0">
+<details class="sb-faq" style="border-top: 1px solid #e2e2e0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 12px 0; cursor: pointer; font-weight: 600; font-size: 16px; line-height: 1.4; color: #111111">Måste jag vara hemma när leveransen kommer?</summary><p style="margin: 0 0 18px; color: #474747; max-width: 40em">Vid hemleverans ja, eller någon annan som kan ta emot och kontrollera godset. Transportören får inte lämna varorna utan mottagare. Paket till ombud hämtar du när det passar dig.</p></details>
+<details class="sb-faq" style="border-top: 1px solid #e2e2e0"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 12px 0; cursor: pointer; font-weight: 600; font-size: 16px; line-height: 1.4; color: #111111">Var är min order?</summary><p style="margin: 0 0 18px; color: #474747; max-width: 40em">Följ länken i sms:et eller mejlet med sändningsnumret. Har du inte fått något, ring oss eller mejla med ordernumret.</p></details>
+</div>
+</div>
 </section>
 <section id="avbestallning" class="np-sec" aria-labelledby="avbestallning-h" style="padding: 56px 0; border-top: 1px solid #e2e2e0; display: flex; flex-direction: column; gap: 18px">
 <h2 id="avbestallning-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #111111">Avbeställning</h2>
@@ -161,7 +288,42 @@ a{color:#111111}a:hover{color:#474747}
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl'), tab: 'privat' }; }
   renderVals() {
-    return { cart: (typeof window !== 'undefined' && window.SBCart) ? window.SBCart.count() : 0, vat: this.state.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); } };
+    // Frakt och leverans (flyttat från SvFrakt 7.12.): fraktmodellen rahtimalli.md 3.2, exempelvärden som SB bekräftar.
+    // Gränser, priser och pallkapacitet läses ur support.js (SBFreight.limits, SBFreight.pallets), samma som i varukorgen.
+    const W = typeof window !== 'undefined' ? window : {};
+    const ex = this.state.vat === 'exkl';
+    const nb = (n) => n == null ? '' : Number(n).toLocaleString('sv-SE').replace(/\s/g, '\u00a0');
+    const kr = (n) => n == null ? '' : nb(Math.round(ex ? n / 1.25 : n)) + '\u00a0kr';
+    const FS = W.SBFreight || {}, L = FS.limits || {}, PA = FS.pallets || {}, PT = PA.types || {};
+    const per = (name) => { const r = PA.of ? PA.of({ fr: 'pall', n: name }) : null; return r ? r.per : ''; };
+    const C = W.SBCart ? W.SBCart.catalog : {};
+    const EXS = [['comp-1050', 1], ['p99780', 1], ['w1706', 1], ['w12802', 8], ['durk-600x600', 1], ['w16560', 1]];
+    const exRows = EXS.filter((x) => C[x[0]]).map((x) => {
+      const p = C[x[0]], n = x[1];
+      const f = W.SBCart ? W.SBCart.freight([{ id: x[0], name: p.sv[0], fr: p.fr, kg: p.kg, qty: n, pt: p.pt, per: p.per, price: p.price }], 'sv') : null;
+      const sum = (p.price || 0) * n;
+      const how = !f ? '' : (f.quote || f.later) ? 'i offerten' : f.pallets ? (f.pallets === 1 ? '1 pall' : f.pallets + ' pallar') : (f.label || '');
+      return { name: p.sv[0], href: p.sv[2] && p.sv[2] !== '#' ? p.sv[2] : 'SvProdukt.dc.html', meta: n + ' st' + (p.kg != null ? ', ' + String(Math.round(p.kg * n * 10) / 10).replace('.', ',') + ' kg' : ''),
+        price: kr(sum), fr: f && f.price != null ? kr(f.price) : 'Ingår i offerten', how: how, howL: how.replace(/^./, (c) => c.toLowerCase()), total: f && f.price != null ? kr(sum + f.price) : kr(sum) + ', frakt i offerten' };
+    });
+    const pallFrom = Math.min.apply(null, Object.keys(PT).map((k) => PT[k].price).filter((v) => v != null));
+    return {
+      cart: W.SBCart ? W.SBCart.count() : 0,
+      vat: this.state.vat, setVat: (v) => { if (W.SBVat) W.SBVat.set(v); this.setState({ vat: v }); },
+      vatNote: ex ? 'Priserna visas exkl. moms. Samma pris i hela Sverige.' : 'Priserna är inkl. moms. Med priser exkl. moms visas frakten utan moms. Samma pris i hela Sverige.',
+      rows: [
+        { name: 'Paket till ombud', when: 'Bara små produkter, och ordern väger högst ' + nb(L.ombudKg) + ' kg. Du hämtar hos närmaste utlämningsställe.', price: kr(L.ombudPrice), note: 'eller hem till dörren ' + kr(L.homePrice) },
+        { name: 'Paket hem till dörren', when: 'Ordern väger högst ' + nb(L.homeKg) + ' kg. Stora lock, till exempel kompositlock från 780 mm, går alltid hem.', price: kr(L.homePrice), note: 'per order' },
+        { name: 'Hemleverans, tungt gods', when: 'Ordern väger högst ' + nb(L.heavyKg) + ' kg och har högst ' + nb(L.largePerPallet) + ' stora produkter. Körs hem som gods.', price: kr(L.heavyPrice), note: 'per order' },
+        { name: 'Pall', when: 'Ordern väger mer än ' + nb(L.heavyKg) + ' kg, har fler än ' + nb(L.largePerPallet) + ' stora produkter, eller innehåller plintar eller betonglock.', price: isFinite(pallFrom) ? 'från ' + kr(pallFrom) : '', note: 'per pall, se Pallar nedan' },
+        { name: 'Frakt i offerten', when: 'Ordern behöver fler än ' + nb(L.maxPallets) + ' pallar, en produkt har pris på offert, eller vikt saknas för någon produkt. Då skickar du varukorgen som offertförfrågan, se Offert ovan.', price: 'Ingår i offerten', note: 'inte i summan' }
+      ],
+      riderKg: nb(L.riderKg), palletKg: nb(L.palletKg), largePer: nb(L.largePerPallet), maxPall: nb(L.maxPallets),
+      pPlint: kr(PT.plint && PT.plint.price), pAllman: kr(PT.general && PT.general.price),
+      pBetong: kr(PT.betong1000 && PT.betong1000.price) + ' och ' + kr(PT.betong1200 && PT.betong1200.price),
+      perTp23: per('Betongplint TP 200'), perTp46: per('Betongplint TP 400'), perKp: per('Betongplint KP 1'), perKpp: per('Betongplint KP+'), perBetong: per('Betonglock 1000/600 '),
+      ex: exRows, totH: ex ? 'Totalt exkl. moms' : 'Totalt inkl. moms', vatNote2: ex ? 'Priser exkl. moms.' : 'Priser inkl. moms.'
+    };
   }
 }
 </script>

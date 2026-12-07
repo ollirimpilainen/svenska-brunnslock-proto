@@ -330,6 +330,12 @@
     return { type: PALLET_DEFAULT.type, per: it.perPall || PALLET_DEFAULT.per };
   }
   window.SBFreight.pallets = { types: PALLET_TYPES, rules: PALLET_RULES, of: palletOf };
+  // Rajat ja hinnat sisältösivuille (Köpvillkor #frakt), jotta teksti ja laskenta käyttävät samoja lukuja.
+  window.SBFreight.limits = {
+    ombudKg: FREIGHT_OMBUD_MAX_KG, homeKg: FREIGHT_HOME_MAX_KG, heavyKg: FREIGHT_HEAVY_MAX_KG, riderKg: FREIGHT_RIDER_MAX_KG,
+    palletKg: FREIGHT_PALLET_MAX_KG, largePerPallet: FREIGHT_LARGE_PER_PALLET, maxPallets: FREIGHT_MAX_PALLETS,
+    ombudPrice: FREIGHT_OMBUD_PRICE, homePrice: FREIGHT_HOME_PRICE, heavyPrice: FREIGHT_HEAVY_PRICE
+  };
 
   // ---------- hintanäkymä inkl./exkl. moms (muistetaan sivulta toiselle) ----------
   var VAT_KEY = 'sb-proto-vat';
