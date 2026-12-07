@@ -10,8 +10,9 @@ vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'catalog.js'), 'utf8'
 const C = ctx.SB_CATALOG;
 
 // ---------- viitetoteutus ----------
-const CHILDREN = { 'lock/luckor': ['golv', 'sakerhet', 'kund'] };
-const scopeOf = (kat, sub) => C.items.filter((i) => i.cat === kat && (!sub || i.sub === sub || (CHILDREN[kat + '/' + sub] || []).indexOf(i.sub) >= 0));
+// Toissijainen kategoria (i.sec, esim. 'brunnslock/plast-och-komposit') kuuluu listaukseen ensisijaisen lisäksi.
+const inSec = (i, kat, sub) => (i.sec || []).some((x) => sub ? x === kat + '/' + sub : x.split('/')[0] === kat);
+const scopeOf = (kat, sub) => C.items.filter((i) => (i.cat === kat && (!sub || i.sub === sub)) || inSec(i, kat, sub));
 const fam = (i) => i.fam || 'p' + i.id;
 const fams = (items) => new Set(items.map(fam)).size;
 const MATCH = {
@@ -53,22 +54,26 @@ function check(name, kat, sub, f) {
 }
 
 // 1. Lätta brunnslock: A15 + Komposit (Ollin esimerkki: Plast ei saa näyttää 4)
-const v1 = check('latta A15+Komposit', 'lock', 'latta', { cls: ['A15'], mat: ['Composite'] });
+const v1 = check('betongbrunnar A15+Komposit', 'brunnslock', 'betongbrunnar', { cls: ['A15'], mat: ['Composite'] });
 const plast = v1.filters.find((x) => x.id === 'mat').opts.find((o) => o.label === 'Plast');
-ok(plast && plast.count === '(0)' && plast.off, 'latta: Plast näkyy harmaana (0)');
+ok(plast && plast.count === '(0)' && plast.off, 'betongbrunnar: Plast näkyy harmaana (0)');
 // 2. Saman suodattimen valinnat TAI-ehdolla: A15 tai B125
-check('latta A15|B125', 'lock', 'latta', { cls: ['A15', 'B125'] });
-check('latta rengas 600 + Komposit', 'lock', 'latta', { ring: '600', mat: ['Composite'] });
-// 3. Luckor (välitaso, sisältää lapset): luokka + aukon koko
-check('luckor D400', 'lock', 'luckor', { cls: ['D400'] });
-check('luckor D400 + 600×600', 'lock', 'luckor', { cls: ['D400'], open: ['600×600'] });
+check('betongbrunnar A15|B125', 'brunnslock', 'betongbrunnar', { cls: ['A15', 'B125'] });
+check('betongbrunnar rengas 600 + Komposit', 'brunnslock', 'betongbrunnar', { ring: '600', mat: ['Composite'] });
+// 3. Luckor: pääkategoriassa luokka ja materiaali, alakategoriassa myös aukon koko
+check('luckor D400', 'luckor', '', { cls: ['D400'] });
+check('körbara luckor D400 + 600×600', 'luckor', 'korbara', { cls: ['D400'], open: ['600×600'] });
+// 3b. Toissijainen kategoria: Brunnslock i plast & komposit
+check('plast och komposit ilman valintoja', 'brunnslock', 'plast-och-komposit', {});
+check('plast och komposit A15', 'brunnslock', 'plast-och-komposit', { cls: ['A15'] });
 // 4. Pääkategoriat (koko listaus)
-check('lock Plast', 'lock', '', { mat: ['Plastic'] });
-check('lock D400 + Gjutjärn', 'lock', '', { cls: ['D400'], mat: ['Cast iron'] });
-check('trafik D400', 'trafik', '', { cls: ['D400'] });
-check('el ilman valintoja', 'el', '', {});
+check('brunnslock Plast', 'brunnslock', '', { mat: ['Plastic'] });
+check('brunnslock D400 + Gjutjärn', 'brunnslock', '', { cls: ['D400'], mat: ['Cast iron'] });
+check('betonglock D400', 'betonglock', '', { cls: ['D400'] });
+check('kabelbrunnar ilman valintoja', 'kabelbrunnar', '', {});
+check('brunnstillbehor ilman valintoja', 'brunnstillbehor', '', {});
 // 5. Tuoteapurin paneelin määrä = lista
-const g = listing({ kat: 'lock', sub: '', f: {}, gId: 'brunnslock', gA: { typ: 'betong', last: 'B125' }, gOpen: true, gStep: 2 });
+const g = listing({ kat: 'brunnslock', sub: '', f: {}, gId: 'brunnslock', gA: { typ: 'betong', last: 'B125' }, gOpen: true, gStep: 2 });
 ok(g.g.countTxt === g.cards.length + ' produkter passar' && g.countLabel === g.cards.length + ' produkter', 'apurin paneeli: ' + g.g.countTxt + ' / ' + g.countLabel);
 
 console.log(fail ? fail + ' epäonnistui, ' + pass + ' ok' : 'Kaikki ' + pass + ' tarkistusta ok');

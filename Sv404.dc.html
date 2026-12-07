@@ -49,7 +49,7 @@ a{color:#111111}a:hover{color:#474747}
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 16px">
 <h2 id="sort-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Sortiment</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0 32px; border-top: 1.5px solid #111111">
-<sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
 <a class="n4-row" href="{{ c.href }}" style="display: flex; flex-direction: column; gap: 2px; padding: 16px 0; border-bottom: 1px solid #e2e2e0; text-decoration: none"><b style="font-family: Archivo, Inter, sans-serif; font-size: 18px; color: #111111">{{ c.title }}</b><span style="font-size: 14px; color: #474747">{{ c.text }}</span></a>
 </sc-for>
 </div>
@@ -85,12 +85,14 @@ class Component extends DCLogic {
       cart: (typeof window !== 'undefined' && window.SBCart) ? window.SBCart.count() : 0,
       vat: this.state.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); },
       cats: [
-        { title: 'Brunnslock och luckor', text: 'Lätta lock, betonglock och luckor.', href: 'SvSortiment.dc.html?kat=lock' },
-        { title: 'Elinfrastruktur', text: 'Kabelbrunnar, kabelrännor och skyddsrör.', href: 'SvSortiment.dc.html?kat=el' },
-        { title: 'Järnväg', text: 'Material för järnväg och ställverk.', href: 'SvSortiment.dc.html?kat=jvg' },
-        { title: 'Entreprenad och mark', text: 'Brunnar, pumpar, avskiljare och stödmurar.', href: 'SvSortiment.dc.html?kat=ent' },
-        { title: 'Bygg', text: 'Betongplintar, markskruvar och fallskydd.', href: 'SvSortiment.dc.html?kat=bygg' },
-        { title: 'Trafik', text: 'Gatugods, kanalgaller och fundament.', href: 'SvSortiment.dc.html?kat=trafik' }
+        { title: 'Brunnslock & betäckningar', text: 'Lätta brunnslock och körbara betäckningar i gjutjärn.', href: 'SvSortiment.dc.html?kat=brunnslock' },
+        { title: 'Betonglock & brunnsringar', text: 'Betonglock, betongringar och förhöjningsringar.', href: 'SvSortiment.dc.html?kat=betonglock' },
+        { title: 'Luckor', text: 'Mark-, golv- och inspektionsluckor, även körbara.', href: 'SvSortiment.dc.html?kat=luckor' },
+        { title: 'Kabelbrunnar & kabelskydd', text: 'Kabelbrunnar, lock, kabelskyddsrör och kabelrännor.', href: 'SvSortiment.dc.html?kat=kabelbrunnar' },
+        { title: 'Fundament & plintar', text: 'Betongplintar, markskruvar och stolpfundament.', href: 'SvSortiment.dc.html?kat=fundament' },
+        { title: 'Vatten & avlopp', text: 'Brunnar, pumpar, avskiljare, tankar och PE-rör.', href: 'SvSortiment.dc.html?kat=vatten-och-avlopp' },
+        { title: 'Mark & anläggning', text: 'Stödmurar, geotextil, plastspont och markgaller.', href: 'SvSortiment.dc.html?kat=mark-och-anlaggning' },
+        { title: 'Brunnstillbehör & säkerhet', text: 'Fallskydd, stegjärn, locköppnare och tätningar.', href: 'SvSortiment.dc.html?kat=brunnstillbehor' }
       ]
     };
   }

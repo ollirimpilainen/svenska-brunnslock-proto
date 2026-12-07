@@ -64,77 +64,76 @@ for fp in sorted(_glob.glob(_os.path.join(SHEET_DIR, '*.json'))):
         SHEET[rid] = {h: (row[i] if i < len(row) else '') for i, h in enumerate(hdr)}
         SHEET_TAB[rid] = d.get('tab')
 
-CATS = [
- ('lock', 'Brunnslock och luckor', 'Kaivonkannet ja luukut', 'Brunnslock och luckor', [
-   ('latta','Lätta brunnslock','Kevyet kaivonkannet'), ('plastbrunn','Lätta lock för plastbrunnar','Kevyet kannet muovikaivoihin'), ('plast','Brunnslock i plast','Muovikannet'),
-   ('betong','Betonglock','Betonikannet'), ('gjutjarn','Lock och sil i gjutjärn','Valurautakannet ja sihdit'), ('luckor','Luckor','Luukut'),
-   ('golv','Golv- och krypgrundsluckor','Lattia- ja ryömintätilan luukut'), ('sakerhet','Säkerhets- och evakueringsluckor','Turva- ja poistumisluukut'),
-   ('kund','Kundanpassade luckor','Mittatilausluukut'), ('tillbehor','Locköppnare och tillbehör','Kannennostimet ja tarvikkeet')]),
- ('el', 'Elinfrastruktur', 'Sähköinfra', 'Elinfrastruktur', [
-   ('kabelbrunn','Kabelbrunnar','Kaapelikaivot'), ('skarv','Skarv- och optobrunnar','Jatkos- ja optokaivot'), ('rannor','Kabelrännor','Kaapelikourut'),
-   ('skyddsror','Kabelskyddsrör','Kaapelinsuojaputket'), ('flerfack','Flerfackskanaler','Monikanavaputket')]),
- ('bygg', 'Bygg', 'Rakentaminen', 'Bygg', [
-   ('plintar','Betongplintar','Betoniplintit'), ('stolp','Stolpfundament och stolpskor','Pylväsperustukset ja pylväskengät'), ('markskruv','Markskruvar','Maaruuvit'),
-   ('stegar','Glasfiberstegar','Lasikuitutikkaat'), ('fallskydd','Fallskydd','Putoamissuojaus')]),
- ('trafik', 'Trafik', 'Liikenne', 'Trafik', [
-   ('gjutjarn','Gjutjärnsbetäckningar och gatugods','Valurautakannet ja katuvalut'), ('flyg','Betäckningar för flygplatser och hamnar','Lentokenttien ja satamien kannet'),
-   ('trumogon','Trumögon','Rumpusilmät'), ('stolpar','Stolpar för bullerskärmar','Meluesteiden pylväät')]),
- ('jvg', 'Järnväg', 'Rautatie', 'Järnväg', [
-   ('lock','Kabelbrunnslock i aluminium och durkplåt','Alumiini- ja ruutulevykannet'), ('fundament','Betongfundament och stolprör','Betoniperustukset ja pylväsputket'),
-   ('planering','Planeringslåda för makadam','Sepelilaatikot'), ('stegjarn','Stegjärn och nedstigning','Kiipeilyraudat ja laskeutumistikkaat'),
-   ('profiler','Profiler','Profiilit'), ('grod','Grod- och kräldjursevakuering','Sammakko- ja matelijaesteet'), ('ovrigt','Övrigt för kabelbrunnar','Muut kaapelikaivotarvikkeet')]),
- ('ent', 'Entreprenad och mark', 'Urakointi ja maarakennus', 'Entreprenad och mark', [
-   ('brunnar','Brunnar för vatten och avlopp','Vesi- ja viemärikaivot'), ('pump','Pumpar och pumphus','Pumppaamot ja pumput'), ('avskiljare','Fett- och oljeavskiljare','Rasva- ja öljynerottimet'),
-   ('tankar','Glasfibertankar','Lasikuitusäiliöt'), ('tryckror','Tryckrör','Paineputket'), ('forhojning','Förhöjningsringar','Korotusrenkaat'), ('stodmurar','Stödmurar','Tukimuurit'),
-   ('geo','Geotextiler och markgaller','Geotekstiilit ja maaritilät'), ('spont','Plastspont och sjöledningsvikter','Muoviponttilevyt ja vesijohtopainot'), ('redskap','Redskap för hjullastare och grävmaskin','Työlaitteet pyöräkuormaajiin ja kaivinkoneisiin')]),
-]
-IA = {c[3]: c[0] for c in CATS}
-
-def sub_of(cat, c0, name, mat, allc=''):
-    n = name.lower()
-    if cat == 'lock':
-        if 'Avluftningsventil' in c0 or 'Locköppnare' in c0: return 'tillbehor'
-        # Moni tuote on useassa kategoriassa; kevyiden kansien kategoria voittaa, vaikka se ei olisi ensimmäinen
-        if re.search(r'Lätta Brunnslock > (Lätta brunnslock för betongbrunnar|Betongring)', allc): return 'latta'
-        if c0.startswith('Lätta Brunnslock'): return 'latta'
-        if c0.startswith('Gjutjärns betäckningar'): return 'latta' if 'Composite' in mat else 'gjutjarn'
-        if c0.startswith('Brunnslock plast'): return 'plastbrunn' if re.search(r'rör|korrug|slät', n) else 'plast'
-        if c0.startswith('Betonglock') or 'Betonglock med ingjuten' in c0: return 'betong'
-        if c0.startswith('Lock och sil'): return 'gjutjarn'
-        if re.search(r'Golvlucka|Inspektionsluckor|Krypgrund', c0): return 'golv'
-        if 'Evakuering' in c0: return 'sakerhet'
-        if 'Kundanpassade' in c0: return 'kund'
-        return 'luckor'
-    if cat == 'el':
-        if 'Skarvlåda' in c0: return 'skarv'
-        if c0.startswith('Kabelbrunnar'): return 'kabelbrunn'
-        if 'Flerfack' in c0: return 'flerfack'
-        if 'Broränna' in c0 or c0.startswith('Kabelrännor'): return 'rannor'
-        return 'skyddsror'
-    if cat == 'bygg':
-        if 'Stolpskor' in c0: return 'stolp'
-        if c0.startswith('Betongplintar'): return 'plintar'
-        if c0.startswith('Markskruvar'): return 'markskruv'
-        if c0.startswith('Glasfiberstegar'): return 'stegar'
-        return 'fallskydd'
-    if cat == 'trafik':
-        if 'flygplatser' in c0: return 'flyg'
-        if 'Trumögon' in c0: return 'trumogon'
-        if 'bullerskärm' in c0: return 'stolpar'
-        return 'gjutjarn'
-    if cat == 'jvg':
-        if re.search(r'Brunnslock i (Durkplåt|Aluminium)', c0): return 'lock'
-        if re.search(r'Betong ?fundament|Fundament för 60', c0): return 'fundament'
-        if 'Planeringslåda' in c0: return 'planering'
-        if 'Stegjärn' in c0: return 'stegjarn'
-        if re.search(r'profiler|Pendelskena', c0): return 'profiler'
-        if 'Grod' in c0: return 'grod'
-        return 'ovrigt'
-    if cat == 'ent':
-        for k, pat in [('brunnar','Brunnar Vatten'),('pump','Brunnsöverbyggnad|Pumpar'),('avskiljare','AVSKILJARE'),('tankar','Glasfibertankar'),('tryckror','Tryckrör'),
-                       ('forhojning','Förhöjningsringar'),('stodmurar','Stödmurar'),('geo','Geotextil|Markgaller'),('spont','Plastspont|Sjöledning'),('redskap','Redskap')]:
-            if re.search(pat, c0): return k
-        return 'redskap'
+# ---------- Kategoriarakenne: Innosearchin tuotetyyppirakenne (Emelie Sandberg Brandin 4.12.2026, Olli 7.12.2026) ----------
+# Lähde: Emelien Sheet, välilehdet "Ny struktur" ja "Meny & sidfot" (vain luku), tallennettu tools/innosearch/*.json.
+# Pääkategorian id = uuden URLin ensimmäinen osa, alakategorian id = toinen osa (esim. /brunnslock/betongbrunnar/ -> kat=brunnslock&sub=betongbrunnar).
+# Tuotteen ensisijainen kategoria päätellään nykyisen kaupan kategorioista (masterin sarake 14) Emelien "Ersätter nuvarande kategori(er)" -sarakkeen avulla.
+INNO = _os.path.join(_os.path.dirname(__file__), 'innosearch')
+NY = json.load(open(_os.path.join(INNO, 'ny-struktur.json'), encoding='utf-8'))['values']
+MENY = json.load(open(_os.path.join(INNO, 'meny-sidfot.json'), encoding='utf-8'))['values']
+CATS = []      # [{id, sv, m (valikon lyhyt nimi), n (Emelien tuotemäärä), subs: [{id, sv, n, sec}]}]
+REPL = {}      # nykyisen kaupan kategoriapolku (slug) -> (kat, sub tai '')
+for row in NY[1:]:
+    main, subn, url, n, kw, filt, repl = (list(row) + [''] * 7)[:7]
+    seg = url.strip('/').split('/')
+    if main:
+        CATS.append(dict(id=seg[0], sv=main, m=main, n=int(n or 0), subs=[]))
+        tgt = (seg[0], '')
+    else:
+        CATS[-1]['subs'].append(dict(id=seg[1], sv=subn, n=int(n or 0), sec='Sekundär' in filt))
+        tgt = (seg[0], seg[1])
+    for path in re.findall(r'/produkt-kategori/([a-z0-9/-]+)', repl): REPL[path.strip('/')] = tgt
+CATD = {c['id']: c for c in CATS}
+POPULAR = []   # sidfot: Populära kategorier [(nimi, kat, sub)]
+for row in MENY[1:]:
+    zone, _o, label, url = (list(row) + [''] * 4)[:4]
+    seg = url.strip('/').split('/')
+    if zone == 'Huvudmeny' and seg[0] in CATD: CATD[seg[0]]['m'] = label
+    if zone.startswith('Sidfot') and 'Populära' in zone and seg[0] in CATD: POPULAR.append((label, seg[0], seg[1] if len(seg) > 1 else ''))
+# Kaupan kategoriat, joita Emelien taulukossa ei ole (Olli 7.12.: sijoitettu lähimpään tuotetyyppiin, raportissa)
+REPL.setdefault('redskap-och-tillbehor', ('mark-och-anlaggning', 'redskap'))
+REPL.setdefault('redskap-och-tillbehor/balkdragare', ('mark-och-anlaggning', 'redskap'))
+# Kategorian nimi -> slug-polku (nykyisen kaupan Store API, data/scripts/work/raw/cats*.json)
+import html as _h
+_RAW = _os.path.join(_os.path.dirname(__file__), '../../data/scripts/work/raw/')
+_WC = {}
+for _f in ('cats.json', 'cats2.json'):
+    for x in json.load(open(_RAW + _f, encoding='utf-8-sig')): _WC[x['id']] = x
+def _wcpath(x):
+    p = []
+    while x: p.insert(0, x); x = _WC.get(x['parent'])
+    return p
+NAME2SLUG = {' > '.join(_h.unescape(y['name']).strip() for y in _wcpath(x)): '/'.join(y['slug'] for y in _wcpath(x)) for x in _WC.values()}
+# Kun tuote on monessa kategoriassa: tarkin kauppakategoria (alakategoria) voittaa, sitten tämä järjestys.
+PRIO = ['brunnslock/tunga-betackningar', 'kabelbrunnar/komposit', 'kabelbrunnar/betong', 'brunnstillbehor/lockoppnare', 'brunnstillbehor/tatning-ventiler',
+        'betonglock/med-lucka', 'betonglock/betongringar', 'betonglock/forhojningsringar', 'brunnslock/betongbrunnar', 'brunnslock/korbara-betackningar', 'brunnslock/plastbrunnar',
+        'luckor/sakerhetsluckor', 'luckor/kundanpassade', 'luckor/krypgrundsluckor', 'luckor/inspektionsluckor', 'luckor/golvluckor', 'luckor/durkplatsluckor', 'luckor/korbara', 'luckor/markluckor',
+        'kabelbrunnar/kabelrannor', 'kabelbrunnar/kabelskyddsror']
+NAME_RULE = [(r'(?i)kräldjur', ('mark-och-anlaggning', 'grodevakuering'))]
+# Jos tuote on vain pääkategoriatasolla (esim. kaupan Luckor > Aluminiumluckor), alakategoria tästä
+FALLBACK = {'luckor': 'markluckor', 'kabelbrunnar': 'tillbehor', 'brunnslock': 'korbara-betackningar', 'betonglock': 'ej-korbara', 'vatten-och-avlopp': 'pumpar',
+            'fundament': 'stolpfundament', 'mark-och-anlaggning': 'geotextil', 'brunnstillbehor': 'tatning-ventiler'}
+SECONDARY = {c['id'] + '/' + s['id'] for c in CATS for s in c['subs'] if s['sec']}
+CLOG = {'fallback': [], 'unmapped': Counter(), 'multi': Counter(), 'name': []}
+def cat_of(name, allc):
+    """(kat, sub, toissijaiset) tuotteen nykyisistä kauppakategorioista."""
+    cands, sec = [], []
+    for c in [x.strip() for x in (allc or '').split(' | ') if x.strip()]:
+        slug = NAME2SLUG.get(c)
+        t = REPL.get(slug) if slug else None
+        if not t: CLOG['unmapped'][c] += 1; continue
+        if '/'.join(t) in SECONDARY: sec.append('/'.join(t)); continue
+        spec = 0 if not t[1] else (2 if '/' in slug else 1)
+        cands.append((spec, t))
+    for pat, t in NAME_RULE:
+        if re.search(pat, name or ''): CLOG['name'].append((name, '/'.join(t))); return t[0], t[1], sec
+    if not cands: return None, None, sec
+    rank = lambda t: PRIO.index('/'.join(t)) if '/'.join(t) in PRIO else len(PRIO)
+    spec, t = sorted(cands, key=lambda x: (-x[0], rank(x[1])))[0]
+    if len({x[1] for x in cands if x[1][1]}) > 1: CLOG['multi'][' + '.join(sorted({'/'.join(x[1]) for x in cands if x[1][1]})) + ' -> ' + '/'.join(t)] += 1
+    if not t[1]:
+        CLOG['fallback'].append((name, t[0] + '/' + FALLBACK[t[0]])); t = (t[0], FALLBACK[t[0]])
+    return t[0], t[1], [x for x in sec if x.split('/')[0] == t[0]]
 
 def fr_of(cl, quote, model):
     if quote: return 'offert'
@@ -228,15 +227,15 @@ TPL = {'Covers and lids (3.1)': 'kannet', 'Hatches (3.2)': 'luukut', 'Cable well
 NC = {'cls': 88, 'mat': 92, 'kg': 94, 'rlo': 105, 'rhi': 107, 'ow': 125, 'ol': 127, 'il': 145, 'iw': 147, 'h': 161}
 items = []
 for r in P:
-    cat = IA[g(r, 56)]
-    c0 = (g(r, 14) or '').split(' | ')[0]
     name = g(r, 1)
+    cat, sub, sec = cat_of(name, g(r, 14))
+    if not cat: CLOG['unmapped']['(ei kategoriaa) ' + str(g(r, 0)) + ' ' + str(name)] += 1; continue
     mat = multi(g(r, 92))
     quote = g(r, 62) == 'Quote'
     price = num(g(r, 10)) or num(g(r, 9))
     if not price: quote = True
     kg = num(g(r, 94)) or (num(g(r, 16)) or None)
-    it = dict(id=g(r, 0), n=name, sku=g(r, 60) or g(r, 6), cat=cat, sub=sub_of(cat, c0, name, mat, g(r, 14) or ''),
+    it = dict(id=g(r, 0), n=name, sku=g(r, 60) or g(r, 6), cat=cat, sub=sub, sec=sec,
               cls=multi(g(r, 88)), mat=mat, price=None if quote else price, q=quote, kg=kg,
               rlo=num(g(r, 105)), rhi=num(g(r, 107)), ow=num(g(r, 125)), ol=num(g(r, 127)), il=num(g(r, 145)), iw=num(g(r, 147)),
               model=g(r, 159), h=num(g(r, 161)), fam=g(r, 207), sz=g(r, 209), dflt=g(r, 213) == 'Yes', sold=num(g(r, 215)) or 0,
@@ -281,7 +280,9 @@ for f, lst in fams.items():
     sn = set(x.get('famName') for x in lst if x.get('famName'))
     fam_out[f] = dict(name=sn.pop() if len(sn) == 1 else famname(f, d, lst), dflt=d['id'])
 for it in items: it.pop('famName', None)
-cats = [dict(id=c[0], sv=c[1], fi=c[2], subs=[dict(id=s[0], sv=s[1], fi=s[2]) for s in c[4]]) for c in CATS]
+# Sivuilla näytettävät nimet: ajatusviivat on poistettu jo Sheetin viennissä (tools/innosearch). fi = sv, koska proto on vain ruotsiksi (Fi-sivut poistettu 4.12.).
+cats = [dict(id=c['id'], sv=c['sv'], fi=c['sv'], m=c['m'], subs=[dict({'id': x['id'], 'sv': x['sv'], 'fi': x['sv']}, **({'sec': True} if x['sec'] else {})) for x in c['subs']]) for c in CATS]
+popular = [dict(sv=l, kat=k, sub=sb) for l, k, sb in POPULAR]
 import html as _html, glob, os
 _HERE = os.path.dirname(__file__)
 store = {}
@@ -339,7 +340,7 @@ for pid, rows in BILDER.items():
 pout = 'window.SB_PRODUCT = ' + json.dumps(prod, ensure_ascii=False, separators=(',', ':')) + ';\n'
 open(os.path.join(_HERE, '../catalog-product.js'), 'w').write('// Tuotesivun data: lyhyt kuvaus ja kuvaus (nykyinen kauppa, Store API 25.11.2026), kuvat, dokumentit (tuotedata-master) ja tekninen data.\n// Generoitu: python3 tools/build-catalog.py. Älä muokkaa käsin.\n' + pout)
 print('product data', round(len(pout) / 1024), 'kB, store matches', sum(1 for r in P if g(r, 0) in store))
-out = 'window.SB_CATALOG = ' + json.dumps(dict(cats=cats, fams=fam_out, items=items), ensure_ascii=False, separators=(',', ':')) + ';\n'
+out = 'window.SB_CATALOG = ' + json.dumps(dict(cats=cats, popular=popular, fams=fam_out, items=items), ensure_ascii=False, separators=(',', ':')) + ';\n'
 # Tuotekorttien kuva (canvaksen sb-shop: window.SB_IMG, tuote-id -> kuva): protossa kaupan ensimmäinen tuotekuva
 out += 'window.SB_IMG = ' + json.dumps({i['id']: prod[i['id']]['img'][0] for i in items if prod.get(i['id'], {}).get('img')}, ensure_ascii=False, separators=(',', ':')) + ';\n'
 out += 'window.SB_IMG_DRAFT = ' + json.dumps(DRAFT, ensure_ascii=False, separators=(',', ':')) + ';\n'
@@ -349,7 +350,7 @@ print(len(items), 'items', len(fam_out), 'families', round(len(out)/1024), 'kB')
 # raportti
 cnt = Counter((i['cat'], i['sub']) for i in items)
 for c in CATS:
-    print(c[1], {s[0]: cnt[(c[0], s[0])] for s in c[4]})
+    print(c['sv'], {x['id']: cnt[(c['id'], x['id'])] for x in c['subs']})
 for f, v in fam_out.items(): print(f, '->', v['name'], len(fams[f]))
 
 # ---------- raportti: mitä Sheetistä tuli ja mikä ei mahtunut protoon ----------
@@ -376,3 +377,37 @@ R += ['## Ei Sheetissä, tulee masterista', '', '- Hinnat (ordinarie pris, reapr
       '- Säljs per -arvo (Meter, Pall, Set) on catalog.js:ssä kenttänä su, mutta sivut näyttävät hinnan aina kappalehintana.', '']
 open(os.path.join(_HERE, 'sheet', 'RAPORTTI.md'), 'w', encoding='utf-8').write('\n'.join(R) + '\n')
 print('raportti tools/sheet/RAPORTTI.md;', dict(STAT))
+
+# ---------- Kategoriarakenne: vertailu Emelien lukuihin (tools/innosearch/RAPORTTI.md) ----------
+secn = Counter(x for i in items for x in i.get('sec', []))
+K = ['# Kategoriarakenne protossa vs Innosearchin Ny struktur (generoitu: python3 tools/build-catalog.py)', '',
+     'Proto: ensisijainen kategoria per siirrettävä tuote (' + str(len(items)) + ' tuotetta). Emelie: "Antal produkter (primär)", ' + str(sum(c['n'] for c in CATS)) + ' tuotetta.', '',
+     '| Kategoria | Proto | Emelie | Ero |', '|---|---:|---:|---:|']
+for c in CATS:
+    pn = sum(1 for i in items if i['cat'] == c['id'])
+    K.append('| **%s** | %d | %d | %+d |' % (c['sv'], pn, c['n'], pn - c['n']))
+    for x in c['subs']:
+        sn = cnt[(c['id'], x['id'])]
+        K.append('| %s%s | %s | %d | %+d |' % (x['sv'], ' (toissijainen)' if x['sec'] else '', str(sn) + (' + ' + str(secn[c['id'] + '/' + x['id']]) + ' toissijaisena' if x['sec'] else ''), x['n'], sn - x['n']))
+K += ['', '## Monen kategorian tuotteet: valittu ensisijainen', '', 'Kaupan tarkin alakategoria voittaa, sitten PRIO-järjestys (build-catalog.py).', '']
+K += ['- %d kpl: %s' % (v, k) for k, v in CLOG['multi'].most_common()]
+K += ['', '## Nimisääntö', ''] + ['- %s -> %s' % x for x in CLOG['name']]
+K += ['', '## Vain pääkategoriassa kaupassa, alakategoria FALLBACK-taulusta', ''] + ['- %s -> %s' % x for x in CLOG['fallback']]
+K += ['', '## Kaupan kategoriat, joille ei löytynyt paikkaa', ''] + (['- %s (%d)' % (k, v) for k, v in CLOG['unmapped'].items()] or ['- ei yhtään'])
+open(os.path.join(_HERE, 'innosearch', 'RAPORTTI.md'), 'w', encoding='utf-8').write('\n'.join(K) + '\n')
+
+# ---------- Headerin Sortiment-megavalikko (SvHeader.dc.html): generoitu lohko merkkien välissä ----------
+HP = os.path.join(_HERE, '../SvHeader.dc.html')
+hs = open(HP, encoding='utf-8').read()
+A, B = '    // <sb-cats> generoitu: python3 tools/build-catalog.py (tools/innosearch). Älä muokkaa käsin.\n', '    // </sb-cats>\n'
+def _js(v): return json.dumps(v, ensure_ascii=False)
+lines = ['    const cats = [']
+for n, c in enumerate(cats):
+    subs = [x for x in c['subs'] if any(i['cat'] == c['id'] and (i['sub'] == x['id'] or c['id'] + '/' + x['id'] in i.get('sec', [])) for i in items)]
+    lines.append("      { title: %s, href: 'SvSortiment.dc.html?kat=%s', subs: K('%s', %s)(%s) }%s" % (_js(c['m']), c['id'], c['id'], _js([x['id'] for x in subs]), _js([x['sv'] for x in subs]), ',' if n < len(cats) - 1 else ''))
+lines.append('    ];')
+blk = A + '\n'.join(lines) + '\n' + B
+if A in hs: hs = hs[:hs.index(A)] + blk + hs[hs.index(B) + len(B):]
+else: hs = re.sub(r'    const cats = \[\n.*?\n    \];\n', lambda m: blk, hs, count=1, flags=re.S)
+open(HP, 'w', encoding='utf-8').write(hs)
+print('kategoriat: tools/innosearch/RAPORTTI.md, SvHeader.dc.html megavalikko')

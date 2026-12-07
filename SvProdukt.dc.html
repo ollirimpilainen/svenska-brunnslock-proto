@@ -472,9 +472,9 @@ const FAM = {
     facts: ['ring', 'cls', 'kg', 'mat'], cmp: ['ring', 'kg'], fitH: L2('Passar den min brunn?', 'Sopiiko se kaivooni?'),
     check: { figure: true, intro: L2('Mät ringens insida A, rakt över hålet.', 'Mittaa renkaan sisäpuoli A suoraan aukon yli.'), fields: [['a', L2('Insida A, mm', 'Sisäpuoli A, mm'), L2('t.ex. 600', 'esim. 600')]] },
     alt: { title: L2('Välj ett annat lock om', 'Valitse toinen kansi, jos'), items: [
-      [L2('bil kör över brunnen', 'kaivon yli ajetaan autolla'), L2('körbart lock B125', 'ajettava kansi B125'), S('kat=lock&sub=latta&klass=B125')],
-      [L2('brunnen är av plast', 'kaivo on muovia'), L2('lock för plastbrunn', 'kansi muovikaivoon'), S('kat=lock&sub=plastbrunn')],
-      [L2('brunnen inte töms och locket får vara tungt', 'kaivoa ei tyhjennetä ja kansi saa olla painava'), L2('betonglock', 'betonikansi'), S('kat=lock&sub=betong')]] },
+      [L2('bil kör över brunnen', 'kaivon yli ajetaan autolla'), L2('körbart lock B125', 'ajettava kansi B125'), S('kat=brunnslock&sub=betongbrunnar&klass=B125')],
+      [L2('brunnen är av plast', 'kaivo on muovia'), L2('lock för plastbrunn', 'kansi muovikaivoon'), S('kat=brunnslock&sub=plastbrunnar')],
+      [L2('brunnen inte töms och locket får vara tungt', 'kaivoa ei tyhjennetä ja kansi saa olla painava'), L2('betonglock', 'betonikansi'), S('kat=betonglock')]] },
     addonsTitle: L2('Lägg till tätningsring eller ventil', 'Lisää tiivisterengas tai venttiili'),
     faq: [[L2('Behöver locket ventilation?', 'Tarvitseeko kansi tuuletuksen?'), L2('Det beror på kommunen och brunnstypen. Slambrunnar behöver ofta luftning. Välj ventil som tillval, eller ring oss så kollar vi.', 'Se riippuu kunnasta ja kaivotyypistä. Sakokaivot tarvitsevat usein tuuletuksen. Valitse venttiili lisävarusteeksi tai soita meille, niin tarkistamme.')],
       [L2('Kan slambilen öppna locket om det är låst?', 'Saako sakoauto kannen auki, jos se on lukittu?'), L2('Nej. Lämna låset öppet inför tömningen, eller kom överens med kommunen om var nyckeln finns.', 'Ei. Jätä lukko auki tyhjennystä varten tai sovi kunnan kanssa, missä avain on.')],
@@ -485,9 +485,9 @@ const FAM = {
     facts: ['open', 'cls', 'kg', 'mat'], cmp: ['open', 'kg'], fitH: L2('Passar luckan din öppning?', 'Sopiiko luukku aukkoosi?'),
     check: { intro: L2('Mät öppningens bredd och längd. Vi jämför med luckans fria öppning.', 'Mittaa aukon leveys ja pituus. Vertaamme niitä luukun vapaaseen aukkoon.'), fields: [['b', L2('Bredd, mm', 'Leveys, mm'), L2('t.ex. 600', 'esim. 600')], ['l', L2('Längd, mm', 'Pituus, mm'), L2('t.ex. 600', 'esim. 600')]] },
     alt: { title: L2('Välj en annan lucka om', 'Valitse toinen luukku, jos'), items: [
-      [L2('bil eller lastbil kör över luckan', 'luukun yli ajetaan autolla tai kuorma-autolla'), L2('körbara luckor', 'ajettavat luukut'), S('kat=lock&sub=luckor&klass=C250')],
-      [L2('luckan sitter i golv eller vägg inomhus', 'luukku tulee sisälle lattiaan tai seinään'), L2('golv- och inspektionsluckor', 'lattia- ja tarkastusluukut'), S('kat=lock&sub=golv')],
-      [L2('inget standardmått passar', 'mikään vakiomitta ei sovi'), L2('kundanpassade luckor', 'mittatilausluukut'), S('kat=lock&sub=kund')]] },
+      [L2('bil eller lastbil kör över luckan', 'luukun yli ajetaan autolla tai kuorma-autolla'), L2('körbara luckor', 'ajettavat luukut'), S('kat=luckor&klass=C250')],
+      [L2('luckan sitter i golv eller vägg inomhus', 'luukku tulee sisälle lattiaan tai seinään'), L2('golv- och inspektionsluckor', 'lattia- ja tarkastusluukut'), S('kat=luckor&sub=golvluckor')],
+      [L2('inget standardmått passar', 'mikään vakiomitta ei sovi'), L2('kundanpassade luckor', 'mittatilausluukut'), S('kat=luckor&sub=kundanpassade')]] },
     faq: [[L2('Vilket mått ska jag mäta?', 'Mikä mitta mitataan?'), L2('Mät den fria öppningen, alltså hålet i golvet, väggen eller marken, bredd och längd.', 'Mittaa vapaa aukko eli reikä lattiassa, seinässä tai maassa, leveys ja pituus.')],
       [L2('Vilken belastningsklass behöver jag?', 'Minkä kuormitusluokan tarvitsen?'), L2('Välj efter det tyngsta som kan passera över luckan.', 'Valitse raskaimman luukun yli kulkevan mukaan.')],
       [L2('Kan jag få en lucka i ett annat mått?', 'Saako luukun muun kokoisena?'), L2('Begär offert med dina mått, så återkommer vi.', 'Pyydä tarjous mitoillasi, niin palaamme asiaan.')]],
@@ -497,7 +497,7 @@ const FAM = {
     facts: ['inner', 'cls', 'kg', 'mat'], cmp: ['inner', 'kg'], fitH: L2('Räcker brunnens mått?', 'Riittävätkö kaivon mitat?'),
     check: { intro: L2('Skriv det invändiga mått du behöver minst.', 'Kirjoita tarvitsemasi vähimmäissisämitta.'), fields: [['l', L2('Längd, mm', 'Pituus, mm'), L2('t.ex. 900', 'esim. 900')], ['b', L2('Bredd, mm', 'Leveys, mm'), L2('t.ex. 600', 'esim. 600')]] },
     alt: { title: L2('Välj en annan kabelbrunn om', 'Valitse toinen kaapelikaivo, jos'), items: [
-      [L2('du behöver ett annat invändigt mått', 'tarvitset toisen sisämitan'), L2('alla kabelbrunnar', 'kaikki kaapelikaivot'), S('kat=el&sub=kabelbrunn')],
+      [L2('du behöver ett annat invändigt mått', 'tarvitset toisen sisämitan'), L2('alla kabelbrunnar', 'kaikki kaapelikaivot'), S('kat=kabelbrunnar&sub=komposit')],
       [L2('du vill ha hjälp att välja', 'haluat apua valintaan'), L2('Hitta rätt kabelbrunn', 'Löydä oikea kaapelikaivo'), GUIDE + '?g=kabel']] },
     faq: [[L2('Hur väljer jag storlek?', 'Miten valitsen koon?'), L2('Utgå från antal kablar och rör som ska in i brunnen. Är du osäker, använd guiden eller ring oss.', 'Lähde kaivoon tulevien kaapelien ja putkien määrästä. Jos olet epävarma, käytä apuria tai soita meille.')],
       [L2('Vilken belastningsklass behövs?', 'Mikä kuormitusluokka tarvitaan?'), L2('Den beror på var brunnen placeras, från grönyta till väg med tung trafik.', 'Se riippuu kaivon sijainnista, viheralueesta raskaan liikenteen tiehen.')],
@@ -507,7 +507,7 @@ const FAM = {
   plintar: {
     facts: ['h', 'kg', 'mat'], cmp: ['h', 'kg'], fitH: L2('Välj rätt fundament', 'Valitse oikea perustus'),
     alt: { title: L2('Välj ett annat fundament om', 'Valitse toinen perustus, jos'), items: [
-      [L2('du vill slippa gräva', 'haluat välttää kaivamisen'), L2('markskruvar', 'maaruuvit'), S('kat=bygg&sub=markskruv')],
+      [L2('du vill slippa gräva', 'haluat välttää kaivamisen'), L2('markskruvar', 'maaruuvit'), S('kat=fundament&sub=markskruvar')],
       [L2('du är osäker på lasten', 'olet epävarma kuormasta'), L2('Hitta rätt fundament', 'Löydä oikea perustus'), GUIDE + '?g=fundament']] },
     faq: [[L2('Hur många plintar behöver jag?', 'Montako plinttiä tarvitsen?'), L2('Det beror på konstruktionens storlek och last. Skicka en skiss, så hjälper vi dig.', 'Se riippuu rakennelman koosta ja kuormasta. Lähetä luonnos, niin autamme.')],
       [L2('Hur högt ska fundamentet stå?', 'Kuinka korkealla perustuksen pitää olla?'), L2('Välj höjd efter markens lutning och hur högt konstruktionen ska stå över marken.', 'Valitse korkeus maan kaltevuuden ja rakennelman halutun korkeuden mukaan.')]],
@@ -636,7 +636,7 @@ class Component extends DCLogic {
     const FIT_USE = [['A15', L2('Bara gående', 'Vain kävelijöitä')], ['B125', L2('Personbil', 'Henkilöauto')], ['D400', L2('Lastbil eller tung trafik', 'Kuorma-auto tai raskas liikenne')]];
     const FIT_WELL = [['betong', L2('Betongbrunn', 'Betonikaivo')], ['plast', L2('Plastbrunn', 'Muovikaivo')]];
     const fitS = St.fit || {};
-    const wellOf = (x) => (x.sub === 'plast' || x.sub === 'plastbrunn') ? 'plast' : 'betong';
+    const wellOf = (x) => x.sub === 'plastbrunnar' ? 'plast' : 'betong';
     const clsMax = (x) => { const c = (x.cls || []).map((k) => CLS_ORDER.indexOf(k)).filter((i) => i >= 0); return c.length ? Math.max.apply(null, c) : null; };
     const ringOk = (x, a) => { const hi = x.rhi != null ? x.rhi : x.rlo; return x.rlo != null && a >= x.rlo && a <= hi; };
     const useOk = (x) => { if (!fitS.use) return true; const m = clsMax(x); return m == null ? null : m >= CLS_ORDER.indexOf(fitS.use); };

@@ -110,7 +110,7 @@ a{color:#111111}a:hover{color:#474747}
 <p style="margin: 0; color: #474747">Material för el, järnväg, mark och trafik. Många produkter har pris på offert, eftersom pris och frakt beror på volym och leveransplats.</p>
 </div>
 <div style="display: flex; flex-direction: column; border-top: 1.5px solid #111111">
-<sc-for list="{{ cats }}" as="c" hint-placeholder-count="5">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
 <a class="nf-cat" href="{{ c.href }}" style="display: flex; flex-direction: column; gap: 2px; padding: 16px 0; border-bottom: 1px solid #e2e2e0; text-decoration: none"><b style="font-family: Archivo, Inter, sans-serif; font-size: 18px; color: #111111">{{ c.title }}</b><span style="font-size: 14px; color: #474747">{{ c.text }}</span></a>
 </sc-for>
 </div>
@@ -168,11 +168,12 @@ class Component extends DCLogic {
       cart: (typeof window !== 'undefined' && window.SBCart) ? window.SBCart.count() : 0,
       vat: this.state.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); },
       cats: [
-        { title: 'Elinfrastruktur', text: 'Kabelbrunnar, kabelrännor och skyddsrör.', href: 'SvSortiment.dc.html?kat=el' },
-        { title: 'Järnväg', text: 'Kabelbrunnslock, fundament och stegjärn för järnväg och ställverk.', href: 'SvSortiment.dc.html?kat=jvg' },
-        { title: 'Entreprenad och mark', text: 'Brunnar, pumpar, avskiljare och stödmurar.', href: 'SvSortiment.dc.html?kat=ent' },
-        { title: 'Trafik', text: 'Gatugods, kanalgaller och fundament.', href: 'SvSortiment.dc.html?kat=trafik' },
-        { title: 'Brunnslock och luckor', text: 'Körbara luckor och betäckningar upp till D400 och högre.', href: 'SvSortiment.dc.html?kat=lock' }
+        { title: 'Kabelbrunnar & kabelskydd', text: 'Kabelbrunnar, lock, kabelskyddsrör och kabelrännor, även för järnväg och ställverk.', href: 'SvSortiment.dc.html?kat=kabelbrunnar' },
+        { title: 'Fundament & plintar', text: 'Betongplintar, markskruvar, stolpfundament och stolprör.', href: 'SvSortiment.dc.html?kat=fundament' },
+        { title: 'Vatten & avlopp', text: 'Brunnar, pumpar, avskiljare, tankar och PE-rör.', href: 'SvSortiment.dc.html?kat=vatten-och-avlopp' },
+        { title: 'Mark & anläggning', text: 'Stödmurar, geotextil, plastspont och grodevakuering.', href: 'SvSortiment.dc.html?kat=mark-och-anlaggning' },
+        { title: 'Brunnslock & betäckningar', text: 'Körbara betäckningar i gjutjärn upp till D400 och tunga betäckningar till F900.', href: 'SvSortiment.dc.html?kat=brunnslock' },
+        { title: 'Luckor', text: 'Körbara luckor, markluckor och durkplåtsluckor.', href: 'SvSortiment.dc.html?kat=luckor' }
       ]
     };
   }

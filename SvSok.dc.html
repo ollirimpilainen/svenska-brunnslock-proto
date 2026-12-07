@@ -145,7 +145,7 @@ a{color:#111111}a:hover{color:#474747}
 <section aria-labelledby="sk-h" style="display: flex; flex-direction: column; gap: 16px">
 <h2 id="sk-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Sök i sortimentet</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0 32px; border-top: 1.5px solid #111111">
-<sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
 <a class="ns-row" href="{{ c.href }}" style="display: flex; flex-direction: column; gap: 2px; padding: 16px 0; border-bottom: 1px solid #e2e2e0; text-decoration: none"><b style="font-family: Archivo, Inter, sans-serif; font-size: 18px; color: #111111">{{ c.title }}</b><span style="font-size: 14px; color: #474747">{{ c.text }}</span></a>
 </sc-for>
 </div>
@@ -179,11 +179,11 @@ class Component extends DCLogic {
       tabs: T.map((t) => ({ label: t[1], on: String(tab === t[0]), style: tab === t[0] ? on : off, pick: () => this.setState({ tab: t[0] }) })),
       showP: tab === 'alla' || tab === 'p', showK: tab === 'alla' || tab === 'k', showG: tab === 'alla' || tab === 'g',
       kats: [
-        { label: 'Luckor', n: '12', href: 'SvSortiment.dc.html?kat=lock&sub=luckor' },
-        { label: 'Kabelbrunnar', n: '6', href: 'SvSortiment.dc.html?kat=el&sub=kabelbrunn' },
-        { label: 'Gjutjärnsbetäckningar och gatugods', n: '4', href: 'SvSortiment.dc.html?kat=trafik&sub=gjutjarn' },
-        { label: 'Betonglock', n: '1', href: 'SvSortiment.dc.html?kat=lock&sub=betong' },
-        { label: 'Golv- och krypgrundsluckor', n: '1', href: 'SvSortiment.dc.html?kat=lock&sub=golv' }
+        { label: 'Luckor', n: '12', href: 'SvSortiment.dc.html?kat=luckor' },
+        { label: 'Kabelbrunnar', n: '6', href: 'SvSortiment.dc.html?kat=kabelbrunnar&sub=komposit' },
+        { label: 'Gjutjärnsbetäckningar och gatugods', n: '4', href: 'SvSortiment.dc.html?kat=brunnslock&sub=korbara-betackningar' },
+        { label: 'Betonglock', n: '1', href: 'SvSortiment.dc.html?kat=betonglock' },
+        { label: 'Golv- och krypgrundsluckor', n: '1', href: 'SvSortiment.dc.html?kat=luckor&sub=golvluckor' }
       ],
       prods: [
         { name: 'Betonglock 600 körbart', id: '2564', facts: [{ l: 'Passar ring', v: '600-640' + nb + 'mm' }, { l: 'Belastningsklass', v: 'D400' }, { l: 'Vikt', v: '190' + nb + 'kg' }], price: kr(3495) },
@@ -201,12 +201,14 @@ class Component extends DCLogic {
         { href: null, img: 'https://www.svenskabrunnslock.se/wp-content/uploads/oxpro_2.jpg', ph: '', topic: 'Kabelbrunnar', title: 'Bärighet och belastningsklasser för kabelbrunnar', text: 'EN 124-klasserna A15 till F900 och hur du läser dokumenterad lastprovning.', meta: 'Lästid 13 min', cta: 'Läs guiden' }
       ],
       cats: [
-        { title: 'Brunnslock och luckor', text: 'Lätta lock, betonglock och luckor.', href: 'SvSortiment.dc.html?kat=lock' },
-        { title: 'Elinfrastruktur', text: 'Kabelbrunnar, kabelrännor och skyddsrör.', href: 'SvSortiment.dc.html?kat=el' },
-        { title: 'Järnväg', text: 'Material för järnväg och ställverk.', href: 'SvSortiment.dc.html?kat=jvg' },
-        { title: 'Entreprenad och mark', text: 'Brunnar, pumpar, avskiljare och stödmurar.', href: 'SvSortiment.dc.html?kat=ent' },
-        { title: 'Bygg', text: 'Betongplintar, markskruvar och fallskydd.', href: 'SvSortiment.dc.html?kat=bygg' },
-        { title: 'Trafik', text: 'Gatugods, kanalgaller och fundament.', href: 'SvSortiment.dc.html?kat=trafik' }
+        { title: 'Brunnslock & betäckningar', text: 'Lätta brunnslock och körbara betäckningar i gjutjärn.', href: 'SvSortiment.dc.html?kat=brunnslock' },
+        { title: 'Betonglock & brunnsringar', text: 'Betonglock, betongringar och förhöjningsringar.', href: 'SvSortiment.dc.html?kat=betonglock' },
+        { title: 'Luckor', text: 'Mark-, golv- och inspektionsluckor, även körbara.', href: 'SvSortiment.dc.html?kat=luckor' },
+        { title: 'Kabelbrunnar & kabelskydd', text: 'Kabelbrunnar, lock, kabelskyddsrör och kabelrännor.', href: 'SvSortiment.dc.html?kat=kabelbrunnar' },
+        { title: 'Fundament & plintar', text: 'Betongplintar, markskruvar och stolpfundament.', href: 'SvSortiment.dc.html?kat=fundament' },
+        { title: 'Vatten & avlopp', text: 'Brunnar, pumpar, avskiljare, tankar och PE-rör.', href: 'SvSortiment.dc.html?kat=vatten-och-avlopp' },
+        { title: 'Mark & anläggning', text: 'Stödmurar, geotextil, plastspont och markgaller.', href: 'SvSortiment.dc.html?kat=mark-och-anlaggning' },
+        { title: 'Brunnstillbehör & säkerhet', text: 'Fallskydd, stegjärn, locköppnare och tätningar.', href: 'SvSortiment.dc.html?kat=brunnstillbehor' }
       ]
     };
   }

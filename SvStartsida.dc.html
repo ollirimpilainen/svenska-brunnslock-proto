@@ -64,8 +64,8 @@ body{font-variant-numeric:tabular-nums}
 <h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #111111">Sortiment</h2>
 <a href="SvSortiment.dc.html" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Hela sortimentet</a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px">
-<sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
 <a class="kk" href="{{ c.href }}" style="border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; background: #ffffff; color: #111111">
 <sc-if value="{{ c.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ c.photo }}" alt="{{ c.alt }}" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #ececea; border-bottom: 1px solid #e2e2e0"></sc-if>
 <sc-if value="{{ c.noImg }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="aspect-ratio: 4 / 3; background: #ececea; border-bottom: 1.5px dashed #b9b9b7"></div></sc-if>
@@ -147,7 +147,7 @@ body{font-variant-numeric:tabular-nums}
 <span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: flex-end; align-items: center; font-size: 14px; font-weight: 600; color: #111111" aria-hidden="true">Läs guiden →</span>
 </div>
 </a>
-<a class="gkb" href="SvSortiment.dc.html?kat=bygg&amp;sub=plintar" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; text-decoration: none; color: #111111; min-width: 0">
+<a class="gkb" href="SvSortiment.dc.html?kat=fundament&amp;sub=betongplintar" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; text-decoration: none; color: #111111; min-width: 0">
 <div role="img" aria-label="Bild: plintar under en altan" style="aspect-ratio: 4 / 3; background: #f3f3f1; border-bottom: 1.5px dashed #b9b9b7; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; text-align: center; font-size: 14px; color: #474747">Bild: plintar under en altan</div>
 <div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
 <span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 6px; background: #111111; color: #ffffff; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Guide</span>Plintar</span>
@@ -186,12 +186,14 @@ class Component extends DCLogic {
       cart: 0,
       vat: this.state.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); },
       cats: [
-        { title: 'Brunnslock och luckor', text: 'Lätta lock, betonglock och luckor.', links: 'Lätta brunnslock · Betonglock · Luckor', href: 'SvSortiment.dc.html?kat=lock', img: 'Bild: Brunnslock och luckor', photo: 'https://www.svenskabrunnslock.se/wp-content/uploads/780-pe120.jpg', alt: 'Lätt Brunnslock 1050 Composite', hasImg: true, noImg: false },
-        { title: 'Elinfrastruktur', text: 'Kabelbrunnar, kabelrännor och skyddsrör.', links: 'Kabelbrunnar · Kabelrännor · Skyddsrör', href: 'SvSortiment.dc.html?kat=el', img: 'Bild: Elinfrastruktur', photo: '', alt: '', hasImg: false, noImg: true },
-        { title: 'Järnväg', text: 'Material för järnväg och ställverk.', links: 'Kabelbrunnslock · Fundament · Stegjärn', href: 'SvSortiment.dc.html?kat=jvg', img: 'Bild: Järnväg', photo: '', alt: '', hasImg: false, noImg: true },
-        { title: 'Entreprenad och mark', text: 'Brunnar, pumpar, avskiljare och stödmurar.', links: 'Brunnar · Avskiljare · Stödmurar', href: 'SvSortiment.dc.html?kat=ent', img: 'Bild: Entreprenad och mark', photo: '', alt: '', hasImg: false, noImg: true },
-        { title: 'Bygg', text: 'Betongplintar, markskruvar och fallskydd.', links: 'Betongplintar · Markskruvar · Fallskydd', href: 'SvSortiment.dc.html?kat=bygg', img: 'Bild: Bygg', photo: 'https://www.svenskabrunnslock.se/wp-content/uploads/Betongplint-TP-200-1.jpg', alt: 'Betongplint TP 200', hasImg: true, noImg: false },
-        { title: 'Trafik', text: 'Gatugods, kanalgaller och fundament.', links: 'Gatugods · Kanalgaller · Fundament', href: 'SvSortiment.dc.html?kat=trafik', img: 'Bild: Trafik', photo: '', alt: '', hasImg: false, noImg: true }
+        { title: 'Brunnslock & betäckningar', text: 'Lätta brunnslock och körbara betäckningar i gjutjärn.', links: 'Betongbrunnar · Plastbrunnar · Körbara betäckningar', href: 'SvSortiment.dc.html?kat=brunnslock', img: 'Bild: Brunnslock & betäckningar', photo: 'https://www.svenskabrunnslock.se/wp-content/uploads/780-pe120.jpg', alt: 'Lätt Brunnslock 1050 Composite', hasImg: true, noImg: false },
+        { title: 'Betonglock & brunnsringar', text: 'Betonglock, betongringar och förhöjningsringar.', links: 'Ej körbara · Körbara · Förhöjningsringar', href: 'SvSortiment.dc.html?kat=betonglock', img: 'Bild: Betonglock & brunnsringar', photo: 'https://www.svenskabrunnslock.se/wp-content/uploads/Betonglock-1.jpg', alt: 'Betonglock 1000 Körbart', hasImg: true, noImg: false },
+        { title: 'Luckor', text: 'Mark-, golv- och inspektionsluckor, även körbara.', links: 'Körbara luckor · Markluckor · Inspektionsluckor', href: 'SvSortiment.dc.html?kat=luckor', img: 'Bild: Luckor', photo: 'https://www.svenskabrunnslock.se/wp-content/uploads/Aluminiumlucka-700x700-1.jpg', alt: 'Aluminiumlucka 700×700 mm', hasImg: true, noImg: false },
+        { title: 'Kabelbrunnar & kabelskydd', text: 'Kabelbrunnar, lock, kabelskyddsrör och kabelrännor.', links: 'Kabelbrunnar i komposit · Kabelskyddsrör · Kabelrännor', href: 'SvSortiment.dc.html?kat=kabelbrunnar', img: 'Bild: Kabelbrunnar & kabelskydd', photo: 'https://www.svenskabrunnslock.se/wp-content/uploads/Kabelbrunn-komposit.jpg', alt: 'Kabelbrunn Nexus', hasImg: true, noImg: false },
+        { title: 'Fundament & plintar', text: 'Betongplintar, markskruvar och stolpfundament.', links: 'Betongplintar · Markskruvar · Stolpfundament', href: 'SvSortiment.dc.html?kat=fundament', img: 'Bild: Fundament & plintar', photo: 'https://www.svenskabrunnslock.se/wp-content/uploads/Betongplint-TP-200-1.jpg', alt: 'Betongplint TP 200', hasImg: true, noImg: false },
+        { title: 'Vatten & avlopp', text: 'Brunnar, pumpar, avskiljare, tankar och PE-rör.', links: 'Dagvattenbrunnar · Fett- och oljeavskiljare · Tankar', href: 'SvSortiment.dc.html?kat=vatten-och-avlopp', img: 'Bild: Vatten & avlopp', photo: 'https://www.svenskabrunnslock.se/wp-content/uploads/Vattenmätarbrunn-600-1.jpg', alt: 'Vattenmätarbrunn 600', hasImg: true, noImg: false },
+        { title: 'Mark & anläggning', text: 'Stödmurar, geotextil, plastspont och markgaller.', links: 'Stödmurar & L-stöd · Geotextil · Markgaller', href: 'SvSortiment.dc.html?kat=mark-och-anlaggning', img: 'Bild: Mark & anläggning', photo: 'https://www.svenskabrunnslock.se/wp-content/uploads/Sisu-Uoma-10-30.png', alt: 'Stenbeklädd stödmur', hasImg: true, noImg: false },
+        { title: 'Brunnstillbehör & säkerhet', text: 'Fallskydd, stegjärn, locköppnare och tätningar.', links: 'Fallskydd · Locköppnare · Stegjärn', href: 'SvSortiment.dc.html?kat=brunnstillbehor', img: 'Bild: Brunnstillbehör & säkerhet', photo: 'https://www.svenskabrunnslock.se/wp-content/uploads/Fallskyddtrummoga-280-310.png', alt: 'Fallskydd 280-315 Rostfritt', hasImg: true, noImg: false }
       ],
       popVat: this.state.vat === 'exkl' ? 'exkl. moms' : 'inkl. moms',
       // Produktkort A (canvas Produktkort, 1.12.2026): namn, högst tre fakta, pris, "Visa produkten". Ingen frakt på kortet.

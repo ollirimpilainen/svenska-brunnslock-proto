@@ -1,3 +1,6 @@
 
 # Google Sheetin raakavienti (asiakkaan sisäistä dataa, ei julkiseen repoon)
 tools/sheet/*.json
+
+# Innosearchin (Emelie) Sheet-vienti: generaattorin lähde, ei julkiseen repoon
+tools/innosearch/*.json

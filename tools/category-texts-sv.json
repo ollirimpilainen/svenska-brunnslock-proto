@@ -1,5 +1,5 @@
 {
- "lock": {
+ "brunnslock": {
   "intro": "Enligt Arbetsmiljöverkets regler får ett brunnslock i betong inte väga mer än 25 kg. Våra lätta brunnslock väger endast några kilo, men är lika hållbara och säkra som traditionella, tyngre brunnslock.",
   "introDraft": false,
   "blocks": [
@@ -73,7 +73,7 @@
    }
   ]
  },
- "lock/latta": {
+ "brunnslock/betongbrunnar": {
   "intro": "Lätta brunnslock för betongbrunnar i composite, polyeten och gjutjärn, körbara modeller upp till 40 ton, barnsäkra och låsbara. Våra lock väger under 25 kg enligt Arbetsmiljöverkets regler och passar alla vanliga betongbrunnar mellan 500 och 1 450 mm.",
   "introDraft": false,
   "blocks": [
@@ -164,40 +164,10 @@
     "a": [
      "Våra körbara lock (klass B125 och uppåt) är CE-märkta och certifierade enligt EN 124 för bärighet upp till klass D400 (40 ton). I klass A15 är vissa modeller certifierade enligt EN 124. Hela sortimentet är tillverkat för professionellt bruk. Vi har också större storlekar (upp till 1 340 mm) som inte finns hos byggvaruhusen. Behöver du ett lock som klarar lastbilstrafik eller en specifik storlek över 800 mm är vårt sortiment den primära kanalen i Sverige."
     ]
-   },
-   {
-    "q": "Vad är fördelen med ett lätt brunnslock för betongringar?",
-    "a": [
-     "Ett lätt brunnslock underlättar hantering och minskar behovet av tung utrustning vid installation och underhåll, vilket sparar både tid och kostnad."
-    ]
-   },
-   {
-    "q": "Vilka dimensioner finns för betongringar med lätta brunnslock?",
-    "a": [
-     "Vi erbjuder betongringar med lätta brunnslock i flera storlekar, från 600 mm upp till 1200 mm i diameter."
-    ]
-   },
-   {
-    "q": "Är brunnslocken säkra att använda i områden med tung trafik?",
-    "a": [
-     "Ja, våra lätta brunnslock för betongringar är designade för att tåla trafikbelastning och uppfyller höga säkerhetsstandarder för sådana miljöer."
-    ]
-   },
-   {
-    "q": "Hur lång är leveranstiden för betongringar med lätt brunnslock?",
-    "a": [
-     "Leveranstiden är vanligtvis 3-6 arbetsdagar, beroende på lagerstatus och destination."
-    ]
-   },
-   {
-    "q": "Kan jag beställa betongringar med lätt brunnslock för både privat och företagsbruk?",
-    "a": [
-     "Ja, vi erbjuder betongringar med lätt brunnslock för både privatpersoner och företag. Betalning kan göras via faktura."
-    ]
    }
   ]
  },
- "lock/plastbrunn": {
+ "brunnslock/plastbrunnar": {
   "intro": "Lätta brunnslock i plast för plastbrunnar med släta eller korrugerade rör. Locken finns för rördimensionerna 315, 400, 425 och 600 mm.",
   "introDraft": true,
   "blocks": [
@@ -223,7 +193,7 @@
    },
    {
     "t": "p",
-    "x": "Lock för plastbrunnar som ska klara trafik finns bland gjutjärnsbetäckningar för plastbrunnar under Trafik. Är du osäker på storleken? Mät brunnsrörets invändiga diameter och använd filtret ovan, eller ring oss på 0920-52 00 56.",
+    "x": "I samma kategori finns även betäckningar i gjutjärn, segjärn och komposit för plastbrunnar, upp till belastningsklass D400. Är du osäker på storleken? Mät brunnsrörets invändiga diameter och använd filtret ovan, eller ring oss på 0920-52 00 56.",
     "d": true
    }
   ],
@@ -260,7 +230,7 @@
    }
   ]
  },
- "lock/plast": {
+ "brunnslock/plast-och-komposit": {
   "intro": "När det gäller att skydda din brunn är ett robust och slitstarkt brunnslock i plast en perfekt lösning. Vi erbjuder ett brett sortiment av brunnslock i högkvalitativ plast som kombinerar hållbarhet, funktionalitet och estetik.",
   "introDraft": false,
   "blocks": [
@@ -311,78 +281,88 @@
   ],
   "faq": []
  },
- "lock/betong": {
-  "intro": "På Svenska Brunnslock förstår vi vikten av pålitliga och hållbara lösningar för att skydda vattenbrunnar och andra nedgrävda installationer.",
+ "brunnslock/korbara-betackningar": {
+  "intro": "Gjutjärnsbetäckningar för gatugods är en viktig del av stadens infrastruktur, utformade för att säkerställa hållbarhet och pålitlighet i trafikmiljöer. På Svenska Brunnslock erbjuder vi högkvalitativa gjutjärnsbetäckningar som uppfyller de strängaste kraven för säkerhet och hållbarhet.",
   "introDraft": false,
   "blocks": [
    {
+    "t": "h3",
+    "x": "Gjutjärnsbetäckningar för gatugods: hållbara och pålitliga"
+   },
+   {
     "t": "p",
-    "x": "Våra betonglock är utformade för att möta dessa behov och kombinerar styrka och hållbarhet i en produkt som står emot tidens tand. Men vad är det egentligen som gör betonglock till ett föredraget val i många projekt, och vilka unika egenskaper erbjuder de?"
+    "x": "Här går vi igenom fördelarna med våra produkter, de olika alternativen och hur de används."
    },
    {
     "t": "h3",
-    "x": "Vad är betonglock?"
+    "x": "Betäckningar för betongbrunn: starka och pålitliga lösningar"
    },
    {
     "t": "p",
-    "x": "Betonglock används för att säkra tillträdet till brunnar, schakt och andra nedgrävda utrymmen där det finns behov av ett robust och långvarigt skydd. De är tillverkade av högkvalitativ, armerad betong, och erbjuder exceptionell styrka och motståndskraft mot både fysiska påfrestningar och väderrelaterad erosion. Deras tyngd garanterar att de inte enkelt kan flyttas eller tas bort, vilket är en kritisk egenskap i många säkerhetssammanhang."
-   },
-   {
-    "t": "h4",
-    "x": "Fördelar med betonglock"
-   },
-   {
-    "t": "p",
-    "x": "Installationen av betonglock i infrastruktur- och industriella projekt såväl som på en fastighet erbjuder många fördelar. Den främsta är deras långvariga hållbarhet. Betong är välkänt för sin förmåga att stå emot hårda väderförhållanden, vilket är idealiskt för svenska klimatförhållanden som kan variera från heta somrar till iskalla vintrar. Betonglock är också mycket kostnadseffektiva, särskilt med tanke på deras långa livslängd och minimala underhållsbehov."
-   },
-   {
-    "t": "p",
-    "x": "Dessa är dessutom säkra. Deras vikt och robusta konstruktion gör dem svåra att manipulera eller forcera, vilket erbjuder ett effektivt skydd mot obehörig åtkomst till kritiska infrastrukturtillgångar."
-   },
-   {
-    "t": "h4",
-    "x": "Välja rätt betonglock"
-   },
-   {
-    "t": "p",
-    "x": "Att välja rätt betonglock innebär att överväga flera faktorer, såsom storlek, form och specifika säkerhetskrav. På Svenska Brunnslock har vi ett brett sortiment av betonglock som passar olika applikationer och uppfyller diverse tekniska krav. Vårt team av experter är redo att assistera dig med att välja rätt produkt som passar just dina behov och förutsättningar."
-   },
-   {
-    "t": "h4",
-    "x": "Investera i betonglock från Svenska Brunnslock"
-   },
-   {
-    "t": "p",
-    "x": "Genom att investera i betonglock från Svenska Brunnslock kan du vara säker på att du får en lösning som inte bara är hållbar och pålitlig, utan också kostnadseffektiv. Våra produkter är designade för att erbjuda maximal säkerhet och hållbarhet, vilket minskar behovet av frekventa byten eller underhåll."
-   },
-   {
-    "t": "p",
-    "x": "Kontakta oss idag för att diskutera dina behov och hur våra betonglock kan ge dig den säkerhet och hållbarhet du behöver för dina vattenbrunnar och andra infrastrukturtillgångar. Välj Svenska Brunnslock för kvalitet och pålitlighet som varar."
+    "x": "Betäckningar för betongbrunn är avgörande för att skydda brunnar och säkerställa deras funktionalitet. På Svenska Brunnslock erbjuder vi betäckningar som kombinerar styrka och hållbarhet för att möta alla dina behov."
    },
    {
     "t": "h3",
-    "x": "Betonglock till gårdspump"
+    "x": "Betäckningar för plastbrunn: lätta och hållbara"
    },
    {
     "t": "p",
-    "x": "Brunnslock i betong passar till de flesta gårdspumpar på marknaden, exempelvis Kronans gårdspump nr 12."
-   },
-   {
-    "t": "h3",
-    "x": "Betonglock med ingjuten lucka"
-   },
-   {
-    "t": "p",
-    "x": "Vi tillverkar olika typer av specialanpassade betonglock med ingjutna luckor. Från luckor i segjärn, stål eller aluminium. Kan tillverka i alla belastningsklasser från A15 till F900"
-   },
-   {
-    "t": "p",
-    "x": "Levereras med ingjutna lyftöglor så man enkelt kan lyfta betonglocken på plats."
+    "x": "Betäckningar för plastbrunn erbjuder en lätt och hållbar lösning för skydd och säkerhet. På Svenska Brunnslock erbjuder vi högkvalitativa betäckningar som är designade för att passa olika typer av plastbrunnar."
    }
   ],
   "faq": []
  },
- "lock/gjutjarn": {
+ "brunnslock/tunga-betackningar": {
+  "intro": "Betäckningar för flygplatser och hamnar är utformade för att klara extremt tunga belastningar och hårda miljöförhållanden. På Svenska Brunnslock erbjuder vi specialiserade betäckningar som möter de stränga kraven inom dessa områden.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "h3",
+    "x": "Betäckningar för flygplatser och hamnar: hög belastningskapacitet och säkerhet"
+   },
+   {
+    "t": "p",
+    "x": "Här diskuterar vi fördelarna med våra produkter, våra alternativ och hur de används."
+   },
+   {
+    "t": "h3",
+    "x": "Fördelar med betäckningar för flygplatser och hamnar"
+   },
+   {
+    "t": "p",
+    "x": "Betäckningar för flygplatser och hamnar är konstruerade för att hantera hög trafikintensitet och tunga laster, såsom flygplan och stora fartyg. De erbjuder överlägsen styrka och hållbarhet, vilket säkerställer säkerheten och funktionaliteten i dessa kritiska infrastrukturer. Genom att använda våra betäckningar kan du säkerställa långvarig prestanda och minimera underhållsbehovet."
+   },
+   {
+    "t": "h3",
+    "x": "Våra produkter"
+   },
+   {
+    "t": "p",
+    "x": "Vi erbjuder betäckningar för flygplatser och hamnar i olika storlekar och material, inklusive gjutjärn och kompositmaterial. Våra produkter är designade för att vara korrosionsbeständiga och hållbara, vilket garanterar lång livslängd och pålitlig prestanda under de mest krävande förhållanden."
+   },
+   {
+    "t": "h3",
+    "x": "Användning och installation"
+   },
+   {
+    "t": "p",
+    "x": "Betäckningar för flygplatser och hamnar är enkla att installera och använda. Våra produkter levereras med detaljerade installationsanvisningar för att säkerställa korrekt montering och optimal funktion. Genom att följa dessa anvisningar kan du snabbt och enkelt förbättra säkerheten och hållbarheten i dina infrastrukturer."
+   }
+  ],
+  "faq": []
+ },
+ "brunnslock/kanalgaller": {
+  "intro": "Kanalgaller och ram tillverkas i segjärn och finns i belastningsklass C250, D400 och F900 enligt EN 124.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "p",
+    "x": "Gallren används främst som rännstenskanter på vägar och motorvägar samt i gatukorsningar där trafiken går långsamt, till exempel vid trafikplatser, korsningar och bilparkeringar"
+   }
+  ],
+  "faq": []
+ },
+ "brunnslock/lock-och-sil-gjutjarn": {
   "intro": "Lock eller sil i gjutjärn är avsedda att placeras i ytor där små eller inga trafiklaster förekommer. Det normala användningsområdet är i tomtmark och på gångbanor eller cykelvägar där snöröjning och annat underhåll görs med lättare maskiner.",
   "introDraft": false,
   "blocks": [
@@ -441,7 +421,234 @@
   ],
   "faq": []
  },
- "lock/luckor": {
+ "betonglock": {
+  "intro": "På Svenska Brunnslock förstår vi vikten av pålitliga och hållbara lösningar för att skydda vattenbrunnar och andra nedgrävda installationer.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "p",
+    "x": "Våra betonglock är utformade för att möta dessa behov och kombinerar styrka och hållbarhet i en produkt som står emot tidens tand. Men vad är det egentligen som gör betonglock till ett föredraget val i många projekt, och vilka unika egenskaper erbjuder de?"
+   },
+   {
+    "t": "h3",
+    "x": "Vad är betonglock?"
+   },
+   {
+    "t": "p",
+    "x": "Betonglock används för att säkra tillträdet till brunnar, schakt och andra nedgrävda utrymmen där det finns behov av ett robust och långvarigt skydd. De är tillverkade av högkvalitativ, armerad betong, och erbjuder exceptionell styrka och motståndskraft mot både fysiska påfrestningar och väderrelaterad erosion. Deras tyngd garanterar att de inte enkelt kan flyttas eller tas bort, vilket är en kritisk egenskap i många säkerhetssammanhang."
+   },
+   {
+    "t": "h4",
+    "x": "Fördelar med betonglock"
+   },
+   {
+    "t": "p",
+    "x": "Installationen av betonglock i infrastruktur- och industriella projekt såväl som på en fastighet erbjuder många fördelar. Den främsta är deras långvariga hållbarhet. Betong är välkänt för sin förmåga att stå emot hårda väderförhållanden, vilket är idealiskt för svenska klimatförhållanden som kan variera från heta somrar till iskalla vintrar. Betonglock är också mycket kostnadseffektiva, särskilt med tanke på deras långa livslängd och minimala underhållsbehov."
+   },
+   {
+    "t": "p",
+    "x": "Dessa är dessutom säkra. Deras vikt och robusta konstruktion gör dem svåra att manipulera eller forcera, vilket erbjuder ett effektivt skydd mot obehörig åtkomst till kritiska infrastrukturtillgångar."
+   },
+   {
+    "t": "h4",
+    "x": "Välja rätt betonglock"
+   },
+   {
+    "t": "p",
+    "x": "Att välja rätt betonglock innebär att överväga flera faktorer, såsom storlek, form och specifika säkerhetskrav. På Svenska Brunnslock har vi ett brett sortiment av betonglock som passar olika applikationer och uppfyller diverse tekniska krav. Vårt team av experter är redo att assistera dig med att välja rätt produkt som passar just dina behov och förutsättningar."
+   },
+   {
+    "t": "h4",
+    "x": "Investera i betonglock från Svenska Brunnslock"
+   },
+   {
+    "t": "p",
+    "x": "Genom att investera i betonglock från Svenska Brunnslock kan du vara säker på att du får en lösning som inte bara är hållbar och pålitlig, utan också kostnadseffektiv. Våra produkter är designade för att erbjuda maximal säkerhet och hållbarhet, vilket minskar behovet av frekventa byten eller underhåll."
+   },
+   {
+    "t": "p",
+    "x": "Kontakta oss idag för att diskutera dina behov och hur våra betonglock kan ge dig den säkerhet och hållbarhet du behöver för dina vattenbrunnar och andra infrastrukturtillgångar. Välj Svenska Brunnslock för kvalitet och pålitlighet som varar."
+   }
+  ],
+  "faq": []
+ },
+ "betonglock/ej-korbara": {
+  "intro": "Ej körbara betonglock för betongbrunnar i grönområden och på gångytor där fordon inte kör. Locken finns till brunnsring, brunnskona och muffrör, och som lock med manhål eller luftningsventil.",
+  "introDraft": true,
+  "blocks": [
+   {
+    "t": "h3",
+    "x": "Välj efter brunnens dimension",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Betonglock till brunnsring finns i dimensionerna 600, 700, 900, 1000, 1200, 1500 och 2000 mm. Till muffrör finns lock för 225, 300, 400, 500 och 600 mm, och till brunnskona finns lock 600. Betonglock med manhål finns från 900 till 2000 mm, och med luftningsventil i 600, 900 och 1000 mm.",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Ska locket klara trafik? Välj ett körbart betonglock i stället. Ring oss på 0920-52 00 56 om du är osäker på vilket lock som passar.",
+    "d": true
+   }
+  ],
+  "faq": []
+ },
+ "betonglock/korbara": {
+  "intro": "Körbara betonglock i belastningsklass D400 för betongbrunnar i gator, uppfarter och på andra ytor där fordon kör.",
+  "introDraft": true,
+  "blocks": [
+   {
+    "t": "h3",
+    "x": "Dimensioner",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Hela körbara betonglock finns i dimensionerna 600, 900, 1000, 1200, 1500 och 2000 mm. Körbara betonglock med manhål finns i 900, 1200, 1500 och 2000 mm.",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Ring oss på 0920-52 00 56 om du vill ha hjälp att välja lock.",
+    "d": true
+   }
+  ],
+  "faq": []
+ },
+ "betonglock/med-lucka": {
+  "intro": "Levereras med ingjutna lyftöglor så man enkelt kan lyfta betonglocken på plats.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "p",
+    "x": "Vi tillverkar olika typer av specialanpassade betonglock med ingjutna luckor. Från luckor i segjärn, stål eller aluminium. Kan tillverka i alla belastningsklasser från A15 till F900"
+   }
+  ],
+  "faq": []
+ },
+ "betonglock/gardspump": {
+  "intro": "Brunnslock i betong passar till de flesta gårdspumpar på marknaden, exempelvis Kronans gårdspump nr 12.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "p",
+    "x": "Betonglock till gårdspump finns i 600 och 900 mm, och som lock i lock i 900/600, 1000/600 och 1200/600 mm.",
+    "d": true
+   }
+  ],
+  "faq": []
+ },
+ "betonglock/betongringar": {
+  "intro": "Betongringar och betongkona som levereras med lätt brunnslock, för att bygga eller förlänga en betongbrunn. Betongringarna finns i dimensionerna 600, 900, 1000 och 1200 mm, och betongkonan i 900/600 mm.",
+  "introDraft": true,
+  "blocks": [
+   {
+    "t": "p",
+    "x": "Det lätta brunnslocket har belastningsklass A15 och är avsett för grönområden och gångytor. Behöver brunnen höjas? Se förhöjningsringar och passdelar.",
+    "d": true
+   }
+  ],
+  "faq": [
+   {
+    "q": "Vad är fördelen med ett lätt brunnslock för betongringar?",
+    "a": [
+     "Ett lätt brunnslock underlättar hantering och minskar behovet av tung utrustning vid installation och underhåll, vilket sparar både tid och kostnad."
+    ]
+   },
+   {
+    "q": "Vilka dimensioner finns för betongringar med lätta brunnslock?",
+    "a": [
+     "Vi erbjuder betongringar med lätta brunnslock i flera storlekar, från 600 mm upp till 1200 mm i diameter."
+    ]
+   },
+   {
+    "q": "Är brunnslocken säkra att använda i områden med tung trafik?",
+    "a": [
+     "Ja, våra lätta brunnslock för betongringar är designade för att tåla trafikbelastning och uppfyller höga säkerhetsstandarder för sådana miljöer."
+    ]
+   },
+   {
+    "q": "Hur lång är leveranstiden för betongringar med lätt brunnslock?",
+    "a": [
+     "Leveranstiden är vanligtvis 3-6 arbetsdagar, beroende på lagerstatus och destination."
+    ]
+   },
+   {
+    "q": "Kan jag beställa betongringar med lätt brunnslock för både privat och företagsbruk?",
+    "a": [
+     "Ja, vi erbjuder betongringar med lätt brunnslock för både privatpersoner och företag. Betalning kan göras via faktura."
+    ]
+   }
+  ]
+ },
+ "betonglock/forhojningsringar": {
+  "intro": "Passdelar eller förhöjningsringar i betong används i första hand för att få brunnens topp eller brunnslocket till önskad höjd.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "p",
+    "x": "De används även som lastfördelare för brunnar och vertikala rör som inte själva kan ta upp de laster som brunnslock eller betäckningar utsätts för."
+   },
+   {
+    "t": "p",
+    "x": "Om brunnen ligger för lågt och man vill höja brunnen då används förhöjningsringar i betong."
+   },
+   {
+    "t": "p",
+    "x": "Finns även en modell av lätt brunnslock med förhöjningsring."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Vad används förhöjningsringar i betong till?",
+    "a": [
+     "Förhöjningsringar används för att höja brunnen till en önskad höjd om den ligger för lågt."
+    ]
+   },
+   {
+    "q": "Vilka storlekar finns för förhöjningsringar i betong?",
+    "a": [
+     "Vi erbjuder förhöjningsringar i olika storlekar från 600 mm upp till 800 mm i diameter och höjder från 40 mm till 100 mm."
+    ]
+   },
+   {
+    "q": "Kan jag installera förhöjningsringen själv?",
+    "a": [
+     "Förhöjningsringar i betong kan installeras av de flesta med viss erfarenhet av byggarbete, men vid osäkerhet rekommenderas professionell hjälp."
+    ]
+   },
+   {
+    "q": "Är betongförhöjningsringar väderbeständiga?",
+    "a": [
+     "Ja, våra betongförhöjningsringar är tillverkade för att tåla olika väderförhållanden och är anpassade för lång hållbarhet."
+    ]
+   }
+  ]
+ },
+ "luckor": {
+  "intro": "Luckor för mark, golv och krypgrund: körbara luckor, plana och överfalsade markluckor, inspektionsluckor, golvluckor, krypgrundsluckor, säkerhets- och evakueringsluckor, durkplåtsluckor och luckor efter mått.",
+  "introDraft": true,
+  "blocks": [
+   {
+    "t": "h3",
+    "x": "Välj efter placering och belastning",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Körbara luckor finns i belastningsklasser från B125 till F900, i gjutjärn och komposit. Golvluckor finns i aluminium för ingjutning (A15) och som infill-luckor i varmförzinkat stål (D400). Inspektionsluckorna är brandklassade och har lås.",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Luckor i andra mått tillverkas på beställning. Använd produktguiden för luckor, eller ring oss på 0920-52 00 56.",
+    "d": true
+   }
+  ],
+  "faq": []
+ },
+ "luckor/korbara": {
   "intro": "Vi har ett stort sortiment på körbara luckor med alla belastningsklasser enligt europastandard EN 124.",
   "introDraft": false,
   "blocks": [
@@ -496,22 +703,57 @@
    {
     "t": "p",
     "x": "Dessa luckor är mångsidiga och kan användas i en mängd olika miljöer. De är perfekta för användning på vägar, parkeringsplatser, industriområden och andra platser där tung trafik förekommer. Deras robusta konstruktion och hållbara material gör dem till en pålitlig lösning för alla dina behov."
+   }
+  ],
+  "faq": []
+ },
+ "luckor/markluckor": {
+  "intro": "Plana luckor används både inom- och utomhus som golvlucka och inspektionslucka kan även användas som vägglucka. Vid beställning av komplett lucka ingår ram för ingjutning eller eftermontage.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "p",
+    "x": "Exempel på användningsområden: nedstigningsluckor, inspektionslucka, vägglucka, manlucka, lucka för pumpstationer."
    },
    {
     "t": "h3",
-    "x": "Plana luckor"
-   },
-   {
-    "t": "p",
-    "x": "Plana luckor används både inom- och utomhus som golvlucka och inspektionslucka kan även användas som vägglucka. Vid beställning av komplett lucka ingår ram för ingjutning eller eftermontage. Exempel på användningsområden: nedstigningsluckor, inspektionslucka, vägglucka, manlucka, lucka för pumpstationer."
-   },
-   {
-    "t": "h4",
     "x": "Plana luckor: diskreta och funktionella"
    },
    {
     "t": "p",
-    "x": "Plana luckor är designade för att vara diskreta och funktionella, vilket gör dem idealiska för användning i en mängd olika miljöer. På Svenska Brunnslock erbjuder vi plana luckor som kombinerar estetik med prestanda."
+    "x": "Plana luckor är designade för att vara diskreta och funktionella, vilket gör dem idealiska för användning i en mängd olika miljöer. På Svenska Brunnslock erbjuder vi plana luckor som kombinerar estetik med prestanda. Här går vi igenom fördelarna med våra produkter, de olika alternativen och deras användning."
+   },
+   {
+    "t": "h3",
+    "x": "Fördelar med plana luckor"
+   },
+   {
+    "t": "p",
+    "x": "Plana luckor erbjuder en diskret och estetiskt tilltalande lösning som smälter väl in i omgivningen. De är lätta att installera och underhålla, vilket gör dem till ett praktiskt val för både kommersiella och bostadsområden. Genom att använda plana luckor från Svenska Brunnslock kan du skapa en funktionell och snygg lösning för dina behov, vilket förbättrar både säkerheten och utseendet på din installation."
+   },
+   {
+    "t": "h3",
+    "x": "Våra produkter"
+   },
+   {
+    "t": "p",
+    "x": "Vi erbjuder plana luckor i olika storlekar och material för att passa olika tillämpningar och miljöer. Våra produkter är tillverkade av högkvalitativa material som säkerställer lång hållbarhet och pålitlig prestanda. Oavsett om du behöver luckor för industriella anläggningar, bostadsfastigheter eller kommersiella byggnader, har vi rätt lösning för dig."
+   },
+   {
+    "t": "h3",
+    "x": "Användning och installation"
+   },
+   {
+    "t": "p",
+    "x": "Plana luckor är enkla att installera och använda. De kan monteras i olika typer av golv och väggar, beroende på applikationen. Våra produkter levereras med detaljerade installationsanvisningar för att säkerställa korrekt montering och optimal funktion. Genom att följa dessa anvisningar kan du snabbt och enkelt förbättra utseendet och funktionen i din installation."
+   },
+   {
+    "t": "h3",
+    "x": "Användningsområden"
+   },
+   {
+    "t": "p",
+    "x": "Plana luckor är mångsidiga och kan användas i en mängd olika miljöer. De är perfekta för användning i offentliga byggnader, bostadsområden, kommersiella fastigheter och industriella anläggningar. Oavsett om du behöver en lucka för en källaringång, ett tekniskt utrymme eller en inspektionsöppning, erbjuder plana luckor en diskret och funktionell lösning."
    },
    {
     "t": "h3",
@@ -528,31 +770,57 @@
    {
     "t": "p",
     "x": "En överfalsad lucka är utformad för att ge en säker och tätslutande lösning för en mängd olika applikationer. På Svenska Brunnslock erbjuder vi överfalsade luckor som kombinerar hållbarhet med enkel installation."
-   },
-   {
-    "t": "h3",
-    "x": "Durkplåtsluckor"
-   },
-   {
-    "t": "p",
-    "x": "Användningsområden för en plan durkplåtslucka är bland annat som -nedstignings, inspektions-, vägg-, manlucka, eller lucka för pumpstationer."
-   },
-   {
-    "t": "p",
-    "x": "Används ofta som inspektionslucka i källare."
-   },
-   {
-    "t": "h4",
-    "x": "Durkplåtsluckor: hållbara och halksäkra"
-   },
-   {
-    "t": "p",
-    "x": "Durkplåtsluckor är robusta och halksäkra luckor som används i en mängd olika industriella och kommersiella miljöer. På Svenska Brunnslock erbjuder vi durkplåtsluckor som är designade för att vara hållbara och säkra."
    }
   ],
   "faq": []
  },
- "lock/golv": {
+ "luckor/inspektionsluckor": {
+  "intro": "Inspektionsluckor i varmförzinkat stål med lås.",
+  "introDraft": true,
+  "blocks": [
+   {
+    "t": "h3",
+    "x": "Storlekar och brandklass",
+    "d": true
+   },
+   {
+    "t": "ul",
+    "items": [
+     "200 × 200 och 300 × 300 mm: brandklass EI60.",
+     "300 × 400, 400 × 400, 450 × 450 och 600 × 600 mm: brandklass EI30."
+    ],
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Ring oss på 0920-52 00 56 om du behöver en annan storlek.",
+    "d": true
+   }
+  ],
+  "faq": []
+ },
+ "luckor/golvluckor": {
+  "intro": "Inspektionslucka i aluminium. Gas- och vattentät.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "p",
+    "x": "För inom- och utomhusbruk."
+   },
+   {
+    "t": "h3",
+    "x": "Två utföranden",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Golvlucka i aluminium för ingjutning har belastningsklass A15 och finns från 300 × 300 till 1000 × 1000 mm. Lucka Infill MD i varmförzinkat stål har belastningsklass D400 och finns i samma storlekar.",
+    "d": true
+   }
+  ],
+  "faq": []
+ },
+ "luckor/krypgrundsluckor": {
   "intro": "Krypgrundslucka eller \"lucka till torpargrund\" som de också kallas är tillverkade i stålplåt som ytbehandlats, för utomhusmiljö tål vatten, vind och UV-ljus. Luckorna levereras med vridlås och nyckel.",
   "introDraft": false,
   "blocks": [
@@ -567,19 +835,11 @@
    {
     "t": "p",
     "x": "Levereras i GRÅ kulör RAL 7040."
-   },
-   {
-    "t": "h3",
-    "x": "Golvlucka i aluminium"
-   },
-   {
-    "t": "p",
-    "x": "Inspektionslucka i aluminium. Gas- och vattentät. För inom- och utomhusbruk."
    }
   ],
   "faq": []
  },
- "lock/sakerhet": {
+ "luckor/sakerhetsluckor": {
   "intro": "Vi har ett stort utbud på måttanpassade säkerhetsluckor efter önskemål. Luckorna kan anpassas utifrån säkerhetsklass 1 till 4 och belastningsklass enligt EN124 från A15 kN - F900 kN.",
   "introDraft": false,
   "blocks": [
@@ -676,7 +936,34 @@
   ],
   "faq": []
  },
- "lock/kund": {
+ "luckor/durkplatsluckor": {
+  "intro": "Användningsområden för en plan durkplåtslucka är bland annat som -nedstignings, inspektions-, vägg-, manlucka, eller lucka för pumpstationer.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "p",
+    "x": "Används ofta som inspektionslucka i källare."
+   },
+   {
+    "t": "h3",
+    "x": "Durkplåtsluckor: hållbara och halksäkra"
+   },
+   {
+    "t": "p",
+    "x": "Durkplåtsluckor är robusta och halksäkra luckor som används i en mängd olika industriella och kommersiella miljöer. På Svenska Brunnslock erbjuder vi durkplåtsluckor som är designade för att vara hållbara och säkra. Här diskuterar vi fördelarna med våra produkter, de olika alternativen och deras användning."
+   },
+   {
+    "t": "h3",
+    "x": "Fördelar med durkplåtsluckor"
+   },
+   {
+    "t": "p",
+    "x": "Durkplåtsluckor är kända för sin styrka och halksäkra yta, vilket gör dem idealiska för användning i områden med hög trafik och där säkerhet är en prioritet. De är resistenta mot korrosion och slitage, vilket säkerställer långvarig prestanda även i tuffa miljöer. Genom att använda durkplåtsluckor från Svenska Brunnslock kan du skapa en säker och hållbar lösning för dina behov."
+   }
+  ],
+  "faq": []
+ },
+ "luckor/kundanpassade": {
   "intro": "Trots vårt breda sortiment av luckor och betäckningar så förekommer det, relativt ofta, att de standardluckor vi har inte passar för avsett ändamål. Kundanpassade luckor är i de fallen en lösning.",
   "introDraft": false,
   "blocks": [
@@ -691,123 +978,7 @@
   ],
   "faq": []
  },
- "lock/tillbehor": {
-  "intro": "En locköppnare är ett oumbärligt verktyg för att enkelt och säkert öppna och stänga brunnslock. På Svenska Brunnslock erbjuder vi locköppnare som är designade för att göra arbetet smidigare och säkrare.",
-  "introDraft": false,
-  "blocks": [
-   {
-    "t": "p",
-    "x": "Lyftnyckel, verktyg för öppning av brunnslock i gjutjärn/segjärn"
-   },
-   {
-    "t": "h3",
-    "x": "Locköppnare: enkel och säker hantering av brunnslock"
-   },
-   {
-    "t": "p",
-    "x": "Här går vi igenom fördelarna med våra produkter, de olika alternativen och deras användning."
-   },
-   {
-    "t": "h3",
-    "x": "Fördelar med locköppnare"
-   },
-   {
-    "t": "p",
-    "x": "Locköppnare gör det möjligt att enkelt och säkert hantera tunga brunnslock, vilket minskar risken för skador och underlättar underhållsarbete. De är särskilt användbara för kommuner, industrier och andra organisationer som regelbundet behöver öppna och stänga brunnslock. Genom att använda locköppnare från Svenska Brunnslock kan du effektivisera ditt arbete och förbättra säkerheten."
-   },
-   {
-    "t": "h3",
-    "x": "Våra produkter"
-   },
-   {
-    "t": "p",
-    "x": "Vi erbjuder locköppnare i olika modeller och storlekar för att passa olika typer av brunnslock. Våra produkter är tillverkade av robusta material som garanterar lång hållbarhet och pålitlig prestanda. Oavsett dina specifika behov har vi rätt locköppnare för dig."
-   },
-   {
-    "t": "h3",
-    "x": "Användning och installation"
-   },
-   {
-    "t": "p",
-    "x": "Locköppnare är enkla att använda och kräver ingen omfattande utbildning. Våra produkter levereras med tydliga instruktioner för att säkerställa korrekt användning och maximal effektivitet. Genom att följa dessa anvisningar kan du snabbt och enkelt hantera brunnslock på ett säkert och effektivt sätt."
-   }
-  ],
-  "faq": [
-   {
-    "q": "Vilken funktion har en avluftningsventil i ett brunnslock?",
-    "a": [
-     "En avluftningsventil förhindrar övertryck i brunnsystemet och säkerställer korrekt ventilation, dels vid toalettspolning för avloppsbrunnar."
-    ]
-   },
-   {
-    "q": "Vilka storlekar finns tillgängliga för tätningslister?",
-    "a": [
-     "Vi erbjuder tätningslister i storlekar från 600 mm upp till 1340 mm i diameter för att passa olika brunnsdimensioner."
-    ]
-   },
-   {
-    "q": "Är tätningslisterna vattentäta?",
-    "a": [
-     "Ja, våra tätningslister är vattentäta och förhindrar att smuts och vatten tränger in i brunnen."
-    ]
-   },
-   {
-    "q": "Kan jag installera en avluftningsventil själv?",
-    "a": [
-     "Installation av avluftningsventilen är enkel och kan utföras av de flesta utan professionell hjälp, men vid tveksamheter rekommenderas fackman."
-    ]
-   },
-   {
-    "q": "Finns det extra tillbehör till avluftningsventiler?",
-    "a": [
-     "Ja, vi erbjuder bland annat en hänglåsadapter som tillval för att ytterligare säkra avluftningsventilen."
-    ]
-   }
-  ]
- },
- "el": {
-  "intro": "Kabelbrunnar, skarvbrunnar, kabelrännor och kabelskyddsrör för el-, tele- och datanät i mark, längs väg och järnväg. Vi levererar bland annat till järnvägar, ställverk och vindkraftsparker.",
-  "introDraft": true,
-  "blocks": [
-   {
-    "t": "h3",
-    "x": "Kabelbrunnar",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Kabelbrunnar finns i komposit och betong. Kompositbrunnarna UC och OXPRO klarar belastningar på 40 ton (D400) utan motgjutning, OXPRO upp till 90 ton (F900). NEXUS är dimensionerad för upp till 25 ton (C250) och har modulär konstruktion.",
-    "d": true
-   },
-   {
-    "t": "h3",
-    "x": "Skarv- och optobrunnar",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Skarvlådor och dragbrunnar i betong med gjutjärnsbetäckning, samt optobrunnar och slingbrunnar med vattentätt lock för optisk kabel.",
-    "d": true
-   },
-   {
-    "t": "h3",
-    "x": "Kabelrännor, kabelskyddsrör och flerfackskanaler",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Kabelrännor och kabelkanaler finns i komposit, aluminium och betong, även körbara betongrännor för överfarter och tung trafik. Kabelskyddsrör finns som släta rör enligt Verksnorm 5200 och som delbara rör för redan installerad kabel. Flerfackskanaler används som tvärkanalisation under vägar och järnvägar.",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Välj en produktgrupp ovan, eller ring oss på 0920-52 00 56 om du vill ha hjälp att välja.",
-    "d": true
-   }
-  ],
-  "faq": []
- },
- "el/kabelbrunn": {
+ "kabelbrunnar": {
   "intro": "Vi levererar olika typer av kabelbrunnar till ett flertal infrastrukturområden som till järnvägar, ställverk, vindkraftsparker, mm.",
   "introDraft": false,
   "blocks": [
@@ -885,14 +1056,42 @@
    {
     "t": "p",
     "x": "Hos Svenska Brunnslock är vi engagerade i att leverera högkvalitativa lösningar som möter och överträffar våra kunders förväntningar. Vår dedikation till innovation och kvalitet gör oss till en pålitlig partner i ditt projekt."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Vad är syftet med en kabelbrunn?",
+    "a": [
+     "En kabelbrunn skyddar elektriska och kommunikationskablar under marken och gör dem lätt åtkomliga för underhåll och reparation."
+    ]
    },
+   {
+    "q": "Vilka storlekar finns för kabelbrunnar?",
+    "a": [
+     "Våra kabelbrunnar finns i storlekar från 500 mm till 3000 mm i innerdiameter för att passa olika installationsbehov."
+    ]
+   },
+   {
+    "q": "Är kabelbrunnar väderbeständiga?",
+    "a": [
+     "Ja, våra kabelbrunnar är konstruerade för att klara tuffa väderförhållanden och ge långvarigt skydd."
+    ]
+   },
+   {
+    "q": "Hur installeras en kabelbrunn?",
+    "a": [
+     "Installationen är relativt enkel och våra kabelbrunnar levereras med tydliga installationsanvisningar för korrekt montering."
+    ]
+   }
+  ]
+ },
+ "kabelbrunnar/komposit": {
+  "intro": "Ultima Connect är en modulär och skalbar brunnslösning som enkelt monteras på plats.",
+  "introDraft": false,
+  "blocks": [
    {
     "t": "h3",
     "x": "Kabelbrunn i komposit UC"
-   },
-   {
-    "t": "p",
-    "x": "Ultima Connect är en modulär och skalbar brunnslösning som enkelt monteras på plats."
    },
    {
     "t": "p",
@@ -943,52 +1142,12 @@
    },
    {
     "t": "h3",
-    "x": "Kabelbrunn i betong"
+    "x": "Skarvlåda"
    },
    {
     "t": "p",
-    "x": "Brunnsringar i betong sätts ihop av flera ringar till önskad höjd. Vi har brunnsringar med innerdiameter från 500, 3000mm."
+    "x": "Kabelbrunn typ K-Prefabs Skarvlåda 3-lock förberedd med 8st hål Ø110 eller 160mm i varje gavel eller motsvarande, inklusive körbar beteckning."
    },
-   {
-    "t": "h4",
-    "x": "Brunnsring: viktig komponent för kabelbrunnar"
-   },
-   {
-    "t": "p",
-    "x": "En brunnsring är en central del av kabelbrunnar, som bidrar till strukturell integritet och skydd av kablar. På Svenska Brunnslock erbjuder vi högkvalitativa brunnsringar som är utformade för att möta de stränga kraven på hållbarhet och prestanda."
-   }
-  ],
-  "faq": [
-   {
-    "q": "Vad är syftet med en kabelbrunn?",
-    "a": [
-     "En kabelbrunn skyddar elektriska och kommunikationskablar under marken och gör dem lätt åtkomliga för underhåll och reparation."
-    ]
-   },
-   {
-    "q": "Vilka storlekar finns för kabelbrunnar?",
-    "a": [
-     "Våra kabelbrunnar finns i storlekar från 500 mm till 3000 mm i innerdiameter för att passa olika installationsbehov."
-    ]
-   },
-   {
-    "q": "Är kabelbrunnar väderbeständiga?",
-    "a": [
-     "Ja, våra kabelbrunnar är konstruerade för att klara tuffa väderförhållanden och ge långvarigt skydd."
-    ]
-   },
-   {
-    "q": "Hur installeras en kabelbrunn?",
-    "a": [
-     "Installationen är relativt enkel och våra kabelbrunnar levereras med tydliga installationsanvisningar för korrekt montering."
-    ]
-   }
-  ]
- },
- "el/skarv": {
-  "intro": "Kabelbrunn typ K-Prefabs Skarvlåda 3-lock förberedd med 8st hål Ø110 eller 160mm i varje gavel eller motsvarande, inklusive körbar beteckning.",
-  "introDraft": false,
-  "blocks": [
    {
     "t": "h3",
     "x": "Optobrunn och slingbrunn"
@@ -1014,7 +1173,228 @@
   ],
   "faq": []
  },
- "el/rannor": {
+ "kabelbrunnar/betong": {
+  "intro": "Brunnsringar i betong sätts ihop av flera ringar till önskad höjd. Vi har brunnsringar med innerdiameter från 600, 3000mm.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "h3",
+    "x": "Kabelbrunnsring i betong"
+   },
+   {
+    "t": "p",
+    "x": "Brunnsringar i betong sätts ihop av flera ringar till önskad höjd. Vi har brunnsringar med innerdiameter från 500, 3000mm."
+   },
+   {
+    "t": "h4",
+    "x": "Brunnsring: viktig komponent för kabelbrunnar"
+   },
+   {
+    "t": "p",
+    "x": "En brunnsring är en central del av kabelbrunnar, som bidrar till strukturell integritet och skydd av kablar. På Svenska Brunnslock erbjuder vi högkvalitativa brunnsringar som är utformade för att möta de stränga kraven på hållbarhet och prestanda."
+   }
+  ],
+  "faq": []
+ },
+ "kabelbrunnar/lock": {
+  "intro": "Brunnslock i durkplåt är en pålitlig och robust lösning för kabelbrunnar och andra liknande tillämpningar. På Svenska Brunnslock erbjuder vi ett brett sortiment av brunnslock tillverkade av durkplåt, kända för sin hållbarhet och styrka.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "h3",
+    "x": "Brunnslock i durkplåt: robust och hållbart"
+   },
+   {
+    "t": "p",
+    "x": "Här diskuterar vi varför du bör välja brunnslock i durkplåt, vilka produkter vi erbjuder och hur de används."
+   },
+   {
+    "t": "h3",
+    "x": "Varför välja brunnslock i durkplåt?"
+   },
+   {
+    "t": "p",
+    "x": "Brunnslock i durkplåt är idealiska för områden med hög belastning och trafik, såsom industriområden, parkeringsplatser och trottoarer. Durkplåtens räfflade yta ger utmärkt halkskydd, vilket gör den säker att använda i både våta och torra förhållanden. Dessutom är durkplåt extremt hållbart och kan motstå tung belastning och slitage över tid."
+   },
+   {
+    "t": "h3",
+    "x": "Våra produkter"
+   },
+   {
+    "t": "p",
+    "x": "Vi erbjuder brunnslock i durkplåt i olika storlekar och utföranden för att passa olika behov och tillämpningar. Våra brunnslock är tillverkade av högkvalitativt stål, vilket garanterar lång livslängd och motståndskraft mot korrosion. Oavsett om du behöver ett litet brunnslock för en gångväg eller ett stort lock för en industribrunn, har vi rätt produkt för dig."
+   },
+   {
+    "t": "h3",
+    "x": "Användning och installation"
+   },
+   {
+    "t": "p",
+    "x": "Brunnslock i durkplåt är enkla att installera och använda. De kan monteras på befintliga brunnar med minimal ansträngning och kräver lite underhåll. Våra produkter levereras med tydliga installationsanvisningar för att säkerställa korrekt montering och långvarig prestanda."
+   },
+   {
+    "t": "h3",
+    "x": "Brunnslock i aluminium: lättvikt och hållbarhet"
+   },
+   {
+    "t": "p",
+    "x": "Brunnslock i aluminium är en utmärkt lösning för applikationer där låg vikt och hög hållbarhet är avgörande. På Svenska Brunnslock erbjuder vi förstärkta brunnslock i aluminium som kombinerar dessa egenskaper med enkel hantering."
+   },
+   {
+    "t": "h4",
+    "x": "Fördelar med brunnslock i aluminium"
+   },
+   {
+    "t": "p",
+    "x": "Aluminium är känt för sin låga vikt och höga hållbarhet, vilket gör det till ett idealiskt material för brunnslock som ofta behöver lyftas och hanteras. Aluminiumets korrosionsbeständighet gör det också lämpligt för användning i fuktiga eller kemiskt aggressiva miljöer. Brunnslock i aluminium är dessutom lättare att installera och underhålla jämfört med tyngre alternativ."
+   },
+   {
+    "t": "h3",
+    "x": "Trälock för tunnelbana och kanalisation"
+   },
+   {
+    "t": "p",
+    "x": "Trälocken tillverkas i tryckimpregnerat virke klass NTR-AB. Virkes dimensioner 28x120 och 28x95 mm. Locken skruvas ihop med träskruv 4,2x45 mm. Träskruv monteras från undersida lock. Tillverkas enligt SL (Stockholms Lokaltrafik) ritnings nr. 0021-6220-0042. Används bl.a i tunnlar som kanalisationslock."
+   },
+   {
+    "t": "h4",
+    "x": "Trälock för brunnar: traditionell och estetisk lösning"
+   },
+   {
+    "t": "p",
+    "x": "Trälock för brunnar erbjuder en estetiskt tilltalande och funktionell lösning för specifika tillämpningar såsom tunnelbanor och kanalisationer. På Svenska Brunnslock erbjuder vi trälock som kombinerar traditionellt utseende med moderna funktioner."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Varför välja brunnslock i durkplåt?",
+    "a": [
+     "Brunnslock i durkplåt är mycket hållbara, har räfflad yta som halkskydd och klarar hög belastning, vilket gör dem idealiska för kabelbrunnar utmed järnvägar, industriområden och parkeringsplatser."
+    ]
+   },
+   {
+    "q": "Vilka storlekar finns för brunnslock i durkplåt?",
+    "a": [
+     "Vi erbjuder runda lock från dimension 600 mm upp till 2000 mm i diameter, för inspektionsbrunnar och kabelbrunnar."
+    ]
+   },
+   {
+    "q": "Är brunnslock i durkplåt korrosionsbeständiga?",
+    "a": [
+     "Ja, våra durkplåtslock är tillverkade av varmförzinkat stål som motstår korrosion och har lång livslängd."
+    ]
+   },
+   {
+    "q": "Hur installeras ett brunnslock i durkplåt?",
+    "a": [
+     "Installation är enkel, och brunnslocket kan monteras på befintliga brunnar med minimalt underhåll."
+    ]
+   },
+   {
+    "q": "Varför välja ett brunnslock i aluminium?",
+    "a": [
+     "Aluminium är lätt, hållbart och korrosionsbeständigt, vilket gör det idealiskt för områden där locket ofta måste hanteras."
+    ]
+   },
+   {
+    "q": "Vilka storlekar finns för förstärkta aluminiumlock?",
+    "a": [
+     "Våra förstärkta aluminiumlock finns i olika storlekar från 600 mm upp till dimension 2000 mm i diameter för att passa olika kabel- och inspektionsbrunnar."
+    ]
+   },
+   {
+    "q": "Är aluminiumlocken väderbeständiga?",
+    "a": [
+     "Ja, de är konstruerade för att tåla salt och aggressiva miljöer."
+    ]
+   },
+   {
+    "q": "Hur installeras ett förstärkt aluminiumlock?",
+    "a": [
+     "Installationen är enkel och kräver minimal underhåll; detaljerade anvisningar medföljer produkten."
+    ]
+   },
+   {
+    "q": "Vilka är fördelarna med trälock för brunnar?",
+    "a": [
+     "Trälock är estetiska, ger naturlig isolering och är ideala för miljöer där man vill undvika elektrisk ledningsförmåga."
+    ]
+   },
+   {
+    "q": "I vilka miljöer används trälock för brunnar?",
+    "a": [
+     "Trälock används ofta i tunnelbanor, kanalisationer och naturskyddsområden där ett naturligt utseende och låg ledningsförmåga behövs."
+    ]
+   },
+   {
+    "q": "Hur underhålls trälock för brunnar?",
+    "a": [
+     "Trälock kräver grundläggande underhåll för att hålla länge, vilket inkluderar att kontrollera skruvar och eventuellt ytbehandling vid behov."
+    ]
+   },
+   {
+    "q": "Är trälocken impregnerade?",
+    "a": [
+     "Ja, våra trälock är tryckimpregnerade för att tåla fukt och slitage över tid."
+    ]
+   }
+  ]
+ },
+ "kabelbrunnar/kabelskyddsror": {
+  "intro": "Delat kabelskyddsrör för skydd av redan installerade kabel samt temporär förläggning.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "h3",
+    "x": "Delbara kabelskyddsrör"
+   },
+   {
+    "t": "p",
+    "x": "Kan även användas som reparationskit för släta eller korrugerade kabelskyddsrör."
+   },
+   {
+    "t": "p",
+    "x": "Tillverkas i återvunnen PP plast."
+   },
+   {
+    "t": "h3",
+    "x": "OPI distanshållare"
+   },
+   {
+    "t": "p",
+    "x": "OPI distanshållare eller klämmor för kabelskyddsrör 50, 110 och 160 mm rör. Används när det skall förläggas flera rör i samma kabelschakt och man efterfrågar en flexibel lösning"
+   },
+   {
+    "t": "h3",
+    "x": "Flerfackskanaler"
+   },
+   {
+    "t": "p",
+    "x": "Systemet används främst som tvärkanalisation under vägar och järnvägar, där påfrestningarna gör det omöjligt att förlägga vanliga rör. Det har sedan 1998 varit föreskrivet av Trafikverket som tvärkanalisation. I förfrågningsunderlagen benämns QA-kanalen som flerfackskanal eller flerfackskanaler."
+   },
+   {
+    "t": "p",
+    "x": "Vid förläggning kan man med fördel sammanfoga tre till fyra kanaler sida vid sida och därefter montera dem i schaktet. På så sätt kan installationstiden avsevärt förkortas."
+   },
+   {
+    "t": "h3",
+    "x": "Släta kabelskyddsrör SRN och SRS",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Släta kabelskyddsrör med konmuff, märkta Kraftkabel SRN eller SRS, uppfyller Verksnorm 5200. Rören är tillverkade av återvunnet material och levereras i längder om 6 m, i dimensioner från 50 till 200 mm beroende på typ. Det finns även SRS-rör utan muff för tryckning.",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Korrugerade kabelrör i HDPE med slät insida finns för elkraft (gul) och för svagström och opto (grön). I samma produktgrupp finns inspektions- och kopplingsbrunnar för PUS, jordning och åskledare.",
+    "d": true
+   }
+  ],
+  "faq": []
+ },
+ "kabelbrunnar/kabelrannor": {
   "intro": "Vi levererar ett antal olika kabelkanaler och rännor i komposit-, aluminium- och betongmaterial. Användningsområden sträcker sig från järnvägar, broar, gasledningar, bensinstationer, el-ställverk mm.",
   "introDraft": false,
   "blocks": [
@@ -1146,337 +1526,25 @@
    }
   ]
  },
- "el/skyddsror": {
-  "intro": "Delat kabelskyddsrör för skydd av redan installerade kabel samt temporär förläggning.",
-  "introDraft": false,
-  "blocks": [
-   {
-    "t": "h3",
-    "x": "Delbara kabelskyddsrör"
-   },
-   {
-    "t": "p",
-    "x": "Kan även användas som reparationskit för släta eller korrugerade kabelskyddsrör."
-   },
-   {
-    "t": "p",
-    "x": "Tillverkas i återvunnen PP plast."
-   },
-   {
-    "t": "h3",
-    "x": "OPI distanshållare"
-   },
-   {
-    "t": "p",
-    "x": "OPI distanshållare eller klämmor för kabelskyddsrör 50, 110 och 160 mm rör. Används när det skall förläggas flera rör i samma kabelschakt och man efterfrågar en flexibel lösning"
-   },
-   {
-    "t": "h3",
-    "x": "Släta kabelskyddsrör SRN och SRS",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Släta kabelskyddsrör med konmuff, märkta Kraftkabel SRN eller SRS, uppfyller Verksnorm 5200. Rören är tillverkade av återvunnet material och levereras i längder om 6 m, i dimensioner från 50 till 200 mm beroende på typ. Det finns även SRS-rör utan muff för tryckning.",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Korrugerade kabelrör i HDPE med slät insida finns för elkraft (gul) och för svagström och opto (grön). I samma produktgrupp finns inspektions- och kopplingsbrunnar för PUS, jordning och åskledare.",
-    "d": true
-   }
-  ],
-  "faq": []
- },
- "el/flerfack": {
-  "intro": "Systemet används främst som tvärkanalisation under vägar och järnvägar, där påfrestningarna gör det omöjligt att förlägga vanliga rör. Det har sedan 1998 varit föreskrivet av Trafikverket som tvärkanalisation.",
-  "introDraft": false,
-  "blocks": [
-   {
-    "t": "p",
-    "x": "I förfrågningsunderlagen benämns QA-kanalen som flerfackskanal eller flerfackskanaler."
-   },
-   {
-    "t": "p",
-    "x": "Vid förläggning kan man med fördel sammanfoga tre till fyra kanaler sida vid sida och därefter montera dem i schaktet. På så sätt kan installationstiden avsevärt förkortas."
-   }
-  ],
-  "faq": []
- },
- "bygg": {
-  "intro": "Grundläggning och tillbehör för byggen i mark: betongplintar, stolpfundament och stolpskor, markskruvar, glasfiberstegar och fallskydd för brunnar.",
+ "kabelbrunnar/tillbehor": {
+  "intro": "U- och L-profiler, pendelskenor, märkskyltar och skavskydd för kabelbrunnar och kabelskåp.",
   "introDraft": true,
   "blocks": [
    {
     "t": "h3",
-    "x": "Betongplintar",
-    "d": true
+    "x": "U & L profil: mångsidiga lösningar för kabelbrunnar"
    },
    {
     "t": "p",
-    "x": "Betongplintar med bred fot finns i fyra modeller, från AP med maxbelastning 900 kg till KP+ med maxbelastning 10 000 kg. De används för altaner, friggebodar, carportar, sommarstugor, teknikhus och andra byggnader.",
-    "d": true
+    "x": "U & L profiler är viktiga komponenter för att bygga och förstärka kabelbrunnar och andra strukturer. På Svenska Brunnslock erbjuder vi högkvalitativa U & L profiler som är designade för att ge maximal styrka och flexibilitet. Här går vi igenom fördelarna med dessa profiler, våra produktalternativ och hur de används."
    },
    {
     "t": "h3",
-    "x": "Stolpskor och stolpfundament",
-    "d": true
+    "x": "Fördelar med U & L profiler"
    },
    {
     "t": "p",
-    "x": "Stolpskor, balkskor, monteringsplattor och vinkeljärn passar AP-, TP- och KP-plintar. Stolpfundament PP passar vägmärken, laddningsstolpar för elbilar, värmestolpar, lyktstolpar och lättare staket.",
-    "d": true
-   },
-   {
-    "t": "h3",
-    "x": "Markskruvar",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Markskruvar i varmförzinkat stål skruvas ner direkt i marken och används som grund för staket, altaner och mindre byggnader, utan gjutning.",
-    "d": true
-   },
-   {
-    "t": "h3",
-    "x": "Stegar och fallskydd",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Glasfiberstegar leder inte ström och används ofta av elektriker. Fallskydd i rostfritt stål monteras i brunnar för att förhindra fallolyckor.",
-    "d": true
-   }
-  ],
-  "faq": []
- },
- "bygg/plintar": {
-  "intro": "Marknadens stadigaste betongplintar, med bred fot. Finns i 2 st. olika modeller.",
-  "introDraft": false,
-  "blocks": [
-   {
-    "t": "p",
-    "x": "Modell TP med en bärighet upp till 1600 kg och modell KP för bärighet upp till 5000 kg. Se även betongplint KP+ och betongplint TP 200. Användningsområde: carportar, altaner med tak, sommarstugor större bastu byggnader, byggbaracker, mindre hus, teknikhus, pumphus."
-   },
-   {
-    "t": "h3",
-    "x": "Betongplint AP"
-   },
-   {
-    "t": "p",
-    "x": "Betongplint AP är den minsta modellen med en bottenplatta på 330 × 330 mm och maxbelastning 900 kg. Den är smidig och lätt att hantera, passar för lättare konstruktioner som altaner, mindre friggebodar, utedass och bastur."
-   },
-   {
-    "t": "h3",
-    "x": "Betongplint TP"
-   },
-   {
-    "t": "p",
-    "x": "Betongplint TP är modellen med en bottenplatta på 450 × 450 mm och maxbelastning 1 600 kg. Den passar för något tyngre konstruktioner altaner, friggebodar och byggnader upp till 40 m2."
-   },
-   {
-    "t": "h3",
-    "x": "Betongplint KP"
-   },
-   {
-    "t": "p",
-    "x": "Betongplint KP är den kraftigare modellen med en bottenplatta på 600 × 600 mm och maxbelastning 7000 kg. Den passar för tyngre byggen som carportar, altaner med tak, sommarstugor, små gårdsbyggnader och teknikhus."
-   },
-   {
-    "t": "h3",
-    "x": "Betongplint KP+"
-   },
-   {
-    "t": "p",
-    "x": "Betongplint KP +1000 är den kraftigaste modellen med en bottenplatta på 800x800 mm och maxbelastning 10 000 kg. Kan levereras med ingjutna gänghylsor (M20) eller en ingjuten svetsplatta i toppen. Passar till större hus och byggnader, teknikhus, pumpstationer, modulhus och även som fundament till bullerskydd."
-   }
-  ],
-  "faq": []
- },
- "bygg/stolp": {
-  "intro": "Passar till AP-, TP- och KP- plintar. Beroende på användningsområde kan du välja mellan stolpskor, balkskor, monteringsplattor eller vinkeljärn för att stabilisera strukturen.",
-  "introDraft": false,
-  "blocks": [
-   {
-    "t": "p",
-    "x": "Kombinationen av plintar och tillbehör gör att du enkelt hittar lösningar som passar olika monteringsbehov. Med lyftöglan förflyttar du plintarna enkelt och smidigt."
-   },
-   {
-    "t": "h3",
-    "x": "Stolpfundament PP"
-   },
-   {
-    "t": "p",
-    "x": "Ett stabilt fundament för olika stolpar. Passar utmärkt för vägmärken, laddningsstolpar för elbilar, värmestolpar för bilar, lyktstolpar och som fundament för lättare staket."
-   }
-  ],
-  "faq": []
- },
- "bygg/markskruv": {
-  "intro": "Markskruvar i varmförzinkat stål som skruvas ner direkt i marken och fungerar som grund utan gjutning. De används som grundförankring för exempelvis staket, altaner och mindre byggnader.",
-  "introDraft": true,
-  "blocks": [
-   {
-    "t": "p",
-    "x": "Eftersom marken bara påverkas vid infästningspunkten passar markskruvar särskilt bra i marina miljöer, trädgårdar och grönområden där omgivande ytor ska bevaras.",
-    "d": true
-   },
-   {
-    "t": "h3",
-    "x": "Modeller",
-    "d": true
-   },
-   {
-    "t": "ul",
-    "items": [
-     "Arctic markskruv med fast platta: längd 800, 1 000 eller 1 250 mm, diameter 76 mm.",
-     "Aurora markskruv V-76, förlängningsbar: längd 800 eller 1 250 mm. Kan kombineras med förlängning (500 eller 1 050 mm) och topp för att öka förankringsdjupet.",
-     "Polar rörskruv G3: längd 800 eller 1 250 mm, för exempelvis belysningsstolpar och skyltar. Stolpröret förs ner i skruven och fixeras med tre M16-bultar."
-    ],
-    "d": true
-   },
-   {
-    "t": "h3",
-    "x": "Tillbehör",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Justerbara stolpskor för reglar och stolpar (43-53, 62-77 och 84-104 mm), förstoringsplatta 300 × 300 mm för jämnare lastfördelning och L-konsol för infästning.",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Bärigheten påverkas av markförhållanden och förutsätter korrekt installation. Uppgifter om bärighet finns på respektive produkt.",
-    "d": true
-   }
-  ],
-  "faq": []
- },
- "bygg/stegar": {
-  "intro": "Glasfiberstegar används vanligtvis av elektriker, eftersom stegarna är lätta att bära runt på och samtidigt inte leder elektricitet/ström.",
-  "introDraft": false,
-  "blocks": [
-   {
-    "t": "p",
-    "x": "Kan levereras med väggfäste"
-   },
-   {
-    "t": "h3",
-    "x": "Längder och väggfäste",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Glasfiberstegen finns i längderna 2 000, 2 500, 3 000 och 3 500 mm. Stegen är lätt att bära med sig och leder inte elektricitet, vilket minskar riskerna vid arbete nära strömförande installationer.",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Som tillval finns väggfästen i syrafast stål: 2 st. till stegarna på 2 000 och 2 500 mm, 3 st. till 3 000 mm och 4 st. till 3 500 mm.",
-    "d": true
-   }
-  ],
-  "faq": []
- },
- "bygg/fallskydd": {
-  "intro": "Fallskydd i rostfritt, syrafast stål (SS 316) som monteras i brunnen för att förhindra fallolyckor. Olyckor i oskyddade brunnar drabbar i många fall barn.",
-  "introDraft": true,
-  "blocks": [
-   {
-    "t": "h3",
-    "x": "Storlekar",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Fallskydden passar betong- och plastbrunnar med innerdiameter 280-315, 350-410, 470-510, 550-610 och 950-1 100 mm. Det finns även modeller för korrugerade plastbrunnsrör med innerdiameter 315 och 425 mm, och en modell för betong- och plastkonor med innermått 600-655 mm.",
-    "d": true
-   },
-   {
-    "t": "h3",
-    "x": "Material och funktion",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Fallskydden tål aggressiva miljöer utan att rosta och uppfyller hälso- och miljökraven i BASTA. De har öppningsmöjlighet för spolning, de större modellerna även för sugning. RSK-nummer finns på respektive produkt.",
-    "d": true
-   },
-   {
-    "t": "h3",
-    "x": "Krav på skydd i brunnar",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Enligt ordningslagen från 1993 krävs en säkerhetsanordning på brunnar, med särskilt fokus på områden där barn vistas. Kravet gäller både nya och befintliga brunnar.",
-    "d": true
-   }
-  ],
-  "faq": []
- },
- "trafik": {
-  "intro": "Gjutjärnsbetäckningar, gatugods och produkter för väg och trafikmiljö: betäckningar för betong- och plastbrunnar, kanalgaller, betäckningar för flygplatser och hamnar, trumögon och stolpar för bullerskärmar.",
-  "introDraft": true,
-  "blocks": [
-   {
-    "t": "h3",
-    "x": "Gjutjärnsbetäckningar och gatugods",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Betäckningar och gatugods i gjutjärn och segjärn för gator, trottoarer och industriområden. Kanalgaller finns i belastningsklass C250, D400 och F900 enligt EN 124, och teleskoprör används för att anpassa betäckningens höjd.",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Belastningsklassen visar var betäckningen kan användas: C250 för parkering och kantsten, D400 för väg och gata och F900 för hamn och flygplats. Klassen anges på varje produkt.",
-    "d": true
-   },
-   {
-    "t": "h3",
-    "x": "Flygplatser och hamnar",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "För de tyngsta belastningarna finns betäckningar för flygplatser och hamnar i gjutjärn och komposit.",
-    "d": true
-   },
-   {
-    "t": "h3",
-    "x": "Trumögon och stolpar för bullerskärmar",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Trumögon i rostfritt stål monteras i dagvattenledningens in- och utlopp för att förhindra drunkningsolyckor. Stolpar för bullerskärmar tillverkas enligt Trafikverkets regler för användning utmed vägar och järnvägar.",
-    "d": true
-   }
-  ],
-  "faq": []
- },
- "trafik/gjutjarn": {
-  "intro": "Gjutjärnsbetäckningar för gatugods är en viktig del av stadens infrastruktur, utformade för att säkerställa hållbarhet och pålitlighet i trafikmiljöer. På Svenska Brunnslock erbjuder vi högkvalitativa gjutjärnsbetäckningar som uppfyller de strängaste kraven för säkerhet och hållbarhet.",
-  "introDraft": false,
-  "blocks": [
-   {
-    "t": "h3",
-    "x": "Gjutjärnsbetäckningar för gatugods: hållbara och pålitliga"
-   },
-   {
-    "t": "p",
-    "x": "Här går vi igenom fördelarna med våra produkter, de olika alternativen och hur de används."
-   },
-   {
-    "t": "h3",
-    "x": "Fördelar med gjutjärnsbetäckningar"
-   },
-   {
-    "t": "p",
-    "x": "Gjutjärnsbetäckningar är kända för sin styrka och hållbarhet, vilket gör dem idealiska för användning i områden med tung trafik, såsom gator, trottoarer och industriområden. De är resistenta mot slitage, korrosion och extrema väderförhållanden. Genom att använda gjutjärnsbetäckningar från Svenska Brunnslock, kan du säkerställa långvarig prestanda och minimalt underhåll."
+    "x": "U & L profiler erbjuder mångsidiga lösningar för byggnation och förstärkning av kabelbrunnar. Deras design gör dem idealiska för att skapa robusta och stabila strukturer som kan motstå tunga belastningar och påfrestningar. Profilerna är också enkla att anpassa och installera, vilket gör dem till en favorit bland byggare och ingenjörer."
    },
    {
     "t": "h3",
@@ -1484,7 +1552,7 @@
    },
    {
     "t": "p",
-    "x": "Vi erbjuder ett brett utbud av gjutjärnsbetäckningar i olika storlekar och utföranden för att passa olika behov och tillämpningar. Våra betäckningar är designade för att vara lätta att installera och underhålla, samtidigt som de erbjuder maximalt skydd och stabilitet."
+    "x": "Vi erbjuder ett brett utbud av U & L profiler i olika storlekar och material, inklusive stål och aluminium. Våra profiler är tillverkade av högkvalitativa material som garanterar lång hållbarhet och motståndskraft mot korrosion. Oavsett om du behöver profiler för små projekt eller stora kommersiella installationer, har vi rätt lösning för dig."
    },
    {
     "t": "h3",
@@ -1492,156 +1560,157 @@
    },
    {
     "t": "p",
-    "x": "Gjutjärnsbetäckningar är enkla att installera och kräver minimal underhåll. Våra produkter kommer med detaljerade installationsanvisningar för att säkerställa korrekt montering och långvarig prestanda. Genom att följa dessa anvisningar kan du snabbt och enkelt förbättra säkerheten och hållbarheten i din infrastruktur."
+    "x": "U & L profiler är enkla att använda och installera. De kan skäras och anpassas för att passa specifika behov och strukturer. Våra produkter levereras med detaljerade installationsanvisningar för att säkerställa korrekt montering och optimal prestanda. Genom att använda våra U & L profiler kan du skapa starka och hållbara konstruktioner för dina kabelbrunnar och andra byggprojekt."
    },
    {
     "t": "h3",
-    "x": "Betäckningar för betongbrunn: starka och pålitliga lösningar"
+    "x": "Pendelskena: flexibilitet och funktionalitet för dina kabelbrunnar"
    },
    {
     "t": "p",
-    "x": "Betäckningar för betongbrunn är avgörande för att skydda brunnar och säkerställa deras funktionalitet. På Svenska Brunnslock erbjuder vi betäckningar som kombinerar styrka och hållbarhet för att möta alla dina behov."
+    "x": "En pendelskena är en mångsidig komponent som erbjuder flexibilitet och enkel hantering av kablar i brunnar och andra installationer. På Svenska Brunnslock erbjuder vi pendelskenor som är designade för att möta dina specifika behov."
+   },
+   {
+    "t": "h4",
+    "x": "Fördelar med pendelskena"
+   },
+   {
+    "t": "p",
+    "x": "Pendelskenor möjliggör enkel justering och hantering av kablar, vilket gör dem idealiska för komplexa kabelinstallationer. De erbjuder flexibilitet och hållbarhet, vilket säkerställer att kablarna hålls organiserade och lättillgängliga. Detta minskar risken för skador på kablarna och underlättar framtida underhåll och omkonfigurationer."
    },
    {
     "t": "h3",
-    "x": "Betäckningar för plastbrunn: lätta och hållbara"
+    "x": "Märkskylt för kabelbrunn: enkel och tydlig identifiering"
    },
    {
     "t": "p",
-    "x": "Betäckningar för plastbrunn erbjuder en lätt och hållbar lösning för skydd och säkerhet. På Svenska Brunnslock erbjuder vi högkvalitativa betäckningar som är designade för att passa olika typer av plastbrunnar."
+    "x": "En märkskylt för kabelbrunn är avgörande för att säkerställa enkel och tydlig identifiering av brunnar och deras innehåll. På Svenska Brunnslock erbjuder vi märkplattor som är designade för att vara hållbara och lätta att läsa."
+   },
+   {
+    "t": "h4",
+    "x": "Fördelar med märkskyltar"
+   },
+   {
+    "t": "p",
+    "x": "Märkskyltar gör det enkelt att identifiera kabelbrunnar och dess innehåll, vilket är viktigt för effektiv underhåll och säkerhet. Tydliga och hållbara skyltar minskar risken för misstag och felaktig hantering av kablar och utrustning. Genom att använda märkplattor från Svenska Brunnslock, kan du säkerställa att all nödvändig information alltid är lätt tillgänglig."
    },
    {
     "t": "h3",
-    "x": "Teleskoprör: flexibla och justerbara lösningar"
+    "x": "Skavskydd brunn: skydda kablar och utrustning"
    },
    {
     "t": "p",
-    "x": "Teleskoprör är en mångsidig komponent som används för att anpassa höjden på brunnslock och andra betäckningar. På Svenska Brunnslock erbjuder vi högkvalitativa teleskoprör som ger flexibilitet och enkel justering för dina behov."
+    "x": "Skavskydd för brunnar är en viktig komponent för att skydda kablar och annan utrustning från slitage och skador. På Svenska Brunnslock erbjuder vi effektiva skavskydd som är designade för att förlänga livslängden på dina kablar och utrustning."
    },
    {
-    "t": "h3",
-    "x": "Kanalgaller"
-   },
-   {
-    "t": "p",
-    "x": "Kanalgaller och ram tillverkas i segjärn och finns i belastningsklass C250, D400 och F900 enligt EN 124."
+    "t": "h4",
+    "x": "Varför välja skavskydd?"
    },
    {
     "t": "p",
-    "x": "Gallren används främst som rännstenskanter på vägar och motorvägar samt i gatukorsningar där trafiken går långsamt, till exempel vid trafikplatser, korsningar och bilparkeringar"
+    "x": "Skavskydd skyddar kablar och utrustning från nötning och mekaniska skador, vilket är särskilt viktigt i miljöer där kablar dras genom trånga utrymmen eller utsätts för rörelse. Genom att använda skavskydd från Svenska Brunnslock, kan du minimera risken för kabelbrott och andra skador, vilket säkerställer pålitlig drift och minskat underhåll."
    }
   ],
-  "faq": []
- },
- "trafik/flyg": {
-  "intro": "Betäckningar för flygplatser och hamnar är utformade för att klara extremt tunga belastningar och hårda miljöförhållanden. På Svenska Brunnslock erbjuder vi specialiserade betäckningar som möter de stränga kraven inom dessa områden.",
-  "introDraft": false,
-  "blocks": [
+  "faq": [
    {
-    "t": "h3",
-    "x": "Betäckningar för flygplatser och hamnar: hög belastningskapacitet och säkerhet"
+    "q": "Vad används U- och L-profiler till i kabelbrunnar?",
+    "a": [
+     "U- och L-profiler används för att förstärka och stabilisera kabelbrunnar samt andra strukturer, vilket ökar deras hållbarhet och belastningskapacitet."
+    ]
    },
    {
-    "t": "p",
-    "x": "Här diskuterar vi fördelarna med våra produkter, våra alternativ och hur de används."
+    "q": "Vilka material finns U- och L-profiler i?",
+    "a": [
+     "Våra U- och L-profiler finns i stål och aluminium för att ge hållbarhet och motståndskraft mot korrosion."
+    ]
    },
    {
-    "t": "h3",
-    "x": "Fördelar med betäckningar för flygplatser och hamnar"
+    "q": "Är U- och L-profiler enkla att installera?",
+    "a": [
+     "Ja, profilerna är utformade för enkel installation och kan justeras för att passa olika strukturer. Installationsanvisningar medföljer produkten."
+    ]
    },
    {
-    "t": "p",
-    "x": "Betäckningar för flygplatser och hamnar är konstruerade för att hantera hög trafikintensitet och tunga laster, såsom flygplan och stora fartyg. De erbjuder överlägsen styrka och hållbarhet, vilket säkerställer säkerheten och funktionaliteten i dessa kritiska infrastrukturer. Genom att använda våra betäckningar kan du säkerställa långvarig prestanda och minimera underhållsbehovet."
+    "q": "Vilka storlekar finns tillgängliga för U- och L-profiler?",
+    "a": [
+     "Vi erbjuder ett brett utbud av storlekar för att passa specifika behov i både små och stora installationsprojekt."
+    ]
    },
    {
-    "t": "h3",
-    "x": "Våra produkter"
+    "q": "Vad är en pendelskena?",
+    "a": [
+     "En pendelskena eller kabelstege som man kallar dessa är en flexibel komponent som underlättar hantering och organisering av kablar i brunnar, vilket minskar risken för kabelskador och gör underhåll enklare."
+    ]
    },
    {
-    "t": "p",
-    "x": "Vi erbjuder betäckningar för flygplatser och hamnar i olika storlekar och material, inklusive gjutjärn och kompositmaterial. Våra produkter är designade för att vara korrosionsbeständiga och hållbara, vilket garanterar lång livslängd och pålitlig prestanda under de mest krävande förhållanden."
+    "q": "Var används pendelskenor vanligtvis?",
+    "a": [
+     "Pendelskenor används främst i kabelbrunnar och andra installationsmiljöer där kablar måste hållas organiserade och lättillgängliga."
+    ]
    },
    {
-    "t": "h3",
-    "x": "Användning och installation"
+    "q": "Vilka storlekar finns för pendelskenor?",
+    "a": [
+     "Vi erbjuder pendelskenor i olika storlekar och utföranden för att passa specifika installationsbehov."
+    ]
    },
    {
-    "t": "p",
-    "x": "Betäckningar för flygplatser och hamnar är enkla att installera och använda. Våra produkter levereras med detaljerade installationsanvisningar för att säkerställa korrekt montering och optimal funktion. Genom att följa dessa anvisningar kan du snabbt och enkelt förbättra säkerheten och hållbarheten i dina infrastrukturer."
+    "q": "Är det svårt att installera en pendelskena?",
+    "a": [
+     "Nej, pendelskenor är enkla att installera och levereras med installationsanvisningar för att säkerställa korrekt montering"
+    ]
+   },
+   {
+    "q": "Vad är syftet med en märkskylt för kabelbrunn?",
+    "a": [
+     "En märkskylt för kabelbrunn säkerställer tydlig och enkel identifiering av brunnar och kablar, vilket underlättar underhåll och ökar säkerheten."
+    ]
+   },
+   {
+    "q": "Vilka material är märkskyltarna gjorda av?",
+    "a": [
+     "Våra märkplattor är tillverkade av hållbara, väderbeständiga, rostfri syrafast stålmaterial som behåller sin läsbarhet över tid."
+    ]
+   },
+   {
+    "q": "Är det enkelt att installera en märkskylt för kabelbrunn?",
+    "a": [
+     "Ja, märkskyltar är enkla att installera och kan fästas på flera typer av ytor. Installationsanvisningar medföljer produkten."
+    ]
+   },
+   {
+    "q": "Vilka storlekar finns tillgängliga för märkplattor?",
+    "a": [
+     "Vi erbjuder märkplattor i olika storlekar, följer Trafikverkets ritningar för att passa både små installationer och större nätverk av kabelbrunnar."
+    ]
+   },
+   {
+    "q": "Vad är syftet med skavskydd i en brunn?",
+    "a": [
+     "Skavskydd skyddar kablar och annan utrustning från slitage och skador, vilket förlänger deras livslängd och minskar risken för driftstopp."
+    ]
+   },
+   {
+    "q": "Vilka material används för skavskydd?",
+    "a": [
+     "Våra skavskydd består huvudsakligen av slitstark gummiduk och andra flexibla material som är anpassade för olika typer av brunnar och installationer."
+    ]
+   },
+   {
+    "q": "Hur installeras skavskydd?",
+    "a": [
+     "Skavskydd är enkla att installera och levereras med tydliga instruktioner för korrekt applicering i brunnar och kabelgenomföringar."
+    ]
+   },
+   {
+    "q": "Vilka storlekar finns tillgängliga för gummiduk?",
+    "a": [
+     "Vi erbjuder skavskydd i olika storlekar och tjocklekar för att passa specifika installations behov och utrymmen."
+    ]
    }
-  ],
-  "faq": []
+  ]
  },
- "trafik/trumogon": {
-  "intro": "Trumögon är galler som monteras i dagvattenledningens in- och utlopp, exempelvis i ett dike eller en trumma. De är framtagna för att förhindra drunkningsolyckor i dagvattenledningar och trummor, som i de flesta fall drabbar barn.",
-  "introDraft": true,
-  "blocks": [
-   {
-    "t": "h3",
-    "x": "Storlekar",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Trumögon finns för rör och trummor med innerdiameter 190-250, 290-310, 390-430, 470-510, 550-610, 750-900 och 950-1 100 mm. Mät rörets eller trummans innerdiameter och välj den storlek som täcker måttet.",
-    "d": true
-   },
-   {
-    "t": "h3",
-    "x": "Material",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Trumögonen tillverkas enligt Trafikverkets krav i rostfritt, syrafast stål SS 316, vilket ger hög beständighet mot korrosion. Produkterna uppfyller hälso- och miljökraven i BASTA.",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Behöver du skydd i en brunn i stället för i en ledning? Se fallskydd under Bygg.",
-    "d": true
-   }
-  ],
-  "faq": []
- },
- "trafik/stolpar": {
-  "intro": "Stolpar för bullerplank och bullerskärmar, främst för användning utmed vägar och järnvägar. Stolparna tillverkas i enlighet med Trafikverkets regler.",
-  "introDraft": true,
-  "blocks": [
-   {
-    "t": "h3",
-    "x": "Montering",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Stolparna passar de flesta fundament och kan även monteras direkt i fast underlag, exempelvis betong. Betongplint KP+ under Bygg kan användas som fundament till bullerskydd.",
-    "d": true
-   },
-   {
-    "t": "h3",
-    "x": "Material och utförande",
-    "d": true
-   },
-   {
-    "t": "ul",
-    "items": [
-     "Stolpe: HEA 160 eller UNP 160, S235JR",
-     "Fästöra: S235JR",
-     "Fotplåt: S355N Z3",
-     "Utförandeklass EXC3, svetsning enligt SS-EN 1090-2, 7.4.2"
-    ],
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Stolparna kan även tillverkas i andra utföranden och längder. Pris lämnas på offert.",
-    "d": true
-   }
-  ],
-  "faq": []
- },
- "jvg": {
+ "kabelbrunnar/jarnvag-stallverk": {
   "intro": "Svenska Brunnslock levererar material och tillbehör till kabelbrunnar för järnväg, ställverk, tunnelbana och kanalisation. Sortimentet är anpassat för entreprenörer och anläggningsbolag som arbetar under Trafikverkets krav och behöver produkter med dokumenterad bärighet och lång livslängd.",
   "introDraft": false,
   "blocks": [
@@ -1700,121 +1769,242 @@
    {
     "t": "p",
     "x": "Har du frågor om vilket material som passar ditt projekt? Kontakta oss så hjälper vi dig att välja rätt produkt för din kabelbrunn och anläggningstyp."
-   }
-  ],
-  "faq": []
- },
- "jvg/lock": {
-  "intro": "Brunnslock i durkplåt är en pålitlig och robust lösning för kabelbrunnar och andra liknande tillämpningar. På Svenska Brunnslock erbjuder vi ett brett sortiment av brunnslock tillverkade av durkplåt, kända för sin hållbarhet och styrka.",
-  "introDraft": false,
-  "blocks": [
-   {
-    "t": "h3",
-    "x": "Brunnslock i durkplåt: robust och hållbart"
-   },
-   {
-    "t": "p",
-    "x": "Här diskuterar vi varför du bör välja brunnslock i durkplåt, vilka produkter vi erbjuder och hur de används."
    },
    {
     "t": "h3",
-    "x": "Varför välja brunnslock i durkplåt?"
+    "x": "Plattform för kabelskåp"
    },
    {
     "t": "p",
-    "x": "Brunnslock i durkplåt är idealiska för områden med hög belastning och trafik, såsom industriområden, parkeringsplatser och trottoarer. Durkplåtens räfflade yta ger utmärkt halkskydd, vilket gör den säker att använda i både våta och torra förhållanden. Dessutom är durkplåt extremt hållbart och kan motstå tung belastning och slitage över tid."
+    "x": "Finns i standardlängder i lager."
    },
    {
-    "t": "h3",
-    "x": "Våra produkter"
-   },
-   {
-    "t": "p",
-    "x": "Vi erbjuder brunnslock i durkplåt i olika storlekar och utföranden för att passa olika behov och tillämpningar. Våra brunnslock är tillverkade av högkvalitativt stål, vilket garanterar lång livslängd och motståndskraft mot korrosion. Oavsett om du behöver ett litet brunnslock för en gångväg eller ett stort lock för en industribrunn, har vi rätt produkt för dig."
-   },
-   {
-    "t": "h3",
-    "x": "Användning och installation"
+    "t": "ul",
+    "items": [
+     "Plattform 2000 mm",
+     "Plattform 3000 mm"
+    ]
    },
    {
     "t": "p",
-    "x": "Brunnslock i durkplåt är enkla att installera och använda. De kan monteras på befintliga brunnar med minimal ansträngning och kräver lite underhåll. Våra produkter levereras med tydliga installationsanvisningar för att säkerställa korrekt montering och långvarig prestanda."
+    "x": "Vi tillverkar även plattformar i andra bredder efter beställning, exempelvis:"
    },
    {
-    "t": "h3",
-    "x": "Brunnslock i aluminium: lättvikt och hållbarhet"
+    "t": "ul",
+    "items": [
+     "Plattform bredd 1000 mm.",
+     "Plattform bredd 2200 mm",
+     "Plattform bredd 6000 mm.",
+     "Plattform bredd 9000 mm."
+    ]
    },
    {
     "t": "p",
-    "x": "Brunnslock i aluminium är en utmärkt lösning för applikationer där låg vikt och hög hållbarhet är avgörande. På Svenska Brunnslock erbjuder vi förstärkta brunnslock i aluminium som kombinerar dessa egenskaper med enkel hantering."
+    "x": "BASTA registrerad."
+   },
+   {
+    "t": "p",
+    "x": "Tillverkas enligt trafikverkets ritningsunderlag 7-801 656."
+   },
+   {
+    "t": "p",
+    "x": "Vi varmgalvaniserar alla detaljer enligt SS-EN ISO 1461."
    },
    {
     "t": "h4",
-    "x": "Fördelar med brunnslock i aluminium"
+    "x": "Plattform för kabelskåp: stabil och säker grund"
    },
    {
     "t": "p",
-    "x": "Aluminium är känt för sin låga vikt och höga hållbarhet, vilket gör det till ett idealiskt material för brunnslock som ofta behöver lyftas och hanteras. Aluminiumets korrosionsbeständighet gör det också lämpligt för användning i fuktiga eller kemiskt aggressiva miljöer. Brunnslock i aluminium är dessutom lättare att installera och underhålla jämfört med tyngre alternativ."
+    "x": "En plattform för kabelskåp är avgörande för att säkerställa en stabil och säker installation av kabelskåp och annan utrustning. På Svenska Brunnslock erbjuder vi plattformar som kombinerar hållbarhet med enkel installation."
+   },
+   {
+    "t": "h3",
+    "x": "Bryggstolpe och kontaktledningsstolpe"
+   },
+   {
+    "t": "p",
+    "x": "Kontaktledningsstolpar eller bryggstolpar tillverkas utifrån Trafikverkets ritningsunderlag."
+   },
+   {
+    "t": "ul",
+    "items": [
+     "513 142/0411037 & 0411039",
+     "513 330/0411057",
+     "513 385/0411030",
+     "513 201/0411031",
+     "515 200/0411067"
+    ]
+   },
+   {
+    "t": "h3",
+    "x": "Planeringslåda för makadam",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Planeringslåda för makadam och grus, utvecklad för planeringsarbeten vid järnväg och infrastruktur, exempelvis inför läggning av kabelkanal. Lådan finns i arbetsbredderna 550 och 950 mm, anpassade för Trafikverkets och SL:s kabelränna 350 och 535. Kantstål i slitstål finns som reservdel.",
+    "d": true
    }
   ],
   "faq": [
    {
-    "q": "Varför välja brunnslock i durkplåt?",
+    "q": "Vad är syftet med en plattform för kabelskåp?",
     "a": [
-     "Brunnslock i durkplåt är mycket hållbara, har räfflad yta som halkskydd och klarar hög belastning, vilket gör dem idealiska för kabelbrunnar utmed järnvägar, industriområden och parkeringsplatser."
+     "En plattform för kabelskåp ger en stabil och säker grund för kabelskåp, vilket skyddar dem från markfukt, vibrationer och andra skador."
     ]
    },
    {
-    "q": "Vilka storlekar finns för brunnslock i durkplåt?",
+    "q": "Vilka storlekar finns för plattformar till kabelskåp?",
     "a": [
-     "Vi erbjuder runda lock från dimension 600 mm upp till 2000 mm i diameter, för inspektionsbrunnar och kabelbrunnar."
+     "Vi erbjuder standardlängder på 2000 mm och 3000 mm samt anpassade bredder från 1000 mm till 9000 mm."
     ]
    },
    {
-    "q": "Är brunnslock i durkplåt korrosionsbeständiga?",
+    "q": "Är plattformarna korrosionsbeständiga?",
     "a": [
-     "Ja, våra durkplåtslock är tillverkade av varmförzinkat stål som motstår korrosion och har lång livslängd."
+     "Ja, våra plattformar är varmgalvaniserade enligt SS-EN ISO 1461 för långvarigt skydd mot korrosion."
     ]
    },
    {
-    "q": "Hur installeras ett brunnslock i durkplåt?",
+    "q": "Hur installeras en plattform för kabelskåp?",
     "a": [
-     "Installation är enkel, och brunnslocket kan monteras på befintliga brunnar med minimalt underhåll."
-    ]
-   },
-   {
-    "q": "Varför välja ett brunnslock i aluminium?",
-    "a": [
-     "Aluminium är lätt, hållbart och korrosionsbeständigt, vilket gör det idealiskt för områden där locket ofta måste hanteras."
-    ]
-   },
-   {
-    "q": "Vilka storlekar finns för förstärkta aluminiumlock?",
-    "a": [
-     "Våra förstärkta aluminiumlock finns i olika storlekar från 600 mm upp till dimension 2000 mm i diameter för att passa olika kabel- och inspektionsbrunnar."
-    ]
-   },
-   {
-    "q": "Är aluminiumlocken väderbeständiga?",
-    "a": [
-     "Ja, de är konstruerade för att tåla salt och aggressiva miljöer."
-    ]
-   },
-   {
-    "q": "Hur installeras ett förstärkt aluminiumlock?",
-    "a": [
-     "Installationen är enkel och kräver minimal underhåll; detaljerade anvisningar medföljer produkten."
+     "Plattformarna är enkla att installera och levereras med tydliga anvisningar för säker montering och stabilitet."
     ]
    }
   ]
  },
- "jvg/fundament": {
+ "fundament": {
+  "intro": "Fundament och plintar för byggen och anläggningar i mark: betongplintar, markskruvar, stolpfundament, stolpskor och beslag samt stolpar och stolprör.",
+  "introDraft": true,
+  "blocks": [
+   {
+    "t": "h3",
+    "x": "Betongplintar och markskruvar",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Betongplintar med bred fot finns i fyra modeller, från AP med maxbelastning 900 kg till KP+ med maxbelastning 10 000 kg. Markskruvar i varmförzinkat stål skruvas ner direkt i marken och används som grund utan gjutning.",
+    "d": true
+   },
+   {
+    "t": "h3",
+    "x": "Stolpfundament",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Stolpfundament i betong och återvunnen plast för vägmärken, belysning och staket, och fundament enligt Trafikverkets ritningar för järnväg och signal, som kontaktledningsfundament och kioskfundament.",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Ring oss på 0920-52 00 56 om du vill ha hjälp att välja fundament.",
+    "d": true
+   }
+  ],
+  "faq": []
+ },
+ "fundament/betongplintar": {
+  "intro": "Marknadens stadigaste betongplintar, med bred fot. Finns i 2 st. olika modeller.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "p",
+    "x": "Modell TP med en bärighet upp till 1600 kg och modell KP för bärighet upp till 5000 kg. Se även betongplint KP+ och betongplint TP 200. Användningsområde: carportar, altaner med tak, sommarstugor större bastu byggnader, byggbaracker, mindre hus, teknikhus, pumphus."
+   },
+   {
+    "t": "h3",
+    "x": "Betongplint AP"
+   },
+   {
+    "t": "p",
+    "x": "Betongplint AP är den minsta modellen med en bottenplatta på 330 × 330 mm och maxbelastning 900 kg. Den är smidig och lätt att hantera, passar för lättare konstruktioner som altaner, mindre friggebodar, utedass och bastur."
+   },
+   {
+    "t": "h3",
+    "x": "Betongplint TP"
+   },
+   {
+    "t": "p",
+    "x": "Betongplint TP är modellen med en bottenplatta på 450 × 450 mm och maxbelastning 1 600 kg. Den passar för något tyngre konstruktioner altaner, friggebodar och byggnader upp till 40 m2."
+   },
+   {
+    "t": "h3",
+    "x": "Betongplint KP"
+   },
+   {
+    "t": "p",
+    "x": "Betongplint KP är den kraftigare modellen med en bottenplatta på 600 × 600 mm och maxbelastning 7000 kg. Den passar för tyngre byggen som carportar, altaner med tak, sommarstugor, små gårdsbyggnader och teknikhus."
+   },
+   {
+    "t": "h3",
+    "x": "Betongplint KP+"
+   },
+   {
+    "t": "p",
+    "x": "Betongplint KP +1000 är den kraftigaste modellen med en bottenplatta på 800x800 mm och maxbelastning 10 000 kg. Kan levereras med ingjutna gänghylsor (M20) eller en ingjuten svetsplatta i toppen. Passar till större hus och byggnader, teknikhus, pumpstationer, modulhus och även som fundament till bullerskydd."
+   }
+  ],
+  "faq": []
+ },
+ "fundament/markskruvar": {
+  "intro": "Markskruvar i varmförzinkat stål som skruvas ner direkt i marken och fungerar som grund utan gjutning. De används som grundförankring för exempelvis staket, altaner och mindre byggnader.",
+  "introDraft": true,
+  "blocks": [
+   {
+    "t": "p",
+    "x": "Eftersom marken bara påverkas vid infästningspunkten passar markskruvar särskilt bra i marina miljöer, trädgårdar och grönområden där omgivande ytor ska bevaras.",
+    "d": true
+   },
+   {
+    "t": "h3",
+    "x": "Modeller",
+    "d": true
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Arctic markskruv med fast platta: längd 800, 1 000 eller 1 250 mm, diameter 76 mm.",
+     "Aurora markskruv V-76, förlängningsbar: längd 800 eller 1 250 mm. Kan kombineras med förlängning (500 eller 1 050 mm) och topp för att öka förankringsdjupet.",
+     "Polar rörskruv G3: längd 800 eller 1 250 mm, för exempelvis belysningsstolpar och skyltar. Stolpröret förs ner i skruven och fixeras med tre M16-bultar."
+    ],
+    "d": true
+   },
+   {
+    "t": "h3",
+    "x": "Tillbehör",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Justerbara stolpskor för reglar och stolpar (43-53, 62-77 och 84-104 mm), förstoringsplatta 300 × 300 mm för jämnare lastfördelning och L-konsol för infästning.",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Bärigheten påverkas av markförhållanden och förutsätter korrekt installation. Uppgifter om bärighet finns på respektive produkt.",
+    "d": true
+   }
+  ],
+  "faq": []
+ },
+ "fundament/stolpfundament": {
   "intro": "Betongfundament för 60 mm stolpe. Ingjuten armerad mantelhylsa för starkast möjliga montage av stolpe ingår.",
   "introDraft": false,
   "blocks": [
    {
     "t": "p",
     "x": "Åttakantig form ger maximal markstabilitet. Betongfundament för nedgrävning. Enkelt och billigt montage. Man gräver en grop och ställer fundamentet i botten på hålet. Sen fyller man hålet runt fundamentet med fyllnadsmassa så som grus, sand eller dylikt. Detta betongfundament passar våra Ø 60 mm galvade stolpar. Används för installation av papperskorgar, trafikspeglar, parkbänkar mm."
+   },
+   {
+    "t": "h3",
+    "x": "Stolpfundament PP"
+   },
+   {
+    "t": "p",
+    "x": "Ett stabilt fundament för olika stolpar. Passar utmärkt för vägmärken, laddningsstolpar för elbilar, värmestolpar för bilar, lyktstolpar och som fundament för lättare staket."
    },
    {
     "t": "h3",
@@ -1864,215 +2054,401 @@
    }
   ]
  },
- "jvg/planering": {
-  "intro": "Planeringslåda för makadam och grus, utvecklad för planeringsarbeten vid järnväg och infrastruktur, exempelvis inför läggning av kabelkanal.",
+ "fundament/stolpskor-beslag": {
+  "intro": "Passar till AP-, TP- och KP- plintar. Beroende på användningsområde kan du välja mellan stolpskor, balkskor, monteringsplattor eller vinkeljärn för att stabilisera strukturen.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "p",
+    "x": "Kombinationen av plintar och tillbehör gör att du enkelt hittar lösningar som passar olika monteringsbehov. Med lyftöglan förflyttar du plintarna enkelt och smidigt."
+   }
+  ],
+  "faq": []
+ },
+ "fundament/stolpar": {
+  "intro": "Stolpar för bullerplank och bullerskärmar, främst för användning utmed vägar och järnvägar. Stolparna tillverkas i enlighet med Trafikverkets regler.",
   "introDraft": true,
   "blocks": [
    {
     "t": "h3",
-    "x": "Två arbetsbredder",
+    "x": "Montering",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Stolparna passar de flesta fundament och kan även monteras direkt i fast underlag, exempelvis betong. Betongplint KP+ kan användas som fundament till bullerskydd.",
+    "d": true
+   },
+   {
+    "t": "h3",
+    "x": "Material och utförande",
     "d": true
    },
    {
     "t": "ul",
     "items": [
-     "Planeringslåda 550 mm: mått 550 × 950 × 500 mm, vikt ca 174 kg, anpassad för Trafikverkets och SL:s kabelränna 350.",
-     "Planeringslåda 950 mm: mått 950 × 950 × 500 mm, vikt ca 207 kg, anpassad för Trafikverkets och SL:s kabelränna 535."
+     "Stolpe: HEA 160 eller UNP 160, S235JR",
+     "Fästöra: S235JR",
+     "Fotplåt: S355N Z3",
+     "Utförandeklass EXC3, svetsning enligt SS-EN 1090-2, 7.4.2"
     ],
     "d": true
    },
    {
-    "t": "h3",
-    "x": "Material",
-    "d": true
-   },
-   {
     "t": "p",
-    "x": "Lådan är tillverkad i S355-stål med pulverlackering och har fäste S60. Kantstålen är i HB450 slitstål och är vändbara och utbytbara.",
+    "x": "Stolparna kan även tillverkas i andra utföranden och längder. Pris lämnas på offert.",
     "d": true
    },
    {
     "t": "h3",
-    "x": "Reservdelar",
+    "x": "Stolprör",
     "d": true
    },
    {
     "t": "p",
-    "x": "Kantstål finns som reservdel för enkelt byte vid arbete med makadam, grus och andra slitande material. Vagnsskruvar, brickor och muttrar ingår.",
+    "x": "Stolprör 60 × 3,2 mm i galvaniserat stål, längd 3 000 mm, passar fundamenten för 60 mm-stolpe.",
     "d": true
    }
   ],
   "faq": []
  },
- "jvg/stegjarn": {
-  "intro": "Stegjärn är viktiga hjälpmedel för säker och bekväm nedstigning i kabelbrunnar och andra underjordiska strukturer. På Svenska Brunnslock erbjuder vi högkvalitativa stegjärn som är designade för att möta de strängaste säkerhetskraven.",
-  "introDraft": false,
+ "vatten-och-avlopp": {
+  "intro": "Produkter för vatten och avlopp: dagvattenbrunnar, vattenmätarbrunnar, bevattningsbrunnar, pumpar och pumpbrunnar, brunnsöverbyggnader och pumphus, fett- och oljeavskiljare, tankar och minireningsverk, tryckrör i PE och sjöledningsvikter.",
+  "introDraft": true,
   "blocks": [
    {
     "t": "h3",
-    "x": "Stegjärn: säkerhet och bekvämlighet för nedstigning"
+    "x": "Brunnar och pumpar",
+    "d": true
    },
    {
     "t": "p",
-    "x": "Här går vi igenom fördelarna med stegjärn, våra produkter och deras användning."
+    "x": "Vattenmätarbrunnar, bevattningsbrunnar och dagvattenbrunnar i polyeten. Pumpar för borrade och grävda brunnar, pumpbrunnar och isolerade pumphus.",
+    "d": true
    },
    {
     "t": "h3",
-    "x": "Fördelar med stegjärn"
+    "x": "Avskiljare, tankar och rör",
+    "d": true
    },
    {
     "t": "p",
-    "x": "Stegjärn ger ett säkert och stabilt fotfäste vid nedstigning i kabelbrunnar, vilket minskar risken för olyckor och skador. De är särskilt viktiga i djupa eller trånga brunnar där traditionella stegar inte är praktiska. Genom att använda stegjärn från Svenska Brunnslock kan du säkerställa att dina arbetare har en säker och bekväm nedstigning."
-   },
-   {
-    "t": "h3",
-    "x": "Våra produkter"
+    "x": "Fett- och oljeavskiljare för mark och inomhus, slutna tankar och minireningsverk i glasfiber, tryckrör och rördelar i polyeten och sjöledningsvikter i betong.",
+    "d": true
    },
    {
     "t": "p",
-    "x": "Vi erbjuder stegjärn i olika storlekar och material, inklusive rostfritt stål och aluminium. Våra stegjärn är utformade för att vara hållbara och korrosionsbeständiga, vilket garanterar lång livslängd och pålitlig prestanda. Oavsett dina specifika krav har vi rätt stegjärn för dina behov."
-   },
-   {
-    "t": "h3",
-    "x": "Användning och installation"
-   },
-   {
-    "t": "p",
-    "x": "Stegjärn är enkla att installera och använda. Våra produkter kommer med detaljerade installationsanvisningar för att säkerställa korrekt montering och optimal säkerhet. Genom att följa dessa anvisningar kan du snabbt och effektivt förbättra säkerheten vid nedstigning i dina kabelbrunnar."
+    "x": "Flera produkter i kategorin offereras efter behov. Ring oss på 0920-52 00 56 eller begär offert.",
+    "d": true
    }
   ],
-  "faq": [
-   {
-    "q": "Vad är fördelen med att använda stegjärn i kabelbrunnar?",
-    "a": [
-     "Stegjärn ger ett säkert fotfäste vid nedstigning, vilket minskar risken för olyckor, särskilt i djupa eller trånga brunnar där vanliga stegar kan vara opraktiska."
-    ]
-   },
-   {
-    "q": "Vilka material finns stegjärn i?",
-    "a": [
-     "Våra stegjärn tillverkas i hållbart rostfritt stål och aluminium för hög korrosionsbeständighet och lång livslängd."
-    ]
-   },
-   {
-    "q": "Är stegjärn enkla att installera?",
-    "a": [
-     "Ja, stegjärnen levereras med tydliga installationsanvisningar för enkel och säker montering."
-    ]
-   },
-   {
-    "q": "Vilka storlekar finns tillgängliga för stegjärn?",
-    "a": [
-     "Vi erbjuder stegjärn i olika storlekar för att möta specifika installations behov i olika typer av brunnar."
-    ]
-   }
-  ]
+  "faq": []
  },
- "jvg/profiler": {
-  "intro": "U & L profiler är viktiga komponenter för att bygga och förstärka kabelbrunnar och andra strukturer. På Svenska Brunnslock erbjuder vi högkvalitativa U & L profiler som är designade för att ge maximal styrka och flexibilitet.",
+ "vatten-och-avlopp/dagvattenbrunnar": {
+  "intro": "Dagvattenbrunnen leder bort ytvatten och är utformad så att löv och växtdelar inte täpper igen den. Locket har belastningsklass A15, och överdelen är teleskopisk och kan justeras till önskad höjd.",
+  "introDraft": true,
+  "blocks": [],
+  "faq": []
+ },
+ "vatten-och-avlopp/vattenmatarbrunnar": {
+  "intro": "Vattenmätarbrunn tillverkat i Polyeten, isolerat lock, vattentät, för utomhusbruk med upplyftningsbar vattenslang. Botten är svetsad och hela slangpaketet är utbytbart vid behov.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "p",
+    "x": "Flexibla vattenslangar gör det möjligt att lyfta upp hela mätarkonsolen via en lyftanordning. Livsmedelsgodkända vattenslangar."
+   },
+   {
+    "t": "h3",
+    "x": "Fler lösningar för vattenmätare",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Utöver vattenmätarbrunnen med upplyftningsbar slang finns vattenmätarbrunn för nedstigning (höjd 2 000-3 000 mm) och vattenmätarlåda med isolerat lock för sommarbostäder där ledningarna töms inför vintern.",
+    "d": true
+   }
+  ],
+  "faq": []
+ },
+ "vatten-och-avlopp/bevattningsbrunnar": {
+  "intro": "Bevattningsbrunnar och bevattningsbetäckningar i polyeten med slangkopplingar och avstängningsventiler, för trädgårdar och golfbanor. Bevattningsbrunnen LS 630 är låsbar och rymmer upp till 50 meter slang.",
+  "introDraft": true,
+  "blocks": [],
+  "faq": []
+ },
+ "vatten-och-avlopp/pumpar": {
+  "intro": "Pumpar till både borrade och grävda brunnar, dränkbara länspumpar samt pumpbrunnar.",
   "introDraft": false,
   "blocks": [
    {
     "t": "h3",
-    "x": "U & L profil: mångsidiga lösningar för kabelbrunnar"
+    "x": "Pumpbrunnar: effektiva lösningar för vattenhantering"
    },
    {
     "t": "p",
-    "x": "Här går vi igenom fördelarna med dessa profiler, våra produktalternativ och hur de används."
-   },
-   {
-    "t": "h3",
-    "x": "Fördelar med U & L profiler"
-   },
-   {
-    "t": "p",
-    "x": "U & L profiler erbjuder mångsidiga lösningar för byggnation och förstärkning av kabelbrunnar. Deras design gör dem idealiska för att skapa robusta och stabila strukturer som kan motstå tunga belastningar och påfrestningar. Profilerna är också enkla att anpassa och installera, vilket gör dem till en favorit bland byggare och ingenjörer."
-   },
-   {
-    "t": "h3",
-    "x": "Våra produkter"
-   },
-   {
-    "t": "p",
-    "x": "Vi erbjuder ett brett utbud av U & L profiler i olika storlekar och material, inklusive stål och aluminium. Våra profiler är tillverkade av högkvalitativa material som garanterar lång hållbarhet och motståndskraft mot korrosion. Oavsett om du behöver profiler för små projekt eller stora kommersiella installationer, har vi rätt lösning för dig."
-   },
-   {
-    "t": "h3",
-    "x": "Användning och installation"
-   },
-   {
-    "t": "p",
-    "x": "U & L profiler är enkla att använda och installera. De kan skäras och anpassas för att passa specifika behov och strukturer. Våra produkter levereras med detaljerade installationsanvisningar för att säkerställa korrekt montering och optimal prestanda. Genom att använda våra U & L profiler kan du skapa starka och hållbara konstruktioner för dina kabelbrunnar och andra byggprojekt."
-   },
-   {
-    "t": "h3",
-    "x": "Pendelskena: flexibilitet och funktionalitet för dina kabelbrunnar"
-   },
-   {
-    "t": "p",
-    "x": "En pendelskena är en mångsidig komponent som erbjuder flexibilitet och enkel hantering av kablar i brunnar och andra installationer. På Svenska Brunnslock erbjuder vi pendelskenor som är designade för att möta dina specifika behov."
+    "x": "På Svenska Brunnslock är vi specialiserade på att erbjuda hållbara och pålitliga lösningar för vattenhantering. Våra pumpbrunnar är utformade för att möta de krävande behoven hos såväl privata fastigheter som större infrastrukturprojekt. Men vad är en pumpbrunn, och vilka fördelar erbjuder den för effektiv vattenhantering?"
    },
    {
     "t": "h4",
-    "x": "Fördelar med pendelskena"
+    "x": "Vad är pumpbrunnar?"
    },
    {
     "t": "p",
-    "x": "Pendelskenor möjliggör enkel justering och hantering av kablar, vilket gör dem idealiska för komplexa kabelinstallationer. De erbjuder flexibilitet och hållbarhet, vilket säkerställer att kablarna hålls organiserade och lättillgängliga. Detta minskar risken för skador på kablarna och underlättar framtida underhåll och omkonfigurationer."
+    "x": "Pumpbrunnar är installationer som används för att effektivt hantera och transportera vatten och andra vätskor från en plats till en annan. De är avgörande komponenter i vattenhanteringssystem, särskilt där vatten måste pumpas från lägre liggande områden till högre, eller där det är nödvändigt att övervinna gravitationens begränsningar. Våra pumpbrunnar är tillverkade av högkvalitativa material som säkerställer långvarig hållbarhet och pålitlig prestanda under tuffa förhållanden."
+   },
+   {
+    "t": "h4",
+    "x": "Fördelar med Svenska Brunnslocks pumpbrunnar"
+   },
+   {
+    "t": "p",
+    "x": "Att välja pumpbrunnar från Svenska Brunnslock innebär flera fördelar:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Effektivitet: Våra pumpbrunnar är designade för att maximera effektiviteten i vattenflöden, vilket minimerar energiförbrukning och ökar systemets övergripande effektivitet.",
+     "Pålitlighet: Tillverkade med robusta material och avancerad teknologi, våra pumpbrunnar står emot korrosion, slitage och andra miljöpåverkningar som kan försämra funktionaliteten över tid.",
+     "Anpassningsbarhet: Vi erbjuder pumpbrunnar i olika storlekar och konfigurationer för att passa specifika behov och applikationer, från enkla hushållsinstallationer till komplexa industriella system.",
+     "Enkel underhåll: Designade för enkel åtkomst och underhåll, vilket minskar driftstopp och underhållskostnader."
+    ]
+   },
+   {
+    "t": "h4",
+    "x": "Välja rätt pumpbrunn"
+   },
+   {
+    "t": "p",
+    "x": "Att välja rätt pumpbrunn är avgörande för att säkerställa optimal prestanda och kostnadseffektivitet. På Svenska Brunnslock hjälper vi dig att analysera dina behov och rekommenderar den mest lämpliga lösningen baserat på din specifika situation och de tekniska kraven. Vårt team av experter är redo att erbjuda rådgivning och stöd genom hela urvals- och installationsprocessen."
+   },
+   {
+    "t": "h4",
+    "x": "Investera i pumpbrunnar från Svenska Brunnslock"
+   },
+   {
+    "t": "p",
+    "x": "Att investera i denna produkt från Svenska Brunnslock är att säkerställa en långsiktig lösning för dina vattenhanteringsbehov. Med vår expertis och högkvalitativa produkter kan du vara säker på att du får en pålitlig och hållbar installation som kommer att tjäna din fastighet eller ditt projekt väl över tid."
+   },
+   {
+    "t": "p",
+    "x": "Kontakta oss idag för att utforska vårt sortiment av pumpbrunnar och börja din väg mot effektivare och säkrare vattenhantering. Med Svenska Brunnslock får du inte bara produkter av högsta kvalitet, utan också en partner som är engagerad i din framgång."
    }
   ],
-  "faq": [
+  "faq": []
+ },
+ "vatten-och-avlopp/pumphus": {
+  "intro": "isoleringen består av 60 mm polyuretanskum. byggnaden enkelt lyftas av.",
+  "introDraft": false,
+  "blocks": [],
+  "faq": []
+ },
+ "vatten-och-avlopp/fett-och-oljeavskiljare": {
+  "intro": "Vi erbjuder både enklare fettavskiljare för mark och inomhusinstallation och helt automatiska fettavskiljare som sköter hela rengöringsprocessen från början till slut.",
+  "introDraft": false,
+  "blocks": [
    {
-    "q": "Vad används U- och L-profiler till i kabelbrunnar?",
-    "a": [
-     "U- och L-profiler används för att förstärka och stabilisera kabelbrunnar samt andra strukturer, vilket ökar deras hållbarhet och belastningskapacitet."
+    "t": "h3",
+    "x": "Fettavskiljare"
+   },
+   {
+    "t": "p",
+    "x": "Både de markförlagda och inomhusinstallerade avskiljarna kan utrustas med flera olika tillbehör som avskiljarlarm, styrenheter för rengöring, förlängningshalsar för att få rätt markdjup och färdiga installationskit."
+   },
+   {
+    "t": "p",
+    "x": "Större fettavskiljare finns att tillgå även för montering utomhus begär offert"
+   },
+   {
+    "t": "h4",
+    "x": "Oljeavskiljare"
+   },
+   {
+    "t": "p",
+    "x": "Oljeavskiljarna är tillverkade av hög kvalitet och är anpassade allt från den lilla verkstaden till större tvättanläggningar eller parkeringar. Programmet innehåller ett stort spann av storlekar och levereras helt kompletta. Oljeavskiljarna finns med integrerat eller separat slamfång, som klass 1 eller 2."
+   },
+   {
+    "t": "p",
+    "x": "Andra oljeavskiljare finns att tillgå begär offert"
+   }
+  ],
+  "faq": []
+ },
+ "vatten-och-avlopp/tankar": {
+  "intro": "Vi kan erbjuda glasfibertankar i önskad storlek till olika ändamål.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "h3",
+    "x": "Slutna tankar och minireningsverk",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Om det inte är lämpligt att släppa ut avloppsvattnet på tomten kan det ledas till en sluten avloppstank som töms med slambil. Vi levererar glasfibertankar från 3 000 upp till 65 000 liter.",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Slutna avloppstankar finns i 3,0 och 5,2 m³ med tömningsrör och nivåvakt. Minireningsverken GRAF och Kemik är kompakta, har inga pumpar i tanken och behöver slamtömning 1-2 gånger per år. Tankar och minireningsverk offereras efter behov.",
+    "d": true
+   }
+  ],
+  "faq": []
+ },
+ "vatten-och-avlopp/pe-ror": {
+  "intro": "Vi har ett komplett sortiment av rör och rördelar i Polyeten PE. Tillverkning sker i Polen hos vår samarbetspartner ELPLAST +.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "p",
+    "x": "Vi har tillsammans med vårt dotterbolag i Finland, Suomen Kaivotarvikkeet OY försäljningsagenturen i Norden på hela ELPLAST+ sortiment."
+   },
+   {
+    "t": "p",
+    "x": "I sortimentet finns Tryckrör (Polyetenrör PE) och rördelar till:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Vattenförsörjning.",
+     "Avloppssystem.",
+     "Kabelskyddsrör.",
+     "Rör för gruvindustrin.",
+     "Rörsystem till mudderverk med flytkroppar.",
+     "Rörsystem för hockey rinkar och snötillverkning.",
+     "Kulvert rör."
     ]
    },
    {
-    "q": "Vilka material finns U- och L-profiler i?",
-    "a": [
-     "Våra U- och L-profiler finns i stål och aluminium för att ge hållbarhet och motståndskraft mot korrosion."
-    ]
+    "t": "p",
+    "x": "Produkterna är kvalitetssäkrade enligt PN-EN ISO 9001:2009 och PN-EN ISO 14001:2005."
    },
    {
-    "q": "Är U- och L-profiler enkla att installera?",
-    "a": [
-     "Ja, profilerna är utformade för enkel installation och kan justeras för att passa olika strukturer. Installationsanvisningar medföljer produkten."
-    ]
+    "t": "p",
+    "x": "Vi har även tryckrör i PE100 RC-material, som är certifierat av PAS 1075, har exempelvis 17 gånger högre kravnivå än normen vad gäller motståndskraft mot långsam spricktillväxt (SCG)."
    },
    {
-    "q": "Vilka storlekar finns tillgängliga för U- och L-profiler?",
-    "a": [
-     "Vi erbjuder ett brett utbud av storlekar för att passa specifika behov i både små och stora installationsprojekt."
-    ]
+    "t": "p",
+    "x": "Våra kunder sträcker sig från återförsäljare, grossister och större entreprenörer och industrier."
+   }
+  ],
+  "faq": []
+ },
+ "vatten-och-avlopp/sjoledningsvikter": {
+  "intro": "Sjöledningsvikter i betong håller rörledningar på plats på botten. Små vikter finns för rör Ø40, Ø50 och Ø63 mm och levereras med cellplaststoppning och buntband.",
+  "introDraft": true,
+  "blocks": [
+   {
+    "t": "p",
+    "x": "För rördimensioner 315-800 mm finns vikter som låses med träkilar och levereras med skavskydd.",
+    "d": true
+   }
+  ],
+  "faq": []
+ },
+ "mark-och-anlaggning": {
+  "intro": "Produkter för mark och anläggning: stödmurar och L-stöd i betong, geotextil och markförstärkning, plastspont, markgaller och trädskydd, grod- och kräldjursevakuering och redskap.",
+  "introDraft": true,
+  "blocks": [
+   {
+    "t": "p",
+    "x": "Flera produkter i kategorin offereras efter behov. Ring oss på 0920-52 00 56 eller begär offert.",
+    "d": true
+   }
+  ],
+  "faq": []
+ },
+ "mark-och-anlaggning/stodmurar": {
+  "intro": "Lättmonterade stödmurar som är utvecklade för att klara kuperade markområden och stå emot tidens påverkan. Produkterna tillverkas av högkvalitativa material för lång hållbarhet.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "h3",
+    "x": "Stenbeklädd stödmur"
    },
    {
-    "q": "Vad är en pendelskena?",
-    "a": [
-     "En pendelskena eller kabelstege som man kallar dessa är en flexibel komponent som underlättar hantering och organisering av kablar i brunnar, vilket minskar risken för kabelskador och gör underhåll enklare."
-    ]
+    "t": "p",
+    "x": "Varje lösning anpassas efter kundens behov, användningsområde och omgivande miljö."
    },
    {
-    "q": "Var används pendelskenor vanligtvis?",
-    "a": [
-     "Pendelskenor används främst i kabelbrunnar och andra installationsmiljöer där kablar måste hållas organiserade och lättillgängliga."
-    ]
+    "t": "h3",
+    "x": "L-stöd i betong"
    },
    {
-    "q": "Vilka storlekar finns för pendelskenor?",
-    "a": [
-     "Vi erbjuder pendelskenor i olika storlekar och utföranden för att passa specifika installationsbehov."
-    ]
+    "t": "p",
+    "x": "Lättmonterade L-stöd som är utvecklade för att klara kuperade markområden och stå emot långvarig belastning. Produkterna tillverkas av högkvalitativa material för god hållbarhet."
    },
    {
-    "q": "Är det svårt att installera en pendelskena?",
-    "a": [
-     "Nej, pendelskenor är enkla att installera och levereras med installationsanvisningar för att säkerställa korrekt montering"
+    "t": "p",
+    "x": "Belastning: Trafiklast 22 kN/m², vilket motsvarar en punktlast på 90 kN."
+   }
+  ],
+  "faq": []
+ },
+ "mark-och-anlaggning/geotextil": {
+  "intro": "Geotextil i klass N1 till N5, geomembran FPP, markförstärkning och markarmering samt asfaltsarmeringsnät i glasfiber (FRP).",
+  "introDraft": true,
+  "blocks": [
+   {
+    "t": "p",
+    "x": "Produkterna offereras efter behov. Ring oss på 0920-52 00 56 eller begär offert.",
+    "d": true
+   }
+  ],
+  "faq": []
+ },
+ "mark-och-anlaggning/plastspont": {
+  "intro": "Plastspont kan användas för hållbara och vattentäta spontväggar i myrar, sjöar eller hamnar. En utmärkt produkt för att återskapa våtmarker.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "p",
+    "x": "Livslängd på 50 år"
+   },
+   {
+    "t": "p",
+    "x": "Plastspont är korrosions- och UV-beständig och kan vibreras, tryckas eller grävas ner. Den kan ersätta stålspont och används bland annat i hamnar, dammar, kanaler, diken och för att stabilisera slänter.",
+    "d": true
+   }
+  ],
+  "faq": []
+ },
+ "mark-och-anlaggning/markgaller-tradskydd": {
+  "intro": "Markgaller används för att skydda trädets rötter och hindra jorden för att bli alltför kompakt. Genom att jorden behålls ”luftigt” så får trädet lättare luft och vatten vilket underlättar för trädets välmående.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "h3",
+    "x": "Markgaller"
+   },
+   {
+    "t": "p",
+    "x": "Tillverkat i svart gjutjärn."
+   },
+   {
+    "t": "p",
+    "x": "Gallret är kvadratiskt och finns i måtten 1500 x 1500mm och 1400 x 1400mm med ett mitthål på 700 mm, byggs samman av fyra delar och läggs på"
+   },
+   {
+    "t": "h3",
+    "x": "Trädgropsfundament"
+   },
+   {
+    "t": "p",
+    "x": "Trädgropsfundamentet skyddar trädets rotzon och ger kantstöd mot intilliggande beläggning. Kan med fördel användas ihop med skelettjord. Fundament och galler finns i två storlekar."
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Längd: 1400 x bredd: 1400 höjd: 600 mm",
+     "Längd: 1500 x bredd: 1500 höjd: 600 mm"
     ]
    }
-  ]
+  ],
+  "faq": []
  },
- "jvg/grod": {
+ "mark-och-anlaggning/grodevakuering": {
   "intro": "Evakueringsrör Dim. 110mm för grod- och kräldjur i kabelbrunnar.",
   "introDraft": false,
   "blocks": [
@@ -2144,598 +2520,7 @@
    }
   ]
  },
- "jvg/ovrigt": {
-  "intro": "Trälock, plattformar för kabelskåp, märkskyltar, skavskydd och bryggstolpar för kabelbrunnar längs järnväg och i kanalisation.",
-  "introDraft": true,
-  "blocks": [
-   {
-    "t": "h3",
-    "x": "Trälock för tunnelbana och kanalisation"
-   },
-   {
-    "t": "p",
-    "x": "Trälocken tillverkas i tryckimpregnerat virke klass NTR-AB. Virkes dimensioner 28x120 och 28x95 mm. Locken skruvas ihop med träskruv 4,2x45 mm. Träskruv monteras från undersida lock. Tillverkas enligt SL (Stockholms Lokaltrafik) ritnings nr. 0021-6220-0042. Används bl.a i tunnlar som kanalisationslock."
-   },
-   {
-    "t": "h4",
-    "x": "Trälock för brunnar: traditionell och estetisk lösning"
-   },
-   {
-    "t": "p",
-    "x": "Trälock för brunnar erbjuder en estetiskt tilltalande och funktionell lösning för specifika tillämpningar såsom tunnelbanor och kanalisationer. På Svenska Brunnslock erbjuder vi trälock som kombinerar traditionellt utseende med moderna funktioner."
-   },
-   {
-    "t": "h3",
-    "x": "Plattform för kabelskåp"
-   },
-   {
-    "t": "p",
-    "x": "Finns i standardlängder i lager."
-   },
-   {
-    "t": "ul",
-    "items": [
-     "Plattform 2000 mm",
-     "Plattform 3000 mm"
-    ]
-   },
-   {
-    "t": "p",
-    "x": "Vi tillverkar även plattformar i andra bredder efter beställning, exempelvis:"
-   },
-   {
-    "t": "ul",
-    "items": [
-     "Plattform bredd 1000 mm.",
-     "Plattform bredd 2200 mm",
-     "Plattform bredd 6000 mm.",
-     "Plattform bredd 9000 mm."
-    ]
-   },
-   {
-    "t": "p",
-    "x": "BASTA registrerad."
-   },
-   {
-    "t": "p",
-    "x": "Tillverkas enligt trafikverkets ritningsunderlag 7-801 656."
-   },
-   {
-    "t": "p",
-    "x": "Vi varmgalvaniserar alla detaljer enligt SS-EN ISO 1461."
-   },
-   {
-    "t": "h4",
-    "x": "Plattform för kabelskåp: stabil och säker grund"
-   },
-   {
-    "t": "p",
-    "x": "En plattform för kabelskåp är avgörande för att säkerställa en stabil och säker installation av kabelskåp och annan utrustning. På Svenska Brunnslock erbjuder vi plattformar som kombinerar hållbarhet med enkel installation."
-   },
-   {
-    "t": "h3",
-    "x": "Märkskylt för kabelbrunn: enkel och tydlig identifiering"
-   },
-   {
-    "t": "p",
-    "x": "En märkskylt för kabelbrunn är avgörande för att säkerställa enkel och tydlig identifiering av brunnar och deras innehåll. På Svenska Brunnslock erbjuder vi märkplattor som är designade för att vara hållbara och lätta att läsa."
-   },
-   {
-    "t": "h4",
-    "x": "Fördelar med märkskyltar"
-   },
-   {
-    "t": "p",
-    "x": "Märkskyltar gör det enkelt att identifiera kabelbrunnar och dess innehåll, vilket är viktigt för effektiv underhåll och säkerhet. Tydliga och hållbara skyltar minskar risken för misstag och felaktig hantering av kablar och utrustning. Genom att använda märkplattor från Svenska Brunnslock, kan du säkerställa att all nödvändig information alltid är lätt tillgänglig."
-   },
-   {
-    "t": "h3",
-    "x": "Skavskydd brunn: skydda kablar och utrustning"
-   },
-   {
-    "t": "p",
-    "x": "Skavskydd för brunnar är en viktig komponent för att skydda kablar och annan utrustning från slitage och skador. På Svenska Brunnslock erbjuder vi effektiva skavskydd som är designade för att förlänga livslängden på dina kablar och utrustning."
-   },
-   {
-    "t": "h4",
-    "x": "Varför välja skavskydd?"
-   },
-   {
-    "t": "p",
-    "x": "Skavskydd skyddar kablar och utrustning från nötning och mekaniska skador, vilket är särskilt viktigt i miljöer där kablar dras genom trånga utrymmen eller utsätts för rörelse. Genom att använda skavskydd från Svenska Brunnslock, kan du minimera risken för kabelbrott och andra skador, vilket säkerställer pålitlig drift och minskat underhåll."
-   },
-   {
-    "t": "h3",
-    "x": "Bryggstolpe och kontaktledningsstolpe"
-   },
-   {
-    "t": "p",
-    "x": "Kontaktledningsstolpar eller bryggstolpar tillverkas utifrån Trafikverkets ritningsunderlag."
-   },
-   {
-    "t": "ul",
-    "items": [
-     "513 142/0411037 & 0411039",
-     "513 330/0411057",
-     "513 385/0411030",
-     "513 201/0411031",
-     "515 200/0411067"
-    ]
-   }
-  ],
-  "faq": [
-   {
-    "q": "Vilka är fördelarna med trälock för brunnar?",
-    "a": [
-     "Trälock är estetiska, ger naturlig isolering och är ideala för miljöer där man vill undvika elektrisk ledningsförmåga."
-    ]
-   },
-   {
-    "q": "I vilka miljöer används trälock för brunnar?",
-    "a": [
-     "Trälock används ofta i tunnelbanor, kanalisationer och naturskyddsområden där ett naturligt utseende och låg ledningsförmåga behövs."
-    ]
-   },
-   {
-    "q": "Hur underhålls trälock för brunnar?",
-    "a": [
-     "Trälock kräver grundläggande underhåll för att hålla länge, vilket inkluderar att kontrollera skruvar och eventuellt ytbehandling vid behov."
-    ]
-   },
-   {
-    "q": "Är trälocken impregnerade?",
-    "a": [
-     "Ja, våra trälock är tryckimpregnerade för att tåla fukt och slitage över tid."
-    ]
-   },
-   {
-    "q": "Vad är syftet med en plattform för kabelskåp?",
-    "a": [
-     "En plattform för kabelskåp ger en stabil och säker grund för kabelskåp, vilket skyddar dem från markfukt, vibrationer och andra skador."
-    ]
-   },
-   {
-    "q": "Vilka storlekar finns för plattformar till kabelskåp?",
-    "a": [
-     "Vi erbjuder standardlängder på 2000 mm och 3000 mm samt anpassade bredder från 1000 mm till 9000 mm."
-    ]
-   },
-   {
-    "q": "Är plattformarna korrosionsbeständiga?",
-    "a": [
-     "Ja, våra plattformar är varmgalvaniserade enligt SS-EN ISO 1461 för långvarigt skydd mot korrosion."
-    ]
-   },
-   {
-    "q": "Hur installeras en plattform för kabelskåp?",
-    "a": [
-     "Plattformarna är enkla att installera och levereras med tydliga anvisningar för säker montering och stabilitet."
-    ]
-   },
-   {
-    "q": "Vad är syftet med en märkskylt för kabelbrunn?",
-    "a": [
-     "En märkskylt för kabelbrunn säkerställer tydlig och enkel identifiering av brunnar och kablar, vilket underlättar underhåll och ökar säkerheten."
-    ]
-   },
-   {
-    "q": "Vilka material är märkskyltarna gjorda av?",
-    "a": [
-     "Våra märkplattor är tillverkade av hållbara, väderbeständiga, rostfri syrafast stålmaterial som behåller sin läsbarhet över tid."
-    ]
-   },
-   {
-    "q": "Är det enkelt att installera en märkskylt för kabelbrunn?",
-    "a": [
-     "Ja, märkskyltar är enkla att installera och kan fästas på flera typer av ytor. Installationsanvisningar medföljer produkten."
-    ]
-   },
-   {
-    "q": "Vilka storlekar finns tillgängliga för märkplattor?",
-    "a": [
-     "Vi erbjuder märkplattor i olika storlekar, följer Trafikverkets ritningar för att passa både små installationer och större nätverk av kabelbrunnar."
-    ]
-   },
-   {
-    "q": "Vad är syftet med skavskydd i en brunn?",
-    "a": [
-     "Skavskydd skyddar kablar och annan utrustning från slitage och skador, vilket förlänger deras livslängd och minskar risken för driftstopp."
-    ]
-   },
-   {
-    "q": "Vilka material används för skavskydd?",
-    "a": [
-     "Våra skavskydd består huvudsakligen av slitstark gummiduk och andra flexibla material som är anpassade för olika typer av brunnar och installationer."
-    ]
-   },
-   {
-    "q": "Hur installeras skavskydd?",
-    "a": [
-     "Skavskydd är enkla att installera och levereras med tydliga instruktioner för korrekt applicering i brunnar och kabelgenomföringar."
-    ]
-   },
-   {
-    "q": "Vilka storlekar finns tillgängliga för gummiduk?",
-    "a": [
-     "Vi erbjuder skavskydd i olika storlekar och tjocklekar för att passa specifika installations behov och utrymmen."
-    ]
-   }
-  ]
- },
- "ent": {
-  "intro": "Produkter för mark, vatten och avlopp: brunnar, pumpar och pumphus, fett- och oljeavskiljare, glasfibertankar, tryckrör i PE, förhöjningsringar, stödmurar, markgaller och plastspont.",
-  "introDraft": true,
-  "blocks": [
-   {
-    "t": "h3",
-    "x": "Vatten och avlopp",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Vattenmätarbrunnar, bevattningsbrunnar och dagvattenbrunnar i polyeten. Pumpar för borrade och grävda brunnar, pumpbrunnar och isolerade pumphus. Fett- och oljeavskiljare för mark och inomhus, samt slutna tankar och minireningsverk i glasfiber.",
-    "d": true
-   },
-   {
-    "t": "h3",
-    "x": "Rör och brunnsdelar",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Tryckrör och rördelar i polyeten (PE) för bland annat vattenförsörjning och avlopp. Förhöjningsringar och passdelar i betong för att få brunnens topp till rätt höjd.",
-    "d": true
-   },
-   {
-    "t": "h3",
-    "x": "Mark och anläggning",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Stödmurar och L-stöd i betong, markgaller och trädgropsfundament i gjutjärn, plastspont för vattentäta spontväggar och sjöledningsvikter i betong.",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Flera produkter i kategorin offereras efter behov. Ring oss på 0920-52 00 56 eller begär offert.",
-    "d": true
-   }
-  ],
-  "faq": []
- },
- "ent/brunnar": {
-  "intro": "Vattenmätarbrunn tillverkat i Polyeten, isolerat lock, vattentät, för utomhusbruk med upplyftningsbar vattenslang. Botten är svetsad och hela slangpaketet är utbytbart vid behov.",
-  "introDraft": false,
-  "blocks": [
-   {
-    "t": "h3",
-    "x": "Vattenmätarbrunnar"
-   },
-   {
-    "t": "p",
-    "x": "Flexibla vattenslangar gör det möjligt att lyfta upp hela mätarkonsolen via en lyftanordning. Livsmedelsgodkända vattenslangar."
-   },
-   {
-    "t": "h3",
-    "x": "Bevattnings- och dagvattenbrunnar",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Bevattningsbrunnar och bevattningsbetäckningar i polyeten med slangkopplingar och avstängningsventiler, för trädgårdar och golfbanor. Bevattningsbrunnen LS 630 är låsbar och rymmer upp till 50 meter slang.",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Dagvattenbrunnen leder bort ytvatten och är utformad så att löv och växtdelar inte täpper igen den. Locket har belastningsklass A15, och överdelen är teleskopisk och kan justeras till önskad höjd.",
-    "d": true
-   },
-   {
-    "t": "h3",
-    "x": "Fler lösningar för vattenmätare",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Utöver vattenmätarbrunnen med upplyftningsbar slang finns vattenmätarbrunn för nedstigning (höjd 2 000-3 000 mm) och vattenmätarlåda med isolerat lock för sommarbostäder där ledningarna töms inför vintern.",
-    "d": true
-   }
-  ],
-  "faq": []
- },
- "ent/pump": {
-  "intro": "Pumpar till både borrade och grävda brunnar, dränkbara länspumpar samt pumpbrunnar.",
-  "introDraft": false,
-  "blocks": [
-   {
-    "t": "h3",
-    "x": "Pumpbrunnar: effektiva lösningar för vattenhantering"
-   },
-   {
-    "t": "p",
-    "x": "På Svenska Brunnslock är vi specialiserade på att erbjuda hållbara och pålitliga lösningar för vattenhantering. Våra pumpbrunnar är utformade för att möta de krävande behoven hos såväl privata fastigheter som större infrastrukturprojekt. Men vad är en pumpbrunn, och vilka fördelar erbjuder den för effektiv vattenhantering?"
-   },
-   {
-    "t": "h4",
-    "x": "Vad är pumpbrunnar?"
-   },
-   {
-    "t": "p",
-    "x": "Pumpbrunnar är installationer som används för att effektivt hantera och transportera vatten och andra vätskor från en plats till en annan. De är avgörande komponenter i vattenhanteringssystem, särskilt där vatten måste pumpas från lägre liggande områden till högre, eller där det är nödvändigt att övervinna gravitationens begränsningar. Våra pumpbrunnar är tillverkade av högkvalitativa material som säkerställer långvarig hållbarhet och pålitlig prestanda under tuffa förhållanden."
-   },
-   {
-    "t": "h4",
-    "x": "Fördelar med Svenska Brunnslocks pumpbrunnar"
-   },
-   {
-    "t": "p",
-    "x": "Att välja pumpbrunnar från Svenska Brunnslock innebär flera fördelar:"
-   },
-   {
-    "t": "ul",
-    "items": [
-     "Effektivitet: Våra pumpbrunnar är designade för att maximera effektiviteten i vattenflöden, vilket minimerar energiförbrukning och ökar systemets övergripande effektivitet.",
-     "Pålitlighet: Tillverkade med robusta material och avancerad teknologi, våra pumpbrunnar står emot korrosion, slitage och andra miljöpåverkningar som kan försämra funktionaliteten över tid.",
-     "Anpassningsbarhet: Vi erbjuder pumpbrunnar i olika storlekar och konfigurationer för att passa specifika behov och applikationer, från enkla hushållsinstallationer till komplexa industriella system.",
-     "Enkel underhåll: Designade för enkel åtkomst och underhåll, vilket minskar driftstopp och underhållskostnader."
-    ]
-   },
-   {
-    "t": "h4",
-    "x": "Välja rätt pumpbrunn"
-   },
-   {
-    "t": "p",
-    "x": "Att välja rätt pumpbrunn är avgörande för att säkerställa optimal prestanda och kostnadseffektivitet. På Svenska Brunnslock hjälper vi dig att analysera dina behov och rekommenderar den mest lämpliga lösningen baserat på din specifika situation och de tekniska kraven. Vårt team av experter är redo att erbjuda rådgivning och stöd genom hela urvals- och installationsprocessen."
-   },
-   {
-    "t": "h4",
-    "x": "Investera i pumpbrunnar från Svenska Brunnslock"
-   },
-   {
-    "t": "p",
-    "x": "Att investera i denna produkt från Svenska Brunnslock är att säkerställa en långsiktig lösning för dina vattenhanteringsbehov. Med vår expertis och högkvalitativa produkter kan du vara säker på att du får en pålitlig och hållbar installation som kommer att tjäna din fastighet eller ditt projekt väl över tid."
-   },
-   {
-    "t": "p",
-    "x": "Kontakta oss idag för att utforska vårt sortiment av pumpbrunnar och börja din väg mot effektivare och säkrare vattenhantering. Med Svenska Brunnslock får du inte bara produkter av högsta kvalitet, utan också en partner som är engagerad i din framgång."
-   },
-   {
-    "t": "h3",
-    "x": "Brunnsöverbyggnad och pumphus"
-   },
-   {
-    "t": "p",
-    "x": "isoleringen består av 60 mm polyuretanskum. byggnaden enkelt lyftas av."
-   }
-  ],
-  "faq": []
- },
- "ent/avskiljare": {
-  "intro": "Vi erbjuder både enklare fettavskiljare för mark och inomhusinstallation och helt automatiska fettavskiljare som sköter hela rengöringsprocessen från början till slut.",
-  "introDraft": false,
-  "blocks": [
-   {
-    "t": "h3",
-    "x": "Fettavskiljare"
-   },
-   {
-    "t": "p",
-    "x": "Både de markförlagda och inomhusinstallerade avskiljarna kan utrustas med flera olika tillbehör som avskiljarlarm, styrenheter för rengöring, förlängningshalsar för att få rätt markdjup och färdiga installationskit."
-   },
-   {
-    "t": "p",
-    "x": "Större fettavskiljare finns att tillgå även för montering utomhus begär offert"
-   },
-   {
-    "t": "h4",
-    "x": "Oljeavskiljare"
-   },
-   {
-    "t": "p",
-    "x": "Oljeavskiljarna är tillverkade av hög kvalitet och är anpassade allt från den lilla verkstaden till större tvättanläggningar eller parkeringar. Programmet innehåller ett stort spann av storlekar och levereras helt kompletta. Oljeavskiljarna finns med integrerat eller separat slamfång, som klass 1 eller 2."
-   },
-   {
-    "t": "p",
-    "x": "Andra oljeavskiljare finns att tillgå begär offert"
-   }
-  ],
-  "faq": []
- },
- "ent/tankar": {
-  "intro": "Vi kan erbjuda glasfibertankar i önskad storlek till olika ändamål.",
-  "introDraft": false,
-  "blocks": [
-   {
-    "t": "h3",
-    "x": "Slutna tankar och minireningsverk",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Om det inte är lämpligt att släppa ut avloppsvattnet på tomten kan det ledas till en sluten avloppstank som töms med slambil. Vi levererar glasfibertankar från 3 000 upp till 65 000 liter.",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Slutna avloppstankar finns i 3,0 och 5,2 m³ med tömningsrör och nivåvakt. Minireningsverken GRAF och Kemik är kompakta, har inga pumpar i tanken och behöver slamtömning 1-2 gånger per år. Tankar och minireningsverk offereras efter behov.",
-    "d": true
-   }
-  ],
-  "faq": []
- },
- "ent/tryckror": {
-  "intro": "Vi har ett komplett sortiment av rör och rördelar i Polyeten PE. Tillverkning sker i Polen hos vår samarbetspartner ELPLAST +.",
-  "introDraft": false,
-  "blocks": [
-   {
-    "t": "p",
-    "x": "Vi har tillsammans med vårt dotterbolag i Finland, Suomen Kaivotarvikkeet OY försäljningsagenturen i Norden på hela ELPLAST+ sortiment."
-   },
-   {
-    "t": "p",
-    "x": "I sortimentet finns Tryckrör (Polyetenrör PE) och rördelar till:"
-   },
-   {
-    "t": "ul",
-    "items": [
-     "Vattenförsörjning.",
-     "Avloppssystem.",
-     "Kabelskyddsrör.",
-     "Rör för gruvindustrin.",
-     "Rörsystem till mudderverk med flytkroppar.",
-     "Rörsystem för hockey rinkar och snötillverkning.",
-     "Kulvert rör."
-    ]
-   },
-   {
-    "t": "p",
-    "x": "Produkterna är kvalitetssäkrade enligt PN-EN ISO 9001:2009 och PN-EN ISO 14001:2005."
-   },
-   {
-    "t": "p",
-    "x": "Vi har även tryckrör i PE100 RC-material, som är certifierat av PAS 1075, har exempelvis 17 gånger högre kravnivå än normen vad gäller motståndskraft mot långsam spricktillväxt (SCG)."
-   },
-   {
-    "t": "p",
-    "x": "Våra kunder sträcker sig från återförsäljare, grossister och större entreprenörer och industrier."
-   }
-  ],
-  "faq": []
- },
- "ent/forhojning": {
-  "intro": "Passdelar eller förhöjningsringar i betong används i första hand för att få brunnens topp eller brunnslocket till önskad höjd.",
-  "introDraft": false,
-  "blocks": [
-   {
-    "t": "p",
-    "x": "De används även som lastfördelare för brunnar och vertikala rör som inte själva kan ta upp de laster som brunnslock eller betäckningar utsätts för."
-   },
-   {
-    "t": "p",
-    "x": "Om brunnen ligger för lågt och man vill höja brunnen då används förhöjningsringar i betong."
-   },
-   {
-    "t": "p",
-    "x": "Finns även en modell av lätt brunnslock med förhöjningsring."
-   }
-  ],
-  "faq": [
-   {
-    "q": "Vad används förhöjningsringar i betong till?",
-    "a": [
-     "Förhöjningsringar används för att höja brunnen till en önskad höjd om den ligger för lågt."
-    ]
-   },
-   {
-    "q": "Vilka storlekar finns för förhöjningsringar i betong?",
-    "a": [
-     "Vi erbjuder förhöjningsringar i olika storlekar från 600 mm upp till 800 mm i diameter och höjder från 40 mm till 100 mm."
-    ]
-   },
-   {
-    "q": "Kan jag installera förhöjningsringen själv?",
-    "a": [
-     "Förhöjningsringar i betong kan installeras av de flesta med viss erfarenhet av byggarbete, men vid osäkerhet rekommenderas professionell hjälp."
-    ]
-   },
-   {
-    "q": "Är betongförhöjningsringar väderbeständiga?",
-    "a": [
-     "Ja, våra betongförhöjningsringar är tillverkade för att tåla olika väderförhållanden och är anpassade för lång hållbarhet."
-    ]
-   }
-  ]
- },
- "ent/stodmurar": {
-  "intro": "Lättmonterade stödmurar som är utvecklade för att klara kuperade markområden och stå emot tidens påverkan. Produkterna tillverkas av högkvalitativa material för lång hållbarhet.",
-  "introDraft": false,
-  "blocks": [
-   {
-    "t": "h3",
-    "x": "Stenbeklädd stödmur"
-   },
-   {
-    "t": "p",
-    "x": "Varje lösning anpassas efter kundens behov, användningsområde och omgivande miljö."
-   },
-   {
-    "t": "h3",
-    "x": "L-stöd i betong"
-   },
-   {
-    "t": "p",
-    "x": "Lättmonterade L-stöd som är utvecklade för att klara kuperade markområden och stå emot långvarig belastning. Produkterna tillverkas av högkvalitativa material för god hållbarhet."
-   },
-   {
-    "t": "p",
-    "x": "Belastning: Trafiklast 22 kN/m², vilket motsvarar en punktlast på 90 kN."
-   }
-  ],
-  "faq": []
- },
- "ent/geo": {
-  "intro": "Markgaller används för att skydda trädets rötter och hindra jorden för att bli alltför kompakt. Genom att jorden behålls ”luftigt” så får trädet lättare luft och vatten vilket underlättar för trädets välmående.",
-  "introDraft": false,
-  "blocks": [
-   {
-    "t": "h3",
-    "x": "Markgaller"
-   },
-   {
-    "t": "p",
-    "x": "Tillverkat i svart gjutjärn."
-   },
-   {
-    "t": "p",
-    "x": "Gallret är kvadratiskt och finns i måtten 1500 x 1500mm och 1400 x 1400mm med ett mitthål på 700 mm, byggs samman av fyra delar och läggs på"
-   },
-   {
-    "t": "h3",
-    "x": "Trädgropsfundament"
-   },
-   {
-    "t": "p",
-    "x": "Trädgropsfundamentet skyddar trädets rotzon och ger kantstöd mot intilliggande beläggning. Kan med fördel användas ihop med skelettjord. Fundament och galler finns i två storlekar."
-   },
-   {
-    "t": "ul",
-    "items": [
-     "Längd: 1400 x bredd: 1400 höjd: 600 mm",
-     "Längd: 1500 x bredd: 1500 höjd: 600 mm"
-    ]
-   }
-  ],
-  "faq": []
- },
- "ent/spont": {
-  "intro": "Plastspont kan användas för hållbara och vattentäta spontväggar i myrar, sjöar eller hamnar. En utmärkt produkt för att återskapa våtmarker.",
-  "introDraft": false,
-  "blocks": [
-   {
-    "t": "p",
-    "x": "Livslängd på 50 år"
-   },
-   {
-    "t": "p",
-    "x": "Plastspont är korrosions- och UV-beständig och kan vibreras, tryckas eller grävas ner. Den kan ersätta stålspont och används bland annat i hamnar, dammar, kanaler, diken och för att stabilisera slänter.",
-    "d": true
-   },
-   {
-    "t": "h3",
-    "x": "Sjöledningsvikter",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Sjöledningsvikter i betong håller rörledningar på plats på botten. Små vikter finns för rör Ø40, Ø50 och Ø63 mm och levereras med cellplaststoppning och buntband. För rördimensioner 315-800 mm finns vikter som låses med träkilar och levereras med skavskydd.",
-    "d": true
-   }
-  ],
-  "faq": []
- },
- "ent/redskap": {
+ "mark-och-anlaggning/redskap": {
   "intro": "Stedox balkdragare håller ihop träskarvar medan du fäster dem. Det extra långa spärrhandtaget gör att en person kan rikta in och montera tunga element utan extra hjälp.",
   "introDraft": true,
   "blocks": [
@@ -2755,6 +2540,327 @@
    {
     "t": "p",
     "x": "Balkdragaren sätts upp på några sekunder och ger täta skarvar utan spår efter slägga i träet.",
+    "d": true
+   }
+  ],
+  "faq": []
+ },
+ "brunnstillbehor": {
+  "intro": "Tillbehör för brunnar och säkerhet: teleskoprör och manschetter, tätningsringar och avluftningsventiler, locköppnare, fallskydd för brunnar, trumögon, stegjärn och glasfiberstegar.",
+  "introDraft": true,
+  "blocks": [
+   {
+    "t": "h3",
+    "x": "Säkerhet",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Fallskydd monteras i brunnen och trumögon i dagvattenledningens in- och utlopp för att förhindra olyckor. Stegjärn används som nedstigningshjälpmedel i brunnar.",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Ring oss på 0920-52 00 56 om du vill veta vilket tillbehör som passar din brunn.",
+    "d": true
+   }
+  ],
+  "faq": []
+ },
+ "brunnstillbehor/teleskopror": {
+  "intro": "Teleskoprör är en mångsidig komponent som används för att anpassa höjden på brunnslock och andra betäckningar. På Svenska Brunnslock erbjuder vi högkvalitativa teleskoprör som ger flexibilitet och enkel justering för dina behov.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "h3",
+    "x": "Teleskoprör: flexibla och justerbara lösningar"
+   },
+   {
+    "t": "p",
+    "x": "Här går vi igenom fördelarna med teleskoprör, våra produktalternativ och deras användning."
+   },
+   {
+    "t": "h3",
+    "x": "Fördelar med teleskoprör"
+   },
+   {
+    "t": "p",
+    "x": "Teleskoprör gör det möjligt att justera höjden på brunnslock och betäckningar för att anpassa dem till olika marknivåer och förhållanden. Detta är särskilt användbart i områden med ojämn mark eller där marknivån kan förändras över tid. Genom att använda teleskoprör från Svenska Brunnslock kan du säkerställa en perfekt passform och långvarig prestanda."
+   },
+   {
+    "t": "h3",
+    "x": "Våra produkter"
+   },
+   {
+    "t": "p",
+    "x": "Vi erbjuder teleskoprör i olika storlekar och material, inklusive stål och plast. Våra produkter är designade för att vara robusta och hållbara, vilket garanterar lång livslängd och pålitlig prestanda. Oavsett om du behöver teleskoprör för en liten brunn eller en större installation, har vi rätt lösning för dig."
+   },
+   {
+    "t": "h3",
+    "x": "Användning och installation"
+   },
+   {
+    "t": "p",
+    "x": "Teleskoprör är enkla att installera och använda. Våra produkter levereras med detaljerade installationsanvisningar för att säkerställa korrekt montering och justering. Genom att följa dessa anvisningar kan du snabbt och enkelt anpassa höjden på dina brunnslock och betäckningar för att möta dina specifika behov."
+   }
+  ],
+  "faq": []
+ },
+ "brunnstillbehor/tatning-ventiler": {
+  "intro": "Tätningsringar, avluftningsventil, hänglåsadapter och förhöjningshals för lätta brunnslock.",
+  "introDraft": true,
+  "blocks": [
+   {
+    "t": "h3",
+    "x": "Tätningsringar",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Tätningsringen tätar mellan ring och lock, mot lukt och smådjur. Den finns i storlekarna 600/750, 900/1100, 1000/1200 och 1200/1340.",
+    "d": true
+   },
+   {
+    "t": "h3",
+    "x": "Avluftningsventil, hänglåsadapter och förhöjningshals",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Avluftningsventilen monteras ovanpå locket och har justerbar höjd 100 till 700 mm. Med hänglåsadaptern låser du locket med hänglås i stället för säkerhetsmuttern. Förhöjningshalsen 600 mm förlänger brunnen och levereras med lätt låsbart lock.",
+    "d": true
+   }
+  ],
+  "faq": [
+   {
+    "q": "Vilken funktion har en avluftningsventil i ett brunnslock?",
+    "a": [
+     "En avluftningsventil förhindrar övertryck i brunnsystemet och säkerställer korrekt ventilation, dels vid toalettspolning för avloppsbrunnar."
+    ]
+   },
+   {
+    "q": "Vilka storlekar finns tillgängliga för tätningslister?",
+    "a": [
+     "Vi erbjuder tätningslister i storlekar från 600 mm upp till 1340 mm i diameter för att passa olika brunnsdimensioner."
+    ]
+   },
+   {
+    "q": "Är tätningslisterna vattentäta?",
+    "a": [
+     "Ja, våra tätningslister är vattentäta och förhindrar att smuts och vatten tränger in i brunnen."
+    ]
+   },
+   {
+    "q": "Kan jag installera en avluftningsventil själv?",
+    "a": [
+     "Installation av avluftningsventilen är enkel och kan utföras av de flesta utan professionell hjälp, men vid tveksamheter rekommenderas fackman."
+    ]
+   },
+   {
+    "q": "Finns det extra tillbehör till avluftningsventiler?",
+    "a": [
+     "Ja, vi erbjuder bland annat en hänglåsadapter som tillval för att ytterligare säkra avluftningsventilen."
+    ]
+   }
+  ]
+ },
+ "brunnstillbehor/lockoppnare": {
+  "intro": "En locköppnare är ett oumbärligt verktyg för att enkelt och säkert öppna och stänga brunnslock. På Svenska Brunnslock erbjuder vi locköppnare som är designade för att göra arbetet smidigare och säkrare.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "p",
+    "x": "Lyftnyckel, verktyg för öppning av brunnslock i gjutjärn/segjärn"
+   },
+   {
+    "t": "h3",
+    "x": "Locköppnare: enkel och säker hantering av brunnslock"
+   },
+   {
+    "t": "p",
+    "x": "Här går vi igenom fördelarna med våra produkter, de olika alternativen och deras användning."
+   },
+   {
+    "t": "h3",
+    "x": "Fördelar med locköppnare"
+   },
+   {
+    "t": "p",
+    "x": "Locköppnare gör det möjligt att enkelt och säkert hantera tunga brunnslock, vilket minskar risken för skador och underlättar underhållsarbete. De är särskilt användbara för kommuner, industrier och andra organisationer som regelbundet behöver öppna och stänga brunnslock. Genom att använda locköppnare från Svenska Brunnslock kan du effektivisera ditt arbete och förbättra säkerheten."
+   },
+   {
+    "t": "h3",
+    "x": "Våra produkter"
+   },
+   {
+    "t": "p",
+    "x": "Vi erbjuder locköppnare i olika modeller och storlekar för att passa olika typer av brunnslock. Våra produkter är tillverkade av robusta material som garanterar lång hållbarhet och pålitlig prestanda. Oavsett dina specifika behov har vi rätt locköppnare för dig."
+   },
+   {
+    "t": "h3",
+    "x": "Användning och installation"
+   },
+   {
+    "t": "p",
+    "x": "Locköppnare är enkla att använda och kräver ingen omfattande utbildning. Våra produkter levereras med tydliga instruktioner för att säkerställa korrekt användning och maximal effektivitet. Genom att följa dessa anvisningar kan du snabbt och enkelt hantera brunnslock på ett säkert och effektivt sätt."
+   }
+  ],
+  "faq": []
+ },
+ "brunnstillbehor/fallskydd": {
+  "intro": "Fallskydd i rostfritt, syrafast stål (SS 316) som monteras i brunnen för att förhindra fallolyckor. Olyckor i oskyddade brunnar drabbar i många fall barn.",
+  "introDraft": true,
+  "blocks": [
+   {
+    "t": "h3",
+    "x": "Storlekar",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Fallskydden passar betong- och plastbrunnar med innerdiameter 280-315, 350-410, 470-510, 550-610 och 950-1 100 mm. Det finns även modeller för korrugerade plastbrunnsrör med innerdiameter 315 och 425 mm, och en modell för betong- och plastkonor med innermått 600-655 mm.",
+    "d": true
+   },
+   {
+    "t": "h3",
+    "x": "Material och funktion",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Fallskydden tål aggressiva miljöer utan att rosta och uppfyller hälso- och miljökraven i BASTA. De har öppningsmöjlighet för spolning, de större modellerna även för sugning. RSK-nummer finns på respektive produkt.",
+    "d": true
+   },
+   {
+    "t": "h3",
+    "x": "Krav på skydd i brunnar",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Enligt ordningslagen från 1993 krävs en säkerhetsanordning på brunnar, med särskilt fokus på områden där barn vistas. Kravet gäller både nya och befintliga brunnar.",
+    "d": true
+   }
+  ],
+  "faq": []
+ },
+ "brunnstillbehor/trumogon": {
+  "intro": "Trumögon är galler som monteras i dagvattenledningens in- och utlopp, exempelvis i ett dike eller en trumma. De är framtagna för att förhindra drunkningsolyckor i dagvattenledningar och trummor, som i de flesta fall drabbar barn.",
+  "introDraft": true,
+  "blocks": [
+   {
+    "t": "h3",
+    "x": "Storlekar",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Trumögon finns för rör och trummor med innerdiameter 190-250, 290-310, 390-430, 470-510, 550-610, 750-900 och 950-1 100 mm. Mät rörets eller trummans innerdiameter och välj den storlek som täcker måttet.",
+    "d": true
+   },
+   {
+    "t": "h3",
+    "x": "Material",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Trumögonen tillverkas enligt Trafikverkets krav i rostfritt, syrafast stål SS 316, vilket ger hög beständighet mot korrosion. Produkterna uppfyller hälso- och miljökraven i BASTA.",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Behöver du skydd i en brunn i stället för i en ledning? Se fallskydd för brunnar i samma kategori.",
+    "d": true
+   }
+  ],
+  "faq": []
+ },
+ "brunnstillbehor/stegjarn": {
+  "intro": "Stegjärn är viktiga hjälpmedel för säker och bekväm nedstigning i kabelbrunnar och andra underjordiska strukturer. På Svenska Brunnslock erbjuder vi högkvalitativa stegjärn som är designade för att möta de strängaste säkerhetskraven.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "h3",
+    "x": "Stegjärn: säkerhet och bekvämlighet för nedstigning"
+   },
+   {
+    "t": "p",
+    "x": "Här går vi igenom fördelarna med stegjärn, våra produkter och deras användning."
+   },
+   {
+    "t": "h3",
+    "x": "Fördelar med stegjärn"
+   },
+   {
+    "t": "p",
+    "x": "Stegjärn ger ett säkert och stabilt fotfäste vid nedstigning i kabelbrunnar, vilket minskar risken för olyckor och skador. De är särskilt viktiga i djupa eller trånga brunnar där traditionella stegar inte är praktiska. Genom att använda stegjärn från Svenska Brunnslock kan du säkerställa att dina arbetare har en säker och bekväm nedstigning."
+   },
+   {
+    "t": "h3",
+    "x": "Våra produkter"
+   },
+   {
+    "t": "p",
+    "x": "Vi erbjuder stegjärn i olika storlekar och material, inklusive rostfritt stål och aluminium. Våra stegjärn är utformade för att vara hållbara och korrosionsbeständiga, vilket garanterar lång livslängd och pålitlig prestanda. Oavsett dina specifika krav har vi rätt stegjärn för dina behov."
+   },
+   {
+    "t": "h3",
+    "x": "Användning och installation"
+   },
+   {
+    "t": "p",
+    "x": "Stegjärn är enkla att installera och använda. Våra produkter kommer med detaljerade installationsanvisningar för att säkerställa korrekt montering och optimal säkerhet. Genom att följa dessa anvisningar kan du snabbt och effektivt förbättra säkerheten vid nedstigning i dina kabelbrunnar."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Vad är fördelen med att använda stegjärn i kabelbrunnar?",
+    "a": [
+     "Stegjärn ger ett säkert fotfäste vid nedstigning, vilket minskar risken för olyckor, särskilt i djupa eller trånga brunnar där vanliga stegar kan vara opraktiska."
+    ]
+   },
+   {
+    "q": "Vilka material finns stegjärn i?",
+    "a": [
+     "Våra stegjärn tillverkas i hållbart rostfritt stål och aluminium för hög korrosionsbeständighet och lång livslängd."
+    ]
+   },
+   {
+    "q": "Är stegjärn enkla att installera?",
+    "a": [
+     "Ja, stegjärnen levereras med tydliga installationsanvisningar för enkel och säker montering."
+    ]
+   },
+   {
+    "q": "Vilka storlekar finns tillgängliga för stegjärn?",
+    "a": [
+     "Vi erbjuder stegjärn i olika storlekar för att möta specifika installations behov i olika typer av brunnar."
+    ]
+   }
+  ]
+ },
+ "brunnstillbehor/glasfiberstegar": {
+  "intro": "Glasfiberstegar används vanligtvis av elektriker, eftersom stegarna är lätta att bära runt på och samtidigt inte leder elektricitet/ström.",
+  "introDraft": false,
+  "blocks": [
+   {
+    "t": "p",
+    "x": "Kan levereras med väggfäste"
+   },
+   {
+    "t": "h3",
+    "x": "Längder och väggfäste",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Glasfiberstegen finns i längderna 2 000, 2 500, 3 000 och 3 500 mm. Stegen är lätt att bära med sig och leder inte elektricitet, vilket minskar riskerna vid arbete nära strömförande installationer.",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Som tillval finns väggfästen i syrafast stål: 2 st. till stegarna på 2 000 och 2 500 mm, 3 st. till 3 000 mm och 4 st. till 3 500 mm.",
     "d": true
    }
   ],

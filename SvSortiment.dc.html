@@ -246,7 +246,7 @@ const TXT = {
   sv: { home: 'Startsida', all: 'Sortiment', crumbAria: 'Du är här', asideAria: 'Kategorier och filter', allCats: 'Alla kategorier', allIn: 'Alla', filter: 'Filtrera', close: 'Stäng', clear: 'Rensa', clearAll: 'Rensa alla', clearF: 'Rensa filtren', search: 'Sök', searchIn: (x) => 'Sök i ' + x.toLowerCase(), sorted: 'Populärast först', activeAria: 'Valda filter', img: 'Produktbild', otherSize: 'Annat mått', how: 'Så mäter du',
     guideBl: 'Osäker? Hitta rätt brunnslock', guideLu: 'Osäker? Hitta rätt lucka', guideText: 'Svara på 3 frågor, så filtrerar vi åt dig',
     count: (n) => n + (n === 1 ? ' produkt' : ' produkter'), show: (n) => 'Visa ' + n + (n === 1 ? ' produkt' : ' produkter'), more: (n) => 'Visa fler (' + n + ' till)',
-    lead: () => 'Välj en produktgrupp eller sök.', leadSub: () => 'Filtrera eller sök.', homeLead: 'Sex kategorier efter användning. Välj en kategori.',
+    lead: () => 'Välj en produktgrupp eller sök.', leadSub: () => 'Filtrera eller sök.', homeLead: 'Åtta kategorier efter produkttyp. Välj en kategori.',
     missing: (n, f) => n + (n === 1 ? ' produkt saknar uppgift om ' : ' produkter saknar uppgift om ') + f.toLowerCase() + ' och visas inte med filtret.',
     emptyH: 'Inga produkter matchar.', emptyT: 'Ta bort något filter eller sök på något annat. Du kan också ringa oss på 0920-52 00 56.',
     sizes: (n) => n + ' storlekar', sizesList: (s) => 'Storlekar: ' + s, from: 'från ', quote: 'Pris på offert', someQuote: 'Vissa storlekar på offert', incl: 'inkl. moms', exkl: 'exkl. moms', noCls: 'Klass saknas',
@@ -280,40 +280,45 @@ const GROUPS = { kannet: ['ring', 'mat', 'cls'], luukut: ['open', 'cls', 'mat'],
 const groupOf = (cat, sub) => {
   // Pääkategorian koko listaus: luokka ja materiaali (suodatin piiloutuu, jos se ei rajaa mitään)
   if (!sub && cat !== '*') return 'clsmat';
-  if (cat === 'lock') return !sub ? 'clsmat' : ['latta', 'plastbrunn', 'plast', 'betong', 'gjutjarn'].indexOf(sub) >= 0 ? 'kannet' : ['luckor', 'golv', 'sakerhet', 'kund'].indexOf(sub) >= 0 ? 'luukut' : 'none';
-  if (cat === 'el') return sub === 'kabelbrunn' ? 'kabel' : 'none';
-  if (cat === 'bygg') return sub === 'plintar' ? 'plintar' : 'none';
-  if (cat === 'trafik') return 'clsmat';
-  if (cat === 'jvg' || cat === 'ent') return 'mat';
-  return 'none';
+  // Innosearchin tuotetyyppirakenne (7.12.2026): suodatinryhmä alakategorian tuotetyypin mukaan
+  if (cat === 'brunnslock') return ['betongbrunnar', 'plastbrunnar', 'plast-och-komposit', 'lock-och-sil-gjutjarn'].indexOf(sub) >= 0 ? 'kannet' : 'clsmat';
+  if (cat === 'betonglock') return 'kannet';
+  if (cat === 'luckor') return 'luukut';
+  if (cat === 'kabelbrunnar') return ['komposit', 'betong'].indexOf(sub) >= 0 ? 'kabel' : 'mat';
+  if (cat === 'fundament') return sub === 'betongplintar' ? 'plintar' : 'none';
+  if (cat === 'brunnstillbehor' && sub === 'trumogon') return 'none';
+  return 'mat';
 };
 const PAGE = { sv: 'SvSortiment.dc.html', fi: 'FiValikoima.dc.html' }[LANG];
 const HOME = { sv: 'SvStartsida.dc.html', fi: 'FiEtusivu.dc.html' }[LANG];
 const PROD = { sv: 'SvProdukt.dc.html', fi: 'FiTuote.dc.html' }[LANG];
 const GUIDE = { sv: 'SvProduktguide.dc.html', fi: 'FiTuoteapuri.dc.html' }[LANG];
 // Apurimainos: kansien ja luukkujen näkymissä (apurit kysyvät 3 kysymystä, jokainen vastaus = yksi suodatin)
-// Kolmas taso (Ollin vaatimus, Miro 1.2): alakategorian yläkategoria saman pääkategorian sisällä. Muut alakategoriat ovat suoraan pääkategorian alla.
-const PARENT = { 'lock/golv': 'luckor', 'lock/sakerhet': 'luckor', 'lock/kund': 'luckor' };
-const GUIDE_OF = { latta: 'brunnslock', plastbrunn: 'brunnslock', plast: 'brunnslock', luckor: 'luckor', golv: 'luckor', sakerhet: 'luckor' };
+// Kolmas taso (Ollin vaatimus, Miro 1.2): alakategorian yläkategoria saman pääkategorian sisällä. Innosearchin rakenteessa (7.12.2026) ei kolmatta tasoa:
+// Luckor on oma pääkategoriansa. Taulukko jää, jos SB haluaa välitason myöhemmin.
+const PARENT = {};
+// Apuri (paneeli) pääkategorian ja alakategorian mukaan: GCAT = apurin pääkategoria
+const GCAT = { brunnslock: 'brunnslock', luckor: 'luckor' };
+const GUIDE_OF = { 'brunnslock/betongbrunnar': 'brunnslock', 'brunnslock/plastbrunnar': 'brunnslock', 'luckor/korbara': 'luckor', 'luckor/markluckor': 'luckor', 'luckor/golvluckor': 'luckor', 'luckor/inspektionsluckor': 'luckor', 'luckor/krypgrundsluckor': 'luckor', 'luckor/durkplatsluckor': 'luckor', 'luckor/sakerhetsluckor': 'luckor' };
 
 // Tuoteapuri paneelina listauksen päällä: 3 kysymystä, jokainen vastaus rajaa listaa heti (sama logiikka kuin SvProduktguide.dc.html:n apureissa).
 // Mitat: renkaan sisämitta osuu kannen välille rlo..rhi; luukun aukko ±50 mm, sama toleranssi kuin luukkuapurissa.
 const L2 = (sv, fi) => (LANG === 'fi' ? fi : sv);
 const clsAtLeast = (i, k) => k === 'A15' || (i.cls || []).some((c) => CLS_ORDER.indexOf(c) >= CLS_ORDER.indexOf(k));
 const GDEF = {
-  brunnslock: { subs: ['latta', 'plastbrunn', 'plast'], qs: [
+  brunnslock: { subs: ['betongbrunnar', 'plastbrunnar'], qs: [
     { id: 'typ', title: L2('Vilken typ av brunn har du?', 'Millainen kaivo sinulla on?'), help: L2('Svaret väljer lätta lock för betongbrunnar eller lock för plastbrunnar.', 'Vastaus valitsee kevyet kannet betonikaivoihin tai kannet muovikaivoihin.'),
-      opts: [{ v: 'betong', l: L2('Betongbrunn', 'Betonikaivo'), t: L2('Betongring eller kona', 'Betonirengas tai kartio'), test: (i) => i.sub === 'latta' },
-        { v: 'plast', l: L2('Plastbrunn', 'Muovikaivo'), t: L2('Slätt eller korrugerat plaströr', 'Sileä tai korrugoitu muoviputki'), test: (i) => i.sub !== 'latta' }] },
+      opts: [{ v: 'betong', l: L2('Betongbrunn', 'Betonikaivo'), t: L2('Betongring eller kona', 'Betonirengas tai kartio'), test: (i) => i.sub === 'betongbrunnar' },
+        { v: 'plast', l: L2('Plastbrunn', 'Muovikaivo'), t: L2('Slätt eller korrugerat plaströr', 'Sileä tai korrugoitu muoviputki'), test: (i) => i.sub === 'plastbrunnar' }] },
     { id: 'last', title: L2('Vad ska köra över locket?', 'Mitä kannen yli ajetaan?'), help: L2('Det avgör belastningsklassen.', 'Se ratkaisee kuormitusluokan.'),
       opts: [['A15', L2('Ingenting, gräs eller rabatt', 'Ei mitään, nurmikko tai kukkapenkki'), 'A15'], ['B125', L2('Personbil, uppfart', 'Henkilöauto, piha'), 'B125'], ['C250', L2('Lätt lastbil, parkering', 'Kevyt kuorma-auto, pysäköinti'), 'C250'], ['D400', L2('Tung trafik, väg', 'Raskas liikenne, tie'), 'D400']].map((r) => ({ v: r[0], l: r[1], t: r[2], test: (i) => clsAtLeast(i, r[0]) })) },
     { id: 'mm', title: L2('Hur stort är hålet i ringen?', 'Kuinka suuri renkaan aukko on?'), help: L2('Mät ringens innermått från kant till kant.', 'Mittaa renkaan sisämitta reunasta reunaan.'),
       sizes: (A) => (A.typ === 'plast' ? [315, 400, 600] : [600, 800, 900, 1000]), test: (i, v) => i.rlo != null && v >= i.rlo && v <= (i.rhi != null ? i.rhi : i.rlo), chip: (v) => L2('Ring ', 'Rengas ') + v + ' mm' } ] },
-  luckor: { subs: ['luckor', 'golv', 'sakerhet'], qs: [
+  luckor: { subs: ['korbara', 'markluckor', 'golvluckor', 'inspektionsluckor', 'krypgrundsluckor', 'durkplatsluckor', 'sakerhetsluckor'], qs: [
     { id: 'plats', title: L2('Var ska luckan sitta?', 'Mihin luukku tulee?'), help: L2('Svaret väljer produktgrupp.', 'Vastaus valitsee tuoteryhmän.'),
-      opts: [{ v: 'mark', l: L2('Utomhus i mark', 'Ulos maahan'), t: L2('Gård, väg, brunn eller grönyta', 'Piha, tie, kaivo tai viheralue'), test: (i) => i.sub === 'luckor' },
-        { v: 'golv', l: L2('Golv, vägg eller krypgrund', 'Lattia, seinä tai ryömintätila'), t: L2('Inspektions- och golvluckor', 'Tarkastus- ja lattialuukut'), test: (i) => i.sub === 'golv' },
-        { v: 'sakerhet', l: L2('Säkerhet och utrymning', 'Turva ja poistuminen'), t: L2('Evakueringslucka', 'Evakuointiluukku'), test: (i) => i.sub === 'sakerhet' }] },
+      opts: [{ v: 'mark', l: L2('Utomhus i mark', 'Ulos maahan'), t: L2('Gård, väg, brunn eller grönyta', 'Piha, tie, kaivo tai viheralue'), test: (i) => ['korbara', 'markluckor'].indexOf(i.sub) >= 0 },
+        { v: 'golv', l: L2('Golv, vägg eller krypgrund', 'Lattia, seinä tai ryömintätila'), t: L2('Inspektions- och golvluckor', 'Tarkastus- ja lattialuukut'), test: (i) => ['golvluckor', 'inspektionsluckor', 'krypgrundsluckor', 'durkplatsluckor'].indexOf(i.sub) >= 0 },
+        { v: 'sakerhet', l: L2('Säkerhet och utrymning', 'Turva ja poistuminen'), t: L2('Evakueringslucka', 'Evakuointiluukku'), test: (i) => i.sub === 'sakerhetsluckor' }] },
     { id: 'last', title: L2('Vad ska passera över luckan?', 'Mitä luukun yli kulkee?'), help: L2('Välj det tyngsta som kan hamna på luckan.', 'Valitse raskain, mitä luukun päälle voi tulla.'),
       opts: [['A15', L2('Bara personer', 'Vain ihmisiä'), 'A15'], ['B125', L2('Personbil', 'Henkilöauto'), 'B125'], ['C250', L2('Lastbil, gata', 'Kuorma-auto, katu'), 'C250'], ['E600', L2('Truck, industri', 'Trukki, teollisuus'), 'E600'], ['F900', L2('Hamn, flygplats', 'Satama, lentokenttä'), 'F900']].map((r) => ({ v: r[0], l: r[1], t: r[2], test: (i) => clsAtLeast(i, r[0]) })) },
     { id: 'mm', title: L2('Hur stor är öppningen?', 'Kuinka suuri aukko on?'), help: L2('Fyrkantig öppning, sidans längd. Vi visar luckor inom ±50 mm.', 'Neliön muotoinen aukko, sivun pituus. Näytämme luukut ±50 mm:n sisällä.'),
@@ -336,7 +341,7 @@ class Component extends DCLogic {
       const b = parseInt(qp.get('b'), 10), l = parseInt(qp.get('l'), 10); if (b || l) f.open = { other: true, w: b ? String(b) : '', l: l ? String(l) : '' };
     } catch (e) {}
     this.state = { kat: kat, sub: sub, vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl'), q: q0, f: f, other: f.open ? { open: true } : {}, fOpen: false, limit: 24, pick: {} };
-    // Canvas: preset-prop (esim. "kat=lock&gpanel=brunnslock&gs=1") avaa kategorian apuripaneelin valmiiksi tiettyyn vaiheeseen
+    // Canvas: preset-prop (esim. "kat=brunnslock&gpanel=brunnslock&gs=1") avaa kategorian apuripaneelin valmiiksi tiettyyn vaiheeseen
     try {
       const pp = new URLSearchParams(this.props && this.props.preset ? this.props.preset : '');
       const gp = pp.get('gpanel');
@@ -344,16 +349,16 @@ class Component extends DCLogic {
         const gs = Math.max(0, Math.min(GDEF[gp].qs.length - 1, parseInt(pp.get('gs'), 10) || 0));
         const DEMO = { brunnslock: { typ: 'betong', last: 'B125' }, luckor: { plats: 'mark', last: 'B125' } };
         const gA = {}; GDEF[gp].qs.slice(0, gs).forEach((q) => { if (DEMO[gp][q.id] != null) gA[q.id] = DEMO[gp][q.id]; });
-        Object.assign(this.state, { kat: 'lock', sub: '', gId: gp, gA: gA, gStep: gs, gOpen: true });
+        Object.assign(this.state, { kat: GCAT[gp], sub: '', gId: gp, gA: gA, gStep: gs, gOpen: true });
       }
     } catch (e) {}
   }
   renderVals() {
     const S = this.state, T = TXT[LANG], li = LANG === 'fi' ? 1 : 0;
     const C = (typeof window !== 'undefined' && window.SB_CATALOG) || { cats: [], fams: {}, items: [] };
-    // Kategorialaatan kuva (canvaksen TILE_IMG): canvaksen valitsemat tuotteet kategorioille lock ja bygg, muille kategorian myydyin
+    // Kategorialaatan kuva (canvaksen TILE_IMG): canvaksen valitsemat tuotteet kategorioille brunnslock ja fundament, muille kategorian myydyin
     // tuote, jolla on kaupan kuva (SB_IMG). Ei kuvaa = kirjaston kuvapaikka (noImg).
-    const TILE_PICK = { lock: '1266', bygg: '12787' };
+    const TILE_PICK = { brunnslock: '1266', fundament: '12787' };
     const tileImg = (cat) => { const IM = (typeof window !== 'undefined' && window.SB_IMG) || {}; const its = C.items.filter((i) => i.cat === cat && IM[i.id]);
       const it = its.filter((i) => i.id === TILE_PICK[cat])[0] || its.slice().sort((x, y) => (y.sold || 0) - (x.sold || 0))[0]; return it ? { img: IM[it.id], n: it.n } : null; };
     // Yläpalkin haku (?q=): hakutulokset koko valikoimasta nimen ja artikelnumeron mukaan
@@ -367,19 +372,21 @@ class Component extends DCLogic {
     const base = { cart: 0, vat: S.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); }, t: T };
     // kortit: yksi kortti per kokoperhe
     const cardsOf = (items) => { const m = {}, out = []; items.forEach((it) => { const k = it.fam || ('p' + it.id); if (!m[k]) { m[k] = { key: k, fam: it.fam, items: [] }; out.push(m[k]); } m[k].items.push(it); }); return out; };
-    const catItems = (k) => (k === '*' ? C.items : C.items.filter((i) => i.cat === k));
+    // Toissijainen kategoria (Innosearch: Brunnslock i plast & komposit): tuotteella on yksi ensisijainen kategoria (cat, sub), ja sec listaa muut (kat/sub)
+    const inSec = (i, k, s) => (i.sec || []).some((x) => x === k + '/' + s || (!s && x.split('/')[0] === k));
+    const catItems = (k) => (k === '*' ? C.items : C.items.filter((i) => i.cat === k || inSec(i, k, '')));
     if (!cat) {
       if (typeof document !== 'undefined') document.title = T.all;
       return Object.assign(base, { isHome: true, isCat: false, title: T.all, lead: T.homeLead, crumbs: [{ label: T.home, href: HOME }],
-        home: C.cats.map((c) => { const n = cardsOf(catItems(c.id)).length; const ti = tileImg(c.id); return { img: ti ? ti.img : '', imgAlt: ti ? ti.n : '', hasImg: !!ti, noImg: !ti, label: c[LANG], href: href(c.id), count: T.count(n), subs: c.subs.filter((s) => C.items.some((i) => i.cat === c.id && i.sub === s.id)).map((s) => s[LANG]).join(' · ') }; }) });
+        home: C.cats.map((c) => { const n = cardsOf(catItems(c.id)).length; const ti = tileImg(c.id); return { img: ti ? ti.img : '', imgAlt: ti ? ti.n : '', hasImg: !!ti, noImg: !ti, label: c[LANG], href: href(c.id), count: T.count(n), subs: c.subs.filter((s) => C.items.some((i) => (i.cat === c.id && i.sub === s.id) || inSec(i, c.id, s.id))).map((s) => s[LANG]).join(' · ') }; }) });
     }
     const group = groupOf(cat.id, sub), FIDS = GROUPS[group];
-    const GA = S.gId && cat.id === 'lock' && !sub ? S.gA || {} : null;
+    const GA = S.gId && cat.id === GCAT[S.gId] && !sub ? S.gA || {} : null;
     // Hierarkia: yläkategoria näyttää kaikkien jälkeläistensä tuotteet
     const par = (sid) => PARENT[cat.id + '/' + sid] || '';
     const kidsOf = (sid) => cat.subs.filter((s) => par(s.id) === sid);
     const desc = (sid) => [sid].concat(kidsOf(sid).map((s) => s.id));
-    const inSub = (i, sid) => !sid || desc(sid).indexOf(i.sub) >= 0;
+    const inSub = (i, sid) => !sid || (i.cat === cat.id && desc(sid).indexOf(i.sub) >= 0) || desc(sid).some((d) => inSec(i, cat.id, d));
     const scopeAll = catItems(cat.id).filter((i) => inSub(i, sub)).filter(GA ? gPass(S.gId, GA) : () => true);
     const ql = S.q.trim().toLowerCase();
     // Jokaisen hakusanan on löydyttävä nimestä tai artikelnumerosta
@@ -577,11 +584,11 @@ class Component extends DCLogic {
       });
     }
     const nAll = famCount(scopeAll);
-    const gId = cat.id === 'lock' ? GUIDE_OF[sub] || (sub ? '' : 'brunnslock') : '';
+    const gId = sub ? GUIDE_OF[cat.id + '/' + sub] || '' : GCAT[cat.id] || '';
     return Object.assign(base, {
       isHome: false, isCat: true, title: title, catLabel: cat[LANG],
       hasGuide: !!gId, guideHref: GUIDE + '?g=' + gId,
-      openGuide: (e) => { if (e && e.preventDefault) e.preventDefault(); try { history.replaceState(null, '', href('lock', '')); } catch (er) {} this.setState({ kat: 'lock', sub: '', f: {}, other: {}, q: '', limit: 24, gId: gId, gA: {}, gStep: 0, gOpen: true }); },
+      openGuide: (e) => { if (e && e.preventDefault) e.preventDefault(); try { history.replaceState(null, '', href(GCAT[gId], '')); } catch (er) {} this.setState({ kat: GCAT[gId], sub: '', f: {}, other: {}, q: '', limit: 24, gId: gId, gA: {}, gStep: 0, gOpen: true }); },
       gOpen: !!(S.gOpen && GA), g: (() => {
         if (!S.gOpen || !GA) return {};
         const D = GDEF[S.gId], st = S.gStep || 0, q = D.qs[st];

@@ -55,8 +55,8 @@ a{color:#111111}a:hover{color:#474747}
 <sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}">
 <div id="mega-sv" style="border-top: 1px solid #e2e2e0; background: #ffffff; box-shadow: 0 12px 24px rgba(0,0,0,0.08)">
 <div style="max-width: 1240px; margin: 0 auto; padding: 28px 24px 32px; display: flex; flex-direction: column; gap: 24px">
-<div class="m-mega" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px">
-<sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
+<div class="m-mega" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 24px">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
 <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
 <a href="{{ c.href }}" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 16px; line-height: 1.3; text-decoration: none; color: #111111; padding: 4px 0 8px">{{ c.title }}</a>
 <sc-for list="{{ c.subs }}" as="s" hint-placeholder-count="6">
@@ -90,14 +90,18 @@ class Component extends DCLogic {
     // Alakategoriat avautuvat yleiselle kategoriasivulle (SvSortiment.dc.html?kat=&sub=). Vanha Lätta brunnslock -sivu ohjaa samaan näkymään.
     const K = (kat, ids) => (a) => a.map((x, i) => ({ label: x, href: ids[i] ? 'SvSortiment.dc.html?kat=' + kat + '&sub=' + ids[i] : 'SvSortiment.dc.html?kat=' + kat }));
 
+    // <sb-cats> generoitu: python3 tools/build-catalog.py (tools/innosearch). Älä muokkaa käsin.
     const cats = [
-      { title: 'Brunnslock och luckor', href: 'SvSortiment.dc.html?kat=lock', subs: K('lock', ['latta', 'plastbrunn', 'plast', 'betong', 'gjutjarn', 'luckor', 'golv', 'sakerhet', 'kund', 'tillbehor'])(['Lätta brunnslock', 'Lätta lock för plastbrunnar', 'Brunnslock i plast', 'Betonglock', 'Lock och sil i gjutjärn', 'Luckor', 'Golv- och krypgrundsluckor', 'Säkerhets- och evakueringsluckor', 'Kundanpassade luckor', 'Locköppnare och tillbehör']) },
-      { title: 'Elinfrastruktur', href: 'SvSortiment.dc.html?kat=el', subs: K('el', ['kabelbrunn', 'skarv', 'rannor', 'skyddsror', 'flerfack', '', ''])(['Kabelbrunnar', 'Skarv- och optobrunnar', 'Kabelrännor', 'Kabelskyddsrör', 'Flerfackskanaler', 'Plattform för kabelskåp', 'Märkskyltar']) },
-      { title: 'Järnväg', href: 'SvSortiment.dc.html?kat=jvg', subs: K('jvg', ['lock', 'fundament', 'planering', 'stegjarn', 'profiler', 'grod'])(['Kabelbrunnslock i aluminium och durkplåt', 'Betongfundament och stolprör', 'Planeringslåda för makadam', 'Stegjärn och nedstigning', 'Profiler', 'Grod- och kräldjursevakuering']) },
-      { title: 'Entreprenad och mark', href: 'SvSortiment.dc.html?kat=ent', subs: K('ent', ['brunnar', 'pump', 'avskiljare', 'tankar', 'tryckror', 'forhojning', 'stodmurar', 'geo'])(['Brunnar för vatten och avlopp', 'Pumpar och pumphus', 'Fett- och oljeavskiljare', 'Glasfibertankar', 'Tryckrör', 'Förhöjningsringar', 'Stödmurar', 'Geotextiler och markgaller']) },
-      { title: 'Bygg', href: 'SvSortiment.dc.html?kat=bygg', subs: K('bygg', ['plintar', 'stolp', 'markskruv', 'stegar', 'fallskydd'])(['Betongplintar', 'Stolpfundament och stolpskor', 'Markskruvar', 'Glasfiberstegar', 'Fallskydd']) },
-      { title: 'Trafik', href: 'SvSortiment.dc.html?kat=trafik', subs: K('trafik', ['gjutjarn', 'flyg', '', 'trumogon', 'stolpar', ''])(['Gjutjärnsbetäckningar och gatugods', 'Betäckningar för flygplatser och hamnar', 'Kanalgaller', 'Trumögon', 'Stolpar för bullerskärmar', 'Fundament för 60 mm rör']) }
+      { title: "Brunnslock", href: 'SvSortiment.dc.html?kat=brunnslock', subs: K('brunnslock', ["betongbrunnar", "plastbrunnar", "plast-och-komposit", "korbara-betackningar", "tunga-betackningar", "kanalgaller", "lock-och-sil-gjutjarn"])(["Brunnslock för betongbrunnar", "Brunnslock för plastbrunnar", "Brunnslock i plast & komposit", "Körbara betäckningar (B125 till D400)", "Tunga betäckningar E600 till F900", "Kanalgaller", "Lock & sil i gjutjärn (reservdelar)"]) },
+      { title: "Betonglock", href: 'SvSortiment.dc.html?kat=betonglock', subs: K('betonglock', ["ej-korbara", "korbara", "med-lucka", "gardspump", "betongringar", "forhojningsringar"])(["Ej körbara betonglock", "Körbara betonglock", "Betonglock med lucka", "Betonglock till gårdspump", "Betongringar & brunnsringar", "Förhöjningsringar & passdelar"]) },
+      { title: "Luckor", href: 'SvSortiment.dc.html?kat=luckor', subs: K('luckor', ["korbara", "markluckor", "inspektionsluckor", "golvluckor", "krypgrundsluckor", "sakerhetsluckor", "durkplatsluckor", "kundanpassade"])(["Körbara luckor", "Markluckor (plana & överfalsade)", "Inspektionsluckor", "Golvluckor", "Krypgrundsluckor", "Säkerhets- & evakueringsluckor", "Durkplåtsluckor", "Kundanpassade luckor"]) },
+      { title: "Kabelbrunnar", href: 'SvSortiment.dc.html?kat=kabelbrunnar', subs: K('kabelbrunnar', ["komposit", "betong", "lock", "kabelskyddsror", "kabelrannor", "tillbehor", "jarnvag-stallverk"])(["Kabelbrunnar i komposit", "Kabelbrunnar i betong", "Lock till kabelbrunnar", "Kabelskyddsrör", "Kabelrännor", "Tillbehör till kabelbrunnar", "Järnväg & ställverk"]) },
+      { title: "Fundament", href: 'SvSortiment.dc.html?kat=fundament', subs: K('fundament', ["betongplintar", "markskruvar", "stolpfundament", "stolpskor-beslag", "stolpar"])(["Betongplintar", "Markskruvar", "Stolpfundament", "Stolpskor & beslag", "Stolpar & stolprör"]) },
+      { title: "Vatten & avlopp", href: 'SvSortiment.dc.html?kat=vatten-och-avlopp', subs: K('vatten-och-avlopp', ["dagvattenbrunnar", "vattenmatarbrunnar", "bevattningsbrunnar", "pumpar", "pumphus", "fett-och-oljeavskiljare", "tankar", "pe-ror", "sjoledningsvikter"])(["Dagvattenbrunnar", "Vattenmätarbrunnar", "Bevattningsbrunnar", "Pumpar & pumpbrunnar", "Brunnsöverbyggnad & pumphus", "Fett- & oljeavskiljare", "Tankar & minireningsverk", "Tryckrör & PE-rör", "Sjöledningsvikter"]) },
+      { title: "Mark & anläggning", href: 'SvSortiment.dc.html?kat=mark-och-anlaggning', subs: K('mark-och-anlaggning', ["stodmurar", "geotextil", "plastspont", "markgaller-tradskydd", "grodevakuering", "redskap"])(["Stödmurar & L-stöd", "Geotextil & markförstärkning", "Plastspont", "Markgaller & trädskydd", "Grod- & kräldjursevakuering", "Redskap för hjullastare & grävmaskin"]) },
+      { title: "Tillbehör", href: 'SvSortiment.dc.html?kat=brunnstillbehor', subs: K('brunnstillbehor', ["teleskopror", "tatning-ventiler", "lockoppnare", "fallskydd", "trumogon", "stegjarn", "glasfiberstegar"])(["Teleskoprör & manschetter", "Tätningslister & avluftningsventiler", "Locköppnare", "Fallskydd för brunnar", "Trumögon", "Stegjärn & nedstigning", "Glasfiberstegar"]) }
     ];
+    // </sb-cats>
     const PAIRS = [['FiEtusivu', 'SvStartsida'], ['FiKategoria', 'SvKategori'], ['FiTuote', 'SvProdukt'], ['FiOstoskori', 'SvVarukorg'], ['FiKassa', 'SvKassa'], ['FiKiitos', 'SvTack'], ['FiTarjous', 'SvOffert'], ['FiTuoteapuri', 'SvProduktguide'], ['FiValikoima', 'SvSortiment']];
     // Tuotesivun koko näkyy osoitteessa kaupan slugina (/butik/...), joten kielilinkki päätellään siitä
     // Tuotesivun osoite on kaupan slug (/butik/...), joten kielilinkki vie saman tuotteen toiselle kielelle
