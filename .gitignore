@@ -4,3 +4,4 @@ tools/sheet/*.json
 
 # Innosearchin (Emelie) Sheet-vienti: generaattorin lähde, ei julkiseen repoon
 tools/innosearch/*.json
+tools/__pycache__/

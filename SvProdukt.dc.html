@@ -298,7 +298,7 @@ body{font-variant-numeric:tabular-nums}
 <summary style="cursor: pointer; min-height: 64px; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111">{{ t.techH }}</h2><span aria-hidden="true" style="font-size: 26px">+</span></summary>
 <div role="table" style="display: grid; grid-template-columns: minmax(0, 45%) minmax(0, 1fr); font-size: 15px; margin-bottom: 32px">
 <sc-for list="{{ tech }}" as="r" hint-placeholder-count="6">
-<div role="row" style="display: contents"><span role="rowheader" style="font-weight: 500; color: #474747; padding: 10px 12px 10px 0; border-bottom: 1px solid #e2e2e0">{{ r.k }}</span><span role="cell" style="padding: 10px 0; border-bottom: 1px solid #e2e2e0">{{ r.v }}</span></div>
+<div role="row" style="display: contents"><span role="rowheader" style="font-weight: 500; color: #474747; padding: 10px 12px 10px 0; border-bottom: 1px solid #e2e2e0">{{ r.k }}</span><span role="cell" style="padding: 10px 0; border-bottom: 1px solid #e2e2e0">{{ r.v }} <small style="color: #5c5c5c; margin-left: 6px">{{ r.s }}</small></span></div>
 </sc-for>
 </div>
 </details>
@@ -670,8 +670,8 @@ class Component extends DCLogic {
       if (r.length === 3) v = r[0] === 105 ? T.range(r[1], r[2]) : r[1] + ' × ' + r[2] + u;
       else v = tv(r[1]) + (u && /^[\d.,]+$/.test(r[1]) ? u.replace('.', ',') : '');
       if (r[0] === 94 || r[0] === 90) v = String(r[1]).replace('.', ',') + u;
-      return { k: COL[r[0]][li], v: v };
-    });
+      return { k: COL[r[0]][li], v: v, s: '' };
+    }).concat((D.x || []).map((r) => ({ k: r[0], v: r[1], s: (li ? 'Lähde: ' : 'Källa: ') + r[2] })));  // D.x = PDF-data (tools/pdf-data.json), vain tyhjän kentän täyttö
     // dokumentit (T)
     // Saman tyypin useampi dokumentti: numeroidaan (Datablad 1, Datablad 2), ja tiedostonimi näkyy
     const docN = {}; (D.doc || []).forEach((d) => { docN[d[0]] = (docN[d[0]] || 0) + 1; });

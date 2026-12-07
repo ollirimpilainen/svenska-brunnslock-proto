@@ -312,6 +312,90 @@ SECTIONS = {'kannet': range(103, 121, 2), 'luukut': range(121, 143, 2), 'kabel':
 GLOBAL = [60, 64, 66, 68, 70, 74, 86, 88, 90, 92, 94, 96, 98]
 PAIRS = {105: 107, 125: 127, 129: 131, 145: 147, 163: 165, 171: 173, 175: 177}
 PAIRED = set(PAIRS.values())
+
+# ---------- PDF-data (tools/pdf-data.json, python3 tools/pdf_merge.py) ----------
+# Vanhan kaupan PDF:ien (datablad, ritning, montering, toimittajan kortit) tekninen data HTML-tekstinä tuotesivun Teknisk data -taulukkoon.
+# Säännöt: Sheetin ja masterin arvo voittaa, PDF täyttää vain tyhjän kentän. Ristiriidat eivät mene sivulle, vaan tools/pdf-RAPORTTI.md:hen.
+# Matala varmuus (low) ei mene sivulle. Rikkinäisiä PDF-linkkejä (404) ei näytetä Dokument-osiossa.
+_PDFP = _os.path.join(_os.path.dirname(__file__), 'pdf-data.json')
+PDF = json.load(open(_PDFP, encoding='utf-8')) if _os.path.exists(_PDFP) else {}
+PDFP, PDFSRC, PDFBROKEN = PDF.get('products', {}), PDF.get('sources', {}), {b['url'] for b in PDF.get('broken', [])}
+# PDF-avain -> masterin sarakkeet (täytetty kenttä estää PDF:n täyttämästä) ja Sheetin otsikko
+KEYCOLS = {'material': [92], 'standard': [96], 'belastningsklass': [88], 'vikt_kg': [94], 'antal_per_pall': [74], 'rsk': [70], 'justeringsman': [141], 'brandklass': [139],
+           'farg': [191], 'volym_l': [193], 'hojd_mm': [149, 161, 179], 'langd_mm': [187, 199], 'diameter_mm': [185], 'invandigt_matt': [145], 'utvandigt_matt': [129, 175, 109],
+           'fri_oppning': [125, 171], 'tryckklass': [189]}
+KEYSHEET = {'material': 'Material', 'belastningsklass': 'Belastningsklass', 'vikt_kg': 'Vikt kg/st', 'antal_per_pall': 'Antal per pall', 'hojd_mm': 'Höjd mm', 'volym_l': 'Volym liter'}
+XCOLS = {'Genomströmningsarea': [181]}
+MAT_SV = {'Concrete': 'betong', 'Cast iron': 'gjutjärn', 'Galvanised steel': 'varmförzinkat stål', 'Plastic': 'plast', 'Composite': 'komposit', 'Glass fibre': 'glasfiber',
+          'Stainless steel': 'rostfritt stål', 'Aluminium': 'aluminium', 'Steel': 'stål'}
+DOC_SV = {'datablad': 'datablad', 'ritning': 'ritning', 'montering': 'monteringsanvisning', 'katalog': 'katalog', 'certifikat': 'certifikat'}
+def _nums(v): return [float(x.replace(',', '.')) for x in re.findall(r'\d+(?:[.,]\d+)?', str(v))]
+def _matcat(v):
+    v = str(v).lower(); c = set()
+    if 'järn' in v or 'iron' in v: c.add('iron')
+    if re.search(r'stål|steel|\bs\d{3}', v): c.add('steel')
+    if 'betong' in v or 'concrete' in v: c.add('concrete')
+    if re.search(r'plast|\bp[ep]\b|pvc|pur|hdpe|polyeten|polymer', v): c.add('plastic')
+    if re.search(r'komposit|composite|grp|glasfiber|frp', v): c.add('composite')
+    if 'alumin' in v: c.add('alu')
+    return c or {v.strip()}
+def _agree(k, a, b):
+    """Samaa mieltä? a = PDF-arvo, b = masterin tai Sheetin arvo."""
+    if k == 'material': return bool(_matcat(a) & _matcat(b))
+    if k == 'belastningsklass':
+        x, y = set(re.findall(r'[A-F]\d+', str(a).upper())), set(re.findall(r'[A-F]\d+', str(b).upper()))
+        return not x or not y or x <= y or y <= x
+    if k == 'standard':
+        x, y = set(re.findall(r'\d{3,}', str(a))), set(re.findall(r'\d{3,}', str(b)))
+        return (x & y) if x and y else re.sub(r'\W', '', str(a).lower()) == re.sub(r'\W', '', str(b).lower())
+    if k == 'rsk': return re.sub(r'\D', '', str(a)) in re.sub(r'\D', '', str(b)) or re.sub(r'\D', '', str(b)) in re.sub(r'\D', '', str(a))
+    na_, nb_ = _nums(a), _nums(b)
+    if k == 'tryckklass' and len(na_) >= 2 and nb_: return any(min(na_) <= x <= max(na_) for x in nb_)
+    if k == 'langd_mm' and nb_ and nb_[0] < 100: nb_ = [nb_[0] * 1000]  # masterin Längd on metreinä
+    if k in ('vikt_kg', 'antal_per_pall', 'volym_l', 'hojd_mm', 'langd_mm', 'diameter_mm') and na_ and nb_:
+        return abs(na_[0] - nb_[0]) <= max(0.02 * abs(nb_[0]), 0.5 if k == 'vikt_kg' else 0)
+    if na_ and nb_ and k in ('invandigt_matt', 'utvandigt_matt', 'fri_oppning', 'justeringsman'):
+        return set(nb_) <= set(na_) or set(na_) <= set(nb_) or sorted(na_) == sorted(nb_)
+    return re.sub(r'[\s,.]', '', str(a).lower()) == re.sub(r'[\s,.]', '', str(b).lower())
+def _show(a):
+    v, u = str(a['v']), a.get('u') or ''
+    if u == 'kg' or a['k'] == 'vikt_kg': v = v.replace('.', ',')
+    if u and not re.search(r'[A-Za-zåäö]{2,}', v) and not v.endswith(u): v += ' ' + u
+    return v[0].upper() + v[1:] if v and v[0].isalpha() and a['k'] in ('material', 'farg', 'ytbehandling') else v
+PDFLOG = dict(conflicts=[], low=[], shown=Counter(), withdata=set(), broken=[], nodata=[], filled=Counter())
+def pdf_rows(r, pid, name):
+    """PDF:n arvot, jotka täyttävät tyhjän kentän. Palauttaa [[otsikko, arvo, lähde]]."""
+    rows_out, order = [], list(LABEL_PDF)
+    attrs = sorted((PDFP.get(pid) or {}).get('attrs', []), key=lambda a: (order.index(a['k']) if a['k'] in order else 99, a.get('label', '')))
+    for a in attrs:
+        k = a['k']; label = a.get('label') if k == 'x' else LABEL_PDF[k]
+        src = PDFSRC.get(a['src'], {})
+        if a.get('c') == 'low': PDFLOG['low'].append((pid, name, label, _show(a), a['src'])); continue
+        cols = XCOLS.get(label, []) if k == 'x' else KEYCOLS.get(k, [])
+        mval, mver = None, False
+        for c in cols:
+            if g(r, c) is not None:
+                v = g(r, c) if c not in PAIRS or g(r, PAIRS[c]) is None else g(r, c) + ' ' + g(r, PAIRS[c])
+                if k == 'material': v = MAT_SV.get(v, v)
+                mval = v + (' m' if k == 'langd_mm' and re.fullmatch(r'[\d.,]+', str(v)) and float(str(v).replace(',', '.')) < 100 else ''); mver = 'NEEDS HUMAN CHECK' not in str(r.get(c + 1) or ''); break
+        sh = SHEET.get(pid, {}).get(KEYSHEET.get(k, '#'), '') if k != 'x' else ''
+        sv = None if _blank(sh) or _na(sh) else str(sh).strip()
+        if k == 'x': pass
+        show = False
+        if mver: other = ('master', mval); conflict = not _agree(k, a['v'], mval)
+        elif sv is not None: other = ('Sheet', sv); conflict = not _agree(k, a['v'], sv); show = not conflict
+        elif mval is not None: other = ('master (NEEDS HUMAN CHECK)', mval); conflict = not _agree(k, a['v'], mval); show = not conflict
+        else: other = None; conflict = False; show = True
+        if conflict:
+            PDFLOG['conflicts'].append(dict(id=pid, name=name, label=label, pdf=_show(a), other=other, src=a['src'], url=src.get('url', ''), c=a.get('c')))
+            continue
+        if not show: continue
+        rows_out.append([label, _show(a), DOC_SV.get(src.get('doc'), 'dokument')])
+        PDFLOG['shown'][k if k != 'x' else label] += 1
+        if other is None: PDFLOG['filled'][k if k != 'x' else label] += 1
+    if rows_out: PDFLOG['withdata'].add(pid)
+    return rows_out
+from pdf_merge_labels import LABEL as LABEL_PDF
 prod = {}
 for r in P:
     pid = g(r, 0); st = store.get(pid, {})
@@ -324,9 +408,13 @@ for r in P:
         if c in PAIRS and ok(PAIRS[c]): tech.append([c, g(r, c), g(r, PAIRS[c])])
         else: tech.append([c, g(r, c)])
     # Useampi " | "-eroteltu osoite samassa solussa: jokainen omaksi linkikseen
-    docs = [[k, u.strip()] for k, c in (('datablad', 76), ('ritning', 78), ('montering', 80), ('certifikat', 82), ('epd', 84)) if g(r, c) for u in str(g(r, c)).split(' | ') if u.strip().startswith('http')]
+    docs = [[k, u.strip()] for k, c in (('datablad', 76), ('ritning', 78), ('montering', 80), ('certifikat', 82), ('epd', 84)) if g(r, c) for u in str(g(r, c)).split(' | ') if u.strip().startswith('http') and u.strip() not in PDFBROKEN]
+    for k, c in (('datablad', 76), ('ritning', 78), ('montering', 80)):
+        for u in (str(g(r, c)).split(' | ') if g(r, c) else []):
+            if u.strip() in PDFBROKEN: PDFLOG['broken'].append((pid, g(r, 1), k, u.strip()))
+    xrows = pdf_rows(r, pid, g(r, 1))
     imgs = [i.get('src') for i in st.get('images', []) if i.get('src')][:6]
-    prod[pid] = {k: v for k, v in dict(s=paras(st.get('short_description')), d=paras(st.get('description')), img=imgs, doc=docs, t=tech).items() if v}
+    prod[pid] = {k: v for k, v in dict(s=paras(st.get('short_description')), d=paras(st.get('description')), img=imgs, doc=docs, t=tech, x=xrows).items() if v}
 # Valmistajan luonnoskuvat (Bilder (utkast)): Ollin päätös 4.12., SB:n oma kuva voittaa. Valmistajan kuva vain
 # tuotteelle, jolla ei ole omaa kuvaa; lähde näytetään kuvan alla (support.js, SB_IMG_DRAFT).
 DRAFT = {}
@@ -340,6 +428,40 @@ for pid, rows in BILDER.items():
 pout = 'window.SB_PRODUCT = ' + json.dumps(prod, ensure_ascii=False, separators=(',', ':')) + ';\n'
 open(os.path.join(_HERE, '../catalog-product.js'), 'w').write('// Tuotesivun data: lyhyt kuvaus ja kuvaus (nykyinen kauppa, Store API 25.11.2026), kuvat, dokumentit (tuotedata-master) ja tekninen data.\n// Generoitu: python3 tools/build-catalog.py. Älä muokkaa käsin.\n' + pout)
 print('product data', round(len(pout) / 1024), 'kB, store matches', sum(1 for r in P if g(r, 0) in store))
+
+# ---------- PDF-datan raportti (tools/pdf-RAPORTTI.md) ----------
+_dp = {i['id']: i for i in items}
+_pdfprod = {pid for pid in PDFP if pid in prod}
+_linked = {pid for pid in prod if any(d[0] in ('datablad', 'ritning', 'montering') for d in prod[pid].get('doc', []))}
+_nm = lambda pid: (_dp.get(pid) or {}).get('n') or next((g(r, 1) for r in P if g(r, 0) == pid), '')
+Rr = ['# PDF-data tuotesivuilla (generoitu: python3 tools/build-catalog.py, lähde tools/pdf-data.json)', '',
+      'Vanhan kaupan PDF:ien tekninen data Teknisk data -taulukossa. Sheetin ja masterin arvo voittaa, PDF täyttää vain tyhjän kentän. Masteriin ja Sheetiin ei ole kirjoitettu.', '',
+      '## Kattavuus', '',
+      '- siirrettäviä tuotteita: %d' % len(P),
+      '- PDF-osoitteita masterissa: %d (luettu tekstinä %d, rikki %d, skannattu kuva %d, ei haettu %d)' % tuple(PDF.get('coverage', {}).get(k, 0) for k in ('pdf_urls', 'text', 'broken', 'scanned', 'notfetched')),
+      '- masterin tuotteita, joilla on PDF-linkki missä tahansa sarakkeessa (28, 30, 76, 78, 80): %d, joista luettavaa tekstiä %d' % (PDF.get('coverage', {}).get('products_with_pdf_link', 0), PDF.get('coverage', {}).get('products_with_readable_text', 0)),
+      '- tuotteita, joilla on PDF-linkki (datablad, ritning tai montering): %d' % len(_linked),
+      '- tuotteita, joille PDF antoi sivulla näkyvää dataa: %d' % len(PDFLOG['withdata']),
+      '- tuotteita, joilla on PDF mutta ei näkyvää PDF-dataa: %d' % len(_linked - PDFLOG['withdata']),
+      '- sivulle tulleita rivejä: %d, joista tyhjän kentän täyttöjä %d (loput täydentävät Sheetin tai tarkistamattoman masterin arvoa tai ovat lisärivejä)' % (sum(PDFLOG['shown'].values()), sum(PDFLOG['filled'].values())), '',
+      '| Kenttä | Rivejä sivulla | Tyhjän kentän täyttöjä |', '|---|---:|---:|']
+for k, n in PDFLOG['shown'].most_common(): Rr.append('| %s | %d | %d |' % (LABEL_PDF.get(k, k), n, PDFLOG['filled'].get(k, 0)))
+Rr += ['', '## Ristiriidat (PDF vs master tai Sheet): päätös Ollille', '',
+       'Ei korjattu eikä näytetä sivulla. "master (NEEDS HUMAN CHECK)" = masterin arvo on tekoälyn lukema ja tarkistamatta.', '',
+       '| ID | Tuote | Kenttä | PDF | Muu lähde | PDF-lähde |', '|---|---|---|---|---|---|']
+for c in PDFLOG['conflicts']: Rr.append('| %s | %s | %s | %s | %s: %s | %s |' % (c['id'], c['name'], c['label'], c['pdf'], c['other'][0], c['other'][1], c['url']))
+if not PDFLOG['conflicts']: Rr.append('| | ei ristiriitoja | | | | |')
+pc = PDF.get('pdf_conflicts', [])
+Rr += ['', '## Ristiriidat PDF:ien välillä (korkeimman varmuuden arvo valittu)', '']
+Rr += ['- %s %s: %s' % (c['id'], c['label'] or c['k'], '; '.join('%s (%s, %s)' % tuple(v) for v in c['values'])) for c in pc] or ['- ei yhtään']
+_bk = PDF.get('broken', [])
+Rr += ['', '## Rikkinäiset PDF-linkit (404), ei näytetä sivulla (%d osoitetta, %d tuotetta)' % (len(_bk), len({p['id'] for b in _bk for p in b['products']})), '',
+       'Linkit ovat masterin kuvauksissa (sarakkeet 28 ja 30), joista sivulle tulee vain teksti ilman linkkejä; Dokument-osio ei näytä niitä. Master ei ole muuttunut. Osalle tuotteista on toimiva vaihtoehto (rskdatabasen.se, sarake 76).', '']
+Rr += ['- %s: %s' % (b['url'], '; '.join('%s %s (%s)' % (p['id'], p['name'], p['kind']) for p in b['products'])) for b in _bk]
+Rr += ['', '## Ei luettavissa (skannattu kuva, ei tekstikerrosta)', ''] + ['- ' + u for u in PDF.get('scanned', [])]
+Rr += ['', '## Matalan varmuuden arvot, ei sivulla (%d)' % len(PDFLOG['low']), ''] + ['- %s %s: %s %s (%s)' % (a[0], a[1], a[2], a[3], a[4]) for a in PDFLOG['low']]
+open(os.path.join(_HERE, 'pdf-RAPORTTI.md'), 'w', encoding='utf-8').write('\n'.join(Rr) + '\n')
+print('PDF-data:', len(PDFLOG['withdata']), 'tuotetta sai dataa,', len(PDFLOG['conflicts']), 'ristiriitaa,', len(_bk), 'rikkinäistä osoitetta')
 out = 'window.SB_CATALOG = ' + json.dumps(dict(cats=cats, popular=popular, fams=fam_out, items=items), ensure_ascii=False, separators=(',', ':')) + ';\n'
 # Tuotekorttien kuva (canvaksen sb-shop: window.SB_IMG, tuote-id -> kuva): protossa kaupan ensimmäinen tuotekuva
 out += 'window.SB_IMG = ' + json.dumps({i['id']: prod[i['id']]['img'][0] for i in items if prod.get(i['id'], {}).get('img')}, ensure_ascii=False, separators=(',', ':')) + ';\n'
