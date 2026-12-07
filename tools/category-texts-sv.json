@@ -597,6 +597,11 @@
    {
     "t": "p",
     "x": "Finns även en modell av lätt brunnslock med förhöjningsring."
+   },
+   {
+    "t": "p",
+    "x": "Förhöjningshals 600 mm i plast förlänger brunnen och levereras med lätt låsbart lock.",
+    "d": true
    }
   ],
   "faq": [
@@ -1142,14 +1147,6 @@
    },
    {
     "t": "h3",
-    "x": "Skarvlåda"
-   },
-   {
-    "t": "p",
-    "x": "Kabelbrunn typ K-Prefabs Skarvlåda 3-lock förberedd med 8st hål Ø110 eller 160mm i varje gavel eller motsvarande, inklusive körbar beteckning."
-   },
-   {
-    "t": "h3",
     "x": "Optobrunn och slingbrunn"
    },
    {
@@ -1159,16 +1156,6 @@
    {
     "t": "p",
     "x": "Anslutningskammare för optisk kabel med vattentätt lock med gummitätning för underjordiska installationer."
-   },
-   {
-    "t": "h3",
-    "x": "Dragbrunn och skarvbrunn i betong",
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Rektangulär kabelbrunn av typ skarvlåda i våtgjuten betong utan botten, med 8 hål Ø120 mm i varje gavel. De fyra nedersta hålen har slits och kan avlägsnas vid montage på befintlig kabeldragning. Brunnen är dimensionerad för trafiklast upp till 40 ton och har flytande gjutjärnsbetäckning med stålram och tre lock för enkel nivåanpassning. Nyckel till låsgallret finns som tillbehör.",
-    "d": true
    }
   ],
   "faq": []
@@ -1192,6 +1179,24 @@
    {
     "t": "p",
     "x": "En brunnsring är en central del av kabelbrunnar, som bidrar till strukturell integritet och skydd av kablar. På Svenska Brunnslock erbjuder vi högkvalitativa brunnsringar som är utformade för att möta de stränga kraven på hållbarhet och prestanda."
+   },
+   {
+    "t": "h3",
+    "x": "Skarvlåda"
+   },
+   {
+    "t": "p",
+    "x": "Kabelbrunn typ K-Prefabs Skarvlåda 3-lock förberedd med 8st hål Ø110 eller 160mm i varje gavel eller motsvarande, inklusive körbar beteckning."
+   },
+   {
+    "t": "h3",
+    "x": "Dragbrunn och skarvbrunn i betong",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Rektangulär kabelbrunn av typ skarvlåda i våtgjuten betong utan botten, med 8 hål Ø120 mm i varje gavel. De fyra nedersta hålen har slits och kan avlägsnas vid montage på befintlig kabeldragning. Brunnen är dimensionerad för trafiklast upp till 40 ton och har flytande gjutjärnsbetäckning med stålram och tre lock för enkel nivåanpassning. Nyckel till låsgallret finns som tillbehör.",
+    "d": true
    }
   ],
   "faq": []
@@ -2348,12 +2353,22 @@
   "faq": []
  },
  "mark-och-anlaggning": {
-  "intro": "Produkter för mark och anläggning: stödmurar och L-stöd i betong, geotextil och markförstärkning, plastspont, markgaller och trädskydd, grod- och kräldjursevakuering och redskap.",
+  "intro": "Produkter för mark och anläggning: stödmurar och L-stöd i betong, geotextil och markförstärkning, plastspont, markgaller och trädskydd, grod- och kräldjursevakuering och balkdragare.",
   "introDraft": true,
   "blocks": [
    {
     "t": "p",
     "x": "Flera produkter i kategorin offereras efter behov. Ring oss på 0920-52 00 56 eller begär offert.",
+    "d": true
+   },
+   {
+    "t": "h3",
+    "x": "Balkdragare",
+    "d": true
+   },
+   {
+    "t": "p",
+    "x": "Stedox balkdragare håller ihop träskarvar medan du fäster dem. Det extra långa spärrhandtaget gör att en person kan rikta in och montera tunga element utan extra hjälp. Modellen Hammer Down har smidda krokar som slås in i träet, och Screw Down har skruvfästen som minskar risken för sprickbildning i känsliga träslag.",
     "d": true
    }
   ],
@@ -2520,31 +2535,6 @@
    }
   ]
  },
- "mark-och-anlaggning/redskap": {
-  "intro": "Stedox balkdragare håller ihop träskarvar medan du fäster dem. Det extra långa spärrhandtaget gör att en person kan rikta in och montera tunga element utan extra hjälp.",
-  "introDraft": true,
-  "blocks": [
-   {
-    "t": "h3",
-    "x": "Två modeller",
-    "d": true
-   },
-   {
-    "t": "ul",
-    "items": [
-     "Hammer Down: smidda krokar som slås in i träet och ger ett stadigt grepp direkt. En extra krok medföljer.",
-     "Screw Down: skruvfästen som minskar risken för sprickbildning i känsliga träslag."
-    ],
-    "d": true
-   },
-   {
-    "t": "p",
-    "x": "Balkdragaren sätts upp på några sekunder och ger täta skarvar utan spår efter slägga i träet.",
-    "d": true
-   }
-  ],
-  "faq": []
- },
  "brunnstillbehor": {
   "intro": "Tillbehör för brunnar och säkerhet: teleskoprör och manschetter, tätningsringar och avluftningsventiler, locköppnare, fallskydd för brunnar, trumögon, stegjärn och glasfiberstegar.",
   "introDraft": true,
@@ -2607,7 +2597,7 @@
   "faq": []
  },
  "brunnstillbehor/tatning-ventiler": {
-  "intro": "Tätningsringar, avluftningsventil, hänglåsadapter och förhöjningshals för lätta brunnslock.",
+  "intro": "Tätningsringar, avluftningsventil och hänglåsadapter för lätta brunnslock.",
   "introDraft": true,
   "blocks": [
    {
@@ -2622,12 +2612,12 @@
    },
    {
     "t": "h3",
-    "x": "Avluftningsventil, hänglåsadapter och förhöjningshals",
+    "x": "Avluftningsventil och hänglåsadapter",
     "d": true
    },
    {
     "t": "p",
-    "x": "Avluftningsventilen monteras ovanpå locket och har justerbar höjd 100 till 700 mm. Med hänglåsadaptern låser du locket med hänglås i stället för säkerhetsmuttern. Förhöjningshalsen 600 mm förlänger brunnen och levereras med lätt låsbart lock.",
+    "x": "Avluftningsventilen monteras ovanpå locket och har justerbar höjd 100 till 700 mm. Med hänglåsadaptern låser du locket med hänglås i stället för säkerhetsmuttern.",
     "d": true
    }
   ],

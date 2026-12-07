@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
 body{margin:0}
-/* Förenklat sidhuvud (menyprototyp, Förenklat 7.12.): diskret rad överst, en huvudrad, kategorierna i menyraden, en megameny i taget. */
+/* SB:s val (John 7.12.): diskret rad överst, en huvudrad, menyrad med svart Sortiment-knapp och en megameny med alla 8 kategorier. */
 .hdr{width:100%;font-family:Inter,system-ui,sans-serif;color:#1a1a1a;background:#ffffff;border-bottom:1px solid #e2e2e0}
 .hdr a{color:#111111}.hdr a:hover{color:#474747}
 .hdr .wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
@@ -34,51 +34,47 @@ body{margin:0}
 .hdr .act{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:68px;min-height:52px;padding:0 6px;text-decoration:none;color:#111111;font-size:12px;font-weight:600;white-space:nowrap;border-radius:6px;box-sizing:border-box}
 .hdr .act:hover{background:#f5f5f4;color:#111111}
 .hdr .act[aria-current="page"]{box-shadow:inset 0 -2px 0 #111111}
-.hdr .act.af{border-right:1px solid #e2e2e0;border-radius:6px 0 0 6px;padding-right:14px;margin-right:6px}
 .hdr .act .n{position:absolute;top:2px;left:calc(50% + 6px);background:#111111;color:#ffffff;font-size:11px;font-weight:700;line-height:18px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;text-align:center;box-sizing:border-box}
 .hdr .mbtn{display:none;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1.5px solid #8a8a88;border-radius:6px;background:#ffffff;font:inherit;font-weight:600;font-size:14px;color:#111111;cursor:pointer}
 .hdr .nav{border-top:1px solid #e2e2e0}
-.hdr .nav .wrap{display:flex;gap:4px;overflow-x:auto}
-.hdr .ni{display:inline-flex;align-items:center;gap:6px;border:0;border-bottom:2px solid transparent;background:none;font:inherit;color:#111111;cursor:pointer;min-height:48px;padding:0 12px;font-weight:600;font-size:15px;white-space:nowrap;flex:none}
-.hdr .ni:hover{background:#f5f5f4}
-.hdr .ni[aria-expanded="true"],.hdr .ni.cur{border-bottom-color:#111111}
-.hdr .ni svg{transition:transform .15s}
-.hdr .ni[aria-expanded="true"] svg{transform:rotate(180deg)}
-.hdr .ni.gd{margin-left:auto}
+.hdr .nav .wrap{display:flex;align-items:center;gap:8px;overflow-x:auto}
+.hdr .ni{display:inline-flex;align-items:center;gap:6px;border:0;border-bottom:2px solid transparent;background:none;font:inherit;color:#111111;cursor:pointer;min-height:48px;padding:0 12px;font-weight:600;font-size:15px;white-space:nowrap;flex:none;text-decoration:none;box-sizing:border-box}
+.hdr .ni:hover{background:#f5f5f4;color:#111111}
+.hdr .ni.cur,.hdr .ni[aria-current="page"]{border-bottom-color:#111111}
+.hdr .ni.nf{gap:8px}
+.hdr .ni.sort{background:#111111;color:#ffffff;border-radius:6px;min-height:40px;margin:4px 8px 4px 0;padding:0 16px;gap:8px;border-bottom:0}
+.hdr .ni.sort:hover,.hdr .ni.sort[aria-expanded="true"]{background:#333333;color:#ffffff}
+.hdr .ni.sort.cur{box-shadow:inset 0 -3px 0 #8a8a88}
+.hdr .ni.sort svg:last-child{transition:transform .15s}
+.hdr .ni.sort[aria-expanded="true"] svg:last-child{transform:rotate(180deg)}
 .hdr .mega{border-top:1px solid #e2e2e0;background:#ffffff;box-shadow:0 12px 24px rgba(0,0,0,0.08)}
-.hdr .mega .wrap{padding-top:28px;padding-bottom:32px}
-.hdr .x-head{display:flex;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin-bottom:12px}
-.hdr .x-head .h{font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:22px;text-decoration:none;color:#111111}
-.hdr .x-head .cnt{font-size:14px;font-weight:600}
-.hdr .x-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(260px,1fr);gap:40px}
-.hdr .x-subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;align-content:start}
-.hdr .x-subs a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:11px 8px;border-bottom:1px solid #ececea;text-decoration:none;color:#111111;font-size:15px;font-weight:500;border-radius:4px}
-.hdr .x-subs a:hover{background:#f5f5f4;color:#111111}
-.hdr .x-subs small{color:#6b6b69;font-size:13px;font-weight:400;white-space:nowrap}
-.hdr .lbl{display:block;font-size:13px;color:#5c5c5c;font-weight:600;margin-bottom:6px}
-.hdr .x-side{border-left:1px solid #e2e2e0;padding-left:24px;display:flex;flex-direction:column;gap:20px}
-.hdr .gl a{display:block;font-size:14px;font-weight:600;padding:5px 0;line-height:1.35}
-.hdr .x-help{background:#f5f5f4;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.hdr .x-help p{margin:0 0 2px;font-weight:700;font-size:15px}
-.hdr .x-help a{font-size:14px;font-weight:600}
+.hdr .mega .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-direction:column;gap:24px}
+.hdr .s-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px}
+.hdr .s-col{display:flex;flex-direction:column;min-width:0}
+.hdr .s-col .h{font-family:Archivo,Inter,sans-serif;font-weight:700;font-size:17px;text-decoration:none;color:#111111;padding:0 0 8px}
+.hdr .s-col .h small{font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:#6b6b69}
+.hdr .s-col a.s{font-size:14px;line-height:1.35;text-decoration:none;color:#474747;padding:5px 0}
+.hdr .s-col a.s:hover{color:#111111;text-decoration:underline}
+.hdr .s-col a.all{font-size:14px;font-weight:600;padding:8px 0 0}
+.hdr .s-help{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;background:#f5f5f4;border-radius:8px;padding:14px 18px;font-size:14px}
+.hdr .s-help a{display:inline-flex;align-items:center;gap:6px;font-weight:600}
 .hdr .drawer{display:none;border-top:1px solid #e2e2e0;padding:8px 16px 20px}
 .hdr .finder{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:8px 0 12px;padding:0 14px;border:1.5px solid #111111;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none;background:#ffffff;color:#111111}
 .hdr .dc{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;border:0;border-bottom:1px solid #ececea;background:none;font:inherit;font-weight:600;font-size:16px;color:#111111;text-align:left;cursor:pointer;padding:0}
+.hdr .dc svg{transition:transform .15s}
 .hdr .dc[aria-expanded="true"] svg{transform:rotate(180deg)}
 .hdr .dsubs a{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;font-size:15px;text-decoration:none;border-bottom:1px solid #f2f2f0}
-.hdr .dsubs small{color:#6b6b69;font-size:13px;white-space:nowrap}
 .hdr .dsubs .dall{font-weight:600}
 .hdr .dl{display:flex;flex-direction:column;margin-top:12px}
 .hdr .dl a{display:flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
 .hdr .dvat{display:flex;align-items:center;justify-content:space-between;min-height:52px;font-weight:600}
-/* Smal desktop, t.ex. 1024: menyraden utan pilar */
+/* Smal desktop, t.ex. 1024 */
 @media (max-width: 1200px){
-  .hdr .ni svg{display:none}
   .hdr .ni{padding:0 9px;font-size:14px}
   .hdr .main{gap:16px}
-  .hdr .search{flex-basis:240px}
+  .hdr .search{flex:1 1 240px}
   .hdr .act{min-width:58px}
-  .hdr .x-grid{grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:28px}
+  .hdr .s-grid{gap:24px 20px}
 }
 /* Mobil: allt nås från knappen Meny */
 @media (max-width: 760px){
@@ -87,7 +83,7 @@ body{margin:0}
   .hdr .logo{width:132px;height:36px}
   .hdr .search{order:3;flex:1 1 100%}
   .hdr .act{min-width:44px;min-height:44px}
-  .hdr .act .lab,.hdr .act.offert,.hdr .act.af{display:none}
+  .hdr .act .lab,.hdr .act.offert{display:none}
   .hdr .act .n{left:calc(50% + 4px)}
   .hdr .mbtn{display:inline-flex}
   .hdr .drawer{display:block}
@@ -99,8 +95,6 @@ body{margin:0}
 <div class="wrap">
 <a href="tel:+46920520056"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Ring oss 0920-52 00 56</a>
 <div class="topright">
-<a href="SvForetag.dc.html">Företag och projekt</a>
-<a href="SvKundservice.dc.html">Kundservice</a>
 <a href="SvKontakt.dc.html">Kontakt</a>
 <div class="vat" role="group" aria-label="Priser">
 <button type="button" onClick="{{ setInkl }}" aria-pressed="{{ inklPressed }}">inkl. moms</button>
@@ -118,7 +112,6 @@ body{margin:0}
 <button type="submit">Sök</button>
 </form>
 <div class="acts">
-<a class="act af" href="SvProduktguide.dc.html" aria-current="{{ finderCur }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span class="lab">Hitta rätt produkt</span></a>
 <a class="act offert" href="SvOffert.dc.html" aria-current="{{ offCur }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg><span class="lab">Begär offert</span></a>
 <a class="act" href="SvKonto.dc.html" aria-label="{{ accLabel }}" aria-current="{{ accCur }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="lab">{{ accLabel }}</span></a>
 <a class="act" href="SvVarukorg.dc.html" aria-label="{{ cartLabel }}" aria-current="{{ cartCur }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="lab">Varukorg</span><span class="n">{{ cart }}</span></a>
@@ -127,55 +120,44 @@ body{margin:0}
 </div>
 <nav class="nav" aria-label="Huvudmeny">
 <div class="wrap">
-<sc-for list="{{ navs }}" as="c" hint-placeholder-count="9">
-<button type="button" class="{{ c.cls }}" onClick="{{ c.toggle }}" aria-expanded="{{ c.exp }}" aria-controls="sb-mega">{{ c.nav }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-</sc-for>
+<button type="button" class="{{ sortCls }}" onClick="{{ toggleSort }}" aria-expanded="{{ sortExp }}" aria-controls="sb-mega"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Sortiment<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<a class="ni nf" href="SvProduktguide.dc.html" aria-current="{{ finderCur }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Hitta rätt produkt</a>
+<a class="{{ guiCls }}" href="SvGuider.dc.html">Guider</a>
+<a class="ni" href="SvForetag.dc.html" aria-current="{{ forCur }}">Företag och projekt</a>
+<a class="ni" href="SvKundservice.dc.html" aria-current="{{ ksCur }}">Kundservice</a>
 </div>
 </nav>
-<sc-if value="{{ mega }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ megaOn }}" hint-placeholder-val="{{ false }}">
 <div class="mega" id="sb-mega">
 <div class="wrap">
-<div class="x-head"><a class="h" href="{{ mega.href }}">{{ mega.title }}</a><a class="cnt" href="{{ mega.href }}">{{ mega.allLabel }}</a></div>
-<div class="x-grid">
-<div class="x-subs">
-<sc-for list="{{ mega.subs }}" as="s" hint-placeholder-count="7">
-<a href="{{ s.href }}"><span>{{ s.label }}</span><sc-if value="{{ s.tag }}"><small>{{ s.tag }}</small></sc-if></a>
+<div class="s-grid">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
+<div class="s-col"><a class="h" href="{{ c.href }}">{{ c.nav }} <small>{{ c.n }}</small></a>
+<sc-for list="{{ c.subs }}" as="s" hint-placeholder-count="6"><a class="s" href="{{ s.href }}">{{ s.label }}</a></sc-for>
+<a class="all" href="{{ c.href }}">Visa alla</a></div>
 </sc-for>
 </div>
-<div class="x-side">
-<sc-if value="{{ mega.guides }}">
-<div class="gl"><span class="lbl">Guider</span>
-<sc-for list="{{ mega.guides }}" as="g" hint-placeholder-count="3"><a href="{{ g.href }}">{{ g.label }}</a></sc-for>
-</div>
-</sc-if>
-<div class="x-help">
-<p>Osäker på vad du behöver?</p>
-<a href="{{ mega.finderHref }}">{{ mega.finder }}</a>
-<sc-if value="{{ mega.mata }}"><a href="SvArtikel-mata-brunnen.dc.html">Mäta brunnen</a></sc-if>
-<a href="tel:+46920520056">Ring 0920-52 00 56</a>
-<a href="SvOffert.dc.html">Begär offert</a>
-</div>
-</div>
-</div>
+<div class="s-help"><b>Osäker på vad du behöver?</b><a href="SvProduktguide.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Hitta rätt produkt</a><a href="SvArtikel-mata-brunnen.dc.html">Mäta brunnen</a><a href="tel:+46920520056">Ring 0920-52 00 56</a><a href="SvOffert.dc.html">Begär offert</a></div>
 </div>
 </div>
 </sc-if>
 <sc-if value="{{ drawerOn }}" hint-placeholder-val="{{ false }}">
 <div class="drawer" id="sb-drawer">
 <a class="finder" href="SvProduktguide.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Hitta rätt produkt</a>
-<sc-for list="{{ navs }}" as="c" hint-placeholder-count="9">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
 <button type="button" class="dc" onClick="{{ c.acc }}" aria-expanded="{{ c.accExp }}" aria-controls="{{ c.accId }}">{{ c.nav }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <sc-if value="{{ c.accOpen }}">
 <div class="dsubs" id="{{ c.accId }}">
-<sc-for list="{{ c.subs }}" as="s"><a href="{{ s.href }}"><span>{{ s.label }}</span><sc-if value="{{ s.tag }}"><small>{{ s.tag }}</small></sc-if></a></sc-for>
+<sc-for list="{{ c.subs }}" as="s"><a href="{{ s.href }}">{{ s.label }}</a></sc-for>
 <a class="dall" href="{{ c.href }}">{{ c.allLabel }}</a>
 </div>
 </sc-if>
 </sc-for>
 <div class="dl">
-<a href="SvOffert.dc.html">Begär offert</a>
+<a href="SvGuider.dc.html">Guider</a>
 <a href="SvForetag.dc.html">Företag och projekt</a>
 <a href="SvKundservice.dc.html">Kundservice</a>
+<a href="SvOffert.dc.html">Begär offert</a>
 <a href="SvKontakt.dc.html">Kontakt</a>
 <a href="tel:+46920520056">Ring oss 0920-52 00 56</a>
 </div>
@@ -194,7 +176,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl'), open: null, drawer: false, acc: null };
-    // Megamenyn stängs med Esc och med klick utanför sidhuvudet (composedPath: klickat element kan redan ha ritats om)
+    // Sortiment-megamenyn stängs med Esc och med klick utanför sidhuvudet (composedPath: klickat element kan redan ha ritats om)
     if (typeof document !== 'undefined') {
       const inHdr = (e) => (e.composedPath ? e.composedPath() : []).some((n) => n.classList && n.classList.contains('hdr'));
       document.addEventListener('click', (e) => { if (this.state.open != null && !inHdr(e)) this.setState({ open: null }); });
@@ -206,75 +188,50 @@ class Component extends DCLogic {
     const set = (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); if (this.props.onVat) this.props.onVat(v); else this.setState({ vat: v }); };
     const cart = (typeof window !== 'undefined' && window.SBCart) ? window.SBCart.count() : (this.props.cart ?? 0);
     const page = typeof location !== 'undefined' ? (location.pathname.indexOf('/butik/') >= 0 ? 'SvProdukt' : location.pathname.split('/').pop().replace('.dc.html', '')) : '';
-    const kat = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('kat') : null;
 
     // <sb-cats> generoitu: python3 tools/build-catalog.py (tools/innosearch). Älä muokkaa käsin.
     const CATS = [
-      { id: "brunnslock", nav: "Brunnslock", title: "Brunnslock & betäckningar", n: 72, subs: [["betongbrunnar", "Brunnslock för betongbrunnar", 12], ["plastbrunnar", "Brunnslock för plastbrunnar", 16], ["plast-och-komposit", "Brunnslock i plast & komposit", 19], ["korbara-betackningar", "Körbara betäckningar (B125 till D400)", 26], ["tunga-betackningar", "Tunga betäckningar E600 till F900", 8], ["kanalgaller", "Kanalgaller", 3], ["lock-och-sil-gjutjarn", "Lock & sil i gjutjärn (reservdelar)", 5]] },
-      { id: "betonglock", nav: "Betonglock", title: "Betonglock & brunnsringar", n: 19, subs: [["ej-korbara", "Ej körbara betonglock", 6], ["korbara", "Körbara betonglock", 2], ["med-lucka", "Betonglock med lucka", 2], ["gardspump", "Betonglock till gårdspump", 2], ["betongringar", "Betongringar & brunnsringar", 2], ["forhojningsringar", "Förhöjningsringar & passdelar", 5]] },
-      { id: "luckor", nav: "Luckor", title: "Luckor", n: 42, subs: [["korbara", "Körbara luckor", 20], ["markluckor", "Markluckor (plana & överfalsade)", 13], ["inspektionsluckor", "Inspektionsluckor", 1], ["golvluckor", "Golvluckor", 2], ["krypgrundsluckor", "Krypgrundsluckor", 1], ["sakerhetsluckor", "Säkerhets- & evakueringsluckor", 3], ["durkplatsluckor", "Durkplåtsluckor", 1], ["kundanpassade", "Kundanpassade luckor", 1]] },
-      { id: "kabelbrunnar", nav: "Kabelbrunnar", title: "Kabelbrunnar & kabelskydd", n: 58, subs: [["komposit", "Kabelbrunnar i komposit", 15], ["betong", "Kabelbrunnar i betong", 1], ["lock", "Lock till kabelbrunnar", 6], ["kabelskyddsror", "Kabelskyddsrör", 16], ["kabelrannor", "Kabelrännor", 6], ["tillbehor", "Tillbehör till kabelbrunnar", 10], ["jarnvag-stallverk", "Järnväg & ställverk", 4]] },
-      { id: "fundament", nav: "Fundament", title: "Fundament & plintar", n: 33, subs: [["betongplintar", "Betongplintar", 5], ["markskruvar", "Markskruvar", 8], ["stolpfundament", "Stolpfundament", 12], ["stolpskor-beslag", "Stolpskor & beslag", 6], ["stolpar", "Stolpar & stolprör", 2]] },
-      { id: "vatten-och-avlopp", nav: "Vatten & avlopp", title: "Vatten & avlopp", n: 23, subs: [["dagvattenbrunnar", "Dagvattenbrunnar", 1], ["vattenmatarbrunnar", "Vattenmätarbrunnar", 3], ["bevattningsbrunnar", "Bevattningsbrunnar", 2], ["pumpar", "Pumpar & pumpbrunnar", 2], ["pumphus", "Brunnsöverbyggnad & pumphus", 2], ["fett-och-oljeavskiljare", "Fett- & oljeavskiljare", 4], ["tankar", "Tankar & minireningsverk", 4], ["pe-ror", "Tryckrör & PE-rör", 3], ["sjoledningsvikter", "Sjöledningsvikter", 2]] },
-      { id: "mark-och-anlaggning", nav: "Mark & anläggning", title: "Mark & anläggning", n: 26, subs: [["stodmurar", "Stödmurar & L-stöd", 12], ["geotextil", "Geotextil & markförstärkning", 4], ["plastspont", "Plastspont", 1], ["markgaller-tradskydd", "Markgaller & trädskydd", 3], ["grodevakuering", "Grod- & kräldjursevakuering", 4], ["redskap", "Redskap för hjullastare & grävmaskin", 2]] },
-      { id: "brunnstillbehor", nav: "Tillbehör", title: "Brunnstillbehör & säkerhet", n: 23, subs: [["teleskopror", "Teleskoprör & manschetter", 4], ["tatning-ventiler", "Tätningslister & avluftningsventiler", 4], ["lockoppnare", "Locköppnare", 4], ["fallskydd", "Fallskydd för brunnar", 3], ["trumogon", "Trumögon", 1], ["stegjarn", "Stegjärn & nedstigning", 6], ["glasfiberstegar", "Glasfiberstegar", 1]] }
+      { id: "brunnslock", nav: "Brunnslock", title: "Brunnslock & betäckningar", n: 72, subs: [["betongbrunnar", "Brunnslock för betongbrunnar", 12], ["plastbrunnar", "Brunnslock för plastbrunnar", 16], ["plast-och-komposit", "Brunnslock i plast och komposit", 19], ["korbara-betackningar", "Körbara betäckningar (B125 till D400)", 26], ["tunga-betackningar", "Tunga betäckningar E600 till F900", 8], ["kanalgaller", "Kanalgaller", 3], ["lock-och-sil-gjutjarn", "Lock och sil i gjutjärn (reservdelar)", 5]] },
+      { id: "betonglock", nav: "Betonglock", title: "Betonglock & brunnsringar", n: 20, subs: [["ej-korbara", "Ej körbara betonglock", 6], ["korbara", "Körbara betonglock", 2], ["med-lucka", "Betonglock med lucka", 2], ["gardspump", "Betonglock till gårdspump", 2], ["betongringar", "Betongringar och brunnsringar", 2], ["forhojningsringar", "Förhöjningsringar och passdelar", 6]] },
+      { id: "luckor", nav: "Luckor", title: "Luckor", n: 42, subs: [["korbara", "Körbara luckor", 21], ["markluckor", "Markluckor (plana och överfalsade)", 11], ["inspektionsluckor", "Inspektionsluckor", 1], ["golvluckor", "Golvluckor", 2], ["krypgrundsluckor", "Krypgrundsluckor", 1], ["sakerhetsluckor", "Säkerhets- och evakueringsluckor", 3], ["durkplatsluckor", "Durkplåtsluckor", 1], ["kundanpassade", "Kundanpassade luckor", 2]] },
+      { id: "kabelbrunnar", nav: "Kabelbrunnar", title: "Kabelbrunnar & kabelskydd", n: 58, subs: [["komposit", "Kabelbrunnar i komposit", 13], ["betong", "Kabelbrunnar i betong", 3], ["lock", "Lock till kabelbrunnar", 6], ["kabelskyddsror", "Kabelskyddsrör", 16], ["kabelrannor", "Kabelrännor", 6], ["tillbehor", "Tillbehör till kabelbrunnar", 10], ["jarnvag-stallverk", "Järnväg och ställverk", 4]] },
+      { id: "fundament", nav: "Fundament", title: "Fundament & plintar", n: 33, subs: [["betongplintar", "Betongplintar", 5], ["markskruvar", "Markskruvar", 8], ["stolpfundament", "Stolpfundament", 12], ["stolpskor-beslag", "Stolpskor och beslag", 6], ["stolpar", "Stolpar och stolprör", 2]] },
+      { id: "vatten-och-avlopp", nav: "Vatten & avlopp", title: "Vatten & avlopp", n: 23, subs: [["dagvattenbrunnar", "Dagvattenbrunnar", 1], ["vattenmatarbrunnar", "Vattenmätarbrunnar", 3], ["bevattningsbrunnar", "Bevattningsbrunnar", 2], ["pumpar", "Pumpar och pumpbrunnar", 2], ["pumphus", "Brunnsöverbyggnad och pumphus", 2], ["fett-och-oljeavskiljare", "Fett- och oljeavskiljare", 4], ["tankar", "Tankar och minireningsverk", 4], ["pe-ror", "Tryckrör och PE-rör", 3], ["sjoledningsvikter", "Sjöledningsvikter", 2]] },
+      { id: "mark-och-anlaggning", nav: "Mark & anläggning", title: "Mark & anläggning", n: 26, subs: [["stodmurar", "Stödmurar och L-stöd", 12], ["geotextil", "Geotextil och markförstärkning", 4], ["plastspont", "Plastspont", 1], ["markgaller-tradskydd", "Markgaller och trädskydd", 3], ["grodevakuering", "Grod- och kräldjursevakuering", 4]] },
+      { id: "brunnstillbehor", nav: "Tillbehör", title: "Brunnstillbehör & säkerhet", n: 22, subs: [["teleskopror", "Teleskoprör och manschetter", 4], ["tatning-ventiler", "Tätningslister och avluftningsventiler", 3], ["lockoppnare", "Locköppnare", 4], ["fallskydd", "Fallskydd för brunnar", 3], ["trumogon", "Trumögon", 1], ["stegjarn", "Stegjärn och nedstigning", 6], ["glasfiberstegar", "Glasfiberstegar", 1]] }
     ];
     // </sb-cats>
 
     // Määrät: tuoteperheet kuten kategoriasivun listassa (toissijainen kategoria mukana). Jos sivu on ladannut catalog.js:n, lasketaan siitä.
     const C = typeof window !== 'undefined' && window.SB_CATALOG;
-    const famCount = (k, sub) => {
+    const famCount = (k) => {
       if (!C) return null;
       const s = new Set();
-      C.items.forEach((i) => { if ((i.cat === k && (!sub || i.sub === sub)) || (i.sec || []).some((x) => (sub ? x === k + '/' + sub : x.split('/')[0] === k))) s.add(i.fam || 'p' + i.id); });
+      C.items.forEach((i) => { if (i.cat === k || (i.sec || []).some((x) => x.split('/')[0] === k)) s.add(i.fam || 'p' + i.id); });
       return s.size;
     };
-    const OFFERT = { 'luckor/kundanpassade': true };
-    const A = (href, label) => ({ href: href, label: label });
-    // Guider och hjälp att välja per kategori: prototypens befintliga sidor
-    const HELP = {
-      brunnslock: { g: [A('SvArtikel-vilket-brunnslock.dc.html', 'Vilket brunnslock ska du välja?'), A('SvArtikel-belastningsklasser.dc.html', 'Belastningsklasser från A15 till D400'), A('SvArtikel-byta-lock-pa-trekammarbrunn.dc.html', 'Byta lock på trekammarbrunn'), A('SvArtikel-barighet-och-vikt.dc.html', 'Bärighet och vikt')], f: A('SvProduktguide.dc.html?g=brunnslock', 'Hitta rätt brunnslock'), mata: true },
-      betonglock: { g: [A('SvArtikel-barighet-och-vikt.dc.html', 'Bärighet och vikt'), A('SvArtikel-byta-lock-pa-trekammarbrunn.dc.html', 'Byta lock på trekammarbrunn')], f: A('SvProduktguide.dc.html?g=brunnslock', 'Hitta rätt betonglock'), mata: true },
-      luckor: { g: [A('SvArtikel-isolera-krypgrund.dc.html', 'Isolera krypgrund'), A('SvArtikel-belastningsklasser.dc.html', 'Belastningsklasser från A15 till D400')], f: A('SvProduktguide.dc.html?g=luckor', 'Hitta rätt lucka') },
-      kabelbrunnar: { g: [A('SvArtikel-komposit-eller-betong.dc.html', 'Kabelbrunn i komposit eller betong?'), A('SvArtikel-valja-ratt-kabelbrunn.dc.html', 'Välja rätt kabelbrunn'), A('SvArtikel-allt-om-kabelbrunnar.dc.html', 'Allt om kabelbrunnar'), A('SvArtikel-val-av-kabelbrunn-for-infrastrukturlosningar.dc.html', 'Kabelbrunnar för infrastruktur')], f: A('SvGuider-kabelbrunnar.dc.html', 'Hitta rätt kabelbrunn') },
-      fundament: { g: [A('SvArtikel-installation-utan-motgjutning.dc.html', 'Installation utan motgjutning')], f: A('SvSortiment.dc.html?kat=fundament&sub=betongplintar', 'Räkna ut antal plintar') },
-      'vatten-och-avlopp': { g: [A('SvGuider-vatten-och-avlopp.dc.html', 'Guider om vatten och avlopp'), A('SvGuider-avskiljare-och-rening.dc.html', 'Guider om avskiljare och rening')] },
-      'mark-och-anlaggning': { g: [A('SvGuider-mark-och-grund.dc.html', 'Guider om mark och grund')] },
-      brunnstillbehor: { g: [A('SvGuider-sakerhet.dc.html', 'Guider om säkerhet')] }
-    };
-    const FINDER = A('SvProduktguide.dc.html', 'Hitta rätt produkt');
-    const items = CATS.map((c) => {
+    const S = this.state;
+    // SB:s val: en Sortiment-megameny med alla kategorier (4 x 2), i mobilen kategorierna direkt som dragspel
+    const cats = CATS.map((c, i) => {
       const href = 'SvSortiment.dc.html?kat=' + c.id;
       const n = famCount(c.id) ?? c.n;
-      const subs = c.subs.map((x) => {
-        const sn = famCount(c.id, x[0]) ?? x[2];
-        return { href: href + '&sub=' + x[0], label: x[1], tag: OFFERT[c.id + '/' + x[0]] ? 'offert' : sn + ' st' };
-      });
-      const h = HELP[c.id] || {};
-      return { id: c.id, nav: c.nav, title: c.title, href: href, subs: subs, allLabel: 'Visa alla ' + n + (n === 1 ? ' produkt' : ' produkter'), drawerAll: 'Alla ' + c.title.toLowerCase(),
-        guides: h.g && h.g.length ? h.g : null, finder: (h.f || FINDER).label, finderHref: (h.f || FINDER).href, mata: !!h.mata, cur: c.id === kat && /^Sv(Sortiment|Kategori)$/.test(page) };
+      return { nav: c.nav, n: n, href: href, subs: c.subs.map((x) => ({ href: href + '&sub=' + x[0], label: x[1] })),
+        allLabel: 'Visa alla ' + n, accId: 'sb-acc-' + i, accOpen: S.acc === i, accExp: String(S.acc === i),
+        acc: () => this.setState({ acc: S.acc === i ? null : i }) };
     });
-    items.push({ id: 'guider', nav: 'Guider', title: 'Guider och dokument', href: 'SvGuider.dc.html', allLabel: 'Alla guider', drawerAll: 'Alla guider', gd: true, cur: /^Sv(Guider|Artikel)/.test(page),
-      subs: [A('SvGuider-latta-brunnslock.dc.html', 'Lätta brunnslock'), A('SvGuider-luckor.dc.html', 'Luckor'), A('SvGuider-kabelbrunnar.dc.html', 'Kabelbrunnar'), A('SvGuider-mark-och-grund.dc.html', 'Mark och grund'), A('SvGuider-vatten-och-avlopp.dc.html', 'Vatten och avlopp'), A('SvGuider-avskiljare-och-rening.dc.html', 'Avskiljare och rening'), A('SvGuider-sakerhet.dc.html', 'Säkerhet')],
-      guides: null, finder: FINDER.label, finderHref: FINDER.href, mata: false });
-
-    const S = this.state;
-    const navs = items.map((c, i) => ({
-      nav: c.nav, href: c.href, subs: c.subs, allLabel: c.drawerAll,
-      cls: 'ni' + (c.gd ? ' gd' : '') + (c.cur ? ' cur' : ''), exp: String(S.open === i),
-      toggle: () => this.setState({ open: S.open === i ? null : i }),
-      accId: 'sb-acc-' + i, accOpen: S.acc === i, accExp: String(S.acc === i),
-      acc: () => this.setState({ acc: S.acc === i ? null : i })
-    }));
+    const sortCur = this.props.current === 'sortiment' || /^Sv(Sortiment|Kategori|Produkt)$/.test(page);
+    const cur = (p) => (p ? 'page' : 'false');
     return {
-      cart: cart, cartLabel: 'Varukorg, ' + cart + ' st', cartCur: page === 'SvVarukorg' ? 'page' : 'false',
+      cart: cart, cartLabel: 'Varukorg, ' + cart + ' st', cartCur: cur(page === 'SvVarukorg'),
       // Inloggad (prototyp: SBAccount i support.js) visar Mitt konto i stället för Logga in
-      accLabel: typeof window !== 'undefined' && window.SBAccount && window.SBAccount.get() ? 'Mitt konto' : 'Logga in', accCur: page === 'SvKonto' ? 'page' : 'false',
-      offCur: page === 'SvOffert' ? 'page' : 'false', finderCur: page === 'SvProduktguide' ? 'page' : 'false',
+      accLabel: typeof window !== 'undefined' && window.SBAccount && window.SBAccount.get() ? 'Mitt konto' : 'Logga in', accCur: cur(page === 'SvKonto'),
+      offCur: cur(page === 'SvOffert'), finderCur: cur(page === 'SvProduktguide'), forCur: cur(page === 'SvForetag'), ksCur: cur(page === 'SvKundservice'),
+      guiCls: 'ni' + (/^Sv(Guider|Artikel)/.test(page) ? ' cur' : ''),
       inklPressed: String(vat === 'inkl'), exklPressed: String(vat === 'exkl'),
       setInkl: () => set('inkl'), setExkl: () => set('exkl'),
-      navs: navs, mega: S.open != null ? items[S.open] : null,
-      drawerOn: S.drawer, drawerExp: String(S.drawer),
+      sortCls: 'ni sort' + (sortCur ? ' cur' : ''), sortExp: String(!!S.open), megaOn: !!S.open,
+      toggleSort: () => this.setState({ open: S.open ? null : true }),
+      cats: cats, drawerOn: S.drawer, drawerExp: String(S.drawer),
       toggleDrawer: () => this.setState({ drawer: !S.drawer, open: null })
     };
   }

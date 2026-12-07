@@ -91,8 +91,16 @@ for row in MENY[1:]:
     if zone == 'Huvudmeny' and seg[0] in CATD: CATD[seg[0]]['m'] = label
     if zone.startswith('Sidfot') and 'Populära' in zone and seg[0] in CATD: POPULAR.append((label, seg[0], seg[1] if len(seg) > 1 else ''))
 # Kaupan kategoriat, joita Emelien taulukossa ei ole (Olli 7.12.: sijoitettu lähimpään tuotetyyppiin, raportissa)
-REPL.setdefault('redskap-och-tillbehor', ('mark-och-anlaggning', 'redskap'))
-REPL.setdefault('redskap-och-tillbehor/balkdragare', ('mark-och-anlaggning', 'redskap'))
+REPL.setdefault('redskap-och-tillbehor', ('mark-och-anlaggning', ''))
+REPL.setdefault('redskap-och-tillbehor/balkdragare', ('mark-och-anlaggning', ''))
+# SB:n päätökset (John 7.12.): tools/sb_kategoribeslut.py, luetaan Emelien viennin jälkeen
+import sys as _sys; _sys.path.insert(0, _os.path.dirname(__file__)); import sb_kategoribeslut as SB
+for _c in CATS:
+    _c['subs'] = [x for x in _c['subs'] if _c['id'] + '/' + x['id'] not in SB.REMOVE_SUBS]
+    for x in _c['subs']: x['sv'] = SB.sub_name(x['sv'])
+POPULAR = [(SB.sub_name(l) if sb else l, k, sb) for l, k, sb in POPULAR]
+for _k, _t in list(REPL.items()):
+    if '/'.join(_t) in SB.REMOVE_SUBS: REPL[_k] = (_t[0], '')
 # Kategorian nimi -> slug-polku (nykyisen kaupan Store API, data/scripts/work/raw/cats*.json)
 import html as _h
 _RAW = _os.path.join(_os.path.dirname(__file__), '../../data/scripts/work/raw/')
@@ -114,7 +122,7 @@ NAME_RULE = [(r'(?i)kräldjur', ('mark-och-anlaggning', 'grodevakuering'))]
 FALLBACK = {'luckor': 'markluckor', 'kabelbrunnar': 'tillbehor', 'brunnslock': 'korbara-betackningar', 'betonglock': 'ej-korbara', 'vatten-och-avlopp': 'pumpar',
             'fundament': 'stolpfundament', 'mark-och-anlaggning': 'geotextil', 'brunnstillbehor': 'tatning-ventiler'}
 SECONDARY = {c['id'] + '/' + s['id'] for c in CATS for s in c['subs'] if s['sec']}
-CLOG = {'fallback': [], 'unmapped': Counter(), 'multi': Counter(), 'name': []}
+CLOG = {'fallback': [], 'unmapped': Counter(), 'multi': Counter(), 'name': [], 'sb': []}
 def cat_of(name, allc):
     """(kat, sub, toissijaiset) tuotteen nykyisistä kauppakategorioista."""
     cands, sec = [], []
@@ -229,6 +237,11 @@ items = []
 for r in P:
     name = g(r, 1)
     cat, sub, sec = cat_of(name, g(r, 14))
+    _pid = str(g(r, 0))
+    if _pid in SB.PRODUCT:
+        cat, sub = SB.PRODUCT[_pid][:2]; sec = [x for x in sec if x.split('/')[0] == cat]; CLOG['sb'].append((name, cat + '/' + sub, SB.PRODUCT[_pid][2]))
+    if sub == 'grodevakuering' and _pid not in SB.GROD_ONLY: CLOG['sb'].append((name, 'EI Grod (SB 7.12.)', 'tarkista'))
+    sec = [x for x in sec if x != 'mark-och-anlaggning/grodevakuering' or _pid in SB.GROD_ONLY]
     if not cat: CLOG['unmapped']['(ei kategoriaa) ' + str(g(r, 0)) + ' ' + str(name)] += 1; continue
     mat = multi(g(r, 92))
     quote = g(r, 62) == 'Quote'
@@ -470,7 +483,7 @@ hdr = '// Yleisen kategoriasivun data: data/tuotedata-master.xlsx (Products) ja 
 open(__import__('os').path.join(__import__('os').path.dirname(__file__), '../catalog.js'), 'w').write(hdr + out)
 print(len(items), 'items', len(fam_out), 'families', round(len(out)/1024), 'kB')
 # raportti
-cnt = Counter((i['cat'], i['sub']) for i in items)
+cnt = Counter((i['cat'], i.get('sub', '')) for i in items)
 for c in CATS:
     print(c['sv'], {x['id']: cnt[(c['id'], x['id'])] for x in c['subs']})
 for f, v in fam_out.items(): print(f, '->', v['name'], len(fams[f]))
@@ -513,6 +526,8 @@ for c in CATS:
         K.append('| %s%s | %s | %d | %+d |' % (x['sv'], ' (toissijainen)' if x['sec'] else '', str(sn) + (' + ' + str(secn[c['id'] + '/' + x['id']]) + ' toissijaisena' if x['sec'] else ''), x['n'], sn - x['n']))
 K += ['', '## Monen kategorian tuotteet: valittu ensisijainen', '', 'Kaupan tarkin alakategoria voittaa, sitten PRIO-järjestys (build-catalog.py).', '']
 K += ['- %d kpl: %s' % (v, k) for k, v in CLOG['multi'].most_common()]
+K += ['', '## SB:n päätökset (tools/sb_kategoribeslut.py, John 7.12.)', ''] + ['- %s -> %s (%s)' % x for x in CLOG['sb']]
+K += ['', '## Epävarmat luukut (Ollille)', ''] + ['- %s: %s' % x for x in SB.LUCKOR_OSAKRA.items()]
 K += ['', '## Nimisääntö', ''] + ['- %s -> %s' % x for x in CLOG['name']]
 K += ['', '## Vain pääkategoriassa kaupassa, alakategoria FALLBACK-taulusta', ''] + ['- %s -> %s' % x for x in CLOG['fallback']]
 K += ['', '## Kaupan kategoriat, joille ei löytynyt paikkaa', ''] + (['- %s (%d)' % (k, v) for k, v in CLOG['unmapped'].items()] or ['- ei yhtään'])
@@ -526,7 +541,7 @@ hs = open(HP, encoding='utf-8').read()
 A, B = '    // <sb-cats> generoitu: python3 tools/build-catalog.py (tools/innosearch). Älä muokkaa käsin.\n', '    // </sb-cats>\n'
 def _js(v): return json.dumps(v, ensure_ascii=False)
 def _fams(xs): return len(set(i.get('fam') or 'p' + str(i['id']) for i in xs))
-def _in(i, k, sub=''): return (i['cat'] == k and (not sub or i['sub'] == sub)) or any((x == k + '/' + sub) if sub else x.split('/')[0] == k for x in i.get('sec', []))
+def _in(i, k, sub=''): return (i['cat'] == k and (not sub or i.get('sub', '') == sub)) or any((x == k + '/' + sub) if sub else x.split('/')[0] == k for x in i.get('sec', []))
 lines = ['    const CATS = [']
 for n, c in enumerate(cats):
     subs = [[x['id'], x['sv'], _fams([i for i in items if _in(i, c['id'], x['id'])])] for x in c['subs']]

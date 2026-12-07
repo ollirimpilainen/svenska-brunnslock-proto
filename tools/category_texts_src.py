@@ -75,8 +75,8 @@ RECIPES = {
     'betonglock/gardspump': {'parts': [('betonglock/betonglock-till-gardspump', 'all')], 'draft': 'gardspump', 'check': 'Lyhyt vanha teksti + luonnoslause malleista.'},
     'betonglock/betongringar': {'parts': [], 'draft': 'betongringar', 'faq': ['betongring-med-latt-brunnslock'],
                                 'check': 'UUSI luonnos tuotenimistä. FAQ siirretty vanhalta lock/latta-sivulta.'},
-    'betonglock/forhojningsringar': {'parts': [('betonglock/forhojningsringar-och-passdelar', 'all'), ('brunnslock/forhojningsringar-i-betong', 'all')], 'faq': ['forhojningsringar-i-betong'],
-                                     'check': '(ent/forhojning) Kaksi lyhyttä tekstiä ja FAQ yhdistetty.'},
+    'betonglock/forhojningsringar': {'parts': [('betonglock/forhojningsringar-och-passdelar', 'all'), ('brunnslock/forhojningsringar-i-betong', 'all')], 'faq': ['forhojningsringar-i-betong'], 'draft': 'forhojningshals',
+                                     'check': '(ent/forhojning) Kaksi lyhyttä tekstiä ja FAQ yhdistetty + luonnoslause förhöjningshalsista (siirretty tänne, John 7.12.).'},
 
     # ---------------- Luckor ----------------
     'luckor': {'parts': [], 'draft': 'luckor', 'also': ['luckor', 'luckor/rostfria-luckor', 'luckor/aluminiumluckor', 'luckor/varmforzinkade-stal-luckor', 'luckor/kompositluckor'],
@@ -94,10 +94,11 @@ RECIPES = {
     # ---------------- Kabelbrunnar & kabelskydd ----------------
     'kabelbrunnar': {'parts': [('kabelbrunnar-2', 'all')], 'faq': ['kabelbrunn'], 'check': 'Vanha Kabelbrunnar-teksti (oli osa el/kabelbrunn-tekstiä).'},
     'kabelbrunnar/komposit': {'parts': [('kabelbrunnar-2/kabelbrunn-i-komposit', 'all'), ('kabelbrunnar-2/oxpro', 'all'), ('kabelbrunnar-2/kabelbrunn-nexus', 'all', 'Kabelbrunn NEXUS'),
-                                        ('kabelbrunnar-2/kabelbrunn-skarvlada-3-lock', 'all', 'Skarvlåda'), ('kabelbrunnar-2/opto-slingbrunn', 'all', 'Optobrunn och slingbrunn')], 'draft': 'skarv',
-                              'check': 'UC, OXPRO, NEXUS, skarvlåda ja opto yhdistetty. Skarvlåda on betonia, mutta Emelien rakenteessa komposiitissa: SB päättää. RISTIRIITA: vanha teksti Ø110 tai 160 mm, tuotekuvaus Ø120 mm.'},
-    'kabelbrunnar/betong': {'parts': [('kabelbrunnar-2/kabelbrunn-i-betong', 'all'), ('material-kabelbrunnar/kabelbrunn', [0, 1], 'Kabelbrunnsring i betong')],
-                            'check': 'Kaksi lyhyttä vanhaa tekstiä yhdistetty.'},
+                                        ('kabelbrunnar-2/opto-slingbrunn', 'all', 'Optobrunn och slingbrunn')],
+                              'check': 'UC, OXPRO, NEXUS ja opto yhdistetty. Skarvlåda siirretty betoniin (John 7.12.).'},
+    'kabelbrunnar/betong': {'parts': [('kabelbrunnar-2/kabelbrunn-i-betong', 'all'), ('material-kabelbrunnar/kabelbrunn', [0, 1], 'Kabelbrunnsring i betong'),
+                                      ('kabelbrunnar-2/kabelbrunn-skarvlada-3-lock', 'all', 'Skarvlåda')], 'draft': 'skarv',
+                            'check': 'Kolme vanhaa tekstiä + skarvlåda-luonnos (Skarvlåda siirretty tänne, John 7.12.). RISTIRIITA: vanha teksti Ø110 tai 160 mm, tuotekuvaus Ø120 mm.'},
     'kabelbrunnar/lock': {'parts': [('material-kabelbrunnar/brunnslock-i-durkplat', 'all'), ('material-kabelbrunnar/aluminiumlock-forstarkt', [1, 2]),
                                     ('material-kabelbrunnar/tralock-tunnelbana-kanalisation', [0, 1], 'Trälock för tunnelbana och kanalisation')],
                           'faq': ['brunnslock-i-durkplat', 'aluminiumlock-forstarkt', 'tralock-tunnelbana-kanalisation'], 'check': '(jvg/lock) + trälock. Kolme tekstiä ja FAQ:t yhdistetty.'},
@@ -144,7 +145,8 @@ RECIPES = {
     'vatten-och-avlopp/sjoledningsvikter': {'parts': [], 'draft': 'sjoledning', 'also': ['sjoledningsvikter'], 'check': 'UUSI erillinen sivu; kappale vanhasta ent/spont-luonnoksesta.'},
 
     # ---------------- Mark & anläggning ----------------
-    'mark-och-anlaggning': {'parts': [], 'draft': 'mark', 'check': 'UUSI luonnos alakategorioista.'},
+    'mark-och-anlaggning': {'parts': [], 'draft': 'mark', 'also': ['redskap-for-hjullastare-och-gravmaskin', 'redskap-och-tillbehor/balkdragare'],
+                            'check': 'UUSI luonnos alakategorioista; balkdragare-kappale vanhasta ent/redskap-luonnoksesta (Redskap-alakategoria poistettu, John 7.12.).'},
     'mark-och-anlaggning/stodmurar': {'parts': [('stodmurar-l-stod/stenbekladd-stodmur', 'all', 'Stenbeklädd stödmur'), ('stodmurar-l-stod/l-stod-i-betong-90-kn', 'all', 'L-stöd i betong')],
                                       'also': ['stodmurar-l-stod', 'stodmurar-l-stod/l-stod-i-betong-5-kn', 'stodmurar-l-stod/l-stod-i-betong-20-kn'], 'check': '(ent/stodmurar) Kaksi lyhyttä tekstiä yhdistetty.'},
     'mark-och-anlaggning/geotextil': {'parts': [], 'draft': 'geotextil', 'also': ['geotextiler-markforstarkning'], 'check': 'UUSI luonnos tuotenimistä (vanhassa kaupassa ei tekstiä).'},
@@ -153,8 +155,6 @@ RECIPES = {
                                                  'also': ['markgaller-traskydd-tradgardsfundament/markgaller', 'markgaller-traskydd-tradgardsfundament/tradskydd'],
                                                  'check': '(ent/geo) Markgaller-teksti katkeaa nykyisessä kaupassa ("läggs på"); SB täydentää.'},
     'mark-och-anlaggning/grodevakuering': {'parts': [('material-kabelbrunnar/grod-och-kraldjursevakuering', 'all')], 'faq': ['grod-och-kraldjursevakuering'], 'check': '(jvg/grod) Teksti ja FAQ sellaisenaan.'},
-    'mark-och-anlaggning/redskap': {'parts': [], 'draft': 'redskap', 'also': ['redskap-for-hjullastare-och-gravmaskin', 'redskap-och-tillbehor/balkdragare'],
-                                    'check': '(ent/redskap) Luonnos. Kategorian nimi (hjullastare och grävmaskin) ei vastaa tuotetta (balkdragare).'},
 
     # ---------------- Brunnstillbehör & säkerhet ----------------
     'brunnstillbehor': {'parts': [], 'draft': 'tillbehor', 'check': 'UUSI luonnos alakategorioista.'},
@@ -383,8 +383,10 @@ NEW_DRAFTS = {
         P('Plastspont är korrosions- och UV-beständig och kan vibreras, tryckas eller grävas ner. Den kan ersätta stålspont och används bland annat i hamnar, dammar, kanaler, diken och för att stabilisera slänter.'),
     ],
     'mark': [
-        P('Produkter för mark och anläggning: stödmurar och L-stöd i betong, geotextil och markförstärkning, plastspont, markgaller och trädskydd, grod- och kräldjursevakuering och redskap.'),
+        P('Produkter för mark och anläggning: stödmurar och L-stöd i betong, geotextil och markförstärkning, plastspont, markgaller och trädskydd, grod- och kräldjursevakuering och balkdragare.'),
         P('Flera produkter i kategorin offereras efter behov. Ring oss på 0920-52 00 56 eller begär offert.'),
+        H3('Balkdragare'),
+        P('Stedox balkdragare håller ihop träskarvar medan du fäster dem. Det extra långa spärrhandtaget gör att en person kan rikta in och montera tunga element utan extra hjälp. Modellen Hammer Down har smidda krokar som slås in i träet, och Screw Down har skruvfästen som minskar risken för sprickbildning i känsliga träslag.'),
     ],
     'geotextil': [
         P('Geotextil i klass N1 till N5, geomembran FPP, markförstärkning och markarmering samt asfaltsarmeringsnät i glasfiber (FRP).'),
@@ -396,12 +398,15 @@ NEW_DRAFTS = {
         P('Fallskydd monteras i brunnen och trumögon i dagvattenledningens in- och utlopp för att förhindra olyckor. Stegjärn används som nedstigningshjälpmedel i brunnar.'),
         P('Ring oss på 0920-52 00 56 om du vill veta vilket tillbehör som passar din brunn.'),
     ],
+    'forhojningshals': [
+        P('Förhöjningshals 600 mm i plast förlänger brunnen och levereras med lätt låsbart lock.'),
+    ],
     'tatning': [
-        P('Tätningsringar, avluftningsventil, hänglåsadapter och förhöjningshals för lätta brunnslock.'),
+        P('Tätningsringar, avluftningsventil och hänglåsadapter för lätta brunnslock.'),
         H3('Tätningsringar'),
         P('Tätningsringen tätar mellan ring och lock, mot lukt och smådjur. Den finns i storlekarna 600/750, 900/1100, 1000/1200 och 1200/1340.'),
-        H3('Avluftningsventil, hänglåsadapter och förhöjningshals'),
-        P('Avluftningsventilen monteras ovanpå locket och har justerbar höjd 100 till 700 mm. Med hänglåsadaptern låser du locket med hänglås i stället för säkerhetsmuttern. Förhöjningshalsen 600 mm förlänger brunnen och levereras med lätt låsbart lock.'),
+        H3('Avluftningsventil och hänglåsadapter'),
+        P('Avluftningsventilen monteras ovanpå locket och har justerbar höjd 100 till 700 mm. Med hänglåsadaptern låser du locket med hänglås i stället för säkerhetsmuttern.'),
     ],
 }
 DRAFTS.update(NEW_DRAFTS)
