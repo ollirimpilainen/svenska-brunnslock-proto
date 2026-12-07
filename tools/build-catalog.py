@@ -396,18 +396,23 @@ K += ['', '## Vain pääkategoriassa kaupassa, alakategoria FALLBACK-taulusta', 
 K += ['', '## Kaupan kategoriat, joille ei löytynyt paikkaa', ''] + (['- %s (%d)' % (k, v) for k, v in CLOG['unmapped'].items()] or ['- ei yhtään'])
 open(os.path.join(_HERE, 'innosearch', 'RAPORTTI.md'), 'w', encoding='utf-8').write('\n'.join(K) + '\n')
 
-# ---------- Headerin Sortiment-megavalikko (SvHeader.dc.html): generoitu lohko merkkien välissä ----------
+# ---------- Headerin kategoriavalikko (SvHeader.dc.html): generoitu lohko merkkien välissä ----------
+# Määrä = tuoteperheet (fam tai yksittäinen tuote) kuten kategoriasivun listassa, toissijainen kategoria mukana.
+# SvHeader laskee määrät ajossa uudelleen window.SB_CATALOGista, jos sivu lataa catalog.js:n; tämä lohko on varalla.
 HP = os.path.join(_HERE, '../SvHeader.dc.html')
 hs = open(HP, encoding='utf-8').read()
 A, B = '    // <sb-cats> generoitu: python3 tools/build-catalog.py (tools/innosearch). Älä muokkaa käsin.\n', '    // </sb-cats>\n'
 def _js(v): return json.dumps(v, ensure_ascii=False)
-lines = ['    const cats = [']
+def _fams(xs): return len(set(i.get('fam') or 'p' + str(i['id']) for i in xs))
+def _in(i, k, sub=''): return (i['cat'] == k and (not sub or i['sub'] == sub)) or any((x == k + '/' + sub) if sub else x.split('/')[0] == k for x in i.get('sec', []))
+lines = ['    const CATS = [']
 for n, c in enumerate(cats):
-    subs = [x for x in c['subs'] if any(i['cat'] == c['id'] and (i['sub'] == x['id'] or c['id'] + '/' + x['id'] in i.get('sec', [])) for i in items)]
-    lines.append("      { title: %s, href: 'SvSortiment.dc.html?kat=%s', subs: K('%s', %s)(%s) }%s" % (_js(c['m']), c['id'], c['id'], _js([x['id'] for x in subs]), _js([x['sv'] for x in subs]), ',' if n < len(cats) - 1 else ''))
+    subs = [[x['id'], x['sv'], _fams([i for i in items if _in(i, c['id'], x['id'])])] for x in c['subs']]
+    subs = [x for x in subs if x[2]]
+    lines.append('      { id: %s, nav: %s, title: %s, n: %d, subs: %s }%s' % (_js(c['id']), _js(c['m']), _js(c['sv']), _fams([i for i in items if _in(i, c['id'])]), _js(subs), ',' if n < len(cats) - 1 else ''))
 lines.append('    ];')
 blk = A + '\n'.join(lines) + '\n' + B
-if A in hs: hs = hs[:hs.index(A)] + blk + hs[hs.index(B) + len(B):]
-else: hs = re.sub(r'    const cats = \[\n.*?\n    \];\n', lambda m: blk, hs, count=1, flags=re.S)
+assert A in hs and B in hs, 'SvHeader: generoidun lohkon merkit puuttuvat'
+hs = hs[:hs.index(A)] + blk + hs[hs.index(B) + len(B):]
 open(HP, 'w', encoding='utf-8').write(hs)
-print('kategoriat: tools/innosearch/RAPORTTI.md, SvHeader.dc.html megavalikko')
+print('kategoriat: tools/innosearch/RAPORTTI.md, SvHeader.dc.html kategoriavalikko')
