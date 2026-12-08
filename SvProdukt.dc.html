@@ -161,24 +161,15 @@ body{font-variant-numeric:tabular-nums}
 <sc-if value="{{ quoteAdded }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 6px 0 0; font-weight: 600; color: #111111">{{ t.qAdded }} <a href="{{ cartHref }}">{{ t.qView }}</a></p></sc-if>
 </div>
 </sc-if>
-<!-- 11 Yhteinen: ångerrätt, maksutavat, projekti (Y) -->
-<ul aria-label="{{ t.uspAria }}" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px 20px; font-size: 13px; line-height: 1.45; color: #474747">
-<li style="display: flex; gap: 10px; align-items: flex-start"><span style="display: flex; color: #111111"><i class="fa-solid fa-box sb-ic" aria-hidden="true" style="flex: none; font-size: 24px; line-height: 1"></i></span><span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px; color: #111111">{{ t.usp1h }}</b><span>{{ t.usp1t }}</span></span></li>
-<li style="display: flex; gap: 10px; align-items: flex-start"><span style="display: flex; color: #111111"><i class="fa-solid fa-weight-hanging sb-ic" aria-hidden="true" style="flex: none; font-size: 24px; line-height: 1"></i></span><span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px; color: #111111">{{ t.usp2h }}</b><span>{{ t.usp2t }}</span></span></li>
-<sc-if value="{{ showFrUsp }}" hint-placeholder-val="{{ true }}"><li style="display: flex; gap: 10px; align-items: flex-start"><span style="display: flex; color: #111111"><i class="fa-solid fa-truck sb-ic" aria-hidden="true" style="flex: none; font-size: 24px; line-height: 1"></i></span><span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px; color: #111111">{{ t.usp3h }}</b><span>{{ t.usp3t }}</span></span></li></sc-if>
-<li style="display: flex; gap: 10px; align-items: flex-start"><span style="display: flex; color: #111111"><i class="fa-solid fa-phone sb-ic" aria-hidden="true" style="flex: none; font-size: 24px; line-height: 1"></i></span><span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px; color: #111111">{{ t.usp4h }}</b><span>{{ t.usp4t }}</span></span></li>
-</ul>
-<sc-if value="{{ isBuy }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 15px; color: #474747">{{ t.project }} <a href="{{ offertHref }}" style="font-weight: 600">{{ t.qCta }}</a></p></sc-if>
 </div>
 
-<!-- 11 Puhelinlaatikko (Y) -->
-<div style="background: #f5f5f4; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
-<div><b style="display: block; color: #111111">{{ t.phoneH }}</b><span style="font-size: 14px; color: #474747">{{ t.phoneT }}</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center">
-<a href="tel:+46920520056" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 22px; color: #111111; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">0920-52 00 56</a>
-<span style="font-size: 14px; color: #474747">{{ t.hours }}</span>
+<!-- 11 Projektilaatikko (Y): korvaa lupausrivin ja puhelinlaatikon (Johns kommentarer 8.12.: sidan för lång, "Osäker? Ring oss" ger onödiga samtal). Malin ger rutan en egen färg. -->
+<sc-if value="{{ isBuy }}" hint-placeholder-val="{{ true }}">
+<div style="border: 1.5px solid #cfcfcd; border-radius: 10px; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between">
+<div><b style="display: block; color: #111111">{{ t.project }}</b><span style="font-size: 14px; color: #474747">{{ t.projectT }}</span></div>
+<a href="{{ offertHref }}" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; color: #111111; font-weight: 600; text-decoration: none">{{ t.qCta }}</a>
 </div>
-</div>
+</sc-if>
 </div>
 </div>
 </section>
@@ -418,7 +409,7 @@ const TXT = {
   sv: { crumbAria: 'Du är här', home: 'Startsida', size: 'Storlek', howMeasure: 'Så mäter du', compare: 'Jämför storlekar', less: 'Minska antal', more: 'Öka antal', addCart: 'Lägg i varukorgen', add: 'Lägg till',
     qCta: 'Begär offert', qAdd: 'Lägg till i offertförfrågan', qAdded: 'Tillagd i offertförfrågan.', qView: 'Visa förfrågan', qPrice: 'Pris på offert', qAlt: 'Den här produkten säljer vi på offert. Du får pris och leveranstid i offerten.',
     frQ: 'Frakt ingår i offerten', frQn: 'Frakten ingår i offerten du får på din förfrågan.', fr: 'Frakt', frSame: 'Samma pris i hela Sverige.', total: 'Totalt med frakt', prod: (n) => 'Produkter, ' + n + ' st',
-    usp1h: 'Direkt från leverantören', usp1t: 'Leveranstiden är 3 till 6 arbetsdagar för lagervaror.', usp2h: 'Fråga oss om lossning', usp2t: 'Ring oss om du behöver hjälp att lossa tungt gods.', usp3h: 'Frakt före kassan', usp3t: 'Du ser frakten redan på produktsidan. Samma pris i hela Sverige.', usp4h: 'Hjälp att välja', usp4t: 'Ring 0920-52 00 56. Du pratar med någon som kan produkterna.', uspAria: 'Därför Svenska Brunnslock', project: 'Köper du fler eller till ett projekt?', phoneH: 'Osäker? Ring oss innan du beställer.', phoneT: 'Vi hjälper dig välja.', hours: 'Ring oss på vardagar',
+    usp1h: 'Direkt från leverantören', usp1t: 'Leveranstiden är 3 till 6 arbetsdagar för lagervaror.', usp2h: 'Fråga oss om lossning', usp2t: 'Ring oss om du behöver hjälp att lossa tungt gods.', usp3h: 'Frakt före kassan', usp3t: 'Du ser frakten redan på produktsidan. Samma pris i hela Sverige.', usp4h: 'Hjälp att välja', usp4t: 'Ring 0920-52 00 56. Du pratar med någon som kan produkterna.', uspAria: 'Därför Svenska Brunnslock', project: 'Köper du fler eller till ett projekt?', projectT: 'Du får pris och frakt för hela beställningen i en offert.', phoneH: 'Osäker? Ring oss innan du beställer.', phoneT: 'Vi hjälper dig välja.', hours: 'Ring oss på vardagar',
     incl: 'inkl. moms', exkl: 'exkl. moms', copy: 'Kopiera', copied: 'Kopierat', art: 'Art.nr ', imgPh: 'Produktbild', img: 'Produktbild', imgN: (n) => 'Bild ' + n,
     leadMore: 'Visa mer', leadLess: 'Visa mindre', about: (n) => 'Om ' + n, aboutMore: 'Läs hela beskrivningen', aboutLess: 'Visa mindre', moreAria: 'Mer om produkten',
     checkH: 'Kontrollera dina mått', figAlt: 'Ring ovanifrån. Innermått mäts rakt över hålet. Yttermått är ringens hela bredd.', checkBtn: 'Kontrollera', checkNone: 'Skriv minst ett mått i millimeter.', clsH: 'Belastningsklass', clsLink: 'Belastningsklasser förklarade',
@@ -428,7 +419,7 @@ const TXT = {
   fi: { crumbAria: 'Olet tässä', home: 'Etusivu', size: 'Koko', howMeasure: 'Näin mittaat', compare: 'Vertaa kokoja', less: 'Vähennä määrää', more: 'Lisää määrää', addCart: 'Lisää ostoskoriin', add: 'Lisää',
     qCta: 'Pyydä tarjous', qAdd: 'Lisää tarjouspyyntöön', qAdded: 'Lisätty tarjouspyyntöön.', qView: 'Näytä pyyntö', qPrice: 'Hinta tarjouksella', qAlt: 'Tätä tuotetta myydään tarjouksella. Saat hinnan ja toimitusajan tarjouksessa.',
     frQ: 'Rahti sisältyy tarjoukseen', frQn: 'Laskemme rahdin, kun lähetät pyynnön. Sama hinta koko Ruotsiin.', fr: 'Rahti', frSame: 'Sama hinta koko Ruotsiin.', total: 'Yhteensä rahteineen', prod: (n) => 'Tuotteet, ' + n + ' kpl',
-    usp1h: 'Suoraan toimittajalta', usp1t: 'Toimitusaika on varastotuotteille 3-6 arkipäivää.', usp2h: 'Kysy meiltä purusta', usp2t: 'Soita meille, jos tarvitset apua raskaan tavaran purkuun.', usp3h: 'Rahti ennen kassaa', usp3t: 'Näet rahdin jo tuotesivulla. Sama hinta koko Ruotsiin.', usp4h: 'Apua valintaan', usp4t: 'Soita 0920-52 00 56. Puhut jonkun kanssa, joka tuntee tuotteet.', uspAria: 'Miksi Svenska Brunnslock', project: 'Ostatko useamman tai projektiin?', phoneH: 'Epävarma? Soita ennen kuin tilaat.', phoneT: 'Autamme valitsemaan.', hours: 'Soita meille arkisin',
+    usp1h: 'Suoraan toimittajalta', usp1t: 'Toimitusaika on varastotuotteille 3-6 arkipäivää.', usp2h: 'Kysy meiltä purusta', usp2t: 'Soita meille, jos tarvitset apua raskaan tavaran purkuun.', usp3h: 'Rahti ennen kassaa', usp3t: 'Näet rahdin jo tuotesivulla. Sama hinta koko Ruotsiin.', usp4h: 'Apua valintaan', usp4t: 'Soita 0920-52 00 56. Puhut jonkun kanssa, joka tuntee tuotteet.', uspAria: 'Miksi Svenska Brunnslock', project: 'Ostatko useamman tai projektiin?', projectT: 'Saat koko tilauksen hinnan ja rahdin tarjouksena.', phoneH: 'Epävarma? Soita ennen kuin tilaat.', phoneT: 'Autamme valitsemaan.', hours: 'Soita meille arkisin',
     incl: 'sis. alv', exkl: 'alv 0', copy: 'Kopioi', copied: 'Kopioitu', art: 'Tuotenro ', imgPh: 'Tuotekuva', img: 'Tuotekuva', imgN: (n) => 'Kuva ' + n,
     leadMore: 'Näytä lisää', leadLess: 'Näytä vähemmän', about: (n) => 'Tietoa tuotteesta ' + n, aboutMore: 'Lue koko kuvaus', aboutLess: 'Näytä vähemmän', moreAria: 'Lisää tuotteesta',
     checkH: 'Tarkista mittasi', figAlt: 'Rengas ylhäältä. Sisämitta mitataan suoraan aukon yli. Ulkomitta on renkaan koko leveys.', checkBtn: 'Tarkista', checkNone: 'Kirjoita vähintään yksi mitta millimetreinä.', clsH: 'Kuormitusluokka', clsLink: 'Kuormitusluokat selitettynä',
