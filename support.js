@@ -11,6 +11,20 @@
   hide.textContent = 'x-dc,helmet{display:none!important}';
   document.head.appendChild(hide);
 
+  // Ikonit: Font Awesome Free 6.7.2 (Olli 8.12.: "voitko käyttää font awesomen ikoneita")
+  if (!document.getElementById('sb-fa')) {
+    var fa = document.createElement('link');
+    fa.id = 'sb-fa';
+    fa.rel = 'stylesheet';
+    fa.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css';
+    fa.crossOrigin = 'anonymous';
+    fa.referrerPolicy = 'no-referrer';
+    document.head.appendChild(fa);
+  }
+  var faFix = document.createElement('style');
+  faFix.textContent = '.sb-ic{display:inline-block;flex:none;vertical-align:-0.125em;width:1.15em;text-align:center}';
+  document.head.appendChild(faFix);
+
   var robots = document.createElement('meta');
   robots.name = 'robots';
   robots.content = 'noindex, nofollow';

@@ -134,9 +134,9 @@ body{font-variant-numeric:tabular-nums}
 <nav aria-label="{{ h.featTitle }}" class="hb-wells">
 <sc-for list="{{ h.tiles }}" as="c" hint-placeholder-count="5">
 <a href="{{ c.href }}" class="hb-well">
-<span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; color: #111111"><sc-if value="{{ c.i_betong }}"><svg width="48" height="44" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="30" cy="14" rx="24" ry="8" fill="#ececea"/><ellipse cx="30" cy="14" rx="14" ry="4.5" fill="#ffffff"/><path d="M6 14v26c0 4.4 10.7 8 24 8s24-3.6 24-8V14"/><path d="M6 27c0 4.4 10.7 8 24 8s24-3.6 24-8" stroke-dasharray="3 3"/></svg></sc-if><sc-if value="{{ c.i_slat }}"><svg width="48" height="44" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="30" cy="10" rx="13" ry="4.5" fill="#ececea"/><ellipse cx="30" cy="10" rx="9" ry="2.8" fill="#ffffff"/><path d="M17 10v34c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5V10"/></svg></sc-if><sc-if value="{{ c.i_korr }}"><svg width="48" height="44" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="30" cy="10" rx="13" ry="4.5" fill="#ececea"/><ellipse cx="30" cy="10" rx="9" ry="2.8" fill="#ffffff"/><path d="M17 10v34c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5V10"/><path d="M17 18c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5M17 25c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5M17 32c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5M17 39c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5"/></svg></sc-if><sc-if value="{{ c.i_hal }}"><svg width="48" height="44" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="30" cy="22" rx="27" ry="10" fill="#ececea"/><ellipse cx="30" cy="21" rx="9" ry="3.4" fill="#ffffff"/><path d="M3 22v8c0 5.5 12 10 27 10s27-4.5 27-10v-8"/></svg></sc-if><sc-if value="{{ c.i_vet }}"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M9.2 9.3a2.9 2.9 0 0 1 5.6 1c0 2-2.8 2.4-2.8 4.2"/><circle cx="12" cy="17.6" r="0.6" fill="currentColor"/></svg></sc-if></span>
+<span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; color: #111111"><sc-if value="{{ c.i_betong }}"><svg width="48" height="44" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="30" cy="14" rx="24" ry="8" fill="#ececea"/><ellipse cx="30" cy="14" rx="14" ry="4.5" fill="#ffffff"/><path d="M6 14v26c0 4.4 10.7 8 24 8s24-3.6 24-8V14"/><path d="M6 27c0 4.4 10.7 8 24 8s24-3.6 24-8" stroke-dasharray="3 3"/></svg></sc-if><sc-if value="{{ c.i_slat }}"><svg width="48" height="44" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="30" cy="10" rx="13" ry="4.5" fill="#ececea"/><ellipse cx="30" cy="10" rx="9" ry="2.8" fill="#ffffff"/><path d="M17 10v34c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5V10"/></svg></sc-if><sc-if value="{{ c.i_korr }}"><svg width="48" height="44" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="30" cy="10" rx="13" ry="4.5" fill="#ececea"/><ellipse cx="30" cy="10" rx="9" ry="2.8" fill="#ffffff"/><path d="M17 10v34c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5V10"/><path d="M17 18c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5M17 25c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5M17 32c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5M17 39c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5"/></svg></sc-if><sc-if value="{{ c.i_hal }}"><svg width="48" height="44" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="30" cy="22" rx="27" ry="10" fill="#ececea"/><ellipse cx="30" cy="21" rx="9" ry="3.4" fill="#ffffff"/><path d="M3 22v8c0 5.5 12 10 27 10s27-4.5 27-10v-8"/></svg></sc-if><sc-if value="{{ c.i_vet }}"><i class="fa-regular fa-circle-question sb-ic" aria-hidden="true" style="font-size: 34px; line-height: 1"></i></sc-if></span>
 <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><b style="font-size: 16px; line-height: 1.3">{{ c.title }}</b><span style="font-size: 14px; color: #5c5c5c">{{ c.sub }}</span></span>
-<span aria-hidden="true" style="color: #5c5c5c; display: flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+<span aria-hidden="true" style="color: #5c5c5c; display: flex"><i class="fa-solid fa-chevron-right sb-ic" aria-hidden="true" style="font-size: 18px; line-height: 1"></i></span>
 </a>
 </sc-for>
 </nav>
@@ -155,7 +155,7 @@ body{font-variant-numeric:tabular-nums}
 <span style="font-size: 15px; line-height: 1.5; color: #474747; max-width: 60ch">{{ c.text }}</span>
 <span style="font-size: 14px; color: #5c5c5c">{{ c.meta }}</span>
 </span>
-<span class="hb-go">{{ c.go }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+<span class="hb-go">{{ c.go }}<i class="fa-solid fa-arrow-right sb-ic" aria-hidden="true" style="font-size: 16px; line-height: 1"></i></span>
 </a>
 </sc-for>
 </div>
@@ -177,7 +177,7 @@ body{font-variant-numeric:tabular-nums}
 <sc-for list="{{ h.matSteps }}" as="s" hint-placeholder-count="3"><li>{{ s }}</li></sc-for>
 </ol>
 <p style="margin: 0; font-size: 15px; color: #474747; max-width: 60ch">{{ h.matNote }}</p>
-<a href="{{ h.featHref }}" style="align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600">{{ h.matCta }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="{{ h.featHref }}" style="align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600">{{ h.matCta }}<i class="fa-solid fa-arrow-right sb-ic" aria-hidden="true" style="font-size: 16px; line-height: 1"></i></a>
 </div>
 </section>
 

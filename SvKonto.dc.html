@@ -39,7 +39,7 @@ body{font-variant-numeric:tabular-nums}
 <h1 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.08; color: #111111">Mitt konto</h1>
 
 <sc-if value="{{ notice }}" hint-placeholder-val="{{ false }}">
-<p role="status" style="margin: 0; display: flex; gap: 10px; align-items: flex-start; background: #f5f5f4; border-radius: 10px; padding: 14px 16px; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="m5 12 5 5 9-10"/></svg><span>{{ notice }}</span></p>
+<p role="status" style="margin: 0; display: flex; gap: 10px; align-items: flex-start; background: #f5f5f4; border-radius: 10px; padding: 14px 16px; font-size: 15px"><i class="fa-solid fa-check sb-ic" aria-hidden="true" style="flex: none; margin-top: 2px; font-size: 20px; line-height: 1"></i><span>{{ notice }}</span></p>
 </sc-if>
 
 <!-- ================= UTLOGGAD: Logga in + Skapa konto (WooCommerce form-login.php) ================= -->
@@ -79,20 +79,20 @@ body{font-variant-numeric:tabular-nums}
 <sc-if value="{{ isRegForetag }}" hint-placeholder-val="{{ false }}">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Företagsnamn
 <input id="f-company" value="{{ rg.company }}" onInput="{{ rgInp.company }}" autocomplete="organization" style="{{ rgSt.company }}" aria-invalid="{{ rgEr.company }}" aria-describedby="err-company">
-<sc-if value="{{ rgEr.company }}" hint-placeholder-val="{{ false }}"><span id="err-company" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Fyll i företagsnamn.</span></sc-if>
+<sc-if value="{{ rgEr.company }}" hint-placeholder-val="{{ false }}"><span id="err-company" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><i class="fa-solid fa-circle-exclamation sb-ic" aria-hidden="true" style="flex: none; font-size: 16px; line-height: 1"></i>Fyll i företagsnamn.</span></sc-if>
 </label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Organisationsnummer
 <input id="f-orgnr" value="{{ rg.orgnr }}" onInput="{{ rgInp.orgnr }}" inputmode="numeric" placeholder="556677-8899" style="{{ rgSt.orgnr }}" aria-invalid="{{ rgEr.orgnr }}" aria-describedby="err-orgnr">
-<sc-if value="{{ rgEr.orgnr }}" hint-placeholder-val="{{ false }}"><span id="err-orgnr" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Fyll i organisationsnummer.</span></sc-if>
+<sc-if value="{{ rgEr.orgnr }}" hint-placeholder-val="{{ false }}"><span id="err-orgnr" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><i class="fa-solid fa-circle-exclamation sb-ic" aria-hidden="true" style="flex: none; font-size: 16px; line-height: 1"></i>Fyll i organisationsnummer.</span></sc-if>
 </label>
 </sc-if>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">E-postadress
 <input id="f-email" value="{{ rg.email }}" onInput="{{ rgInp.email }}" type="email" autocomplete="email" style="{{ rgSt.email }}" aria-invalid="{{ rgEr.email }}" aria-describedby="err-email">
-<sc-if value="{{ rgEr.email }}" hint-placeholder-val="{{ false }}"><span id="err-email" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Fyll i en e-postadress.</span></sc-if>
+<sc-if value="{{ rgEr.email }}" hint-placeholder-val="{{ false }}"><span id="err-email" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><i class="fa-solid fa-circle-exclamation sb-ic" aria-hidden="true" style="flex: none; font-size: 16px; line-height: 1"></i>Fyll i en e-postadress.</span></sc-if>
 </label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Lösenord
 <input id="f-pw" value="{{ rg.pw }}" onInput="{{ rgInp.pw }}" type="password" autocomplete="new-password" style="{{ rgSt.pw }}" aria-invalid="{{ rgEr.pw }}" aria-describedby="err-pw">
-<sc-if value="{{ rgEr.pw }}" hint-placeholder-val="{{ false }}"><span id="err-pw" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Välj ett lösenord.</span></sc-if>
+<sc-if value="{{ rgEr.pw }}" hint-placeholder-val="{{ false }}"><span id="err-pw" role="alert" style="display: flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; color: #b3261e"><i class="fa-solid fa-circle-exclamation sb-ic" aria-hidden="true" style="flex: none; font-size: 16px; line-height: 1"></i>Välj ett lösenord.</span></sc-if>
 </label>
 <sc-if value="{{ isRegForetag }}" hint-placeholder-val="{{ false }}">
 <div style="border: 1.5px solid #111111; border-radius: 10px; padding: 14px 16px; font-size: 15px; display: flex; flex-direction: column; gap: 4px">
@@ -149,7 +149,7 @@ body{font-variant-numeric:tabular-nums}
 <h2 id="d-o" style="margin: 0 0 4px; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 26px; color: #111111">Senaste beställningar</h2>
 <sc-for list="{{ dashOrders }}" as="o" hint-placeholder-count="3">
 <a href="{{ o.href }}" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-top: 1px solid #e2e2e0; text-decoration: none">
-<b style="color: #111111">{{ o.no }}</b><span style="{{ o.badge }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="{{ o.icon }}"/></svg>{{ o.status }}</span>
+<b style="color: #111111">{{ o.no }}</b><span style="{{ o.badge }}"><i class="{{ o.icon }} sb-ic" aria-hidden="true" style="flex: none; font-size: 14px; line-height: 1"></i>{{ o.status }}</span>
 <span style="font-size: 14px; color: #5c5c5c">{{ o.date }}{{ o.refTxt }}</span><span style="font-size: 14px; text-align: right">{{ o.total }}</span>
 </a>
 </sc-for>
@@ -182,9 +182,9 @@ body{font-variant-numeric:tabular-nums}
 
 <!-- Visa beställning (view-order) -->
 <sc-if value="{{ vOrder }}" hint-placeholder-val="{{ false }}">
-<a href="{{ href.orders }}" style="align-self: flex-start; font-weight: 600; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Alla beställningar</a>
+<a href="{{ href.orders }}" style="align-self: flex-start; font-weight: 600; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px"><i class="fa-solid fa-chevron-left sb-ic" aria-hidden="true" style="font-size: 16px; line-height: 1"></i>Alla beställningar</a>
 <h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 32px; line-height: 1.15; color: #111111">Beställning {{ o.no }}</h2>
-<p style="margin: 0; font-size: 17px">Beställning <b>{{ o.no }}</b> gjordes den <b>{{ o.dateLong }}</b> och är för närvarande <span style="{{ o.badge }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="{{ o.icon }}"/></svg>{{ o.status }}</span>.</p>
+<p style="margin: 0; font-size: 17px">Beställning <b>{{ o.no }}</b> gjordes den <b>{{ o.dateLong }}</b> och är för närvarande <span style="{{ o.badge }}"><i class="{{ o.icon }} sb-ic" aria-hidden="true" style="flex: none; font-size: 14px; line-height: 1"></i>{{ o.status }}</span>.</p>
 
 
 <section aria-labelledby="oh-h" style="display: flex; flex-direction: column; gap: 8px">
@@ -194,7 +194,7 @@ body{font-variant-numeric:tabular-nums}
 <li style="display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #e2e2e0">
 <span style="{{ h.dot }}" aria-hidden="true"></span>
 <span style="display: flex; flex-direction: column; gap: 4px">
-<span style="display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center"><span style="{{ h.badge }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="{{ h.icon }}"/></svg>{{ h.status }}</span><span style="font-size: 14px; color: #5c5c5c">{{ h.when }}</span></span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center"><span style="{{ h.badge }}"><i class="{{ h.icon }} sb-ic" aria-hidden="true" style="flex: none; font-size: 14px; line-height: 1"></i>{{ h.status }}</span><span style="font-size: 14px; color: #5c5c5c">{{ h.when }}</span></span>
 <span style="font-size: 15px">{{ h.text }}</span>
 </span>
 </li>
@@ -391,7 +391,7 @@ class Component extends DCLogic {
     const dShort = (iso) => { const p = iso.split('-'); return Number(p[2]) + ' ' + MON[Number(p[1]) - 1] + ' ' + p[0]; };
     const dLong = (iso) => { const p = iso.split('-'); return Number(p[2]) + ' ' + MONL[Number(p[1]) - 1] + ' ' + p[0]; };
     const pill = 'display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 14px; font-weight: 600; line-height: 1.2; padding: 4px 12px; border-radius: 999px; ';
-    const ICON = (st) => ({ 'Slutförd': 'm5 12 5 5 9-10', 'Återbetald': 'm5 12 5 5 9-10', 'Avbruten': 'M12 8v5M12 16.5v.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'Misslyckad': 'M12 8v5M12 16.5v.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z' })[st] || 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z';
+    const ICON = (st) => ({ 'Slutförd': 'fa-solid fa-check', 'Återbetald': 'fa-solid fa-check', 'Avbruten': 'fa-solid fa-circle-exclamation', 'Misslyckad': 'fa-solid fa-circle-exclamation' })[st] || 'fa-regular fa-clock';
     const BADGE = {
       'Väntar på betalning': pill + 'background: #f5f5f4; border: 1px solid #bdbdbb; color: #111111',
       'Behandlas': pill + 'background: #e2e2e0; border: 1px solid #e2e2e0; color: #111111',

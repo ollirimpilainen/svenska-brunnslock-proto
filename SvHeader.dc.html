@@ -33,7 +33,7 @@ body{margin:0}
 .hdr .acts{margin-left:auto;display:flex;align-items:center;gap:4px;flex:none}
 .hdr .act{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:68px;min-height:52px;padding:0 6px;text-decoration:none;color:#111111;font-size:12px;font-weight:600;white-space:nowrap;border-radius:6px;box-sizing:border-box}
 .hdr .act:hover{background:#f5f5f4;color:#111111}
-.hdr .act[aria-current="page"]{box-shadow:inset 0 -2px 0 #111111}
+.hdr .act[aria-current="page"]::after{content:"";position:absolute;left:6px;right:6px;bottom:0;height:2px;background:#111111}
 .hdr .act .n{position:absolute;top:2px;left:calc(50% + 6px);background:#111111;color:#ffffff;font-size:11px;font-weight:700;line-height:18px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;text-align:center;box-sizing:border-box}
 .hdr .mbtn{display:none;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1.5px solid #8a8a88;border-radius:6px;background:#ffffff;font:inherit;font-weight:600;font-size:14px;color:#111111;cursor:pointer}
 .hdr .nav{border-top:1px solid #e2e2e0}
@@ -43,8 +43,8 @@ body{margin:0}
 .hdr .ni.cur,.hdr .ni[aria-current="page"]{border-bottom-color:#111111}
 .hdr .ni.sort{gap:6px}
 .hdr .ni.sort[aria-expanded="true"]{background:#f5f5f4}
-.hdr .ni.sort svg:last-child{transition:transform .15s}
-.hdr .ni.sort[aria-expanded="true"] svg:last-child{transform:rotate(180deg)}
+.hdr .ni.sort .sb-ic:last-child{transition:transform .15s}
+.hdr .ni.sort[aria-expanded="true"] .sb-ic:last-child{transform:rotate(180deg)}
 .hdr .mega{border-top:1px solid #e2e2e0;background:#ffffff;box-shadow:0 12px 24px rgba(0,0,0,0.08)}
 .hdr .mega .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-direction:column;gap:24px}
 .hdr .s-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px}
@@ -59,8 +59,8 @@ body{margin:0}
 .hdr .drawer{display:none;border-top:1px solid #e2e2e0;padding:8px 16px 20px}
 .hdr .finder{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:8px 0 12px;padding:0 14px;border:1.5px solid #111111;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none;background:#ffffff;color:#111111}
 .hdr .dc{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;border:0;border-bottom:1px solid #ececea;background:none;font:inherit;font-weight:600;font-size:16px;color:#111111;text-align:left;cursor:pointer;padding:0}
-.hdr .dc svg{transition:transform .15s}
-.hdr .dc[aria-expanded="true"] svg{transform:rotate(180deg)}
+.hdr .dc .sb-ic{transition:transform .15s}
+.hdr .dc[aria-expanded="true"] .sb-ic{transform:rotate(180deg)}
 .hdr .dsubs a{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;font-size:15px;text-decoration:none;border-bottom:1px solid #f2f2f0}
 .hdr .dsubs .dall{font-weight:600}
 .hdr .dl{display:flex;flex-direction:column;margin-top:12px}
@@ -91,7 +91,7 @@ body{margin:0}
 <header class="hdr">
 <div class="top">
 <div class="wrap">
-<a href="tel:+46920520056"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Ring oss 0920-52 00 56</a>
+<a href="tel:+46920520056"><i class="fa-solid fa-phone sb-ic" aria-hidden="true" style="font-size: 16px; line-height: 1"></i>Ring oss 0920-52 00 56</a>
 <div class="topright">
 <a href="SvKontakt.dc.html">Kontakt</a>
 <div class="vat" role="group" aria-label="Priser">
@@ -104,21 +104,21 @@ body{margin:0}
 <div class="main">
 <a class="logo" href="SvStartsida.dc.html" aria-label="Svenska Brunnslock, till startsidan">SVENSKA BRUNNSLOCK</a>
 <form class="search" role="search" action="SvSortiment.dc.html" method="get">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5c5c5c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+<i class="fa-solid fa-magnifying-glass sb-ic" aria-hidden="true" style="font-size: 18px; line-height: 1"></i>
 <label class="sr" for="hdr-q">Sök i sortimentet</label>
 <input id="hdr-q" name="q" type="search" placeholder="Sök produkt, mått eller artikelnummer">
 <button type="submit">Sök</button>
 </form>
 <div class="acts">
-<a class="act offert" href="SvOffert.dc.html" aria-current="{{ offCur }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg><span class="lab">Begär offert</span></a>
-<a class="act" href="SvKonto.dc.html" aria-label="{{ accLabel }}" aria-current="{{ accCur }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="lab">{{ accLabel }}</span></a>
-<a class="act" href="SvVarukorg.dc.html" aria-label="{{ cartLabel }}" aria-current="{{ cartCur }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="lab">Varukorg</span><span class="n">{{ cart }}</span></a>
-<button type="button" class="mbtn" onClick="{{ toggleDrawer }}" aria-expanded="{{ drawerExp }}" aria-controls="sb-drawer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Meny</button>
+<a class="act offert" href="SvOffert.dc.html" aria-current="{{ offCur }}"><i class="fa-regular fa-file-lines sb-ic" aria-hidden="true" style="font-size: 22px; line-height: 1"></i><span class="lab">Begär offert</span></a>
+<a class="act" href="SvKonto.dc.html" aria-label="{{ accLabel }}" aria-current="{{ accCur }}"><i class="fa-regular fa-user sb-ic" aria-hidden="true" style="font-size: 22px; line-height: 1"></i><span class="lab">{{ accLabel }}</span></a>
+<a class="act" href="SvVarukorg.dc.html" aria-label="{{ cartLabel }}" aria-current="{{ cartCur }}"><i class="fa-solid fa-cart-shopping sb-ic" aria-hidden="true" style="font-size: 22px; line-height: 1"></i><span class="lab">Varukorg</span><span class="n">{{ cart }}</span></a>
+<button type="button" class="mbtn" onClick="{{ toggleDrawer }}" aria-expanded="{{ drawerExp }}" aria-controls="sb-drawer"><i class="fa-solid fa-bars sb-ic" aria-hidden="true" style="font-size: 18px; line-height: 1"></i>Meny</button>
 </div>
 </div>
 <nav class="nav" aria-label="Huvudmeny">
 <div class="wrap">
-<button type="button" class="{{ sortCls }}" onClick="{{ toggleSort }}" aria-expanded="{{ sortExp }}" aria-controls="sb-mega">Sortiment<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<button type="button" class="{{ sortCls }}" onClick="{{ toggleSort }}" aria-expanded="{{ sortExp }}" aria-controls="sb-mega">Sortiment<i class="fa-solid fa-chevron-down sb-ic" aria-hidden="true" style="font-size: 14px; line-height: 1"></i></button>
 <a class="ni nf" href="SvProduktguide.dc.html" aria-current="{{ finderCur }}">Hitta rätt produkt</a>
 <a class="{{ guiCls }}" href="SvGuider.dc.html">Guider</a>
 <a class="ni" href="SvForetag.dc.html" aria-current="{{ forCur }}">Företag och projekt</a>
@@ -135,15 +135,15 @@ body{margin:0}
 <a class="all" href="{{ c.href }}">Visa alla</a></div>
 </sc-for>
 </div>
-<div class="s-help"><b>Osäker på vad du behöver?</b><a href="SvProduktguide.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Hitta rätt produkt</a><a href="SvArtikel-mata-brunnen.dc.html">Mäta brunnen</a><a href="tel:+46920520056">Ring 0920-52 00 56</a><a href="SvOffert.dc.html">Begär offert</a></div>
+<div class="s-help"><b>Osäker på vad du behöver?</b><a href="SvProduktguide.dc.html"><i class="fa-regular fa-compass sb-ic" aria-hidden="true" style="font-size: 18px; line-height: 1"></i>Hitta rätt produkt</a><a href="SvArtikel-mata-brunnen.dc.html">Mäta brunnen</a><a href="tel:+46920520056">Ring 0920-52 00 56</a><a href="SvOffert.dc.html">Begär offert</a></div>
 </div>
 </div>
 </sc-if>
 <sc-if value="{{ drawerOn }}" hint-placeholder-val="{{ false }}">
 <div class="drawer" id="sb-drawer">
-<a class="finder" href="SvProduktguide.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Hitta rätt produkt</a>
+<a class="finder" href="SvProduktguide.dc.html"><i class="fa-regular fa-compass sb-ic" aria-hidden="true" style="font-size: 18px; line-height: 1"></i>Hitta rätt produkt</a>
 <sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
-<button type="button" class="dc" onClick="{{ c.acc }}" aria-expanded="{{ c.accExp }}" aria-controls="{{ c.accId }}">{{ c.nav }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<button type="button" class="dc" onClick="{{ c.acc }}" aria-expanded="{{ c.accExp }}" aria-controls="{{ c.accId }}">{{ c.nav }}<i class="fa-solid fa-chevron-down sb-ic" aria-hidden="true" style="font-size: 14px; line-height: 1"></i></button>
 <sc-if value="{{ c.accOpen }}">
 <div class="dsubs" id="{{ c.accId }}">
 <sc-for list="{{ c.subs }}" as="s"><a href="{{ s.href }}">{{ s.label }}</a></sc-for>
