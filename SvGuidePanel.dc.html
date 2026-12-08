@@ -18,7 +18,7 @@
 @media (max-width: 760px){.gp-panel{animation-name:gp-in-b;border-left:0 !important;padding:20px 16px !important}}
 @media (prefers-reduced-motion: reduce){.gp-panel{animation:none}}
 </style>
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="font-size: 13px; font-weight: 600; color: #5c5c5c">{{ stepTxt }}</span><button type="button" onClick="{{ close }}" style="min-height: 44px; padding: 0 12px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; cursor: pointer; color: #111111">{{ closeTxt }}</button></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="font-size: 13px; font-weight: 600; color: #5c5c5c">{{ stepTxt }}</span><button type="button" onClick="{{ close }}" style="min-height: 44px; padding: 0 12px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; cursor: pointer; color: #111111; display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>{{ closeTxt }}</button></div>
 
 <sc-if value="{{ isQ }}" hint-placeholder-val="{{ true }}">
 <h2 id="gp-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.2; color: #111111">{{ title }}</h2>
