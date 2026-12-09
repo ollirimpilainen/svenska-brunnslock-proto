@@ -83,7 +83,8 @@ def localize(txt):
         return m.group(0)
     txt = re.sub(r'/_blob/([0-9a-f]{32})', sub, txt)
     # Linkit canvaksen kääreartboardeihin (esiasetettu kategoria) protossa kyselyllä
-    WRAP = {'brunnslock': 'kat=lock', 'latta': 'kat=lock&sub=latta', 'luckor': 'kat=lock&sub=luckor', 'plintar': 'kat=bygg&sub=plintar'}
+    # Kategoria-idt SB:n 7.12. rakenteen mukaan (canvaksen SvKategori-presetit 9.12.)
+    WRAP = {'brunnslock': 'kat=brunnslock', 'latta': 'kat=brunnslock&sub=betongbrunnar', 'luckor': 'kat=luckor', 'plintar': 'kat=fundament&sub=betongplintar'}
     txt = re.sub(r'\bSvKategori-(brunnslock|latta|luckor|plintar)\.dc\.html', lambda m: 'SvSortiment.dc.html?' + WRAP[m.group(1)], txt)
     # Oppaiden tuotekortit (P({... "href": "SvProdukt.dc.html?id=N", "img", "ph", "src"})): canvaksella osalta puuttuu kuva
     # tai siinä on valmistajan luonnoskuva. Protossa tuotteen oma kuva (catalog.js SB_IMG) voittaa, ja merkintä poistuu.
