@@ -11,6 +11,7 @@
 # sb-shop.js-rivi poistetaan, koska proton support.js sisältää kaupan logiikan ja canvas-apufunktiot.
 # Pelkät canvas-kääreet (dc-import esiasetuksella, esim. SvKategori-latta, SvSok-mobil) jätetään pois.
 # Sähköpostisivu SvEpost tulee build-epost.js:stä (proto-emails), joten sitä ei tuoda.
+# Sisältösivut (Sv404, SvArtikel-*, SvBetalning, SvForetag, SvFragor, SvGuider*, SvKontakt, SvKundservice, SvOmOss, SvReturer) elävät vain protossa (Olli 9.12.), joten niitä ei tuoda.
 # Proto on vain ruotsiksi (Olli 4.12.): Fi*-artboardit jäävät canvakselle eikä niitä tuoda.
 import json, os, re, subprocess, sys, tempfile
 
@@ -56,6 +57,9 @@ if os.path.exists(kuvat):
         ASSET.setdefault(blob.rsplit('/', 1)[-1], url)
 
 SKIP = {'SvEpost.dc.html'}
+# Sisältösivut elävät vain protossa (Olli 9.12.: "joo ei tarvii noita sisältösivuja canvakselle").
+# Canvaksen kopiot (proto f6d12d1, kuvat blobeina) ja niiden -mobil- ja -2-kehykset jäävät tuomatta.
+CONTENT = re.compile(r'^Sv(404|Artikel-[A-Za-z0-9-]+|Betalning|Foretag|Fragor|Guider(-[A-Za-z0-9-]+)?|Kontakt|Kundservice|OmOss|Returer)(-mobil[A-Za-z0-9-]*|-2)?\.dc\.html$')
 
 
 def is_wrapper(txt):
@@ -112,7 +116,7 @@ def main():
         if not re.match(r'^Sv[A-Za-z0-9-]*\.dc\.html$', name):
             continue
         theirs = open(os.path.join(SRC, name), encoding='utf-8').read()
-        if name in SKIP or is_wrapper(theirs):
+        if name in SKIP or CONTENT.match(name) or is_wrapper(theirs):
             report['skipped'].append(name)
             continue
         dst = os.path.join(PROTO, name)
