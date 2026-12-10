@@ -25,7 +25,7 @@ a{color:#111111}a:hover{color:#474747}
 
 /* Toteutuslista I02 ja I28 (4.12.2026): otsikot mobiilissa, summat tabular-nums */
 body{font-variant-numeric:tabular-nums}
-@media (max-width: 760px){h1{font-size:34px !important;line-height:1.1 !important}h2[style*="font-size: 32px"]{font-size:26px !important}}
+@media (max-width: 760px){.tp-vid{grid-template-columns:minmax(0,1fr) !important}h1{font-size:34px !important;line-height:1.1 !important}h2[style*="font-size: 32px"]{font-size:26px !important}}
 
 /* Toteutuslista I11 (4.12.2026): B31 Usein kysytyt, plus ja miinus, kiinni oletuksena */
 .ct-faq summary{list-style:none}.ct-faq summary::-webkit-details-marker{display:none}
@@ -67,17 +67,28 @@ body{font-variant-numeric:tabular-nums}
 <div style="display: flex; flex-direction: column; gap: 10px">
 <!-- 3 Tuotenimi (T) -->
 <h1 id="p-title" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.08; letter-spacing: -0.015em; color: #111111">{{ name }}</h1>
+<!-- 3b Leimat (T): BASTA ja 5 vuoden takuu Woo-attribuuteista (Oskar 9.12.). Muoto Malinin Produktsida-artboardista (9.12.), värit Malinilta. -->
+<sc-if value="{{ hasStamps }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 12px">
+<sc-if value="{{ isGar5 }}" hint-placeholder-val="{{ false }}"><svg width="83" height="83" viewBox="0 0 120 120" role="img" aria-label="{{ t.stGar }}" style="display: block; flex: none"><defs><path id="stGT" d="M 23 60 A 37 37 0 0 1 97 60"></path><path id="stGB" d="M 13 60 A 47 47 0 0 0 107 60"></path></defs><circle cx="60" cy="60" r="58" fill="#111111"></circle><circle cx="60" cy="60" r="53" fill="none" stroke="#ffffff" stroke-width="1.5"></circle><text font-family="Archivo, Inter, sans-serif" font-weight="700" font-size="13" letter-spacing="1.5" fill="#ffffff"><textPath href="#stGT" startOffset="50%" text-anchor="middle">PRODUKT</textPath></text><text font-family="Archivo, Inter, sans-serif" font-weight="700" font-size="13" letter-spacing="1.5" fill="#ffffff"><textPath href="#stGB" startOffset="50%" text-anchor="middle">GARANTI</textPath></text><circle cx="17" cy="60" r="2" fill="#ffffff"></circle><circle cx="103" cy="60" r="2" fill="#ffffff"></circle><text x="60" y="69" text-anchor="middle" font-family="Archivo, Inter, sans-serif" font-weight="800" font-size="28" letter-spacing="-0.5" fill="#ffffff">5 ÅR</text></svg></sc-if>
+<sc-if value="{{ isBasta }}" hint-placeholder-val="{{ false }}"><svg width="83" height="83" viewBox="0 0 120 120" role="img" aria-label="{{ t.stBasta }}" style="display: block; flex: none"><defs><path id="stBT" d="M 23 60 A 37 37 0 0 1 97 60"></path><path id="stBB" d="M 13 60 A 47 47 0 0 0 107 60"></path></defs><circle cx="60" cy="60" r="58" fill="#111111"></circle><circle cx="60" cy="60" r="53" fill="none" stroke="#ffffff" stroke-width="1.5"></circle><text font-family="Archivo, Inter, sans-serif" font-weight="700" font-size="13" letter-spacing="1.5" fill="#ffffff"><textPath href="#stBT" startOffset="50%" text-anchor="middle">UPPFYLLER</textPath></text><text font-family="Archivo, Inter, sans-serif" font-weight="700" font-size="13" letter-spacing="1.5" fill="#ffffff"><textPath href="#stBB" startOffset="50%" text-anchor="middle">MILJÖKRAV</textPath></text><circle cx="17" cy="60" r="2" fill="#ffffff"></circle><circle cx="103" cy="60" r="2" fill="#ffffff"></circle><text x="60" y="69" text-anchor="middle" font-family="Archivo, Inter, sans-serif" font-weight="800" font-size="22" letter-spacing="-0.5" fill="#ffffff">BASTA</text></svg></sc-if>
+</div></sc-if>
 <!-- 5 Kuormitusluokka ja Art.nr (T) -->
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 14px; color: #5c5c5c">
 <sc-for list="{{ clsChips }}" as="k" hint-placeholder-count="1"><span title="{{ k.label }}" style="display: inline-flex; align-items: center; gap: 5px; border: 1.5px solid #111111; border-radius: 6px; padding: 0 8px 0 5px; font-family: Archivo, Inter, sans-serif; font-weight: 700; color: #111111"><span aria-hidden="true" style="{{ k.style16 }}"></span>{{ k.code }}</span></sc-for>
 <sc-if value="{{ hasArt }}" hint-placeholder-val="{{ true }}"><span>{{ artLabel }}</span>
 <button type="button" onClick="{{ copyArt }}" style="border: 0; background: none; font: inherit; font-weight: 600; color: #111111; text-decoration: underline; cursor: pointer; min-height: 44px">{{ copyLabel }}</button></sc-if>
 </div>
-<!-- 4 Ingressi = nykyinen lyhyt kuvaus sellaisenaan (T) -->
+<!-- 4 Ingressi: SB päättää (Olli 10.12.). Variantti A = lyhyt tiivistelmä, B = ei ingressiä. Valitsin on vain protossa. -->
+<div role="group" aria-label="{{ t.ingQ }}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; border: 1.5px dashed #9a9a98; border-radius: 10px; padding: 8px 10px; font-size: 13px; color: #474747">
+<span style="font-weight: 600">{{ t.ingQ }}</span>
+<button type="button" onClick="{{ ingA.pick }}" aria-pressed="{{ ingA.on }}" style="{{ ingA.style }}">{{ ingA.label }}</button>
+<button type="button" onClick="{{ ingB.pick }}" aria-pressed="{{ ingB.on }}" style="{{ ingB.style }}">{{ ingB.label }}</button>
+</div>
 <sc-if value="{{ hasLead }}" hint-placeholder-val="{{ true }}">
 <div style="{{ leadStyle }}">
 <sc-for list="{{ lead }}" as="x" hint-placeholder-count="2"><p style="margin: 0 0 8px; font-size: 16px; color: #474747; white-space: pre-line">{{ x }}</p></sc-for>
 </div>
+<sc-if value="{{ isIngA }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 13px; font-style: italic; color: #5c5c5c">{{ t.ingNote }}</p></sc-if>
 <sc-if value="{{ leadLong }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ toggleLead }}" aria-expanded="{{ leadOpen }}" style="align-self: flex-start; border: 0; background: none; padding: 0; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer; min-height: 44px">{{ leadLabel }}</button></sc-if>
 </sc-if>
 </div>
@@ -201,9 +212,40 @@ body{font-variant-numeric:tabular-nums}
 <div style="max-width: 920px; display: flex; flex-direction: column; gap: 12px">
 <h2 id="about-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111">{{ aboutH }}</h2>
 <div style="{{ aboutStyle }}">
-<sc-for list="{{ about }}" as="x" hint-placeholder-count="3"><p style="margin: 0 0 12px; color: #1a1a1a; max-width: 68ch; white-space: pre-line">{{ x }}</p></sc-for>
+<sc-for list="{{ aboutBlocks }}" as="b" hint-placeholder-count="3">
+<sc-if value="{{ b.isText }}" hint-placeholder-val="{{ true }}"><p style="margin: 0 0 12px; color: #1a1a1a; max-width: 68ch; white-space: pre-line">{{ b.text }}</p></sc-if>
+<sc-if value="{{ b.isTable }}" hint-placeholder-val="{{ false }}"><!-- 12b Taulukko kuvauksessa: 10 riviä ja Visa alla, vaakavieritys mobiilissa (Olli 10.12.) -->
+<div style="margin: 4px 0 20px; display: flex; flex-direction: column; gap: 8px">
+<div tabindex="0" role="region" aria-label="{{ b.count }}" style="overflow-x: auto; max-width: 100%; border: 1px solid #e2e2e0; border-radius: 10px">
+<div role="table" style="{{ b.gridStyle }}">
+<sc-if value="{{ b.hasHead }}" hint-placeholder-val="{{ true }}"><div role="row" style="display: contents"><sc-for list="{{ b.head }}" as="h" hint-placeholder-count="4"><span role="columnheader" style="padding: 10px 12px; font-weight: 700; background: #f4f4f2; border-bottom: 1px solid #d6d6d4; color: #111111">{{ h }}</span></sc-for></div></sc-if>
+<sc-for list="{{ b.rows }}" as="r" hint-placeholder-count="3"><div role="row" style="display: contents"><sc-for list="{{ r }}" as="c" hint-placeholder-count="4"><span role="cell" style="padding: 8px 12px; border-bottom: 1px solid #ececea; color: #1a1a1a">{{ c }}</span></sc-for></div></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 14px; color: #5c5c5c"><span>{{ b.count }}</span>
+<sc-if value="{{ b.hasMore }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ b.toggle }}" aria-expanded="{{ b.open }}" style="border: 1.5px solid #111111; border-radius: 999px; background: #ffffff; padding: 8px 16px; min-height: 44px; font: inherit; font-weight: 700; color: #111111; cursor: pointer">{{ b.moreLabel }}</button></sc-if>
+</div>
+</div>
+</sc-if>
+</sc-for>
 </div>
 <sc-if value="{{ aboutLong }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ toggleAbout }}" aria-expanded="{{ aboutOpen }}" style="align-self: flex-start; border: 0; background: none; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; min-height: 44px; padding: 0">{{ aboutLabel }}</button></sc-if>
+</div>
+</div>
+</section>
+</sc-if>
+
+<!-- 12c Video (T): videot kuvauksesta omaan paikkaansa (Oskar 9.12., Olli 10.12.). Samat videot voivat olla usealla tuotteella. -->
+<sc-if value="{{ hasVideo }}" hint-placeholder-val="{{ false }}">
+<section class="tp-sec" aria-labelledby="video-h">
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 0">
+<h2 id="video-h" style="margin: 0 0 16px; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111">{{ t.videoH }}</h2>
+<div class="tp-vid" style="{{ videoGrid }}">
+<sc-for list="{{ videos }}" as="v" hint-placeholder-count="1"><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px">
+<sc-if value="{{ v.isFile }}" hint-placeholder-val="{{ true }}"><video controls preload="metadata" src="{{ v.url }}" aria-label="{{ v.title }}" style="width: 100%; aspect-ratio: 16 / 9; background: #111111; border-radius: 12px; display: block"></video></sc-if>
+<sc-if value="{{ v.isYt }}" hint-placeholder-val="{{ false }}"><iframe src="{{ v.embed }}" title="{{ v.title }}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen style="width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; display: block"></iframe></sc-if>
+<figcaption style="font-size: 14px; color: #5c5c5c">{{ v.title }}</figcaption>
+</figure></sc-for>
 </div>
 </div>
 </section>
@@ -411,6 +453,9 @@ const TXT = {
     frQ: 'Frakt ingår i offerten', frQn: 'Frakten ingår i offerten du får på din förfrågan.', fr: 'Frakt', frSame: 'Samma pris i hela Sverige.', total: 'Totalt med frakt', prod: (n) => 'Produkter, ' + n + ' st',
     usp1h: 'Direkt från leverantören', usp1t: 'Leveranstiden är 3 till 6 arbetsdagar för lagervaror.', usp2h: 'Fråga oss om lossning', usp2t: 'Ring oss om du behöver hjälp att lossa tungt gods.', usp3h: 'Frakt före kassan', usp3t: 'Du ser frakten redan på produktsidan. Samma pris i hela Sverige.', usp4h: 'Hjälp att välja', usp4t: 'Ring 0920-52 00 56. Du pratar med någon som kan produkterna.', uspAria: 'Därför Svenska Brunnslock', project: 'Köper du fler eller till ett projekt?', projectT: 'Du får pris och frakt för hela beställningen i en offert.', phoneH: 'Osäker? Ring oss innan du beställer.', phoneT: 'Vi hjälper dig välja.', hours: 'Ring oss på vardagar',
     incl: 'inkl. moms', exkl: 'exkl. moms', copy: 'Kopiera', copied: 'Kopierat', art: 'Art.nr ', imgPh: 'Produktbild', img: 'Produktbild', imgN: (n) => 'Bild ' + n,
+    ingQ: 'Prototyp, ingress att välja för SB:', ingA: 'A: kort sammanfattning', ingB: 'B: ingen ingress', ingNote: 'Exempel. SB skriver en sammanfattning på en eller två rader per produkt.',
+    tblMore: (n) => 'Visa alla ' + n + ' rader', tblLess: 'Visa färre rader', tblCount: (a, n) => 'Visar ' + a + ' av ' + n + ' rader', videoH: 'Video', videoN: (n) => 'Video ' + n,
+    certK: 'Certifiering', garK: 'Garanti', garV: '5 år', stBasta: 'Uppfyller BASTA:s miljökrav', stGar: '5 års produktgaranti',
     leadMore: 'Visa mer', leadLess: 'Visa mindre', about: (n) => 'Om ' + n, aboutMore: 'Läs hela beskrivningen', aboutLess: 'Visa mindre', moreAria: 'Mer om produkten',
     checkH: 'Kontrollera dina mått', figAlt: 'Ring ovanifrån. Innermått mäts rakt över hålet. Yttermått är ringens hela bredd.', checkBtn: 'Kontrollera', checkNone: 'Skriv minst ett mått i millimeter.', clsH: 'Belastningsklass', clsLink: 'Belastningsklasser förklarade',
     techH: 'Teknisk data', docsH: 'Dokument', terms: 'Leverans och retur enligt våra köpvillkor', added: 'Tillagd i varukorgen', faqH: 'Vanliga frågor', guidesH: 'Guider', allGuides: 'Alla guider', relH: 'Passar ihop med', fitDefault: 'Belastningsklass', altH: 'Andra alternativ',
@@ -421,6 +466,9 @@ const TXT = {
     frQ: 'Rahti sisältyy tarjoukseen', frQn: 'Laskemme rahdin, kun lähetät pyynnön. Sama hinta koko Ruotsiin.', fr: 'Rahti', frSame: 'Sama hinta koko Ruotsiin.', total: 'Yhteensä rahteineen', prod: (n) => 'Tuotteet, ' + n + ' kpl',
     usp1h: 'Suoraan toimittajalta', usp1t: 'Toimitusaika on varastotuotteille 3-6 arkipäivää.', usp2h: 'Kysy meiltä purusta', usp2t: 'Soita meille, jos tarvitset apua raskaan tavaran purkuun.', usp3h: 'Rahti ennen kassaa', usp3t: 'Näet rahdin jo tuotesivulla. Sama hinta koko Ruotsiin.', usp4h: 'Apua valintaan', usp4t: 'Soita 0920-52 00 56. Puhut jonkun kanssa, joka tuntee tuotteet.', uspAria: 'Miksi Svenska Brunnslock', project: 'Ostatko useamman tai projektiin?', projectT: 'Saat koko tilauksen hinnan ja rahdin tarjouksena.', phoneH: 'Epävarma? Soita ennen kuin tilaat.', phoneT: 'Autamme valitsemaan.', hours: 'Soita meille arkisin',
     incl: 'sis. alv', exkl: 'alv 0', copy: 'Kopioi', copied: 'Kopioitu', art: 'Tuotenro ', imgPh: 'Tuotekuva', img: 'Tuotekuva', imgN: (n) => 'Kuva ' + n,
+    ingQ: 'Prototyyppi, SB valitsee ingressin:', ingA: 'A: lyhyt tiivistelmä', ingB: 'B: ei ingressiä', ingNote: 'Esimerkki. SB kirjoittaa yhden tai kahden rivin tiivistelmän tuotteelle.',
+    tblMore: (n) => 'Näytä kaikki ' + n + ' riviä', tblLess: 'Näytä vähemmän rivejä', tblCount: (a, n) => 'Näytetään ' + a + ' / ' + n + ' riviä', videoH: 'Video', videoN: (n) => 'Video ' + n,
+    certK: 'Sertifiointi', garK: 'Takuu', garV: '5 vuotta', stBasta: 'Täyttää BASTA-ympäristövaatimukset', stGar: '5 vuoden tuotetakuu',
     leadMore: 'Näytä lisää', leadLess: 'Näytä vähemmän', about: (n) => 'Tietoa tuotteesta ' + n, aboutMore: 'Lue koko kuvaus', aboutLess: 'Näytä vähemmän', moreAria: 'Lisää tuotteesta',
     checkH: 'Tarkista mittasi', figAlt: 'Rengas ylhäältä. Sisämitta mitataan suoraan aukon yli. Ulkomitta on renkaan koko leveys.', checkBtn: 'Tarkista', checkNone: 'Kirjoita vähintään yksi mitta millimetreinä.', clsH: 'Kuormitusluokka', clsLink: 'Kuormitusluokat selitettynä',
     techH: 'Tekniset tiedot', docsH: 'Dokumentit', terms: 'Toimitus ja palautus toimitusehtojen mukaan', added: 'Lisätty ostoskoriin', faqH: 'Usein kysytyt', guidesH: 'Oppaat', allGuides: 'Kaikki oppaat', relH: 'Sopii yhteen', fitDefault: 'Kuormitusluokka', altH: 'Muut vaihtoehdot',
@@ -553,6 +601,8 @@ class Component extends DCLogic {
       const F = window.SBFinder, gp = F && F.fromParams(location.search);
       if (gp && gp.gid === F.forItem(it)) Object.assign(this.state, { gA: gp.A, gOpen: true, gStep: Object.keys(gp.A).length ? 'result' : gp.step });
     } catch (e) {}
+    // Ingressin variantti linkistä (?ingress=b) luetaan kerran, koska sivu vaihtaa osoitteen /butik/-muotoon
+    try { if (new URLSearchParams(location.search).get('ingress') === 'b') this.state.ing = 'b'; } catch (e) {}
     this.__url = false;
     if (typeof window !== 'undefined') window.addEventListener('popstate', () => { const n = findItem(C); if (n) this.setState({ id: n.id, img: 0, relAdded: {}, checkMsg: '', chk: {}, quoteAdded: false }); });
   }
@@ -605,7 +655,47 @@ class Component extends DCLogic {
     const lines = [{ id: 'w' + it.id, name: it.n, fr: it.fr, kg: it.kg, qty: St.qty }];
     const f = !q && SB && SB.freight ? SB.freight(lines, LANG) : { price: 590, label: '' };
     // kuvaus (T)
-    const lead = D.s || [], about = D.d || [];
+    // 10.12. (Oskar 9.12. F04, Olli 10.12.): nykyinen lyhyt kuvaus siirtyy pääkuvaukseen (Om). Ingressi on SB:n päätös, protossa kaksi varianttia:
+    // A = lyhyt tiivistelmä (SB kirjoittaa, protossa esimerkki kuvauksen alusta), B = ei ingressiä. ?ingress=b avaa B:n.
+    const ING = St.ing || 'a';
+    const src = (D.s || []).concat(D.d || []);
+    // Videot omaan paikkaansa (Olli 10.12.): mp4 ja YouTube kuvauksen seasta Video-osioon
+    const isVid = (x) => /^https?:\/\/\S+\.(mp4|webm)(\?\S*)?$/i.test(String(x).trim()) || /^https?:\/\/(www\.)?(youtube\.com\/(watch|embed)|youtu\.be\/)\S+$/i.test(String(x).trim());
+    const ytId = (u) => { const m = String(u).match(/(?:v=|youtu\.be\/|embed\/)([\w-]{6,})/); return m ? m[1] : ''; };
+    const videos = src.filter(isVid).map((u, i) => { const yt = ytId(u); return { url: String(u).trim(), isYt: !!yt, isFile: !yt, embed: yt ? 'https://www.youtube-nocookie.com/embed/' + yt : '', title: T.videoN(i + 1) + ': ' + it.n }; });
+    const body = src.filter((x) => !isVid(x));
+    // Taulukot (Olli 10.12.): peräkkäiset kappaleet, joissa sama määrä rivinvaihdolla erotettuja soluja (väh. 3 saraketta ja 3 riviä).
+    // Otsikko = edeltävät kappaleet, joiden solut yhdessä täsmäävät sarakkeisiin. Näytetään 10 riviä ja Visa alla.
+    const cells = (x) => String(x).split('\n').map((c) => c.trim());
+    const blocks = [];
+    for (let i = 0; i < body.length;) {
+      const n = cells(body[i]).length;
+      let j = i;
+      if (n >= 3) while (j < body.length && cells(body[j]).length === n) j++;
+      if (n >= 3 && j - i >= 3) {
+        let acc = [], k = blocks.length;
+        while (k > 0 && blocks[k - 1].isText && acc.length < n) { acc = cells(blocks[k - 1].text).concat(acc); k--; }
+        const head = acc.length === n ? acc : [];
+        if (head.length) blocks.splice(k);
+        blocks.push({ isTable: true, n: n, head: head, rows: body.slice(i, j).map(cells) });
+        i = j;
+      } else { blocks.push({ isText: true, text: body[i] }); i++; }
+    }
+    const textOnly = blocks.filter((b) => b.isText).map((b) => b.text);
+    const ingBtn = (on) => 'border: 1.5px solid #111111; border-radius: 999px; padding: 6px 12px; min-height: 36px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #111111; color: #ffffff;' : 'background: #ffffff; color: #111111;');
+    const hasTable = blocks.some((b) => b.isTable);
+    const TBL_N = 10;
+    const tblOpen = St.tblOpen || {};
+    // Ingressi A: esimerkki = kuvauksen ensimmäinen virke (SB kirjoittaa oikean)
+    const first = String(textOnly[0] || '').split('\n')[0];
+    const sent = (first.match(/^.{20,180}?[.!?](\s|$)/) || [first.slice(0, 160)])[0].trim();
+    const lead = ING === 'a' && sent ? [sent] : [];
+    const about = textOnly;
+    // BASTA ja 5 vuoden takuu (Oskar 9.12.: Woo-attribuutit Certifiering ja Garanti). Leima Malinin designista (Produktsida, 9.12.).
+    // Protossa BASTA tunnistetaan kuvaustekstistä ja takuu on Oskarin esimerkkituotteella; oikeassa kaupassa attribuutti ratkaisee.
+    const GAR5 = ['1266'];
+    const isBasta = /\bBASTA\b/.test(src.join(' '));
+    const isGar5 = GAR5.indexOf(String(it.id)) >= 0;
     const len = (a) => a.join(' ').length;
     const mask = (open) => open ? 'max-width: 68ch' : 'max-width: 68ch; max-height: 9.5em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent)';
     // mittatarkistin (P + T)
@@ -670,6 +760,8 @@ class Component extends DCLogic {
       if (r[0] === 94 || r[0] === 90) v = String(r[1]).replace('.', ',') + u;
       return { k: COL[r[0]][li], v: v, s: '' };
     }).concat((D.x || []).map((r) => ({ k: r[0], v: r[1], s: (li ? 'Lähde: ' : 'Källa: ') + r[2] })));  // D.x = PDF-data (tools/pdf-data.json), vain tyhjän kentän täyttö
+    if (isBasta) tech.push({ k: T.certK, v: 'BASTA', s: '' });
+    if (isGar5) tech.push({ k: T.garK, v: T.garV, s: '' });
     // dokumentit (T)
     // Saman tyypin useampi dokumentti: numeroidaan (Datablad 1, Datablad 2), ja tiedostonimi näkyy
     const docN = {}; (D.doc || []).forEach((d) => { docN[d[0]] = (docN[d[0]] || 0) + 1; });
@@ -708,6 +800,8 @@ class Component extends DCLogic {
       clsChips: !okv('cls') || !W.SBLoadClass ? [] : it.cls.length <= 3 ? it.cls.slice().sort((a, b) => CLS_ORDER.indexOf(a) - CLS_ORDER.indexOf(b)).map((k) => W.SBLoadClass.chip(k, LANG)) : [W.SBLoadClass.badge(it, LANG)].filter(Boolean),
       hasArt: !!it.sku, artLabel: T.art + (it.sku || ''), copyLabel: St.copied ? T.copied : T.copy, copyArt: () => { try { navigator.clipboard.writeText(it.sku); } catch (e) {} this.setState({ copied: true }); },
       hasLead: lead.length > 0, lead: lead, leadLong: len(lead) > 360, leadOpen: String(St.leadOpen), leadStyle: len(lead) > 360 ? mask(St.leadOpen) : 'max-width: 68ch', leadLabel: St.leadOpen ? T.leadLess : T.leadMore, toggleLead: () => this.setState({ leadOpen: !St.leadOpen }),
+      ingA: { label: T.ingA, on: String(ING === 'a'), style: ingBtn(ING === 'a'), pick: () => this.setState({ ing: 'a' }) }, ingB: { label: T.ingB, on: String(ING === 'b'), style: ingBtn(ING === 'b'), pick: () => this.setState({ ing: 'b' }) }, isIngA: ING === 'a' && lead.length > 0,
+      hasStamps: isBasta || isGar5, isBasta: isBasta, isGar5: isGar5,
       hasFacts: facts.length > 0, facts: facts,
       hasSizes: fam.length > 1, sizes: sizes, cmpHead: cmpHead,
       price: q ? T.qPrice : fmt(it.price), vatLabel: q ? '' : (ex ? T.exkl : T.incl), altPrice: q ? T.qAlt : (ex ? fmtRaw(it.price) + ' ' + T.incl : fmtRaw(it.price / 1.25) + ' ' + T.exkl),
@@ -715,7 +809,13 @@ class Component extends DCLogic {
       isBuy: !q, isQuote: q, showFrUsp: !(q || f.quote), frSameTxt: f.quote ? '' : T.frSame, cartHref: CART, offertHref: OFFERT, termsHref: L2('SvKopvillkor.dc.html#frakt', '#'), addToCart: addCart, addQuote: addQ, addQuoteStay: () => { addQ(); this.setState({ quoteAdded: true }); }, quoteAdded: St.quoteAdded,
       totalLbl: St.vat === 'exkl' ? L2('Totalt exkl. moms', 'Yhteensä alv 0') : L2('Totalt inkl. moms', 'Yhteensä sis. alv'),
       prodLabel: T.prod(St.qty), prodSum: q ? '' : fmt(unit * St.qty), frLabel: T.fr + (f.label ? ', ' + f.label.toLowerCase() : ''), frSum: f.quote ? f.priceTxt : fmt(f.price), totalSum: q ? '' : fmt(unit * St.qty + (f.quote ? 0 : f.price)),
-      hasAbout: about.length > 0, aboutH: T.about(it.n), about: about, aboutLong: len(about) > 600, aboutOpen: String(St.aboutOpen), aboutStyle: len(about) > 600 ? mask(St.aboutOpen) : 'max-width: 68ch', aboutLabel: St.aboutOpen ? T.aboutLess : T.aboutMore, toggleAbout: () => this.setState({ aboutOpen: !St.aboutOpen }),
+      hasVideo: videos.length > 0, videos: videos, videoGrid: 'display: grid; gap: 16px; max-width: 920px; grid-template-columns: ' + (videos.length > 1 ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 640px)') + ';',
+      aboutBlocks: blocks.map((b, bi) => b.isText ? { isText: true, isTable: false, text: b.text } : (() => {
+        const open = !!tblOpen[bi], more = b.rows.length > TBL_N;
+        return { isText: false, isTable: true, head: b.head, hasHead: b.head.length > 0, rows: open || !more ? b.rows : b.rows.slice(0, TBL_N), gridStyle: 'display: grid; grid-template-columns: repeat(' + b.n + ', auto); font-size: 14px; white-space: nowrap; min-width: max-content',
+          hasMore: more, open: String(open), moreLabel: open ? T.tblLess : T.tblMore(b.rows.length), count: T.tblCount(open || !more ? b.rows.length : TBL_N, b.rows.length), toggle: () => this.setState({ tblOpen: Object.assign({}, tblOpen, { [bi]: !open }) }) };
+      })()),
+      hasAbout: blocks.length > 0, aboutH: T.about(it.n), about: about, aboutLong: !hasTable && len(about) > 600, aboutOpen: String(St.aboutOpen), aboutStyle: !hasTable && len(about) > 600 ? mask(St.aboutOpen) : 'max-width: 100%', aboutLabel: St.aboutOpen ? T.aboutLess : T.aboutMore, toggleAbout: () => this.setState({ aboutOpen: !St.aboutOpen }),
       hasFitSec: !!(chkOk || gid || alt.length || clsInfo.length), fitH: chkOk || (gid && P.fitH) ? P.fitH : clsInfo.length ? T.fitDefault : T.altH,
       hasGuide: !!gid, gCta: gCta, gOpen: !!(gid && St.gOpen), g: g, hasGFigure: gid === 'brunnslock' && it.tpl === 'kannet' && !!fv.ring(it),
       gIntro: gid === 'luckor' ? L2('Mät öppningens bredd och längd. Svara sedan på 3 frågor, så ser du om luckan passar eller vilka luckor som gör det.', 'Mittaa aukon leveys ja pituus. Vastaa sitten 3 kysymykseen, niin näet, sopiiko luukku tai mitkä luukut sopivat.') : L2('Mät ringens insida A, rakt över hålet. Svara sedan på 3 frågor, så ser du om locket passar eller vilka lock som gör det.', 'Mittaa renkaan sisäpuoli A suoraan aukon yli. Vastaa sitten 3 kysymykseen, niin näet, sopiiko kansi tai mitkä kannet sopivat.'),
