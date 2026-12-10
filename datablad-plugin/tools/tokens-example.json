@@ -1,0 +1,85 @@
+{
+  "$meta": {
+    "note": "The prototype's old black and white look (Archivo, Inter) as an override. Only to show and test that a token file changes every sheet. Not a design to use."
+  },
+  "color": {
+    "ink": "#111111",
+    "text": "#1a1a1a",
+    "text-muted": "#474747",
+    "text-subtle": "#5c5c5c",
+    "line": "#e2e2e0",
+    "line-strong": "#bdbdbb",
+    "line-control": "#8a8a88",
+    "surface": "#ffffff",
+    "surface-muted": "#f5f5f4",
+    "surface-image": "#f5f5f4",
+    "chip-border": "#111111",
+    "chip-text": "#111111",
+    "footer-bg": "#111111",
+    "footer-text": "#ffffff",
+    "footer-text-muted": "#d4d4d2",
+    "sketch-ink": "#111111",
+    "sketch-fill": "#ececea",
+    "sketch-dim": "#333333",
+    "sketch-hidden": "#8a8a88",
+    "sketch-pattern": "#e2e2e0",
+    "primary": "#111111",
+    "rule": "#111111",
+    "chip-bg": "#ffffff",
+    "chip-quote-bg": "#ffffff",
+    "chip-quote-border": "#111111",
+    "chip-quote-text": "#111111",
+    "fact-value": "#111111",
+    "spec-label": "#474747",
+    "spec-value": "#111111",
+    "link": "#111111"
+  },
+  "font": {
+    "heading": {
+      "family": "Archivo",
+      "file": "fonts/Archivo-ExtraBold.ttf",
+      "file_bold": "fonts/Archivo-ExtraBold.ttf",
+      "preview_css": "https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&display=swap"
+    },
+    "body": {
+      "family": "Inter",
+      "file": "fonts/Inter-Regular.ttf",
+      "file_bold": "fonts/Inter-SemiBold.ttf",
+      "preview_css": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    }
+  },
+  "weight": {
+    "spec-value": "400"
+  },
+  "size": {
+    "wordmark": "13pt",
+    "doctype": "13pt",
+    "h1": "21pt",
+    "h2": "12pt",
+    "lead": "9.5pt",
+    "body": "9pt",
+    "chip": "8pt",
+    "fact-label": "7pt",
+    "fact-value": "13pt",
+    "group-label": "7pt",
+    "spec": "8.5pt",
+    "spec-dense": "8pt",
+    "caption": "7pt",
+    "more": "8pt",
+    "legal": "6.5pt",
+    "footer": "7pt"
+  },
+  "space": {
+    "footer-inset": "0mm",
+    "footer-height": "16mm",
+    "footer-pad-x": "14mm",
+    "footer-pad-top": "4.6mm",
+    "more-bottom": "24mm",
+    "spec-row-dense": "0.75mm"
+  },
+  "radius": {
+    "box": "3mm",
+    "chip": "4px",
+    "footer": "0mm"
+  }
+}

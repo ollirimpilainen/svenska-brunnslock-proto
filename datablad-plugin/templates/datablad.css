@@ -1,0 +1,80 @@
+/*
+ * SB datablad: the A4 sheet. Values in double braces come from tokens.json (Tokens::fill), never write a colour,
+ * font or size here directly. Layout is block, table and absolute position only (no flex, grid or CSS
+ * variables), so the same CSS works in mPDF and in a browser.
+ */
+@page { size: 210mm 297mm; margin: 0; }
+body { margin: 0; padding: 0; font-family: {{font.body.family}}; font-size: {{size.body}}; line-height: 1.45; color: {{color.text}}; }
+table { border-collapse: collapse; width: 100%; }
+td { vertical-align: top; padding: 0; }
+
+.sheet { padding: {{space.page-top}} {{space.page-x}} 0; }
+
+/* top bar */
+.wordmark { font-family: {{font.heading.family}}; font-weight: {{weight.heading}}; font-size: {{size.wordmark}}; letter-spacing: {{tracking.wordmark}}; color: {{color.ink}}; line-height: 1.1; }
+.wordmark-sub { font-size: 7pt; letter-spacing: .02em; color: {{color.text-subtle}}; margin-top: 2px; }
+.logo { height: {{logo.height}}; }
+.doctype { text-align: right; font-size: 7.5pt; color: {{color.text-muted}}; line-height: 1.35; }
+.doctype-label { font-family: {{font.heading.family}}; font-weight: {{weight.heading}}; font-size: {{size.doctype}}; letter-spacing: {{tracking.doctype}}; color: {{color.ink}}; }
+.rule { height: {{rule.height}}; background: {{color.rule}}; margin: 5mm 0; font-size: 1pt; line-height: 1pt; }
+
+/* title */
+h1 { font-family: {{font.heading.family}}; font-weight: {{weight.heading}}; font-size: {{size.h1}}; line-height: 1.08; letter-spacing: {{tracking.h1}}; color: {{color.ink}}; margin: 0 0 2mm; }
+.chips { margin: 0 0 3mm; font-size: {{size.chip}}; color: {{color.text-muted}}; }
+.chip { border: 1.2px solid {{color.chip-border}}; background: {{color.chip-bg}}; border-radius: {{radius.chip}}; padding: 0.3mm 2.2mm; font-family: {{font.heading.family}}; font-weight: {{weight.chip}}; color: {{color.chip-text}}; }
+.chip-img { vertical-align: middle; }
+.chip-quote { border-color: {{color.chip-quote-border}}; background: {{color.chip-quote-bg}}; color: {{color.chip-quote-text}}; }
+.lead { font-size: {{size.lead}}; color: {{color.text-muted}}; margin: 0 0 5mm; }
+
+/* photo and sketch: two floated columns, each a rounded box with a table inside for vertical centring.
+   mPDF gets the image sizes as inline styles from Renderer::forMpdf (it has no max-width or max-height). */
+.media-l { float: left; width: 48.3%; }
+.media-r { float: right; width: 48.3%; }
+.clear { clear: both; font-size: 1pt; line-height: 1pt; height: 1pt; }
+.box { border: 1px solid {{color.line}}; background: {{color.surface-image}}; border-radius: {{radius.box}}; }
+.box td { text-align: center; vertical-align: middle; }
+.box td.mc { height: {{space.media-height}}; }
+.box td.mc-compact { height: {{space.media-height-compact}}; }
+.box-white { background: {{color.surface}}; }
+.box img.photo-img { max-width: 100%; max-height: {{space.media-height}}; }
+.box img.sketch-img { width: 100%; height: {{space.media-height}}; }
+.cap { font-size: {{size.caption}}; color: {{color.text-subtle}}; margin-top: 1.5mm; }
+
+/* key facts */
+table.facts { margin: 4mm 0; border-top: 1px solid {{color.line-strong}}; border-bottom: 1px solid {{color.line-strong}}; }
+table.facts td { padding: 2.5mm 3mm; border-left: 1px solid {{color.line}}; width: 25%; }
+table.facts td.first { border-left: 0; padding-left: 0; }
+.fact-k { font-size: {{size.fact-label}}; color: {{color.text-subtle}}; text-transform: uppercase; letter-spacing: {{tracking.label}}; font-weight: {{weight.label}}; }
+.fact-v { font-family: {{font.heading.family}}; font-weight: {{weight.heading}}; font-size: {{size.fact-value}}; color: {{color.fact-value}}; line-height: 1.2; margin-top: .8mm; }
+
+/* technical data */
+h2 { font-family: {{font.heading.family}}; font-weight: {{weight.heading}}; font-size: {{size.h2}}; color: {{color.ink}}; margin: 0 0 2mm; }
+td.col { width: 50%; }
+td.col-l { padding-right: 4mm; }
+td.col-r { padding-left: 4mm; }
+.grp { font-size: {{size.group-label}}; text-transform: uppercase; letter-spacing: {{tracking.label}}; font-weight: {{weight.label}}; color: {{color.ink}}; padding: 2.6mm 0 1mm; border-bottom: 1px solid {{color.line-strong}}; }
+table.spec td { padding: {{space.spec-row}} 0; border-bottom: 1px solid {{color.line}}; font-size: {{size.spec}}; }
+table.spec td.k { color: {{color.spec-label}}; width: 47%; padding-right: 2mm; }
+table.spec td.grp { font-size: {{size.group-label}}; text-transform: uppercase; letter-spacing: {{tracking.label}}; font-weight: {{weight.label}}; color: {{color.ink}}; padding: 2.6mm 0 1mm; border-bottom: 1px solid {{color.line-strong}}; }
+table.spec td.v { color: {{color.spec-value}}; font-weight: {{weight.spec-value}}; }
+table.spec-dense td { padding: {{space.spec-row-dense}} 0; font-size: {{size.spec-dense}}; }
+table.spec-dense td.grp { padding: 2mm 0 1mm; font-size: {{size.group-label}}; }
+/* long sheets (Renderer::fit): smaller photo and sketch */
+.compact .box img.photo-img { max-height: {{space.media-height-compact}}; }
+.compact .box img.sketch-img { height: {{space.media-height-compact}}; }
+
+/* more info and footer: fixed to the bottom of the page */
+.more { position: absolute; left: {{space.page-x}}; right: {{space.page-x}}; bottom: {{space.more-bottom}}; }
+td.more-txt { padding-right: 5mm; font-size: {{size.more}}; color: {{color.text-muted}}; }
+.more-title { font-weight: {{weight.strong}}; color: {{color.ink}}; }
+.url { font-weight: {{weight.strong}}; color: {{color.link}}; }
+td.qr { width: 22mm; text-align: right; }
+.qr-img { width: 22mm; height: 22mm; }
+.qr-ph { width: 22mm; height: 22mm; border: 1.2px dashed {{color.line-control}}; border-radius: {{radius.qr}}; text-align: center; font-size: 6pt; color: {{color.text-subtle}}; }
+.gap { font-size: 4pt; line-height: 1.2; }
+.legal { font-size: {{size.legal}}; color: {{color.text-subtle}}; }
+.foot { position: absolute; left: {{space.footer-inset}}; right: {{space.footer-inset}}; bottom: {{space.footer-inset}}; height: {{space.footer-height}}; border-radius: {{radius.footer}}; background: {{color.footer-bg}}; }
+/* colour, size and padding sit on the cells: mPDF tables do not inherit them from the block around */
+td.foot-l { padding: {{space.footer-pad-top}} 0 0 {{space.footer-pad-x}}; color: {{color.footer-text}}; font-size: {{size.footer}}; }
+td.foot-r { text-align: right; color: {{color.footer-text-muted}}; font-size: {{size.footer}}; width: 58mm; padding: {{space.footer-pad-top}} {{space.footer-pad-x}} 0 0; white-space: nowrap; }
+.foot-name { font-family: {{font.heading.family}}; font-weight: {{weight.heading}}; }
