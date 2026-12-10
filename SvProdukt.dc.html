@@ -101,7 +101,7 @@ body{font-variant-numeric:tabular-nums}
 <div style="display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
 <b id="size-l" style="font-size: 15px">{{ t.size }}</b>
-<sc-if value="{{ hasMeasureLink }}" hint-placeholder-val="{{ false }}"><a href="#sec-fit" style="font-size: 14px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">{{ t.howMeasure }}</a></sc-if>
+<sc-if value="{{ hasMeasureLink }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ gCta.open }}" aria-haspopup="dialog" style="border: 0; background: none; padding: 0; font: inherit; font-size: 14px; font-weight: 600; color: inherit; text-decoration: underline; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center">{{ t.howMeasure }}</button></sc-if>
 </div>
 <div role="group" aria-labelledby="size-l" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{ sizes }}" as="z" hint-placeholder-count="5">
@@ -248,105 +248,7 @@ body{font-variant-numeric:tabular-nums}
 <section aria-label="{{ t.moreAria }}" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 64px">
 <div style="max-width: 920px; border-top: 1px solid #bdbdbb">
 
-<!-- 13-15 Passar den min brunn? (P + T), Välj ett annat om (P), kuormitusluokka (Y) -->
-<sc-if value="{{ hasFitSec }}" hint-placeholder-val="{{ true }}">
-<details id="sec-fit" class="tp-sec" open style="border-bottom: 1px solid #bdbdbb">
-<summary style="cursor: pointer; min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 16px"><h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; color: #111111">{{ fitH }}</h2><span aria-hidden="true" style="font-size: 26px">+</span></summary>
-<div style="padding-bottom: 32px; display: flex; flex-direction: column; gap: 24px">
-<sc-if value="{{ hasGuide }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
-<sc-if value="{{ hasGFigure }}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1 1 360px; min-width: 0">
-<figure style="margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid #e2e2e0; background: #ffffff; max-width: 420px">
-<img src="img/ring-matt-sv.svg" alt="{{ t.figAlt }}" style="display: block; width: 100%; height: auto">
-</figure>
-</div>
-</sc-if>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
-<h3 style="margin: 0; font-size: 21px; color: #111111">{{ t.checkH }}</h3>
-<p style="margin: 0; font-size: 15px; color: #474747">{{ gIntro }}</p>
-<button type="button" onClick="{{ gCta.open }}" aria-haspopup="dialog" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 56px; padding: 8px 12px 8px 16px; border-radius: 10px; border: 1.5px solid #111111; background: #f5f5f4; font: inherit; text-align: left; cursor: pointer; color: #111111"><span style="display: flex; flex-direction: column; line-height: 1.35"><b style="font-size: 16px">{{ gCta.title }}</b><span style="font-size: 14px; color: #474747">{{ gCta.sub }}</span></span><i class="fa-solid fa-arrow-right sb-ic" aria-hidden="true" style="flex: none; font-size: 18px; line-height: 1"></i></button>
-</div>
-</div>
-</sc-if>
-<sc-if value="{{ hasCheck }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
-<sc-if value="{{ hasFigure }}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1 1 360px; min-width: 0">
-<figure style="margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid #e2e2e0; background: #ffffff; max-width: 420px">
-<img src="img/ring-matt-sv.svg" alt="{{ t.figAlt }}" style="display: block; width: 100%; height: auto">
-</figure>
-</div>
-</sc-if>
-<form onSubmit="{{ check }}" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font-size: 21px; color: #111111">{{ t.checkH }}</h3>
-<p style="margin: 0; font-size: 15px; color: #474747">{{ checkIntro }}</p>
-<sc-if value="{{ isRing }}" hint-placeholder-val="{{ true }}">
-<div role="group" aria-label="{{ t.checkH }}" style="display: flex; flex-wrap: wrap; gap: 6px">
-<sc-for list="{{ ringBtns }}" as="r" hint-placeholder-count="8">
-<button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.on }}" aria-label="{{ r.aria }}" style="{{ r.style }}">{{ r.label }}</button>
-</sc-for>
-</div>
-<sc-for list="{{ fitQs }}" as="fq" hint-placeholder-count="2">
-<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px">
-<b style="font-size: 15px; color: #111111">{{ fq.q }}</b>
-<sc-if value="{{ fq.hasHint }}" hint-placeholder-val="{{ false }}">
-<span style="font-size: 14px; color: #474747">{{ fq.hint }} <a href="{{ fq.href }}" style="font-weight: 600">{{ fq.link }}</a></span>
-</sc-if>
-<div role="group" aria-label="{{ fq.q }}" style="display: flex; flex-wrap: wrap; gap: 6px">
-<sc-for list="{{ fq.opts }}" as="o" hint-placeholder-count="3">
-<button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="{{ o.style }}">{{ o.label }}</button>
-</sc-for>
-</div>
-</div>
-</sc-for>
-</sc-if>
-<sc-if value="{{ notRing }}" hint-placeholder-val="{{ false }}">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px">
-<sc-for list="{{ checkFields }}" as="x" hint-placeholder-count="1">
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">{{ x.label }}<input value="{{ x.value }}" onInput="{{ x.onInput }}" inputmode="numeric" placeholder="{{ x.ph }}" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit; background: #ffffff"></label>
-</sc-for>
-</div>
-<button type="submit" style="align-self: flex-start; min-height: 44px; padding: 0 18px; border: 1.5px solid #111111; border-radius: 6px; background: #ffffff; font: inherit; font-weight: 600; cursor: pointer; color: #111111">{{ t.checkBtn }}</button>
-</sc-if>
-<sc-if value="{{ notRing }}" hint-placeholder-val="{{ false }}">
-<p role="status" aria-live="polite" style="margin: 0; font-size: 15px; font-weight: 600; color: #111111">{{ checkMsg }}</p>
-</sc-if>
-<sc-if value="{{ isRing }}" hint-placeholder-val="{{ true }}">
-<div role="status" aria-live="polite" style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px">
-<sc-for list="{{ fitRows }}" as="fr" hint-placeholder-count="3">
-<span style="font-size: 15px; color: #111111"><b style="{{ fr.markStyle }}">{{ fr.mark }}</b> {{ fr.text }}</span>
-</sc-for>
-<b style="font-size: 16px; color: #111111">{{ fitSummary }}</b>
-</div>
-<sc-if value="{{ hasFitAlts }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<b style="font-size: 15px; color: #111111">{{ fitAltH }}</b>
-<sc-for list="{{ fitAlts }}" as="fa" hint-placeholder-count="2">
-<a href="{{ fa.href }}" style="display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 14px; border: 1.5px solid #bdbdbb; border-radius: 10px; color: #111111; text-decoration: none; background: #ffffff"><span style="display: flex; flex-direction: column; gap: 2px"><b>{{ fa.name }}</b><span style="font-size: 14px; color: #474747">{{ fa.meta }}</span></span><span style="font-weight: 700; white-space: nowrap">{{ fa.price }}</span></a>
-</sc-for>
-</div>
-</sc-if>
-</sc-if>
-</form>
-</div>
-</sc-if>
-<sc-if value="{{ hasAlt }}" hint-placeholder-val="{{ true }}">
-<div style="font-size: 15px; color: #474747; display: flex; flex-direction: column; gap: 4px">
-<b style="color: #111111">{{ altTitle }}</b>
-<sc-for list="{{ alt }}" as="a" hint-placeholder-count="3"><span>{{ a.t }}: <a href="{{ a.href }}" style="font-weight: 600">{{ a.l }}</a></span></sc-for>
-</div>
-</sc-if>
-<sc-if value="{{ hasClsInfo }}" hint-placeholder-val="{{ true }}">
-<div style="font-size: 15px; color: #474747; display: flex; flex-direction: column; gap: 4px">
-<b style="color: #111111">{{ t.clsH }}</b>
-<sc-for list="{{ clsInfo }}" as="k" hint-placeholder-count="1"><span>{{ k }}</span></sc-for>
-<a href="{{ clsHref }}" style="font-weight: 600">{{ t.clsLink }}</a>
-</div>
-</sc-if>
-</div>
-</details>
-</sc-if>
+<!-- 13-15 Passar den min brunn? on vain sivupaneelissa (Olli 7.12. ja 10.12.): oma osio poistettu sivulta -->
 
 <!-- 16 Teknisk data (T + P) -->
 <sc-if value="{{ hasTech }}" hint-placeholder-val="{{ true }}">
@@ -811,7 +713,7 @@ class Component extends DCLogic {
       hasFitSec: !!(chkOk || gid || alt.length || clsInfo.length), fitH: chkOk || (gid && P.fitH) ? P.fitH : clsInfo.length ? T.fitDefault : T.altH,
       hasGuide: !!gid, gCta: gCta, gOpen: !!(gid && St.gOpen), g: g, hasGFigure: gid === 'brunnslock' && it.tpl === 'kannet' && !!fv.ring(it),
       gIntro: gid === 'luckor' ? L2('Mät öppningens bredd och längd. Svara sedan på 3 frågor, så ser du om luckan passar eller vilka luckor som gör det.', 'Mittaa aukon leveys ja pituus. Vastaa sitten 3 kysymykseen, niin näet, sopiiko luukku tai mitkä luukut sopivat.') : L2('Mät ringens insida A, rakt över hålet. Svara sedan på 3 frågor, så ser du om locket passar eller vilka lock som gör det.', 'Mittaa renkaan sisäpuoli A suoraan aukon yli. Vastaa sitten 3 kysymykseen, niin näet, sopiiko kansi tai mitkä kannet sopivat.'),
-      hasMeasureLink: !!(chkOk || gid),
+      hasMeasureLink: !!gid,
       hasCheck: !!chkOk, hasFigure: !!(chkOk && P.check.figure), checkIntro: chkOk ? (isRing ? L2('Välj ringens innermått, rakt över hålet.', 'Valitse renkaan sisämitta suoraan aukon yli.') : P.check.intro) : '', check: check,
       checkMsg: St.checkMsg || (isRing && ringSel ? evalChk({ a: String(ringSel) }) : ''), isRing: isRing, notRing: !isRing,
       ringBtns: isRing ? RING_STD.map((x) => ({ label: String(x), aria: x + ' mm', on: String(x === ringSel), style: ringBtn(x === ringSel), pick: () => this.setState({ chk: Object.assign({}, St.chk, { a: String(x) }), checkMsg: evalChk({ a: String(x) }) }) })) : [],
