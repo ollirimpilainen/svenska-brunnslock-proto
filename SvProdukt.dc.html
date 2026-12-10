@@ -78,11 +78,11 @@ body{font-variant-numeric:tabular-nums}
 <sc-if value="{{ hasArt }}" hint-placeholder-val="{{ true }}"><span>{{ artLabel }}</span>
 <button type="button" onClick="{{ copyArt }}" style="border: 0; background: none; font: inherit; font-weight: 600; color: #111111; text-decoration: underline; cursor: pointer; min-height: 44px">{{ copyLabel }}</button></sc-if>
 </div>
-<!-- 4 Ingressi: SB päättää (Olli 10.12.). Variantti A = lyhyt tiivistelmä, B = ei ingressiä. Valitsin on vain protossa. -->
+<!-- 4 Ingressi: SB päättää (Olli 10.12.). Vaihtoehto 1 (b) = kuten nyt, koko lyhyt kuvaus kuvan vieressä. Vaihtoehto 2 (a) = lyhyt ingressi, kuvaus alempana. Valitsin on vain protossa. -->
 <div role="group" aria-label="{{ t.ingQ }}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; border: 1.5px dashed #9a9a98; border-radius: 10px; padding: 8px 10px; font-size: 13px; color: #474747">
 <span style="font-weight: 600">{{ t.ingQ }}</span>
-<button type="button" onClick="{{ ingA.pick }}" aria-pressed="{{ ingA.on }}" style="{{ ingA.style }}">{{ ingA.label }}</button>
 <button type="button" onClick="{{ ingB.pick }}" aria-pressed="{{ ingB.on }}" style="{{ ingB.style }}">{{ ingB.label }}</button>
+<button type="button" onClick="{{ ingA.pick }}" aria-pressed="{{ ingA.on }}" style="{{ ingA.style }}">{{ ingA.label }}</button>
 </div>
 <sc-if value="{{ hasLead }}" hint-placeholder-val="{{ true }}">
 <div style="{{ leadStyle }}">
@@ -453,7 +453,7 @@ const TXT = {
     frQ: 'Frakt ingår i offerten', frQn: 'Frakten ingår i offerten du får på din förfrågan.', fr: 'Frakt', frSame: 'Samma pris i hela Sverige.', total: 'Totalt med frakt', prod: (n) => 'Produkter, ' + n + ' st',
     usp1h: 'Direkt från leverantören', usp1t: 'Leveranstiden är 3 till 6 arbetsdagar för lagervaror.', usp2h: 'Fråga oss om lossning', usp2t: 'Ring oss om du behöver hjälp att lossa tungt gods.', usp3h: 'Frakt före kassan', usp3t: 'Du ser frakten redan på produktsidan. Samma pris i hela Sverige.', usp4h: 'Hjälp att välja', usp4t: 'Ring 0920-52 00 56. Du pratar med någon som kan produkterna.', uspAria: 'Därför Svenska Brunnslock', project: 'Köper du fler eller till ett projekt?', projectT: 'Du får pris och frakt för hela beställningen i en offert.', phoneH: 'Osäker? Ring oss innan du beställer.', phoneT: 'Vi hjälper dig välja.', hours: 'Ring oss på vardagar',
     incl: 'inkl. moms', exkl: 'exkl. moms', copy: 'Kopiera', copied: 'Kopierat', art: 'Art.nr ', imgPh: 'Produktbild', img: 'Produktbild', imgN: (n) => 'Bild ' + n,
-    ingQ: 'Prototyp, ingress att välja för SB:', ingA: 'A: kort sammanfattning', ingB: 'B: ingen ingress', ingNote: 'Exempel. SB skriver en sammanfattning på en eller två rader per produkt.',
+    ingQ: 'Prototyp, ingress att välja för SB:', ingA: 'Alternativ 2: kort ingress, beskrivningen längre ner', ingB: 'Alternativ 1: som idag, all text bredvid bilden', ingNote: 'Exempel. SB skriver en sammanfattning på en eller två rader per produkt.',
     tblMore: (n) => 'Visa alla ' + n + ' rader', tblLess: 'Visa färre rader', tblCount: (a, n) => 'Visar ' + a + ' av ' + n + ' rader', videoH: 'Video', videoN: (n) => 'Video ' + n,
     certK: 'Certifiering', garK: 'Garanti', garV: '5 år', stBasta: 'Uppfyller BASTA:s miljökrav', stGar: '5 års produktgaranti',
     leadMore: 'Visa mer', leadLess: 'Visa mindre', about: (n) => 'Om ' + n, aboutMore: 'Läs hela beskrivningen', aboutLess: 'Visa mindre', moreAria: 'Mer om produkten',
@@ -466,7 +466,7 @@ const TXT = {
     frQ: 'Rahti sisältyy tarjoukseen', frQn: 'Laskemme rahdin, kun lähetät pyynnön. Sama hinta koko Ruotsiin.', fr: 'Rahti', frSame: 'Sama hinta koko Ruotsiin.', total: 'Yhteensä rahteineen', prod: (n) => 'Tuotteet, ' + n + ' kpl',
     usp1h: 'Suoraan toimittajalta', usp1t: 'Toimitusaika on varastotuotteille 3-6 arkipäivää.', usp2h: 'Kysy meiltä purusta', usp2t: 'Soita meille, jos tarvitset apua raskaan tavaran purkuun.', usp3h: 'Rahti ennen kassaa', usp3t: 'Näet rahdin jo tuotesivulla. Sama hinta koko Ruotsiin.', usp4h: 'Apua valintaan', usp4t: 'Soita 0920-52 00 56. Puhut jonkun kanssa, joka tuntee tuotteet.', uspAria: 'Miksi Svenska Brunnslock', project: 'Ostatko useamman tai projektiin?', projectT: 'Saat koko tilauksen hinnan ja rahdin tarjouksena.', phoneH: 'Epävarma? Soita ennen kuin tilaat.', phoneT: 'Autamme valitsemaan.', hours: 'Soita meille arkisin',
     incl: 'sis. alv', exkl: 'alv 0', copy: 'Kopioi', copied: 'Kopioitu', art: 'Tuotenro ', imgPh: 'Tuotekuva', img: 'Tuotekuva', imgN: (n) => 'Kuva ' + n,
-    ingQ: 'Prototyyppi, SB valitsee ingressin:', ingA: 'A: lyhyt tiivistelmä', ingB: 'B: ei ingressiä', ingNote: 'Esimerkki. SB kirjoittaa yhden tai kahden rivin tiivistelmän tuotteelle.',
+    ingQ: 'Prototyyppi, SB valitsee ingressin:', ingA: 'Vaihtoehto 2: lyhyt ingressi, kuvaus alempana', ingB: 'Vaihtoehto 1: kuten nyt, kaikki teksti kuvan vieressä', ingNote: 'Esimerkki. SB kirjoittaa yhden tai kahden rivin tiivistelmän tuotteelle.',
     tblMore: (n) => 'Näytä kaikki ' + n + ' riviä', tblLess: 'Näytä vähemmän rivejä', tblCount: (a, n) => 'Näytetään ' + a + ' / ' + n + ' riviä', videoH: 'Video', videoN: (n) => 'Video ' + n,
     certK: 'Sertifiointi', garK: 'Takuu', garV: '5 vuotta', stBasta: 'Täyttää BASTA-ympäristövaatimukset', stGar: '5 vuoden tuotetakuu',
     leadMore: 'Näytä lisää', leadLess: 'Näytä vähemmän', about: (n) => 'Tietoa tuotteesta ' + n, aboutMore: 'Lue koko kuvaus', aboutLess: 'Näytä vähemmän', moreAria: 'Lisää tuotteesta',
@@ -656,14 +656,15 @@ class Component extends DCLogic {
     const f = !q && SB && SB.freight ? SB.freight(lines, LANG) : { price: 590, label: '' };
     // kuvaus (T)
     // 10.12. (Oskar 9.12. F04, Olli 10.12.): nykyinen lyhyt kuvaus siirtyy pääkuvaukseen (Om). Ingressi on SB:n päätös, protossa kaksi varianttia:
-    // A = lyhyt tiivistelmä (SB kirjoittaa, protossa esimerkki kuvauksen alusta), B = ei ingressiä. ?ingress=b avaa B:n.
+    // a = vaihtoehto 2, lyhyt ingressi (SB kirjoittaa, protossa esimerkki kuvauksen alusta). b = vaihtoehto 1, kuten nyt. ?ingress=b avaa b:n.
     const ING = St.ing || 'a';
     const src = (D.s || []).concat(D.d || []);
     // Videot omaan paikkaansa (Olli 10.12.): mp4 ja YouTube kuvauksen seasta Video-osioon
     const isVid = (x) => /^https?:\/\/\S+\.(mp4|webm)(\?\S*)?$/i.test(String(x).trim()) || /^https?:\/\/(www\.)?(youtube\.com\/(watch|embed)|youtu\.be\/)\S+$/i.test(String(x).trim());
     const ytId = (u) => { const m = String(u).match(/(?:v=|youtu\.be\/|embed\/)([\w-]{6,})/); return m ? m[1] : ''; };
     const videos = src.filter(isVid).map((u, i) => { const yt = ytId(u); return { url: String(u).trim(), isYt: !!yt, isFile: !yt, embed: yt ? 'https://www.youtube-nocookie.com/embed/' + yt : '', title: T.videoN(i + 1) + ': ' + it.n }; });
-    const body = src.filter((x) => !isVid(x));
+    // Vaihtoehto 1 (b, Olli 10.12.): kuten proto ennen 10.12., nykyinen lyhyt kuvaus kokonaan kuvan vieressä, pitkä kuvaus Om-osiossa
+    const body = (ING === 'b' ? (D.d || []) : src).filter((x) => !isVid(x));
     // Taulukot (Olli 10.12.): peräkkäiset kappaleet, joissa sama määrä rivinvaihdolla erotettuja soluja (väh. 3 saraketta ja 3 riviä).
     // Otsikko = edeltävät kappaleet, joiden solut yhdessä täsmäävät sarakkeisiin. Näytetään 10 riviä ja Visa alla.
     const cells = (x) => String(x).split('\n').map((c) => c.trim());
@@ -689,7 +690,7 @@ class Component extends DCLogic {
     // Ingressi A: esimerkki = kuvauksen ensimmäinen virke (SB kirjoittaa oikean)
     const first = String(textOnly[0] || '').split('\n')[0];
     const sent = (first.match(/^.{20,180}?[.!?](\s|$)/) || [first.slice(0, 160)])[0].trim();
-    const lead = ING === 'a' && sent ? [sent] : [];
+    const lead = ING === 'b' ? (D.s || []).filter((x) => !isVid(x)) : (sent ? [sent] : []);
     const about = textOnly;
     // BASTA ja 5 vuoden takuu (Oskar 9.12.: Woo-attribuutit Certifiering ja Garanti). Leima Malinin designista (Produktsida, 9.12.).
     // Protossa BASTA tunnistetaan kuvaustekstistä ja takuu on Oskarin esimerkkituotteella; oikeassa kaupassa attribuutti ratkaisee.
