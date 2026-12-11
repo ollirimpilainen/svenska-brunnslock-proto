@@ -10,6 +10,10 @@ namespace SB\Datablad;
  *   values  [field key => raw value]   keys from config/fields.php
  *   extra   [[label, value, group]]    sb_extra_specs repeater
  *   docs    [name]                     other documents on the product page (Monteringsanvisning, Måttritning)
+ *   care    string                     Skötselråd, plain text: one paragraph per line, a line that starts with
+ *                                      "- " is a list item. Empty: the section is left out. (John, SB, 10.12.)
+ *   care_page  1 or 2                  optional, set by Pdf::sheet(): puts Skötselråd on that page whatever the
+ *   level      0 to 3                  estimate says, and uses that fit level (see fit())
  *   edition, date, qr (data URI or null)
  *
  * Rules (plan, section 4, Olli 7.12.):
@@ -17,10 +21,12 @@ namespace SB\Datablad;
  *   key facts: the first four with a value, per family
  *   extra rows go to the end of their group
  *   a group goes to the shorter column; more than 15 rows in a column uses dense rows
+ *   Skötselråd comes after Teknisk data on page 1 when it fits (John 10.12.: preferably one A4 page).
+ *   If it does not fit with dense rows and a smaller photo, it moves to page 2. Nothing is removed for it.
  */
 final class Renderer
 {
-    const TEMPLATE_VERSION = '0.3.0';
+    const TEMPLATE_VERSION = '0.4.0';
     const DENSE_AFTER = 15;
 
     private $tk;
@@ -70,6 +76,7 @@ final class Renderer
                 $miss[] = implode(' eller ', array_map(fn($k) => $labels[$k] ?? $k, $anyOf));
             }
         }
+        if (!self::care($p['care'] ?? '')) $miss[] = 'Skötselråd';   // John 10.12.: every data sheet needs it
         return $miss;
     }
 
@@ -124,7 +131,8 @@ final class Renderer
         $docs = array_values($p['docs'] ?? []);
         $url = preg_replace('#^https?://(www\.)?#', '', (string) $p['url']);
         $chipLen = array_sum(array_map(fn($c) => mb_strlen($c['text']) + 5, $chips)) + mb_strlen(implode(' · ', $chipline));
-        $fit = $this->fit($p['name'], $lead, $url, (bool) $docs, $left, $right, $chipLen);
+        $care = self::care($p['care'] ?? '');
+        $fit = $this->fit($p['name'], $lead, $url, (bool) $docs, $left, $right, $chipLen, $care, (int) ($p['care_page'] ?? 0), isset($p['level']) ? (int) $p['level'] : null);
 
         return [
             'name'      => (string) $p['name'],
@@ -143,6 +151,9 @@ final class Renderer
             'dense'     => $fit['level'] >= 1,
             'compact'   => $fit['level'] >= 2,
             'fit'       => $fit,
+            'care'      => $care,
+            'care_page' => $fit['care_page'],                 // 0 no Skötselråd, 1 on page 1, 2 on its own page
+            'pages'     => $fit['care_page'] === 2 ? 2 : 1,
             'docs'      => $docs,
             'url_label' => $url,
             'qr'        => $p['qr'] ?? null,
@@ -152,6 +163,41 @@ final class Renderer
             'edition'   => (int) ($p['edition'] ?? 1),
             'date'      => (string) ($p['date'] ?? date('Y-m-d')),
         ];
+    }
+
+    /**
+     * Skötselråd text as blocks: [['p', text], ['ul', [item, ...]], ...]. One paragraph per line; lines that start
+     * with "- ", "* " or a bullet become a list. Empty text gives an empty list: the section is left out.
+     */
+    public static function care($text): array
+    {
+        $out = [];
+        foreach (preg_split('/\R/u', trim(str_replace("\xc2\xa0", ' ', (string) $text))) as $line) {
+            $line = trim(preg_replace('/\s+/u', ' ', $line));
+            if ($line === '') continue;
+            if (preg_match('/^(?:[-*]|\x{2022})\s+(.+)$/u', $line, $m)) {
+                $last = count($out) - 1;
+                if ($last >= 0 && $out[$last][0] === 'ul') $out[$last][1][] = $m[1];
+                else $out[] = ['ul', [$m[1]]];
+            } else {
+                $out[] = ['p', $line];
+            }
+        }
+        return $out;
+    }
+
+    /** Estimated height in mm of the Skötselråd section on page 1: heading, lines of text, gaps between blocks. */
+    private function careHeight(array $care, bool $dense): float
+    {
+        if (!$care) return 0.0;
+        $size = self::mm((string) $this->tk->get($dense ? 'size.spec-dense' : 'size.spec', ''), 3.1);
+        $perLine = (int) floor(182 / ($size * 0.5));           // 182 mm wide, an average letter is half its size
+        $lines = 0;
+        foreach ($care as $b) {
+            foreach ($b[0] === 'ul' ? $b[1] : [$b[1]] as $t) $lines += max(1, (int) ceil(mb_strlen($t) / ($b[0] === 'ul' ? $perLine - 4 : $perLine)));
+        }
+        $h2 = self::mm((string) $this->tk->get('size.h2', ''), 4.6) * 1.45;
+        return 5 + $h2 + 2 + $lines * $size * 1.45 + count($care) * 1.2;
     }
 
     /** "9pt", "14mm" or "4px" as millimetres. */
@@ -173,8 +219,13 @@ final class Renderer
      *   0 normal, 1 dense rows, 2 dense rows and a smaller photo and sketch, 3 as 2 without the lead text.
      * 'over' > 0 means it does not fit even at level 3: admin shows a warning, the sheet is made anyway.
      * The estimate is a little pessimistic; tools/check.sh measures the real result in a browser.
+     *
+     * Skötselråd (John 10.12.: preferably one page, two if needed): it is tried on page 1 at levels 0 to 2. If it
+     * does not fit there it goes to page 2 ('care_page' => 2) and page 1 is fitted as if there were none, so the
+     * lead text is never dropped to make room for it. The estimate is careful, so Pdf::sheet() then tries page 1
+     * for real: it passes $carePage and $level, renders and measures.
      */
-    private function fit(string $name, string $lead, string $url, bool $docs, array $left, array $right, int $chipLen = 0): array
+    private function fit(string $name, string $lead, string $url, bool $docs, array $left, array $right, int $chipLen = 0, array $care = [], int $carePage = 0, ?int $level = null): array
     {
         $rowsOf = function (array $col, float $row, float $line, float $hdr) {
             $h = 0;
@@ -204,12 +255,26 @@ final class Renderer
             [$d[0], $d[1], $d[2], $mediaC, $leadH],
             [$d[0], $d[1], $d[2], $mediaC, 0],
         ];
-        foreach ($levels as $i => $l) {
+        $overAt = function (int $i, float $extra) use ($levels, $rowsOf, $left, $right, $h1, $chipsH, $moreTop): float {
+            $l = $levels[$i];
             $top = 34 + $h1 + $chipsH + $l[4] + $l[3] + 23 + 7 + 4;    // header, h1, chips, lead, media, facts, h2, air
             $cols = max($rowsOf($left, $l[0], $l[1], $l[2]), $rowsOf($right, $l[0], $l[1], $l[2]));
-            $over = $top + $cols - $moreTop;
+            return $top + $cols + $extra - $moreTop;
+        };
+        if ($level !== null) {   // the caller decides (Pdf::sheet), the estimate only reports
+            $i = max(0, min(3, $level));
+            $page = $care ? ($carePage === 1 ? 1 : 2) : 0;
+            return ['level' => $i, 'over' => max(0, round($overAt($i, $page === 1 ? $this->careHeight($care, $i >= 1) : 0), 1)), 'care_page' => $page];
+        }
+        if ($care && $carePage !== 2) {
+            foreach ([0, 1, 2] as $i) {
+                if ($overAt($i, $this->careHeight($care, $i >= 1)) <= 0) return ['level' => $i, 'over' => 0, 'care_page' => 1];
+            }
+        }
+        foreach ([0, 1, 2, 3] as $i) {
+            $over = $overAt($i, 0);
             if ($over <= 0 || $i === 3) {
-                return ['level' => $i, 'over' => max(0, round($over, 1))];
+                return ['level' => $i, 'over' => max(0, round($over, 1)), 'care_page' => $care ? 2 : 0];
             }
         }
     }
@@ -312,6 +377,7 @@ final class Renderer
 
         $head = '<meta charset="utf-8"><title>Datablad ' . $e($vm['sku'] !== '' ? $vm['sku'] . ' ' : '') . $e($vm['name']) . '</title>';
         if ($mode === 'mpdf') {
+            // Pdf::render() starts a new page at Pdf::PAGE_BREAK (the template puts it before page 2)
             return '<!DOCTYPE html><html lang="sv"><head>' . $head . '<style>' . $css . '</style></head><body>' . $body . '</body></html>';
         }
         $fonts = '';
@@ -328,10 +394,10 @@ final class Renderer
             $bar = '<div class="scr"><b>' . $e($screen['title'] ?? '') . '</b>' . implode('<br>', array_map($e, $screen['lines'] ?? [])) . '</div>';
         }
         // Flags a sheet whose technical data runs into the bottom block (used by tools/check.sh).
-        $check = '<script>addEventListener("load",function(){var pg=document.querySelector(".page"),c=pg.querySelector("table.cols"),m=pg.querySelector(".more");'
+        $check = '<script>addEventListener("load",function(){var pg=document.querySelector(".page"),c=pg.querySelector(".care")||pg.querySelector("table.cols"),m=pg.querySelector(".more");'
             . 'var o=c.getBoundingClientRect().bottom-m.getBoundingClientRect().top;if(o>0){pg.classList.add("overflow");document.body.setAttribute("data-overflow",Math.round(o))}'
             . 'else document.body.setAttribute("data-overflow","0")});</script>';
         return '<!DOCTYPE html><html lang="sv"><head>' . $head . $fonts . '<style>' . $css . $page . '</style></head><body>'
-            . $bar . '<div class="page">' . $body . '</div>' . $check . '</body></html>';
+            . $bar . '<div class="page">' . implode('</div><div class="page">', explode(Pdf::PAGE_BREAK, $body)) . '</div>' . $check . '</body></html>';
     }
 }

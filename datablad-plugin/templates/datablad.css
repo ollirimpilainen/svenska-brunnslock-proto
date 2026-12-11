@@ -59,6 +59,19 @@ table.spec td.grp { font-size: {{size.group-label}}; text-transform: uppercase; 
 table.spec td.v { color: {{color.spec-value}}; font-weight: {{weight.spec-value}}; }
 table.spec-dense td { padding: {{space.spec-row-dense}} 0; font-size: {{size.spec-dense}}; }
 table.spec-dense td.grp { padding: 2mm 0 1mm; font-size: {{size.group-label}}; }
+/* Skötselråd: after Teknisk data on page 1, or alone on page 2 (Renderer::fit). Sizes also sit on the list cells:
+   mPDF tables do not inherit them. */
+h2.care-h { margin: 5mm 0 2mm; }
+.care { font-size: {{size.spec}}; color: {{color.text}}; }
+.care-dense { font-size: {{size.spec-dense}}; }
+.care-page { font-size: {{size.body}}; }
+.care p { margin: 0 0 1.2mm; }
+table.care-list { margin: 0 0 1.2mm; }
+table.care-list td { font-size: {{size.spec}}; color: {{color.text}}; padding: 0; }
+table.care-list td.cd { font-size: {{size.spec-dense}}; }
+table.care-list td.cp { font-size: {{size.body}}; padding-bottom: .6mm; }
+table.care-list td.b { width: 4mm; }
+.p2-name { font-size: {{size.lead}}; color: {{color.text-muted}}; margin: 0 0 1mm; }
 /* long sheets (Renderer::fit): smaller photo and sketch */
 .compact .box img.photo-img { max-height: {{space.media-height-compact}}; }
 .compact .box img.sketch-img { height: {{space.media-height-compact}}; }

@@ -42,6 +42,15 @@ final class Source
             if (self::doc($id, $meta)) $docs[] = $label;
         }
 
+        // Skötselråd (John 10.12.): the product's own text, else the default text of its product group.
+        // Names are the ones in Oskar's product model (genero-woocommerce, ProductSchema).
+        $group = (string) (get_post_meta($id, 'sb_data_group', true) ?: 'allmant');
+        $care = trim((string) get_post_meta($id, '_sb_care_instructions', true));
+        if ($care === '') {
+            $defaults = get_option('sb_group_care_instructions', []);
+            $care = is_array($defaults) ? trim((string) ($defaults[$group] ?? '')) : '';
+        }
+
         $thumb = (int) $prod->get_image_id();
         $type = (string) (function_exists('get_field') ? get_field('sb_product_type', $id) : get_post_meta($id, 'sb_product_type', true));
 
@@ -54,11 +63,12 @@ final class Source
             'image'      => $thumb ? (string) wp_get_attachment_image_url($thumb, 'large') : '',
             'image_path' => $thumb ? (string) get_attached_file($thumb) : '',
             'image_alt'  => $thumb ? ((string) get_post_meta($thumb, '_wp_attachment_image_alt', true) ?: $prod->get_name()) : $prod->get_name(),
-            'group'      => (string) (get_post_meta($id, 'sb_data_group', true) ?: 'allmant'),
+            'group'      => $group,
             'quote'      => strtolower($type) === 'offert',
             'values'     => $values,
             'extra'      => $extra,
             'docs'       => $docs,
+            'care'       => $care,
             'edition'    => (int) get_post_meta($id, '_sb_datablad_edition', true) ?: 1,
             'date'       => (string) get_post_meta($id, '_sb_datablad_date', true) ?: wp_date('Y-m-d'),
         ];

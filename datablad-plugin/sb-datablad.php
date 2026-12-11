@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SB Datablad
  * Description: Svenska Brunnslock: data sheets (PDF) generated from the WooCommerce product fields. Fixed URL {product}/datablad/, made in the background on save, design tokens editable in WooCommerce > Datablad.
- * Version: 0.3.0
+ * Version: 0.4.0
  * Author: Genero
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce

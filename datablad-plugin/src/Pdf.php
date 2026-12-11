@@ -8,10 +8,17 @@ namespace SB\Datablad;
  */
 final class Pdf
 {
-    /** Page count of the last render. The sheet must be 1 page: more means the content ran over. */
+    /** The template puts this where page 2 starts (Skötselråd that does not fit on page 1). */
+    const PAGE_BREAK = '<!--sb-datablad-page-->';
+
+    /** Page count of the last render. More than the sheet asked for means the content ran over. */
     public static int $pages = 0;
-    /** Where the flowing content of the last render ended, mm from the top of the page. */
+    /** Pages the last render was meant to have: 1, or 2 when Skötselråd is on its own page. */
+    public static int $wanted = 1;
+    /** Where the flowing content of page 1 of the last render ended, mm from the top of the page. */
     public static float $bottom = 0.0;
+    /** The same for page 2 (0 when there is none). */
+    public static float $bottom2 = 0.0;
 
     /**
      * How far the last render ran over, in mm: 0 when the sheet is one page and its flowing content ends above
@@ -21,12 +28,39 @@ final class Pdf
     {
         $limit = 297 - Renderer::mm((string) $tk->get('space.more-bottom', '25mm'), 25) - 22;
         $over = max(0.0, round(self::$bottom - $limit, 1));
-        return self::$pages > 1 ? max(1.0, $over) : $over;
+        // page 2 has only the footer at the bottom
+        $limit2 = 297 - Renderer::mm((string) $tk->get('space.footer-inset', '6mm'), 6) - Renderer::mm((string) $tk->get('space.footer-height', '14mm'), 14) - 4;
+        $over = max($over, round(self::$bottom2 - $limit2, 1));
+        return self::$pages > self::$wanted ? max(1.0, $over) : $over;
     }
 
     public static function available(): bool
     {
         return class_exists('\Mpdf\Mpdf');
+    }
+
+    /**
+     * The finished data sheet of one product: [pdf, product array as it was rendered].
+     *
+     * Without Skötselråd this is one render. With it, the place is decided by measuring (John 10.12.: preferably
+     * one A4 page, two if needed): Skötselråd is tried on page 1 with normal rows, then dense rows, then dense
+     * rows and a smaller photo, and the first render whose content ends above the bottom block is used. If none
+     * fits it gets page 2 and page 1 is laid out as if there were no Skötselråd. At most four renders.
+     */
+    public static function sheet(Renderer $r, array $p, Tokens $tk, string $pluginDir, string $tempDir): array
+    {
+        $title = 'Datablad ' . $p['name'];
+        unset($p['care_page'], $p['level']);
+        if ($r->view($p)['care_page'] === 0) return [self::render($r->html($p, 'mpdf'), $tk, $pluginDir, $tempDir, $title), $p];
+
+        $alone = $r->view(['care' => ''] + $p)['fit']['level'];   // what page 1 needs without Skötselråd
+        for ($level = min($alone, 3); $level <= 2; $level++) {
+            $try = ['care_page' => 1, 'level' => $level] + $p;
+            $pdf = self::render($r->html($try, 'mpdf'), $tk, $pluginDir, $tempDir, $title);
+            if (self::over($tk) <= 0) return [$pdf, $try];
+        }
+        $two = ['care_page' => 2, 'level' => $alone] + $p;
+        return [self::render($r->html($two, 'mpdf'), $tk, $pluginDir, $tempDir, $title), $two];
     }
 
     public static function render(string $html, Tokens $tk, string $pluginDir, string $tempDir, string $title): string
@@ -55,9 +89,18 @@ final class Pdf
         ]);
         $mpdf->SetTitle($title);
         $mpdf->SetAuthor('Svenska Brunnslock AB');
-        $mpdf->WriteHTML($html);
+        // one WriteHTML per page, so that the end of the flowing content can be measured on each
+        $parts = explode(self::PAGE_BREAK, $html);
+        self::$wanted = count($parts);
+        self::$bottom2 = 0.0;
+        $mpdf->WriteHTML($parts[0]);
+        self::$bottom = count($mpdf->pages) > 1 ? 297.0 : (float) $mpdf->y;
+        if (isset($parts[1])) {
+            $mpdf->AddPage();
+            $mpdf->WriteHTML($parts[1]);
+            self::$bottom2 = (float) $mpdf->y;
+        }
         self::$pages = count($mpdf->pages);
-        self::$bottom = (float) $mpdf->y;
         return $mpdf->Output('', 'S');
     }
 }

@@ -1,0 +1,4 @@
+PLATSHÅLLARE. Platshållartext för layouttest, inte Svenska Brunnslocks skötselråd. Texten visar bara hur avsnittet ser ut på sidan.
+- Platshållarrad ett för layouttest.
+- Platshållarrad två för layouttest.
+- Platshållarrad tre för layouttest.

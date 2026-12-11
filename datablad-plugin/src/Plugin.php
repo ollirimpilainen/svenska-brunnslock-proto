@@ -159,7 +159,7 @@ final class Plugin
         $p['qr'] = Qr::dataUri(get_permalink($id));
         $sku = (string) ($p['values']['sku'] ?? '');
         $name = sanitize_file_name(($sku !== '' ? $sku : 'id-' . $id) . '.pdf');
-        $pdf = Pdf::render($r->html($p, 'mpdf'), self::tokens(), self::$dir, $tmp, 'Datablad ' . $p['name']);
+        [$pdf, $p] = Pdf::sheet($r, $p, self::tokens(), self::$dir, $tmp);   // Skötselråd on page 1 if it fits, else page 2
         file_put_contents($dir . '/' . $name, $pdf);
         if ($file && $file !== $name) @unlink($dir . '/' . $file);   // SKU changed
 

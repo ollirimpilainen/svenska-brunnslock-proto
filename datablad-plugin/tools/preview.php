@@ -12,7 +12,8 @@ require dirname(__DIR__) . '/src/autoload.php';
 if (is_file(dirname(__DIR__) . '/vendor/autoload.php')) require dirname(__DIR__) . '/vendor/autoload.php';   // QR code, if installed
 use SB\Datablad\{Tokens, Renderer, Format, Qr};
 
-$opt = getopt('', ['tokens::', 'only::', 'out::']);
+$opt = getopt('', ['tokens::', 'only::', 'out::', 'care::']);
+$care = isset($opt['care']) ? (string) file_get_contents($opt['care']) : null;   // Skötselråd text for a layout test
 $root = dirname(__DIR__);
 $out = $opt['out'] ?? $root . '/tools/out';
 @mkdir($out, 0777, true);
@@ -34,6 +35,7 @@ if (!empty($opt['only'])) {
 $rows = [];
 foreach ($products as $p) {
     $p['qr'] = Qr::dataUri($p['url']);
+    if ($care !== null) $p['care'] = $care;
     $vm = $r->view($p);
     $miss = $r->missing($p);
     $screen = ['title' => 'Förhandsgranskning ' . $p['id'] . ' · ' . $r->family($p['group'])['label'],

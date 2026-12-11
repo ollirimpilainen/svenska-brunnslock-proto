@@ -1,10 +1,11 @@
-# SB Datablad (prototype 0.3.0, 10.12.2026)
+# SB Datablad (prototype 0.4.0, 11.12.2026)
 
 **Reference, not the production plugin.** Oskar built the real plugin as `sb-datasheets` in
 the project's WordPress repository (10.12.) on the native product fields. This prototype stays as the reference for what
 each product group shows (`config/families.php`), the dimension sketches (`src/Sketch.php`), the number formats
 (`src/Format.php`), the one page rule (`Renderer::fit`, `Pdf::over`) and Malin's values as tokens (`tokens.json`).
-Ten sheets made with mPDF, one per product group, are in `examples/`.
+Ten sheets made with mPDF, one per product group, are in `examples/`, plus two with a placeholder Skötselråd text
+(one page, two pages).
 
 WordPress plugin for Svenska Brunnslock. Makes a one-page A4 data sheet (PDF) for every product from its
 WooCommerce fields. The plan and the decisions behind it are in Genero's project folder, not in this repository.
@@ -35,7 +36,7 @@ WooCommerce fields. The plan and the decisions behind it are in Genero's project
 | `src/Format.php`, `src/Sketch.php` | Value formatting (Swedish numbers, units), dimension sketches as SVG. |
 | `src/Source.php` | WooCommerce product to product array. |
 | `src/Plugin.php`, `src/Admin.php` | WordPress hooks, queue, URL, admin. |
-| `src/Pdf.php`, `src/Qr.php` | mPDF and QR code wrappers. `Pdf::over()` measures the one page rule in the finished PDF. |
+| `src/Pdf.php`, `src/Qr.php` | mPDF and QR code wrappers. `Pdf::over()` measures the one page rule in the finished PDF. `Pdf::sheet()` makes the finished sheet and decides by measuring whether Skötselråd fits on page 1. |
 | `tools/pdf.php` | Real PDFs with mPDF without WordPress, for chosen product ids. |
 | `fonts/`, `assets/` | Font files with their licences, logo SVGs. |
 | `tools/` | Preview and check without WordPress (below). Not needed on the server. |
@@ -107,6 +108,31 @@ Print a sheet to PDF the way a browser does: open `tools/out/{id}.html` in Chrom
 - One page: `Renderer::fit` picks normal, dense rows, dense rows with a smaller photo, or that without the lead
   text. It reads row heights, photo height and the bottom block from the tokens, so it follows a token change. If even that is too long, the sheet is made and admin shows "För långt för en sida".
 - Old PDF data sheets are not used (Olli 7.12.).
+- Skötselråd is part of every sheet (John, SB, 10.12.). See the next section.
+
+## Skötselråd (John, SB, 10.12.)
+
+John's answer to the example sheet: "We also need Skötselråd to be in the product data sheet. I think it is
+required. It can be two pages if need but preferably one A4 page."
+
+- **Field.** One plain text per product: `care` in the product array. In WordPress `Source` reads the product's
+  `_sb_care_instructions` and, when that is empty, the product group's text in the option
+  `sb_group_care_instructions`. These are the names in Oskar's product model (genero-woocommerce).
+- **Text format.** One paragraph per line. A line that starts with "- " is a list item. No HTML.
+- **Empty.** No text: no Skötselråd section, as with every other empty field. The product is then listed under
+  "Saknar fält" (`Renderer::missing`), because the text is required.
+- **Place.** After Teknisk data on page 1, full width, heading as Teknisk data.
+- **One page first.** `Pdf::sheet()` renders and measures. It tries Skötselråd on page 1 with normal rows, then
+  dense rows, then dense rows and a smaller photo and sketch. The first that ends above the bottom block is used.
+- **Two pages if needed.** If none fits, Skötselråd gets page 2 (same top bar and footer, product name, "Sida 2
+  av 2") and page 1 is laid out as if there were no Skötselråd, with the line "Skötselråd: se sida 2." by the QR
+  code. The lead text is never dropped to make room for Skötselråd.
+- **Content.** There is no Skötselråd text in today's product data, old PDFs or product descriptions (checked
+  11.12.). SB writes it. `tools/care-test-short.txt` and `tools/care-test-long.txt` are placeholder texts for
+  layout tests only: `php tools/pdf.php --only=1324 --care=tools/care-test-short.txt`.
+- **Tested 11.12.** with eight products of different groups: without text all are one page as before; with the
+  short placeholder (one paragraph and three list items) six stay on one page and the two heaviest get page 2;
+  with the long one (15 blocks) all get page 2.
 
 ## mPDF: what the template does for it (tested 10.12. with mPDF 8.3.2, PHP 8)
 

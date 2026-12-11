@@ -7,12 +7,38 @@
  * @var callable $e   escape
  */
 ?>
-<div class="sheet<?= $vm['dense'] ? ' dense' : '' ?><?= $vm['compact'] ? ' compact' : '' ?>">
+<?php
+// Top bar and footer are the same on both pages. Skötselråd is on page 1 when it fits, else alone on page 2.
+ob_start(); ?>
   <table><tr>
     <td><?php if ($vm['logo']): ?><img class="logo" src="<?= $e($vm['logo']) ?>" alt="<?= $e($vm['company']['name']) ?>"><?php else: ?><div class="wordmark"><?= $e($vm['wordmark']) ?></div><?php endif; ?></td>
     <td class="doctype"><div class="doctype-label">DATABLAD</div><?= $vm['sku'] !== '' ? 'Art.nr ' . $e($vm['sku']) : '&nbsp;' ?></td>
   </tr></table>
   <div class="rule">&nbsp;</div>
+<?php $top = ob_get_clean();
+
+$foot = function (int $page) use ($vm, $e): string {
+    return '<div class="foot"><table><tr>'
+        . '<td class="foot-l"><span class="foot-name">' . $e($vm['company']['name']) . '</span> &nbsp;·&nbsp; ' . $e($vm['company']['address']) . ' &nbsp;·&nbsp; ' . $e($vm['company']['phone']) . ' &nbsp;·&nbsp; ' . $e($vm['company']['web']) . '</td>'
+        . '<td class="foot-r">Utgåva ' . (int) $vm['edition'] . ' &nbsp;·&nbsp; ' . $e($vm['date']) . ' &nbsp;·&nbsp; Sida ' . $page . ' av ' . (int) $vm['pages'] . '</td>'
+        . '</tr></table></div>';
+};
+
+// $cls: "care" on page 1 (size of the spec rows), "care care-dense" with dense rows, "care care-page" on page 2
+$care = function (string $cls) use ($vm, $e): string {
+    $td = strpos($cls, 'care-page') !== false ? 'cp' : (strpos($cls, 'care-dense') !== false ? 'cd' : 'cn');   // mPDF: sizes sit on the cells
+    $h = '<h2 class="care-h">Skötselråd</h2><div class="' . $cls . '">';
+    foreach ($vm['care'] as $b) {
+        if ($b[0] === 'p') { $h .= '<p>' . $e($b[1]) . '</p>'; continue; }
+        $h .= '<table class="care-list">';
+        foreach ($b[1] as $li) $h .= '<tr><td class="b ' . $td . '">&bull;</td><td class="' . $td . '">' . $e($li) . '</td></tr>';
+        $h .= '</table>';
+    }
+    return $h . '</div>';
+};
+?>
+<div class="sheet<?= $vm['dense'] ? ' dense' : '' ?><?= $vm['compact'] ? ' compact' : '' ?>">
+<?= $top ?>
 
   <h1><?= $e($vm['name']) ?></h1>
   <div class="chips">
@@ -52,6 +78,7 @@
       </td>
     <?php endforeach; ?>
   </tr></table>
+  <?php if ($vm['care_page'] === 1): ?><?= $care($vm['dense'] ? 'care care-dense' : 'care') ?><?php endif; ?>
 </div>
 
 <div class="more"><table><tr>
@@ -59,12 +86,19 @@
     <span class="more-title">Aktuell information, pris och dokument</span><br>
     <span class="url"><?= $e($vm['url_label']) ?></span>
     <?php if ($vm['docs']): ?><br>Även på produktsidan: <?= $e(implode(', ', $vm['docs'])) ?>.<?php endif; ?>
+    <?php if ($vm['care_page'] === 2): ?><br>Skötselråd: se sida 2.<?php endif; ?>
     <div class="gap">&nbsp;</div><div class="legal"><?= $e($vm['company']['legal']) ?></div>
   </td>
   <td class="qr"><?php if ($vm['qr']): ?><img class="qr-img" src="<?= $e($vm['qr']) ?>" alt="QR-kod till produktsidan"><?php else: ?><table class="qr-ph"><tr><td style="vertical-align:middle;text-align:center">QR-kod till<br>produktsidan</td></tr></table><?php endif; ?></td>
 </tr></table></div>
 
-<div class="foot"><table><tr>
-  <td class="foot-l"><span class="foot-name"><?= $e($vm['company']['name']) ?></span> &nbsp;·&nbsp; <?= $e($vm['company']['address']) ?> &nbsp;·&nbsp; <?= $e($vm['company']['phone']) ?> &nbsp;·&nbsp; <?= $e($vm['company']['web']) ?></td>
-  <td class="foot-r">Utgåva <?= (int) $vm['edition'] ?> &nbsp;·&nbsp; <?= $e($vm['date']) ?> &nbsp;·&nbsp; Sida 1 av 1</td>
-</tr></table></div>
+<?= $foot(1) ?>
+<?php if ($vm['care_page'] === 2): ?>
+<?= \SB\Datablad\Pdf::PAGE_BREAK ?>
+<div class="sheet">
+<?= $top ?>
+  <div class="p2-name"><?= $e($vm['name']) ?></div>
+  <?= $care('care care-page') ?>
+</div>
+<?= $foot(2) ?>
+<?php endif; ?>

@@ -14,7 +14,8 @@ if (!is_file($root . '/vendor/autoload.php')) { fwrite(STDERR, "Run composer ins
 require $root . '/vendor/autoload.php';
 use SB\Datablad\{Tokens, Renderer, Pdf, Qr};
 
-$opt = getopt('', ['tokens::', 'only:', 'out::']);
+$opt = getopt('', ['tokens::', 'only:', 'out::', 'care::']);
+$care = isset($opt['care']) ? (string) file_get_contents($opt['care']) : null;   // Skötselråd text for a layout test
 if (empty($opt['only'])) { fwrite(STDERR, "Give product ids: --only=1324,13605\n"); exit(1); }
 $out = $opt['out'] ?? $root . '/tools/out-pdf';
 @mkdir($out, 0777, true);
@@ -35,11 +36,13 @@ $bad = 0;
 foreach ($products as $p) {
     $p['qr'] = Qr::dataUri($p['url']);
     $t = microtime(true);
-    $pdf = Pdf::render($r->html($p, 'mpdf'), $tokens, $root, $tmp, 'Datablad ' . $p['name']);
+    if ($care !== null) $p['care'] = $care;
+    [$pdf, $p] = Pdf::sheet($r, $p, $tokens, $root, $tmp);   // as Plugin::generate()
+    $vm = $r->view($p);
     file_put_contents("$out/{$p['id']}.pdf", $pdf);
     $over = Pdf::over($tokens);
     if ($over > 0) $bad++;
-    printf("%s  %d page(s)  ends at %.0f mm  %s  %d kB  %.1f s  %s\n", $p['id'], Pdf::$pages, Pdf::$bottom, $over > 0 ? "OVER by $over mm" : 'ok', strlen($pdf) / 1024, microtime(true) - $t, $p['name']);
+    printf("%s  %d page(s)  level %d  care %s  ends at %.0f mm  %s  %d kB  %.1f s  %s\n", $p['id'], Pdf::$pages, $vm['fit']['level'], ['none', 'page 1', 'page 2'][$vm['care_page']], Pdf::$bottom, $over > 0 ? "OVER by $over mm" : 'ok', strlen($pdf) / 1024, microtime(true) - $t, $p['name']);
 }
 echo count($products) . " PDFs -> $out" . ($bad ? "  ($bad do not fit)" : '') . "\n";
 exit($bad ? 2 : 0);
