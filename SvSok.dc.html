@@ -180,9 +180,9 @@ class Component extends DCLogic {
       showP: tab === 'alla' || tab === 'p', showK: tab === 'alla' || tab === 'k', showG: tab === 'alla' || tab === 'g',
       kats: [
         { label: 'Luckor', n: '12', href: 'SvSortiment.dc.html?kat=luckor' },
-        { label: 'Kabelbrunnar', n: '6', href: 'SvSortiment.dc.html?kat=kabelbrunnar&sub=komposit' },
-        { label: 'Gjutjärnsbetäckningar och gatugods', n: '4', href: 'SvSortiment.dc.html?kat=brunnslock&sub=korbara-betackningar' },
-        { label: 'Betonglock', n: '1', href: 'SvSortiment.dc.html?kat=betonglock' },
+        { label: 'Kabelbrunnar', n: '6', href: 'SvSortiment.dc.html?kat=kabelbrunnar&sub=kabelbrunnar' },
+        { label: 'Gjutjärnsbetäckningar och gatugods', n: '4', href: 'SvSortiment.dc.html?kat=brunnslock&sub=betackningar-gjutjarn' },
+        { label: 'Betonglock', n: '1', href: 'SvSortiment.dc.html?kat=brunnslock&amp;sub=betonglock' },
         { label: 'Golv- och krypgrundsluckor', n: '1', href: 'SvSortiment.dc.html?kat=luckor&sub=golvluckor' }
       ],
       prods: [
@@ -201,14 +201,13 @@ class Component extends DCLogic {
         { href: null, img: 'https://www.svenskabrunnslock.se/wp-content/uploads/oxpro_2.jpg', ph: '', topic: 'Kabelbrunnar', title: 'Bärighet och belastningsklasser för kabelbrunnar', text: 'EN 124-klasserna A15 till F900 och hur du läser dokumenterad lastprovning.', meta: 'Lästid 13 min', cta: 'Läs guiden' }
       ],
       cats: [
-        { title: 'Brunnslock & betäckningar', text: 'Lätta brunnslock och körbara betäckningar i gjutjärn.', href: 'SvSortiment.dc.html?kat=brunnslock' },
-        { title: 'Betonglock & brunnsringar', text: 'Betonglock, betongringar och förhöjningsringar.', href: 'SvSortiment.dc.html?kat=betonglock' },
-        { title: 'Luckor', text: 'Mark-, golv- och inspektionsluckor, även körbara.', href: 'SvSortiment.dc.html?kat=luckor' },
+        { title: 'Brunnslock & betäckningar', text: 'Lätta brunnslock, betonglock, betäckningar i gjutjärn och brunnsringar.', href: 'SvSortiment.dc.html?kat=brunnslock' },
+        { title: 'Luckor', text: 'Mark-, golv-, krypgrunds- och inspektionsluckor, även körbara.', href: 'SvSortiment.dc.html?kat=luckor' },
         { title: 'Kabelbrunnar & kabelskydd', text: 'Kabelbrunnar, lock, kabelskyddsrör och kabelrännor.', href: 'SvSortiment.dc.html?kat=kabelbrunnar' },
         { title: 'Fundament & plintar', text: 'Betongplintar, markskruvar och stolpfundament.', href: 'SvSortiment.dc.html?kat=fundament' },
-        { title: 'Vatten & avlopp', text: 'Brunnar, pumpar, avskiljare, tankar och PE-rör.', href: 'SvSortiment.dc.html?kat=vatten-och-avlopp' },
-        { title: 'Mark & anläggning', text: 'Stödmurar, geotextil, plastspont och markgaller.', href: 'SvSortiment.dc.html?kat=mark-och-anlaggning' },
-        { title: 'Brunnstillbehör & säkerhet', text: 'Fallskydd, stegjärn, locköppnare och tätningar.', href: 'SvSortiment.dc.html?kat=brunnstillbehor' }
+        { title: 'Vatten & avlopp', text: 'Brunnar, pumphus, avskiljare, tankar och tryckrör.', href: 'SvSortiment.dc.html?kat=vatten-och-avlopp' },
+        { title: 'Stödmurar & markförstärkning', text: 'Stödmurar, geotextil, spont, markgaller och grodevakuering.', href: 'SvSortiment.dc.html?kat=stodmurar-och-markforstarkning' },
+        { title: 'Brunnstillbehör & säkerhet', text: 'Fallskydd, stegar, locköppnare, trumögon och tätningar.', href: 'SvSortiment.dc.html?kat=brunnstillbehor' }
       ]
     };
   }

@@ -18,6 +18,7 @@ const fams = (items) => new Set(items.map(fam)).size;
 const MATCH = {
   cls: (i, v) => (i.cls || []).indexOf(v) >= 0,
   mat: (i, v) => (i.mat || []).indexOf(v) >= 0,
+  well: (i, v) => i.well === v,
   ring: (i, v) => i.rlo != null && +v >= i.rlo && +v <= (i.rhi != null ? i.rhi : i.rlo),
   open: (i, v) => !!(i.ow && i.ol) && (v === i.ow + '×' + i.ol || v === i.ol + '×' + i.ow)
 };
@@ -25,9 +26,10 @@ const sel = (f, k) => (Array.isArray(f[k]) ? f[k] : f[k] != null ? [String(f[k])
 const passes = (i, f, skip) => Object.keys(f).every((k) => k === skip || !sel(f, k).length || sel(f, k).some((v) => MATCH[k](i, v)));
 const expectList = (kat, sub, f) => fams(scopeOf(kat, sub).filter((i) => passes(i, f, null)));
 const expectValue = (kat, sub, f, k, v) => fams(scopeOf(kat, sub).filter((i) => passes(i, f, k) && MATCH[k](i, v)));
-const VAL = { cls: (o) => o.label, mat: null, ring: (o) => o.label, open: (o) => o.label };
+const VAL = { cls: (o) => o.label, mat: null, well: null, ring: (o) => o.label, open: (o) => o.label };
 const MATV = { Komposit: 'Composite', Plast: 'Plastic', Betong: 'Concrete', Gjutjärn: 'Cast iron', 'Varmförzinkat stål': 'Galvanised steel', 'Rostfritt stål': 'Stainless steel', Aluminium: 'Aluminium', Stål: 'Steel', Glasfiber: 'Glass fibre' };
-const rawValue = (k, o) => (k === 'mat' ? MATV[o.label] : o.label);
+const WELLV = { Betongbrunn: 'betong', Plastbrunn: 'plast' };
+const rawValue = (k, o) => (k === 'mat' ? MATV[o.label] : k === 'well' ? WELLV[o.label] : o.label);
 
 let pass = 0, fail = 0;
 const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.log('FAIL ' + msg); } };
@@ -54,22 +56,25 @@ function check(name, kat, sub, f) {
 }
 
 // 1. Lätta brunnslock: A15 + Komposit (Ollin esimerkki: Plast ei saa näyttää 4)
-const v1 = check('betongbrunnar A15+Komposit', 'brunnslock', 'betongbrunnar', { cls: ['A15'], mat: ['Composite'] });
-const plast = v1.filters.find((x) => x.id === 'mat').opts.find((o) => o.label === 'Plast');
-ok(plast && plast.count === '(0)' && plast.off, 'betongbrunnar: Plast näkyy harmaana (0)');
+// Slutlig struktur 17.12.: Lätta brunnslock = yksi alakategoria, brunnstyp suodattimena
+const v1 = check('lätta brunnslock betong + A15', 'brunnslock', 'latta-brunnslock', { well: ['betong'], cls: ['A15'] });
+const v1b = check('lätta brunnslock betong', 'brunnslock', 'latta-brunnslock', { well: ['betong'] });
+const plast = v1b.filters.find((x) => x.id === 'well').opts.find((o) => o.label === 'Plastbrunn');
+ok(plast && plast.count !== '(0)' && !plast.off, 'lätta brunnslock: Plastbrunn valittavissa betongin rinnalla (TAI-ehto)');
 // 2. Saman suodattimen valinnat TAI-ehdolla: A15 tai B125
-check('betongbrunnar A15|B125', 'brunnslock', 'betongbrunnar', { cls: ['A15', 'B125'] });
-check('betongbrunnar rengas 600 + Komposit', 'brunnslock', 'betongbrunnar', { ring: '600', mat: ['Composite'] });
+check('lätta brunnslock A15|B125', 'brunnslock', 'latta-brunnslock', { cls: ['A15', 'B125'] });
+check('lätta brunnslock rengas 600 + plast', 'brunnslock', 'latta-brunnslock', { ring: '600', well: ['plast'] });
 // 3. Luckor: pääkategoriassa luokka ja materiaali, alakategoriassa myös aukon koko
 check('luckor D400', 'luckor', '', { cls: ['D400'] });
-check('körbara luckor D400 + 600×600', 'luckor', 'korbara', { cls: ['D400'], open: ['600×600'] });
-// 3b. Toissijainen kategoria: Brunnslock i plast & komposit
-check('plast och komposit ilman valintoja', 'brunnslock', 'plast-och-komposit', {});
-check('plast och komposit A15', 'brunnslock', 'plast-och-komposit', { cls: ['A15'] });
+check('markluckor D400 + 600×600', 'luckor', 'markluckor', { cls: ['D400'], open: ['600×600'] });
+// 3b. Betäckningar i gjutjärn
+check('betäckningar i gjutjärn ilman valintoja', 'brunnslock', 'betackningar-gjutjarn', {});
+check('betäckningar i gjutjärn D400', 'brunnslock', 'betackningar-gjutjarn', { cls: ['D400'] });
 // 4. Pääkategoriat (koko listaus)
 check('brunnslock Plast', 'brunnslock', '', { mat: ['Plastic'] });
 check('brunnslock D400 + Gjutjärn', 'brunnslock', '', { cls: ['D400'], mat: ['Cast iron'] });
-check('betonglock D400', 'betonglock', '', { cls: ['D400'] });
+check('betonglock D400', 'brunnslock', 'betonglock', { cls: ['D400'] });
+check('stödmurar ilman valintoja', 'stodmurar-och-markforstarkning', '', {});
 check('kabelbrunnar ilman valintoja', 'kabelbrunnar', '', {});
 check('brunnstillbehor ilman valintoja', 'brunnstillbehor', '', {});
 // 5. Tuoteapurin paneelin määrä = lista

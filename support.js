@@ -195,27 +195,27 @@
   // ids = kaikki koritunnisteet, joilla sama tuote voi olla korissa (catalog.js 'w<id>' ja vanhat SB_LIDS-tunnisteet).
   window.SB_ACCESSORIES = [
     { ids: ['w3658', 'seal-750'], pid: '3658', addon: true, why: ['Tätar mellan ring och lock, mot lukt och smådjur.', 'Tiivistää renkaan ja kannen välin hajuja ja pieneläimiä vastaan.'],
-      fits: [{ fam: 'SF19', sz: ['750'] }, { sub: 'betongbrunnar', ring: [570, 640] }] },   // kuvaus: invändigt 570-640 mm; Composite 750: SB_LIDS
+      fits: [{ fam: 'SF19', sz: ['750'] }, { well: 'betong', ring: [570, 640] }] },   // kuvaus: invändigt 570-640 mm; Composite 750: SB_LIDS
     { ids: ['w3664', 'seal-1050'], pid: '3664', addon: true, why: ['Tätar mellan ring och lock, mot lukt och smådjur.', 'Tiivistää renkaan ja kannen välin hajuja ja pieneläimiä vastaan.'],
-      fits: [{ fam: 'SF19', sz: ['1050'] }, { sub: 'betongbrunnar', ring: [880, 920] }] },  // kuvaus: 880-920 mm
+      fits: [{ fam: 'SF19', sz: ['1050'] }, { well: 'betong', ring: [880, 920] }] },  // kuvaus: 880-920 mm
     { ids: ['w3668', 'seal-1150'], pid: '3668', addon: true, why: ['Tätar mellan ring och lock, mot lukt och smådjur.', 'Tiivistää renkaan ja kannen välin hajuja ja pieneläimiä vastaan.'],
-      fits: [{ fam: 'SF19', sz: ['1150'] }, { sub: 'betongbrunnar', ring: [980, 1030] }] }, // kuvaus: 980-1030 mm
+      fits: [{ fam: 'SF19', sz: ['1150'] }, { well: 'betong', ring: [980, 1030] }] }, // kuvaus: 980-1030 mm
     { ids: ['w3670', 'seal-1340'], pid: '3670', addon: true, why: ['Tätar mellan ring och lock, mot lukt och smådjur.', 'Tiivistää renkaan ja kannen välin hajuja ja pieneläimiä vastaan.'],
-      fits: [{ fam: 'SF19', sz: ['1340'] }, { sub: 'betongbrunnar', ring: [1170, 1240] }] }, // kuvaus: 1170-1240 mm
+      fits: [{ fam: 'SF19', sz: ['1340'] }, { well: 'betong', ring: [1170, 1240] }] }, // kuvaus: 1170-1240 mm
     { ids: ['w1135', 'ventil'], pid: '1135', addon: true, why: ['Monteras ovanpå locket, justerbar höjd 100 till 700 mm.', 'Asennetaan kannen päälle, korkeus säädettävissä 100-700 mm.'],
-      fits: [{ fam: 'SF19' }, { sub: 'betongbrunnar', guess: true }] }, // Composite: kaupan lisävalinta ja kuvaus; muut kevyet kannet: arvaus
+      fits: [{ fam: 'SF19' }, { well: 'betong', guess: true }] }, // Composite: kaupan lisävalinta ja kuvaus; muut kevyet kannet: arvaus
     { ids: ['hal'], pid: null, addon: true, name: ['Förborrat hål för avluftningsventil', 'Esiporattu reikä ilmanpoistoventtiilille'], price: 58, why: ['Vi borrar hålet innan leverans.', 'Poraamme reiän ennen toimitusta.'],
       fits: [{ fam: 'SF19' }] }, // kaupan lisävalinta Composite-kansille (ei omaa tuotesivua)
     { ids: ['w1128', 'hanglas'], pid: '1128', why: ['Lås locket med hänglås i stället för säkerhetsmuttern.', 'Kansi lukitaan riippulukolla turvamutterin sijaan.'],
       fits: [{ fam: 'SF20' }] }, // kuvaus: "passar till kupade, lätta brunnslock i PE"
     { ids: ['w1540'], pid: '1540', why: ['Öppnar de flesta lock och betäckningar med hävstång.', 'Avaa useimmat kannet vipuvarrella.'],
-      fits: [{ tpl: 'kannet', guess: true }, { cat: 'brunnslock', sub: 'korbara-betackningar', guess: true }] }, // kuvaus: "de flesta brunnslock och betäckningar", rajaus arvaus
+      fits: [{ tpl: 'kannet', guess: true }, { cat: 'brunnslock', sub: 'betackningar-gjutjarn', guess: true }] }, // kuvaus: "de flesta brunnslock och betäckningar", rajaus arvaus
     { ids: ['w1543'], pid: '1543', why: ['För lock med nyckelhål.', 'Kansille, joissa on avaimenreikä.'],
-      fits: [{ cat: 'betonglock', guess: true }] }, // kuvaus: lock med nyckelhål; mitkä kannet, ei datassa
+      fits: [{ cat: 'brunnslock', sub: 'betonglock', guess: true }] }, // kuvaus: lock med nyckelhål; mitkä kannet, ei datassa
     { ids: ['w16670'], pid: '16670', why: ['Öppnar lås och lock med TK-låsning.', 'Avaa TK-lukitut lukot ja kannet.'],
       fits: [{ name: 'TK-' }] }, // kuvaus: TK-låsning; tuotteet, joiden nimessä TK-
     { ids: ['w1235'], pid: '1235', why: ['Förlänger brunnen, levereras med lätt låsbart lock.', 'Jatkaa kaivoa, mukana kevyt lukittava kansi.'],
-      fits: [{ sub: 'plastbrunnar', ring: [580, 620], guess: true }, { sub: 'plast-och-komposit', ring: [580, 620], guess: true }] } // 600 mm kaula muovikaivoon: arvaus
+      fits: [{ well: 'plast', ring: [580, 620], guess: true }] } // 600 mm kaula muovikaivoon: arvaus
   ];
   window.SBAcc = {
     // onko koritunniste lisävaruste (myös vanhat SB_LIDS-tunnisteet)
@@ -226,6 +226,7 @@
         if (f.fam && !(it.fam && it.fam.indexOf(f.fam + ' ') === 0)) return false;
         if (f.sz && f.sz.indexOf(String(it.sz)) < 0) return false;
         if (f.sub && it.sub !== f.sub) return false;
+        if (f.well && it.well !== f.well) return false;
         if (f.tpl && it.tpl !== f.tpl) return false;
         if (f.cat && it.cat !== f.cat) return false;
         if (f.name && String(it.n).indexOf(f.name) < 0) return false;

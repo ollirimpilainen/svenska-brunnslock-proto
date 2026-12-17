@@ -294,8 +294,23 @@ for f, lst in fams.items():
     fam_out[f] = dict(name=sn.pop() if len(sn) == 1 else famname(f, d, lst), dflt=d['id'])
 for it in items: it.pop('famName', None)
 # Sivuilla näytettävät nimet: ajatusviivat on poistettu jo Sheetin viennissä (tools/innosearch). fi = sv, koska proto on vain ruotsiksi (Fi-sivut poistettu 4.12.).
-cats = [dict(id=c['id'], sv=c['sv'], fi=c['sv'], m=c['m'], subs=[dict({'id': x['id'], 'sv': x['sv'], 'fi': x['sv']}, **({'sec': True} if x['sec'] else {})) for x in c['subs']]) for c in CATS]
+# ---------- Slutlig kategoristruktur 17.12.2026 (Innosearch, John och Kenneth godkände): korvaa yllä olevan 7.12.-rakenteen ----------
+# tools/kategori_17_12.py sijoittaa tuotteet dokumentin listojen mukaan; ei toissijaisia paikkoja (jokainen tuote yhdessä paikassa).
+import kategori_17_12 as K17
+PLACE17 = {}
+for it in items:
+    k, s, how = K17.place(it)
+    if it.get('sub') in ('betongbrunnar', 'plastbrunnar'): it['well'] = 'plast' if it['sub'] == 'plastbrunnar' else 'betong'  # brunnstyp-filter (dokumentet 17.12.)
+    PLACE17[it['id']] = (it['cat'] + '/' + (it.get('sub') or ''), k + '/' + s, how)
+    it['cat'], it['sub'] = k, s
+    it.pop('sec', None)
+CATS = [dict(id=c['id'], sv=c['sv'], m=c['m'], n=sum(len(x['p']) for x in c['subs']), subs=[dict(id=x['id'], sv=x['sv'], n=len(x['p']), sec=False) for x in c['subs'] if x['id']]) for c in K17.S['cats']]
+CATD = {c['id']: c for c in CATS}
+POPULAR = [('Lätta brunnslock', 'brunnslock', 'latta-brunnslock'), ('Betonglock', 'brunnslock', 'betonglock'), ('Betäckningar i gjutjärn', 'brunnslock', 'betackningar-gjutjarn'),
+           ('Markluckor', 'luckor', 'markluckor'), ('Kabelbrunnar', 'kabelbrunnar', 'kabelbrunnar'), ('Betongplintar', 'fundament', 'betongplintar')]
+cats = [dict(id=c['id'], sv=c['sv'], fi=c['sv'], m=c['m'], subs=[dict(id=x['id'], sv=x['sv'], fi=x['sv']) for x in c['subs']]) for c in CATS]
 popular = [dict(sv=l, kat=k, sub=sb) for l, k, sb in POPULAR]
+branscher = K17.S['branscher']
 import html as _html, glob, os
 _HERE = os.path.dirname(__file__)
 store = {}
@@ -475,7 +490,7 @@ Rr += ['', '## Ei luettavissa (skannattu kuva, ei tekstikerrosta)', ''] + ['- ' 
 Rr += ['', '## Matalan varmuuden arvot, ei sivulla (%d)' % len(PDFLOG['low']), ''] + ['- %s %s: %s %s (%s)' % (a[0], a[1], a[2], a[3], a[4]) for a in PDFLOG['low']]
 open(os.path.join(_HERE, 'pdf-RAPORTTI.md'), 'w', encoding='utf-8').write('\n'.join(Rr) + '\n')
 print('PDF-data:', len(PDFLOG['withdata']), 'tuotetta sai dataa,', len(PDFLOG['conflicts']), 'ristiriitaa,', len(_bk), 'rikkinäistä osoitetta')
-out = 'window.SB_CATALOG = ' + json.dumps(dict(cats=cats, popular=popular, fams=fam_out, items=items), ensure_ascii=False, separators=(',', ':')) + ';\n'
+out = 'window.SB_CATALOG = ' + json.dumps(dict(cats=cats, popular=popular, branscher=branscher, fams=fam_out, items=items), ensure_ascii=False, separators=(',', ':')) + ';\n'
 # Tuotekorttien kuva (canvaksen sb-shop: window.SB_IMG, tuote-id -> kuva): protossa kaupan ensimmäinen tuotekuva
 out += 'window.SB_IMG = ' + json.dumps({i['id']: prod[i['id']]['img'][0] for i in items if prod.get(i['id'], {}).get('img')}, ensure_ascii=False, separators=(',', ':')) + ';\n'
 out += 'window.SB_IMG_DRAFT = ' + json.dumps(DRAFT, ensure_ascii=False, separators=(',', ':')) + ';\n'
@@ -531,6 +546,23 @@ K += ['', '## Epävarmat luukut (Ollille)', ''] + ['- %s: %s' % x for x in SB.LU
 K += ['', '## Nimisääntö', ''] + ['- %s -> %s' % x for x in CLOG['name']]
 K += ['', '## Vain pääkategoriassa kaupassa, alakategoria FALLBACK-taulusta', ''] + ['- %s -> %s' % x for x in CLOG['fallback']]
 K += ['', '## Kaupan kategoriat, joille ei löytynyt paikkaa', ''] + (['- %s (%d)' % (k, v) for k, v in CLOG['unmapped'].items()] or ['- ei yhtään'])
+K = ['# Kategoriarakenne protossa: slutlig struktur 17.12.2026 (generoitu: python3 tools/build-catalog.py)', '',
+     'Lähde: tools/innosearch/slutlig-struktur-17-12.json (Innosearchin dokumentti 17.12., John ja Kenneth hyväksyivät). Proto: ' + str(len(items)) + ' siirrettävää tuotetta, dokumentti: ' + str(sum(c['n'] for c in CATS)) + ' tuoteriviä.', '',
+     '| Kategoria | Proto | Dokumentti | Ero |', '|---|---:|---:|---:|']
+for c in CATS:
+    pn = sum(1 for i in items if i['cat'] == c['id'])
+    K.append('| **%s** | %d | %d | %+d |' % (c['sv'], pn, c['n'], pn - c['n']))
+    for x in c['subs']:
+        sn = cnt[(c['id'], x['id'])]
+        K.append('| %s | %d | %d | %+d |' % (x['sv'], sn, x['n'], sn - x['n']))
+_how = Counter(v[2].split(' ')[0] for v in PLACE17.values())
+K += ['', '## Miten tuote sijoitettiin', '', '- ' + ', '.join('%s: %d' % kv for kv in _how.most_common()), '',
+      '## Dokumentti listaa nämä kahdessa paikassa (protossa yksi paikka)', ''] + ['- %s: %s' % (k, ', '.join('/'.join(t) for t in v)) for k, v in K17.DUPES.items()]
+K += ['', '## Varapaikka: protonimeä ei löytynyt dokumentista, paikka vanhan protokategorian mukaan', '']
+K += ['- %s %s: %s -> %s' % (i['id'], i['n'], PLACE17[i['id']][0], PLACE17[i['id']][1]) for i in items if PLACE17[i['id']][2].startswith('vara')]
+_names = {K17.norm(i['n']) for i in items}
+K += ['', '## Dokumentin nimet, joita ei löytynyt protosta nimellä (voivat olla protossa toisella nimellä tai ei siirrettäviä)', '']
+K += ['- %s/%s: %s' % (c['id'], x['id'], p) for c in K17.S['cats'] for x in c['subs'] for p in x['p'] if K17.norm(p) not in _names]
 open(os.path.join(_HERE, 'innosearch', 'RAPORTTI.md'), 'w', encoding='utf-8').write('\n'.join(K) + '\n')
 
 # ---------- Headerin kategoriavalikko (SvHeader.dc.html): generoitu lohko merkkien välissä ----------

@@ -85,14 +85,13 @@ class Component extends DCLogic {
       cart: (typeof window !== 'undefined' && window.SBCart) ? window.SBCart.count() : 0,
       vat: this.state.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); },
       cats: [
-        { title: 'Brunnslock & betäckningar', text: 'Lätta brunnslock och körbara betäckningar i gjutjärn.', href: 'SvSortiment.dc.html?kat=brunnslock' },
-        { title: 'Betonglock & brunnsringar', text: 'Betonglock, betongringar och förhöjningsringar.', href: 'SvSortiment.dc.html?kat=betonglock' },
-        { title: 'Luckor', text: 'Mark-, golv- och inspektionsluckor, även körbara.', href: 'SvSortiment.dc.html?kat=luckor' },
+        { title: 'Brunnslock & betäckningar', text: 'Lätta brunnslock, betonglock, betäckningar i gjutjärn och brunnsringar.', href: 'SvSortiment.dc.html?kat=brunnslock' },
+        { title: 'Luckor', text: 'Mark-, golv-, krypgrunds- och inspektionsluckor, även körbara.', href: 'SvSortiment.dc.html?kat=luckor' },
         { title: 'Kabelbrunnar & kabelskydd', text: 'Kabelbrunnar, lock, kabelskyddsrör och kabelrännor.', href: 'SvSortiment.dc.html?kat=kabelbrunnar' },
         { title: 'Fundament & plintar', text: 'Betongplintar, markskruvar och stolpfundament.', href: 'SvSortiment.dc.html?kat=fundament' },
-        { title: 'Vatten & avlopp', text: 'Brunnar, pumpar, avskiljare, tankar och PE-rör.', href: 'SvSortiment.dc.html?kat=vatten-och-avlopp' },
-        { title: 'Mark & anläggning', text: 'Stödmurar, geotextil, plastspont och markgaller.', href: 'SvSortiment.dc.html?kat=mark-och-anlaggning' },
-        { title: 'Brunnstillbehör & säkerhet', text: 'Fallskydd, stegjärn, locköppnare och tätningar.', href: 'SvSortiment.dc.html?kat=brunnstillbehor' }
+        { title: 'Vatten & avlopp', text: 'Brunnar, pumphus, avskiljare, tankar och tryckrör.', href: 'SvSortiment.dc.html?kat=vatten-och-avlopp' },
+        { title: 'Stödmurar & markförstärkning', text: 'Stödmurar, geotextil, spont, markgaller och grodevakuering.', href: 'SvSortiment.dc.html?kat=stodmurar-och-markforstarkning' },
+        { title: 'Brunnstillbehör & säkerhet', text: 'Fallskydd, stegar, locköppnare, trumögon och tätningar.', href: 'SvSortiment.dc.html?kat=brunnstillbehor' }
       ]
     };
   }

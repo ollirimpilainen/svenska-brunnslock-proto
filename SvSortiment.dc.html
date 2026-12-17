@@ -235,7 +235,7 @@ const TXT = {
     missing: (n, f) => n + (n === 1 ? ' produkt saknar uppgift om ' : ' produkter saknar uppgift om ') + f.toLowerCase() + ' och visas inte med filtret.',
     emptyH: 'Inga produkter matchar.', emptyT: 'Ta bort något filter eller sök på något annat. Du kan också ringa oss på 0920-52 00 56.',
     sizes: (n) => n + ' storlekar', sizesList: (s) => 'Storlekar: ' + s, from: 'från ', quote: 'Pris på offert', someQuote: 'Vissa storlekar på offert', incl: 'inkl. moms', exkl: 'exkl. moms', noCls: 'Klass saknas',
-    f: { ring: 'Passar ring', open: 'Fri öppning', inner: 'Invändigt mått', model: 'Modell', h: 'Höjd', mat: 'Material', cls: 'Belastningsklass' },
+    f: { well: 'Brunnstyp', ring: 'Passar ring', open: 'Fri öppning', inner: 'Invändigt mått', model: 'Modell', h: 'Höjd', mat: 'Material', cls: 'Belastningsklass' },
     fit: { ring: (a, b) => 'Passar ring ' + (a === b ? a : a + '-' + b) + ' mm', open: (s) => 'Fri öppning ' + s + ' mm', inner: (s) => 'Invändigt ' + s + ' mm', h: (s) => 'Höjd ' + s + ' mm' },
     kg: (a, b) => (a === b ? a : a + '-' + b) + ' kg', ph: { w: 'Bredd', l: 'Längd', mm: 'mm, t.ex. 600' }, chipH: (v) => 'Höjd ' + v + ' mm', chipRing: (v) => 'Passar ' + v + ' mm',
     removeAria: (x) => 'Ta bort filter ' + x,
@@ -248,7 +248,7 @@ const TXT = {
     missing: (n, f) => n + ' tuotteelta puuttuu tieto: ' + f.toLowerCase() + '. Niitä ei näytetä suodattimen kanssa.',
     emptyH: 'Yksikään tuote ei vastaa valintoja.', emptyT: 'Poista jokin suodatin tai hae muulla sanalla. Voit myös soittaa meille: 0920-52 00 56.',
     sizes: (n) => n + ' kokoa', sizesList: (s) => 'Koot: ' + s, from: 'alkaen ', quote: 'Hinta tarjouksella', someQuote: 'Osa koista tarjouksella', incl: 'sis. alv', exkl: 'alv 0', noCls: 'Luokka puuttuu',
-    f: { ring: 'Sopii renkaaseen', open: 'Vapaa aukko', inner: 'Sisämitta', model: 'Malli', h: 'Korkeus', mat: 'Materiaali', cls: 'Kuormitusluokka' },
+    f: { well: 'Kaivotyyppi', ring: 'Sopii renkaaseen', open: 'Vapaa aukko', inner: 'Sisämitta', model: 'Malli', h: 'Korkeus', mat: 'Materiaali', cls: 'Kuormitusluokka' },
     fit: { ring: (a, b) => 'Sopii renkaaseen ' + (a === b ? a : a + '-' + b) + ' mm', open: (s) => 'Vapaa aukko ' + s + ' mm', inner: (s) => 'Sisämitta ' + s + ' mm', h: (s) => 'Korkeus ' + s + ' mm' },
     kg: (a, b) => (a === b ? a : a + '-' + b) + ' kg', ph: { w: 'Leveys', l: 'Pituus', mm: 'mm, esim. 600' }, chipH: (v) => 'Korkeus ' + v + ' mm', chipRing: (v) => 'Sopii ' + v + ' mm',
     removeAria: (x) => 'Poista suodatin ' + x,
@@ -261,15 +261,14 @@ const MODEL = { 'Ground screw': ['Markskruv', 'Maaruuvi'], 'Post shoe': ['Stolps
 const CLS_ORDER = ['A15', 'B125', 'C250', 'D400', 'E600', 'F900'];
 const RING_STD = [110, 160, 200, 250, 315, 400, 500, 600, 700, 800, 900, 1000, 1200, 1500, 2000];
 // Tuoteryhmän suodattimet (enintään 3, must have -data)
-const GROUPS = { kannet: ['ring', 'mat', 'cls'], luukut: ['open', 'cls', 'mat'], kabel: ['inner', 'cls', 'mat'], plintar: ['model', 'h', 'mat'], clsmat: ['cls', 'mat'], mat: ['mat'], none: [] };
+const GROUPS = { lattlock: ['well', 'ring', 'cls'], kannet: ['ring', 'mat', 'cls'], luukut: ['open', 'cls', 'mat'], kabel: ['inner', 'cls', 'mat'], plintar: ['model', 'h', 'mat'], clsmat: ['cls', 'mat'], mat: ['mat'], none: [] };
 const groupOf = (cat, sub) => {
   // Pääkategorian koko listaus: luokka ja materiaali (suodatin piiloutuu, jos se ei rajaa mitään)
   if (!sub && cat !== '*') return 'clsmat';
-  // Innosearchin tuotetyyppirakenne (7.12.2026): suodatinryhmä alakategorian tuotetyypin mukaan
-  if (cat === 'brunnslock') return ['betongbrunnar', 'plastbrunnar', 'plast-och-komposit', 'lock-och-sil-gjutjarn'].indexOf(sub) >= 0 ? 'kannet' : 'clsmat';
-  if (cat === 'betonglock') return 'kannet';
+  // Slutlig struktur 17.12.2026 (Innosearch, John och Kenneth): suodatinryhmä alakategorian tuotetyypin mukaan. Lätta brunnslock: brunnstyp som filter.
+  if (cat === 'brunnslock') return sub === 'latta-brunnslock' ? 'lattlock' : ['betonglock', 'betonglock-gardspump', 'brunnsringar', 'forhojningsringar', 'lock-och-sil-gjutjarn'].indexOf(sub) >= 0 ? 'kannet' : 'clsmat';
   if (cat === 'luckor') return 'luukut';
-  if (cat === 'kabelbrunnar') return ['komposit', 'betong'].indexOf(sub) >= 0 ? 'kabel' : 'mat';
+  if (cat === 'kabelbrunnar') return sub === 'kabelbrunnar' ? 'kabel' : 'mat';
   if (cat === 'fundament') return sub === 'betongplintar' ? 'plintar' : 'none';
   if (cat === 'brunnstillbehor' && sub === 'trumogon') return 'none';
   return 'mat';
@@ -298,6 +297,7 @@ class Component extends DCLogic {
       // Tuoteapurin "Visa i listan": mm = renkaan sisämitta, klass = vähintään tämä luokka, lock = materiaali
       const mm = parseInt(qp.get('mm'), 10); if (mm) f.ring = String(mm);
       const k = CLS_ORDER.indexOf(qp.get('klass') || ''); if (k >= 0) f.cls = CLS_ORDER.slice(k);
+      const W = qp.get('brunn'); if (W === 'betong' || W === 'plast') f.well = [W];
       const LOCK = { latt: ['Composite', 'Plastic'], betong: ['Concrete'], gjut: ['Cast iron'] }; if (LOCK[qp.get('lock')]) f.mat = LOCK[qp.get('lock')];
       // Luukkuapurin aukon mitta: b = leveys, l = pituus (Fri öppning, Annat mått ±50 mm)
       const b = parseInt(qp.get('b'), 10), l = parseInt(qp.get('l'), 10); if (b || l) f.open = { other: true, w: b ? String(b) : '', l: l ? String(l) : '' };
@@ -362,6 +362,7 @@ class Component extends DCLogic {
     // ---------- suodattimet ----------
     const pair = (a, b) => (a && b ? a + '×' + b : '');
     const DEF = {
+      well: { kind: 'list', has: (i) => !!i.well, vals: (i) => [i.well], label: (v) => ({ betong: L2('Betongbrunn', 'Betonikaivo'), plast: L2('Plastbrunn', 'Muovikaivo') })[v] || v },
       ring: { kind: 'size1', has: (i) => i.rlo != null, test: (i, v) => v >= i.rlo && v <= (i.rhi != null ? i.rhi : i.rlo) },
       open: { kind: 'size2', has: (i) => !!(i.ow && i.ol), a: 'ow', b: 'ol' },
       inner: { kind: 'size2', has: (i) => !!(i.il && i.iw), a: 'il', b: 'iw' },
@@ -531,7 +532,14 @@ class Component extends DCLogic {
     // Kategoriateksti (category-texts.js): intro H1:n alle, leipäteksti ja FAQ listauksen alle, pitkä teksti Läs mer -taitolla.
     // Piilotetut kappaleet jäävät DOMiin (display: none), kuten tuotannossa: hakukone näkee koko tekstin.
     const TX = (typeof window !== 'undefined' && window.SB_CATTEXT) || {};
-    const tx = SEARCH ? null : TX[cat.id + (sub ? '/' + sub : '')];
+    // Slutlig struktur 17.12.2026: tekstit on vielä vanhoilla avaimilla. Uusi kategoria näyttää lähimmän nykyisen kaupan tekstin, kunnes SB ja Innosearch kirjoittavat uudet.
+    const TXKEY = { 'brunnslock/latta-brunnslock': 'brunnslock/betongbrunnar', 'brunnslock/betonglock': 'betonglock', 'brunnslock/betonglock-gardspump': 'betonglock/gardspump', 'brunnslock/betackningar-gjutjarn': 'brunnslock/korbara-betackningar',
+      'brunnslock/brunnsringar': 'betonglock/betongringar', 'brunnslock/forhojningsringar': 'betonglock/forhojningsringar', 'luckor/inspektions-och-sakerhetsluckor': 'luckor/inspektionsluckor', 'kabelbrunnar/kabelbrunnar': 'kabelbrunnar/komposit',
+      'kabelbrunnar/jarnvagsmaterial': 'kabelbrunnar/jarnvag-stallverk', 'brunnstillbehor/stegar-och-stegjarn': 'brunnstillbehor/stegjarn', 'vatten-och-avlopp/brunnar': 'vatten-och-avlopp/dagvattenbrunnar',
+      'vatten-och-avlopp/avskiljare-och-tankar': 'vatten-och-avlopp/fett-och-oljeavskiljare', 'vatten-och-avlopp/tryckror': 'vatten-och-avlopp/pe-ror', 'stodmurar-och-markforstarkning': 'mark-och-anlaggning',
+      'stodmurar-och-markforstarkning/stodmurar': 'mark-och-anlaggning/stodmurar', 'stodmurar-och-markforstarkning/geotextil': 'mark-och-anlaggning/geotextil', 'stodmurar-och-markforstarkning/grodevakuering': 'mark-och-anlaggning/grodevakuering' };
+    const txk = cat.id + (sub ? '/' + sub : '');
+    const tx = SEARCH ? null : TX[TXKEY[txk] || txk];
     const tl = tx && tx[LANG] && tx[LANG].intro ? tx[LANG] : null;
     const wc = (b) => ((b.x || (b.items || []).join(' ')).match(/[0-9A-Za-zÅÄÖåäöÉé]+/g) || []).length;
     const badgeStyle = 'display: inline-block; vertical-align: 2px; padding: 1px 8px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-family: Inter, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6';
