@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Branscher</title>
+<script src="./support.js"></script>
+<script src="./catalog.js"></script>
+<link rel="stylesheet" href="./mobile.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+/* Branschsida (Innosearch 17.12.2026, godkänd av John och Kenneth): produktkategorier, guider, referensprojekt, offertformulär. Kort text.
+   Bara befintliga block: hero (SvForetag), B14 kategorikort (SvStartsida), B16 guidekort (SvGuider), formulär (SvKontakt och SvOffert). */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #111111;outline-offset:2px}
+.sb-b1:hover{background:#474747 !important;color:#ffffff !important}
+.sb-b2:hover{background:#f5f5f4 !important;color:#111111 !important}
+body{margin:0;font-variant-numeric:tabular-nums}
+a{color:#111111}a:hover{color:#474747}
+.kk:hover,.gkb:hover{border-color:#8a8a88}
+.kk:hover .kk-t,.gkb:hover .gkb-t{text-decoration:underline}
+.kk:focus-visible,.gkb:focus-visible{outline:3px solid #111111;outline-offset:2px}
+.sb-dz:hover{border-color:#111111 !important}
+.sb-dz:focus-within{outline:3px solid #111111;outline-offset:2px}
+@media (max-width: 600px){.sb-dz-d{display:none !important}.sb-dz-m{display:inline !important}}
+@media (max-width: 760px){
+.nf-h1{font-size:34px !important}
+.nf-sec{padding-top:40px !important;padding-bottom:40px !important}
+.nf-sec h2{font-size:26px !important}
+.nf-hero{padding-top:8px !important;padding-bottom:40px !important}
+.nf-heroimg{aspect-ratio:16 / 10 !important;max-height:none !important}
+}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+<dc-import name="SvHeader" cart="{{ cart }}" vat="{{ vat }}" on-vat="{{ setVat }}" hint-size="100%,180px"></dc-import>
+<main>
+
+<section class="nf-hero" aria-labelledby="hero-h" style="padding: 24px 0 40px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 16px">
+<nav aria-label="Du är här" style="font-size: 14px; color: #474747; display: flex; gap: 6px; flex-wrap: wrap">
+<a href="SvStartsida.dc.html" style="text-decoration: none; padding: 10px 0">Startsida</a><span style="padding: 10px 0; color: #bdbdbb">/</span>
+<span aria-current="page" style="padding: 10px 0; color: #111111">{{ title }}</span>
+</nav>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 32px 56px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<h1 id="hero-h" class="nf-h1" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; color: #111111; max-width: 14ch">{{ title }}</h1>
+<p style="margin: 0; font-size: 19px; color: #474747; max-width: 32em">{{ lead }} <span title="Texten skrivs av SB eller Innosearch" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Utkast</span></p>
+<div style="display: flex; gap: 12px 16px; flex-wrap: wrap; align-items: center">
+<a class="sb-b1" href="#offert" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 24px; border-radius: 6px; background: #111111; color: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none">Begär offert</a>
+<a class="sb-b2" href="#produkter" style="min-height: 48px; display: inline-flex; align-items: center; padding: 0 24px; border-radius: 6px; border: 1.5px solid #111111; background: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none; color: #111111">Se produkterna</a>
+</div>
+<p style="margin: 0; font-size: 15px; color: #474747">Hellre prata? Ring <a href="tel:+46920520056" style="font-weight: 600; display: inline-block; padding: 12px 0; margin: -12px 0">0920-52 00 56</a> på vardagar.</p>
+</div>
+<div class="nf-heroimg" role="img" aria-label="{{ heroImg }}" style="aspect-ratio: 4 / 3; max-height: 520px; border: 1.5px dashed #b9b9b7; background: #ececea; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #474747; font-size: 14px; text-align: center; padding: 16px">{{ heroImg }}</div>
+</div>
+</div>
+</section>
+
+<section id="produkter" class="nf-sec" aria-labelledby="prod-h" style="padding: 72px 0; background: #f5f5f4">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 28px">
+<h2 id="prod-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Produkter</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
+<a class="kk" href="{{ c.href }}" style="border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; background: #ffffff; color: #111111">
+<sc-if value="{{ c.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ c.photo }}" alt="{{ c.alt }}" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #ececea; border-bottom: 1px solid #e2e2e0"></sc-if>
+<sc-if value="{{ c.noImg }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="aspect-ratio: 4 / 3; background: #ececea; border-bottom: 1.5px dashed #b9b9b7"></div></sc-if>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<h3 class="kk-t" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.2; color: #111111">{{ c.title }}</h3>
+<span style="font-size: 14px; color: #5c5c5c">{{ c.text }}</span>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="nf-sec" aria-labelledby="guide-h" style="padding: 72px 0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 28px">
+<h2 id="guide-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Guider</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px">
+<sc-for list="{{ guides }}" as="g" hint-placeholder-count="4">
+<a class="gkb" href="{{ g.href }}" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; text-decoration: none; color: #111111; min-width: 0">
+<div class="gkb-media" style="aspect-ratio: 4 / 3; background: #f3f3f1; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<sc-if value="{{ g.img }}" hint-placeholder-val="{{ true }}"><img src="{{ g.img }}" alt="" style="width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; mix-blend-mode: multiply; display: block"></sc-if>
+<sc-if value="{{ g.ph }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{ g.ph }}" style="font-size: 13px; color: #474747; text-align: center; padding: 12px">{{ g.ph }}</span></sc-if>
+</div>
+<div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 6px; background: #111111; color: #ffffff; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Guide</span>{{ g.topic }}</span>
+<b class="gkb-t" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25">{{ g.title }}</b>
+<span style="font-size: 14px; line-height: 1.5; color: #474747; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ g.text }}</span>
+<span style="margin-top: auto; padding-top: 10px; border-top: 1px solid #e2e2e0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #474747"><span style="display: inline-flex; gap: 6px; align-items: center"><sc-if value="{{ g.meta }}" hint-placeholder-val="{{ true }}"><i class="fa-regular fa-clock sb-ic" aria-hidden="true" style="flex: none; font-size: 15px; line-height: 1"></i>{{ g.meta }}</sc-if></span><span style="font-weight: 600; color: #111111" aria-hidden="true">{{ g.cta }} →</span></span>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="nf-sec" aria-labelledby="ref-h" style="padding: 72px 0; background: #f5f5f4">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 id="ref-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Referensprojekt</h2>
+<p style="margin: 0; font-size: 14px; color: #5c5c5c">Visar innehållet i referensinläggen för branschen. <span title="Svenska Brunnslock fyller i vilka projekt som får visas (fråga 90)" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">SB fyller i</span></p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px">
+<sc-for list="{{ refs }}" as="r" hint-placeholder-count="3">
+<div class="gkb" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #e2e2e0; border-radius: 10px; overflow: hidden; color: #111111; min-width: 0">
+<div class="gkb-media" role="img" aria-label="Bild: referensprojekt" style="aspect-ratio: 4 / 3; background: #ececea; border-bottom: 1.5px dashed #b9b9b7; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #474747; text-align: center; padding: 12px">Bild: referensprojekt</div>
+<div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<span style="align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #474747"><span style="padding: 1px 6px; border-radius: 6px; background: #111111; color: #ffffff; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; font-weight: 700">Referens</span>{{ r.topic }}</span>
+<b class="gkb-t" style="font-family: Archivo, Inter, sans-serif; font-weight: 700; font-size: 17px; line-height: 1.25"><span style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6">[Projektnamn]</span></b>
+<span style="font-size: 14px; line-height: 1.5; color: #474747"><span style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6">[Kund, ort och år]</span> <span style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6">[Produkter i projektet]</span></span>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="offert" class="nf-sec" aria-labelledby="offert-h" style="padding: 72px 0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 32px 56px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 id="offert-h" style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 32px; color: #111111; line-height: 1.15">Begär offert</h2>
+<p style="margin: 0; color: #474747">Produkter, antal och leveransplats. Ritning eller mängdförteckning om du har. Är något oklart, som mått eller belastningsklass, ringer vi dig.</p>
+<p style="margin: 0; font-size: 15px; color: #474747">Hellre prata? Ring <a href="tel:+46920520056" style="font-weight: 600; display: inline-block; padding: 12px 0; margin: -12px 0">0920-52 00 56</a> på vardagar.</p>
+<p style="margin: 0; font-size: 15px; color: #474747">Kontaktperson: <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6">[Namn, roll]</span></p>
+</div>
+<form style="display: flex; flex-direction: column; gap: 16px">
+<input type="hidden" name="bransch" value="{{ id }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #111111">Företag eller organisation<input type="text" autocomplete="organization" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit; font-size: 16px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #111111">Namn<input type="text" autocomplete="name" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit; font-size: 16px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #111111">Telefon<input type="tel" autocomplete="tel" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit; font-size: 16px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #111111">E-post<input type="email" autocomplete="email" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit; font-size: 16px; font-weight: 400"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #111111">Produkter och antal<textarea rows="4" style="border: 1.5px solid #8a8a88; border-radius: 6px; padding: 10px 12px; font: inherit; font-size: 16px; font-weight: 400; resize: vertical"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #111111">Leveransadress eller arbetsplats (valfritt)<input type="text" style="min-height: 48px; border: 1.5px solid #8a8a88; border-radius: 6px; padding: 0 12px; font: inherit; font-size: 16px; font-weight: 400"></label>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; font-weight: 600; color: #111111">Ritning eller mängdförteckning (valfritt)</span><label class="sb-dz" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 120px; padding: 20px 16px; border: 1.5px dashed #bdbdbb; border-radius: 6px; background: #ffffff; text-align: center; font-size: 15px; font-weight: 400; color: #111111; cursor: pointer"><input type="file" multiple accept=".pdf,.xlsx,.xls,.jpg,.jpeg,.png,.dwg" aria-label="Ritning eller mängdförteckning (valfritt)" style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden"><i class="fa-solid fa-arrow-up-from-bracket sb-ic" aria-hidden="true" style="flex: none; font-size: 24px; line-height: 1"></i><span class="sb-dz-d">Dra och släpp filer här eller <span style="font-weight: 600; text-decoration: underline">välj fil</span></span><span class="sb-dz-m" style="display: none; font-weight: 600; text-decoration: underline">Välj fil eller ta en bild</span><span style="font-size: 13px; color: #5c5c5c">PDF, Excel, JPG, PNG, DWG. Max 10 MB per fil.</span></label></div>
+<button class="sb-b1" type="button" style="align-self: flex-start; min-height: 48px; padding: 0 22px; border: 0; border-radius: 6px; background: #111111; color: #ffffff; font: inherit; font-weight: 600; cursor: pointer">Skicka förfrågan</button>
+<p style="margin: 0; font-size: 14px; color: #474747">Vi svarar inom <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #474747; line-height: 1.6">[X arbetsdagar]</span></p>
+</form>
+</div>
+</section>
+
+</main>
+<dc-import name="SvFooter" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+// Branschsida: en mall, fem sidor (?b=jarnvag, el-tele-fiber, kommun-va, markentreprenad, villa-fritidshus).
+// Bransch och kategorilänkar: window.SB_CATALOG.branscher (tools/innosearch/slutlig-struktur-17-12.json). Guider: befintliga artiklar och guidesamlingar.
+const GUIDES = {"SvArtikel-val-av-kabelbrunn-for-infrastrukturlosningar.dc.html": {"href": "SvArtikel-val-av-kabelbrunn-for-infrastrukturlosningar.dc.html", "img": "https://www.svenskabrunnslock.se/wp-content/uploads/oxpro_2.jpg", "topic": "Kabelbrunnar", "title": "Val av kabelbrunn för infrastrukturlösningar", "text": "Vad brunnen behöver klara i infraprojekt.", "meta": "Lästid 8 min"}, "SvArtikel-valja-ratt-kabelbrunn.dc.html": {"href": "SvArtikel-valja-ratt-kabelbrunn.dc.html", "img": "https://www.svenskabrunnslock.se/wp-content/uploads/oxpro_2.jpg", "topic": "Kabelbrunnar", "title": "Hur väljer du rätt kabelbrunn för olika projekt?", "text": "Placering, trafik, markförhållanden, brunnstyp och checklista för upphandling.", "meta": "Lästid 11 min"}, "SvArtikel-barighet-och-vikt.dc.html": {"href": "SvArtikel-barighet-och-vikt.dc.html", "img": "https://www.svenskabrunnslock.se/wp-content/uploads/oxpro_2.jpg", "topic": "Kabelbrunnar", "title": "Bärighet och belastningsklasser för kabelbrunnar", "text": "EN 124-klasserna A15 till F900 och hur du läser dokumenterad lastprovning.", "meta": "Lästid 13 min"}, "SvArtikel-installation-utan-motgjutning.dc.html": {"href": "SvArtikel-installation-utan-motgjutning.dc.html", "img": "https://www.svenskabrunnslock.se/wp-content/uploads/oxpro_2.jpg", "topic": "Montering", "title": "Installera kabelbrunn utan motgjutning", "text": "Montage, återfyllning, packning och återställning i vägområde.", "meta": "Lästid 15 min"}, "SvArtikel-allt-om-kabelbrunnar.dc.html": {"href": "SvArtikel-allt-om-kabelbrunnar.dc.html", "img": "https://www.svenskabrunnslock.se/wp-content/uploads/oxpro_2.jpg", "topic": "Kabelbrunnar", "title": "Allt du behöver veta om kabelbrunnar", "text": "Funktion, miljöer, dimensioner från 500 till 3 000 mm, säkerhet och arbetsmiljö.", "meta": "Lästid 9 min"}, "SvArtikel-komposit-eller-betong.dc.html": {"href": "SvArtikel-komposit-eller-betong.dc.html", "img": "https://www.svenskabrunnslock.se/wp-content/uploads/oxpro_2.jpg", "topic": "Jämförelse", "title": "Kabelbrunn i komposit eller betong?", "text": "Vikt, bärighet, kemisk resistens, livslängd och monteringstid jämförda.", "meta": "Lästid 11 min"}, "SvArtikel-belastningsklasser.dc.html": {"href": "SvArtikel-belastningsklasser.dc.html", "img": "https://www.svenskabrunnslock.se/wp-content/uploads/PLASTLOCK1050-RAK-BRUNN-STÄNGD.jpg", "topic": "Lätta brunnslock", "title": "Belastningsklasser för brunnslock: A15 till D400 förklarat", "text": "Vilken klass som gäller var, och vad som krävs vid upphandling.", "meta": "Lästid 8 min"}, "SvGuider-vatten-och-avlopp.dc.html": {"href": "SvGuider-vatten-och-avlopp.dc.html", "img": "", "topic": "Guider", "title": "Vatten, avlopp och dagvatten", "text": "Dagvatten, vattenmätare, bevattning och pumpar: vad varje brunn ska klara.", "meta": ""}, "SvGuider-avskiljare-och-rening.dc.html": {"href": "SvGuider-avskiljare-och-rening.dc.html", "img": "", "topic": "Guider", "title": "Avskiljare och rening", "text": "Fett- och oljeavskiljare och glasfibertankar: var de behövs.", "meta": ""}, "SvGuider-sakerhet.dc.html": {"href": "SvGuider-sakerhet.dc.html", "img": "", "topic": "Guider", "title": "Säkerhet och fallskydd", "text": "Förhindra fall i brunnar och schakt, och gör nedstigning säker.", "meta": ""}, "SvGuider-mark-och-grund.dc.html": {"href": "SvGuider-mark-och-grund.dc.html", "img": "https://www.svenskabrunnslock.se/wp-content/uploads/Betongplint-TP-400-1.jpg", "topic": "Guider", "title": "Mark, grund och fundament", "text": "Grundläggning, markförstärkning och stödkonstruktioner, från altanplintar till stödmurar.", "meta": ""}, "SvArtikel-vilket-brunnslock.dc.html": {"href": "SvArtikel-vilket-brunnslock.dc.html", "img": "https://www.svenskabrunnslock.se/wp-content/uploads/PLASTLOCK1150-RAK-BRUNN-ÖPPEN.jpg", "topic": "Lätta brunnslock", "title": "Vilket brunnslock ska du välja?", "text": "Plast, betong, gjutjärn, komposit, aluminium och trä jämförda på vikt, livslängd och belastningsklass.", "meta": "Lästid 7 min"}, "SvArtikel-mata-brunnen.dc.html": {"href": "SvArtikel-mata-brunnen.dc.html", "img": "", "topic": "Steg för steg", "title": "Mäta brunnen", "text": "Innermått, lock och ram: vad du mäter och hur, innan du beställer.", "meta": "Lästid 3 min"}, "SvArtikel-byta-lock-pa-trekammarbrunn.dc.html": {"href": "SvArtikel-byta-lock-pa-trekammarbrunn.dc.html", "img": "https://www.svenskabrunnslock.se/wp-content/uploads/PLASTLOCK1050-RAK-BRUNN-ÖPPEN.jpg", "topic": "Steg för steg", "title": "Byta lock på trekammarbrunn och slambrunn", "text": "Mät rätt, välj locktyp och byt locket själv.", "meta": "Lästid 6 min"}, "SvArtikel-isolera-krypgrund.dc.html": {"href": "SvArtikel-isolera-krypgrund.dc.html", "img": "", "topic": "Luckor och krypgrund", "title": "Isolera krypgrund och välj rätt lucka", "text": "Kall eller varm krypgrund, fukt och ventilation, och vilken lucka som håller tätt.", "meta": "Lästid 7 min"}};
+const GUIDE_PICK = {"jarnvag": ["SvArtikel-val-av-kabelbrunn-for-infrastrukturlosningar.dc.html", "SvArtikel-valja-ratt-kabelbrunn.dc.html", "SvArtikel-barighet-och-vikt.dc.html", "SvArtikel-installation-utan-motgjutning.dc.html"], "el-tele-fiber": ["SvArtikel-allt-om-kabelbrunnar.dc.html", "SvArtikel-komposit-eller-betong.dc.html", "SvArtikel-valja-ratt-kabelbrunn.dc.html", "SvArtikel-installation-utan-motgjutning.dc.html"], "kommun-va": ["SvArtikel-belastningsklasser.dc.html", "SvGuider-vatten-och-avlopp.dc.html", "SvGuider-avskiljare-och-rening.dc.html", "SvGuider-sakerhet.dc.html"], "markentreprenad": ["SvGuider-mark-och-grund.dc.html", "SvArtikel-belastningsklasser.dc.html", "SvArtikel-barighet-och-vikt.dc.html", "SvArtikel-installation-utan-motgjutning.dc.html"], "villa-fritidshus": ["SvArtikel-vilket-brunnslock.dc.html", "SvArtikel-mata-brunnen.dc.html", "SvArtikel-byta-lock-pa-trekammarbrunn.dc.html", "SvArtikel-isolera-krypgrund.dc.html"]};
+const BTEXT = {"jarnvag": ["Kabelbrunnar, kabelrännor, järnvägsmaterial och stolpfundament för banarbeten och ställverk.", "Bild: kabelbrunn och kabelränna vid spåret"], "el-tele-fiber": ["Kabelbrunnar, lock, kabelskyddsrör och kabelrännor för el-, tele- och fibernät.", "Bild: kabelbrunn i fiberutbyggnad"], "kommun-va": ["Brunnar och avskiljare för vatten och avlopp, betäckningar, lock och sil i gjutjärn, fallskydd och stegar för gator och VA-nät.", "Bild: betäckning i gjutjärn i gatan"], "markentreprenad": ["Stödmurar och markförstärkning, fundament och plintar, kabelskyddsrör och betäckningar i gjutjärn för anläggningsprojekt.", "Bild: stödmur på en anläggningsplats"], "villa-fritidshus": ["Lätta brunnslock, pumphus, betongplintar, markskruvar och krypgrundsluckor för villan och fritidshuset.", "Bild: lätt brunnslock på tomten"]};
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { vat: (typeof window !== 'undefined' && window.SBVat ? window.SBVat.get() : 'inkl') }; }
+  renderVals() {
+    const C = (typeof window !== 'undefined' && window.SB_CATALOG) || { cats: [], items: [], branscher: [] };
+    const IM = (typeof window !== 'undefined' && window.SB_IMG) || {};
+    const qb = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('b') : '';
+    const B = C.branscher.find((x) => x.id === qb) || C.branscher[0] || { id: '', sv: '', links: [] };
+    if (typeof document !== 'undefined' && B.sv) document.title = B.sv;
+    const fams = (xs) => new Set(xs.map((i) => i.fam || 'p' + i.id)).size;
+    const cats = B.links.map((ref) => {
+      const [k, sb] = ref.split('/'); const c = C.cats.find((x) => x.id === k) || { subs: [] }; const s = sb ? c.subs.find((x) => x.id === sb) : null;
+      const its = C.items.filter((i) => i.cat === k && (!sb || i.sub === sb));
+      // Bild: kategorins mest sålda produkt med bild från butiken, som kategorikortet i Sortiment
+      const withImg = its.filter((i) => IM[i.id]).sort((x, y) => (y.sold || 0) - (x.sold || 0))[0];
+      const n = fams(its);
+      return { href: 'SvSortiment.dc.html?kat=' + k + (sb ? '&sub=' + sb : ''), title: s ? s.sv : c.sv, text: n + (n === 1 ? ' produkt' : ' produkter'),
+        photo: withImg ? IM[withImg.id] : '', alt: withImg ? withImg.n : '', hasImg: !!withImg, noImg: !withImg };
+    });
+    const guides = (GUIDE_PICK[B.id] || []).map((h) => GUIDES[h]).filter(Boolean).map((g) => Object.assign({ ph: g.img ? '' : 'Bild: ' + g.title, cta: 'Läs guiden' }, g));
+    const tx = BTEXT[B.id] || ['', 'Bild'];
+    return {
+      cart: (typeof window !== 'undefined' && window.SBCart) ? window.SBCart.count() : 0,
+      vat: this.state.vat, setVat: (v) => { if (typeof window !== 'undefined' && window.SBVat) window.SBVat.set(v); this.setState({ vat: v }); },
+      id: B.id, title: B.sv, lead: tx[0], heroImg: tx[1], cats: cats, guides: guides,
+      refs: [1, 2, 3].map(() => ({ topic: B.sv.replace(/^För /, '') }))
+    };
+  }
+}
+</script>
+</body>
+</html>

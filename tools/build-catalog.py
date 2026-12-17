@@ -580,6 +580,15 @@ for n, c in enumerate(cats):
     subs = [x for x in subs if x[2]]
     lines.append('      { id: %s, nav: %s, title: %s, n: %d, subs: %s }%s' % (_js(c['id']), _js(c['m']), _js(c['sv']), _fams([i for i in items if _in(i, c['id'])]), _js(subs), ',' if n < len(cats) - 1 else ''))
 lines.append('    ];')
+# Branscher (Innosearch 17.12.): oma valikko Sortimentin viereen, 5 toimialasivua (SvBransch.dc.html?b=id); linkit kategorioihin
+def _lab(ref):
+    k, sb = (ref.split('/') + [''])[:2]
+    c = CATD[k]
+    return c['sv'] if not sb else [x['sv'] for x in c['subs'] if x['id'] == sb][0]
+def _href(ref):
+    k, sb = (ref.split('/') + [''])[:2]
+    return 'SvSortiment.dc.html?kat=' + k + ('&sub=' + sb if sb else '')
+lines.append('    const BR = ' + _js([dict(id=b['id'], nav=b['sv'], links=[[_href(r), _lab(r)] for r in b['links']]) for b in branscher]) + ';')
 blk = A + '\n'.join(lines) + '\n' + B
 assert A in hs and B in hs, 'SvHeader: generoidun lohkon merkit puuttuvat'
 hs = hs[:hs.index(A)] + blk + hs[hs.index(B) + len(B):]

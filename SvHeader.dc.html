@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
 body{margin:0}
-/* SB:s val (John 7.12.): diskret rad överst, en huvudrad, menyrad och en megameny med alla 8 kategorier. Olli 8.12.: alla menyval i samma stil (ingen svart knapp, inga ikoner), Sortiment har bara pilen för megamenyn. */
+/* SB:s val (John 7.12.): diskret rad överst, en huvudrad, menyrad och en megameny med alla 7 kategorier (Innosearch 17.12.) och Branscher med 5 branschsidor. Olli 8.12.: alla menyval i samma stil (ingen svart knapp, inga ikoner), Sortiment har bara pilen för megamenyn. */
 .hdr{width:100%;font-family:Inter,system-ui,sans-serif;color:#1a1a1a;background:#ffffff;border-bottom:1px solid #e2e2e0}
 .hdr a{color:#111111}.hdr a:hover{color:#474747}
 .hdr .wrap{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
@@ -48,6 +48,7 @@ body{margin:0}
 .hdr .mega{border-top:1px solid #e2e2e0;background:#ffffff;box-shadow:0 12px 24px rgba(0,0,0,0.08)}
 .hdr .mega .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-direction:column;gap:24px}
 .hdr .s-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px}
+.hdr .s-grid.br{grid-template-columns:repeat(5,minmax(0,1fr))}
 .hdr .s-col{display:flex;flex-direction:column;min-width:0}
 .hdr .s-col .h{font-family:Archivo,Inter,sans-serif;font-weight:700;font-size:17px;text-decoration:none;color:#111111;padding:0 0 8px}
 .hdr .s-col .h small{font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:#6b6b69}
@@ -119,6 +120,7 @@ body{margin:0}
 <nav class="nav" aria-label="Huvudmeny">
 <div class="wrap">
 <button type="button" class="{{ sortCls }}" onClick="{{ toggleSort }}" aria-expanded="{{ sortExp }}" aria-controls="sb-mega">Sortiment<i class="fa-solid fa-chevron-down sb-ic" aria-hidden="true" style="font-size: 14px; line-height: 1"></i></button>
+<button type="button" class="{{ brCls }}" onClick="{{ toggleBr }}" aria-expanded="{{ brExp }}" aria-controls="sb-br">Branscher<i class="fa-solid fa-chevron-down sb-ic" aria-hidden="true" style="font-size: 14px; line-height: 1"></i></button>
 <a class="ni nf" href="SvProduktguide.dc.html" aria-current="{{ finderCur }}">Hitta rätt produkt</a>
 <a class="{{ guiCls }}" href="SvGuider.dc.html">Guider</a>
 <a class="ni" href="SvForetag.dc.html" aria-current="{{ forCur }}">Företag och projekt</a>
@@ -139,6 +141,19 @@ body{margin:0}
 </div>
 </div>
 </sc-if>
+<sc-if value="{{ brOn }}" hint-placeholder-val="{{ false }}">
+<div class="mega" id="sb-br">
+<div class="wrap">
+<div class="s-grid br">
+<sc-for list="{{ br }}" as="b" hint-placeholder-count="5">
+<div class="s-col"><a class="h" href="{{ b.href }}" aria-current="{{ b.cur }}">{{ b.nav }}</a>
+<sc-for list="{{ b.links }}" as="s" hint-placeholder-count="5"><a class="s" href="{{ s.href }}">{{ s.label }}</a></sc-for>
+<a class="all" href="{{ b.href }}">Till sidan</a></div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{ drawerOn }}" hint-placeholder-val="{{ false }}">
 <div class="drawer" id="sb-drawer">
 <a class="finder" href="SvProduktguide.dc.html"><i class="fa-regular fa-compass sb-ic" aria-hidden="true" style="font-size: 18px; line-height: 1"></i>Hitta rätt produkt</a>
@@ -151,6 +166,12 @@ body{margin:0}
 </div>
 </sc-if>
 </sc-for>
+<button type="button" class="dc" onClick="{{ brAcc }}" aria-expanded="{{ brAccExp }}" aria-controls="sb-acc-br">Branscher<i class="fa-solid fa-chevron-down sb-ic" aria-hidden="true" style="font-size: 14px; line-height: 1"></i></button>
+<sc-if value="{{ brAccOpen }}">
+<div class="dsubs" id="sb-acc-br">
+<sc-for list="{{ br }}" as="b"><a href="{{ b.href }}">{{ b.nav }}</a></sc-for>
+</div>
+</sc-if>
 <div class="dl">
 <a href="SvGuider.dc.html">Guider</a>
 <a href="SvForetag.dc.html">Företag och projekt</a>
@@ -197,6 +218,7 @@ class Component extends DCLogic {
       { id: "vatten-och-avlopp", nav: "Vatten & avlopp", title: "Vatten & avlopp", n: 26, subs: [["brunnar", "Brunnar för vatten och dagvatten", 11], ["pumphus", "Pumphus och brunnsöverbyggnad", 2], ["avskiljare-och-tankar", "Avskiljare, tankar och minireningsverk", 8], ["tryckror", "Tryckrör och sjöledningsvikter", 5]] },
       { id: "stodmurar-och-markforstarkning", nav: "Stödmurar & markförstärkning", title: "Stödmurar & markförstärkning", n: 29, subs: [["stodmurar", "Stödmurar och L-stöd", 12], ["geotextil", "Geotextil, spont och markgaller", 7], ["grodevakuering", "Grod- och kräldjursevakuering", 8]] }
     ];
+    const BR = [{"id": "jarnvag", "nav": "För järnväg & ställverk", "links": [["SvSortiment.dc.html?kat=kabelbrunnar&sub=jarnvagsmaterial", "Järnvägsmaterial"], ["SvSortiment.dc.html?kat=kabelbrunnar&sub=kabelrannor", "Kabelrännor"], ["SvSortiment.dc.html?kat=kabelbrunnar&sub=kabelbrunnar", "Kabelbrunnar"], ["SvSortiment.dc.html?kat=fundament&sub=stolpfundament", "Stolpfundament och stolprör"]]}, {"id": "el-tele-fiber", "nav": "För el, tele & fiber", "links": [["SvSortiment.dc.html?kat=kabelbrunnar&sub=kabelbrunnar", "Kabelbrunnar"], ["SvSortiment.dc.html?kat=kabelbrunnar&sub=lock", "Lock till kabelbrunnar"], ["SvSortiment.dc.html?kat=kabelbrunnar&sub=kabelskyddsror", "Kabelskyddsrör"], ["SvSortiment.dc.html?kat=kabelbrunnar&sub=kabelrannor", "Kabelrännor"]]}, {"id": "kommun-va", "nav": "För kommun & VA", "links": [["SvSortiment.dc.html?kat=vatten-och-avlopp", "Vatten & avlopp"], ["SvSortiment.dc.html?kat=brunnslock&sub=betackningar-gjutjarn", "Betäckningar i gjutjärn"], ["SvSortiment.dc.html?kat=brunnslock&sub=lock-och-sil-gjutjarn", "Lock och sil i gjutjärn"], ["SvSortiment.dc.html?kat=brunnstillbehor&sub=fallskydd", "Fallskydd för brunnar"], ["SvSortiment.dc.html?kat=brunnstillbehor&sub=stegar-och-stegjarn", "Stegar och stegjärn"]]}, {"id": "markentreprenad", "nav": "För markentreprenad", "links": [["SvSortiment.dc.html?kat=stodmurar-och-markforstarkning", "Stödmurar & markförstärkning"], ["SvSortiment.dc.html?kat=fundament", "Fundament & plintar"], ["SvSortiment.dc.html?kat=kabelbrunnar&sub=kabelskyddsror", "Kabelskyddsrör"], ["SvSortiment.dc.html?kat=brunnslock&sub=betackningar-gjutjarn", "Betäckningar i gjutjärn"]]}, {"id": "villa-fritidshus", "nav": "För villa & fritidshus", "links": [["SvSortiment.dc.html?kat=brunnslock&sub=latta-brunnslock", "Lätta brunnslock"], ["SvSortiment.dc.html?kat=vatten-och-avlopp&sub=pumphus", "Pumphus och brunnsöverbyggnad"], ["SvSortiment.dc.html?kat=fundament&sub=betongplintar", "Betongplintar"], ["SvSortiment.dc.html?kat=fundament&sub=markskruvar", "Markskruvar"], ["SvSortiment.dc.html?kat=luckor&sub=krypgrundsluckor", "Krypgrundsluckor"]]}];
     // </sb-cats>
 
     // Määrät: tuoteperheet kuten kategoriasivun listassa (toissijainen kategoria mukana). Jos sivu on ladannut catalog.js:n, lasketaan siitä.
@@ -216,6 +238,7 @@ class Component extends DCLogic {
         allLabel: 'Visa alla ' + n, accId: 'sb-acc-' + i, accOpen: S.acc === i, accExp: String(S.acc === i),
         acc: () => this.setState({ acc: S.acc === i ? null : i }) };
     });
+    const br = BR.map((b) => ({ nav: b.nav, href: 'SvBransch.dc.html?b=' + b.id, cur: String(page === 'SvBransch' && typeof location !== 'undefined' && new URLSearchParams(location.search).get('b') === b.id ? 'page' : false), links: b.links.map((l) => ({ href: l[0], label: l[1] })) }));
     const sortCur = this.props.current === 'sortiment' || /^Sv(Sortiment|Kategori|Produkt)$/.test(page);
     const cur = (p) => (p ? 'page' : 'false');
     return {
@@ -226,8 +249,11 @@ class Component extends DCLogic {
       guiCls: 'ni' + (/^Sv(Guider|Artikel)/.test(page) ? ' cur' : ''),
       inklPressed: String(vat === 'inkl'), exklPressed: String(vat === 'exkl'),
       setInkl: () => set('inkl'), setExkl: () => set('exkl'),
-      sortCls: 'ni sort' + (sortCur ? ' cur' : ''), sortExp: String(!!S.open), megaOn: !!S.open,
-      toggleSort: () => this.setState({ open: S.open ? null : true }),
+      sortCls: 'ni sort' + (sortCur ? ' cur' : ''), sortExp: String(S.open === true), megaOn: S.open === true,
+      toggleSort: () => this.setState({ open: S.open === true ? null : true }),
+      br: br, brCls: 'ni sort' + (page === 'SvBransch' ? ' cur' : ''), brExp: String(S.open === 'br'), brOn: S.open === 'br',
+      toggleBr: () => this.setState({ open: S.open === 'br' ? null : 'br' }),
+      brAcc: () => this.setState({ acc: S.acc === 'br' ? null : 'br' }), brAccOpen: S.acc === 'br', brAccExp: String(S.acc === 'br'),
       cats: cats, drawerOn: S.drawer, drawerExp: String(S.drawer),
       toggleDrawer: () => this.setState({ drawer: !S.drawer, open: null })
     };
