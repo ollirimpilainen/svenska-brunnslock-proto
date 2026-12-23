@@ -66,7 +66,6 @@ body{margin:0}
 .hdr .dsubs .dall{font-weight:600}
 .hdr .dl{display:flex;flex-direction:column;margin-top:12px}
 .hdr .dl a{display:flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
-.hdr .dvat{display:flex;align-items:center;justify-content:space-between;min-height:52px;font-weight:600}
 /* Smal desktop, t.ex. 1024 */
 @media (max-width: 1200px){
   .hdr .ni{padding:0 9px;font-size:14px}
@@ -77,7 +76,9 @@ body{margin:0}
 }
 /* Mobil: allt nås från knappen Meny */
 @media (max-width: 760px){
-  .hdr .top,.hdr .nav,.hdr .mega{display:none !important}
+  .hdr .nav,.hdr .mega,.hdr .top a{display:none !important}
+  .hdr .top .wrap{min-height:44px;padding:0 16px}
+  .hdr .vat button{min-height:36px;padding:0 14px}
   .hdr .main{flex-wrap:wrap;gap:8px;padding:10px 16px}
   .hdr .logo{width:132px;height:36px}
   .hdr .search{order:3;flex:1 1 100%}
@@ -177,14 +178,8 @@ body{margin:0}
 <a href="SvForetag.dc.html">Företag och projekt</a>
 <a href="SvKundservice.dc.html">Kundservice</a>
 <a href="SvOffert.dc.html">Begär offert</a>
-<a href="SvKontakt.dc.html">Kontakt</a>
+<a href="SvKontakt.dc.html">Kontakta oss</a>
 <a href="tel:+46920520056">Ring oss 0920-52 00 56</a>
-</div>
-<div class="dvat"><span>Priser</span>
-<div class="vat" role="group" aria-label="Priser">
-<button type="button" onClick="{{ setInkl }}" aria-pressed="{{ inklPressed }}">inkl. moms</button>
-<button type="button" onClick="{{ setExkl }}" aria-pressed="{{ exklPressed }}">exkl. moms</button>
-</div>
 </div>
 </div>
 </sc-if>

@@ -35,7 +35,7 @@ a{color:#111111}a:hover{color:#474747}
 .hb-well{display:grid;grid-template-columns:52px minmax(0,1fr) 18px;gap:16px;align-items:center;min-height:72px;padding:12px 20px;text-decoration:none;color:#111111;border-top:1px solid #e2e2e0;transition:background-color 160ms cubic-bezier(.25,1,.5,1)}
 .hb-well:first-child{border-top:0}
 .hb-well:hover{background:#f5f5f4}
-.hb-well:focus-visible,.hb-guide:focus-visible,.hb-row:focus-visible{outline:3px solid #111111;outline-offset:-3px}
+.hb-well:focus-visible,.hb-guide:focus-visible{outline:3px solid #111111;outline-offset:-3px}
 .hb-guides{display:flex;flex-direction:column;border-top:1.5px solid #111111}
 .hb-guide{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:32px;align-items:center;padding:24px 0;border-bottom:1px solid #e2e2e0;text-decoration:none;color:#111111}
 .hb-thumb{width:100%;aspect-ratio:4 / 3;border-radius:10px;background-blend-mode:multiply}
@@ -44,8 +44,6 @@ a{color:#111111}a:hover{color:#474747}
 .hb-mat{display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px;align-items:center;padding:40px 48px;border-radius:16px;background:#f5f5f4}
 .hb-steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;max-width:62ch}
 .hb-end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start;border-top:1px solid #e2e2e0;padding-top:48px}
-.hb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #e2e2e0;text-decoration:none;color:#111111}
-.hb-row:hover b{text-decoration:underline}
 @media (max-width:760px){
   .hb-page{gap:56px}
   .hb-hero{grid-template-columns:minmax(0,1fr);gap:16px}
@@ -183,14 +181,6 @@ body{font-variant-numeric:tabular-nums}
 
 <div class="hb-end">
 <div style="display: flex; flex-direction: column; gap: 32px">
-<section aria-labelledby="hb-none" style="display: flex; flex-direction: column; gap: 12px">
-<h2 id="hb-none" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; color: #111111; margin: 0; font-size: 26px">{{ h.noneTitle }}</h2>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid #e2e2e0">
-<sc-for list="{{ h.none }}" as="x" hint-placeholder-count="3">
-<li><a href="{{ x.href }}" class="hb-row"><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><b>{{ x.title }}</b><span style="font-size: 14px; color: #474747">{{ x.text }}</span></span><span style="font-size: 14px; font-weight: 600; white-space: nowrap">{{ x.cta }}</span></a></li>
-</sc-for>
-</ul>
-</section>
 <section aria-labelledby="hb-help" style="display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 10px; background: #f5f5f4">
 <h2 id="hb-help" style="font-family: Archivo, Inter, sans-serif; font-weight: 800; color: #111111; margin: 0; font-size: 26px">{{ h.helpTitle }}</h2>
 <p style="margin: 0; color: #474747; max-width: 56ch">{{ h.helpText }}</p>
@@ -270,23 +260,20 @@ class Component extends DCLogic {
             ['plast', 'slat', L('Plastbrunn', 'Muovikaivo'), L('Lock för plastbrunnar', 'Kannet muovikaivoihin')],
             ['vet', 'vet', L('Vet inte', 'En tiedä'), L('Hoppa över frågan', 'Ohita kysymys')]
           ].map((x) => ({ href: x[0] === 'vet' ? guideHref('brunnslock', {}, 1) : guideHref('brunnslock', { typ: x[0] }), title: x[2], sub: x[3], i_betong: x[1] === 'betong', i_slat: x[1] === 'slat', i_korr: x[1] === 'korr', i_hal: x[1] === 'hal', i_vet: x[1] === 'vet' })),
-          otherTitle: L('Luckor, kabelbrunnar och plintar', 'Luukut, kaapelikaivot ja plintit'),
+          otherTitle: L('Söker du något annat?', 'Etsitkö jotain muuta?'),
           // Kaapelikaivoille ja perustuksille ei ole apuria julkaisussa: suorat linkit kategorioihin, joissa on suodattimet
           guides: [
             { href: guideHref('luckor', {}, 0), title: GUIDES.luckor.hub[0], text: GUIDES.luckor.hub[1], meta: GUIDES.luckor.hub[2], go: T.hubStart, img: 'https://www.svenskabrunnslock.se/wp-content/uploads/overfalsad_lucka_1.png', alt: L('Överfalsad lucka i varmförzinkat stål', 'Kuumasinkitty limiluukku') },
             { href: P.cat + '?kat=kabelbrunnar&sub=kabelbrunnar', title: L('Kabelbrunnar', 'Kaapelikaivot'), text: L('Filtrera på invändigt mått, belastningsklass och material.', 'Suodata sisämitan, kuormitusluokan ja materiaalin mukaan.'), meta: L('Kategori med filter', 'Kategoria ja suodattimet'), go: L('Till kabelbrunnar', 'Kaapelikaivoihin'), img: 'https://www.svenskabrunnslock.se/wp-content/uploads/oxpro_2.jpg', alt: L('Kompositbrunn OXPRO', 'Komposiittikaivo OXPRO') },
-            { href: P.cat + '?kat=fundament&sub=betongplintar', title: L('Betongplintar', 'Betoniplintit'), text: L('Filtrera på modell och höjd. Räkna åt mig: ring oss eller skicka uppgifter, så räknar vi lasten.', 'Suodata mallin ja korkeuden mukaan. Laske puolestani: soita tai lähetä tiedot, niin laskemme kuorman.'), meta: L('Kategori med filter', 'Kategoria ja suodattimet'), go: L('Till betongplintar', 'Betoniplintteihin'), img: 'https://www.svenskabrunnslock.se/wp-content/uploads/Betongplint-TP-400-1.jpg', alt: L('Betongplint TP', 'Betoniplintti TP') }
+            { href: P.cat + '?kat=fundament&sub=betongplintar', title: L('Betongplintar', 'Betoniplintit'), text: L('Filtrera på modell och höjd. Räkna åt mig: ring oss eller skicka uppgifter, så räknar vi lasten.', 'Suodata mallin ja korkeuden mukaan. Laske puolestani: soita tai lähetä tiedot, niin laskemme kuorman.'), meta: L('Kategori med filter', 'Kategoria ja suodattimet'), go: L('Till betongplintar', 'Betoniplintteihin'), img: 'https://www.svenskabrunnslock.se/wp-content/uploads/Betongplint-TP-400-1.jpg', alt: L('Betongplint TP', 'Betoniplintti TP') },
+            { href: P.cat + '?kat=brunnslock&sub=betackningar-gjutjarn', title: L('Betäckningar i gjutjärn', 'Valurautakannet'), text: L('Filtrera på belastningsklass, från B125 till F900, och material.', 'Suodata kuormitusluokan (B125:stä F900:aan) ja materiaalin mukaan.'), meta: L('Kategori med filter', 'Kategoria ja suodattimet'), go: L('Till betäckningar', 'Valurautakansiin'), img: 'https://www.svenskabrunnslock.se/wp-content/uploads/7035939.jpg', alt: L('Flytande betäckning i segjärn', 'Kelluva valurautakansi') },
+            { href: P.cat + '?kat=kabelbrunnar&sub=jarnvagsmaterial', title: L('Järnvägsmaterial', 'Rautatietarvikkeet'), text: L('Planeringslådor, plattformar för kabelskåp och bryggstolpar. Lock och tillbehör finns under Kabelbrunnar & kabelskydd.', 'Sepelilaatikot, kaapelikaappien alustat ja pylväät. Kannet ja tarvikkeet ovat kaapelikaivojen alla.'), meta: L('Kategori med filter', 'Kategoria ja suodattimet'), go: L('Till järnvägsmaterial', 'Rautatietarvikkeisiin'), img: 'https://www.svenskabrunnslock.se/wp-content/uploads/planeringslada-makadam-jarnvag-550mm-s60-fram.jpg', alt: L('Planeringslåda för makadam', 'Sepelin tasauslaatikko') },
+            { href: P.cat + '?kat=vatten-och-avlopp&sub=avskiljare-och-tankar', title: L('Avskiljare och tankar', 'Erottimet ja säiliöt'), text: L('Dimensionering kräver beräkning. Skicka uppgifterna, så dimensionerar vi.', 'Mitoitus vaatii laskentaa. Lähetä tiedot, niin mitoitamme.'), meta: L('Kategori med filter', 'Kategoria ja suodattimet'), go: L('Till avskiljare och tankar', 'Erottimiin ja säiliöihin'), img: 'https://www.svenskabrunnslock.se/wp-content/uploads/Glasfibertank-15-m3.jpeg', alt: L('Sluten tank i glasfiber', 'Umpisäiliö lasikuidusta') }
           ].map((x) => Object.assign(x, { thumbStyle: 'background: #e2e2e0 url("' + x.img + '") center / cover no-repeat' })),
           matTitle: L('Mäta brunnen: ett mått räcker', 'Mittaa kaivo: yksi mitta riittää'), matSvg: L('Ring sedd ovanifrån: innermåttet är hålet, yttermåttet är ringens ytterkant', 'Rengas ylhäältä: sisämitta on aukko, ulkomitta on renkaan ulkoreuna'),
           matInner: L('Innermått', 'Sisämitta'), matOuter: L('Yttermått', 'Ulkomitta'),
           matSteps: brunnslock.mg.steps, matNote: L('Innermåttet räcker för att hitta ett lätt lock. Med yttermåttet blir förslaget säkrare.', 'Sisämitta riittää kevyen kannen löytämiseen. Ulkomitan kanssa ehdotus on varmempi.'),
           matCta: L('Har du måttet? Starta guiden', 'Onko mitta valmiina? Aloita apuri'),
-          noneTitle: L('Ingen guide för det du söker?', 'Etsimällesi ei ole apuria?'),
-          none: [
-            { href: P.cat + '?kat=brunnslock&sub=betackningar-gjutjarn', title: L('Betäckningar i gjutjärn', 'Valurautakannet'), text: L('Betäckningar i gjutjärn från B125 till F900. Filtrera på belastningsklass och material.', 'Valurautakannet B125:stä D400:aan. Suodata kuormitusluokan ja materiaalin mukaan.'), cta: L('Till betäckningar i gjutjärn', 'Valurautakansiin') },
-            { href: P.cat + '?kat=kabelbrunnar&sub=jarnvagsmaterial', title: L('Järnvägsmaterial', 'Rautatietarvikkeet'), text: L('Planeringslådor, plattformar för kabelskåp och bryggstolpar. Lock och tillbehör finns under Kabelbrunnar & kabelskydd.', 'Sepelilaatikot, kaapelikaappien alustat ja pylväät. Kannet ja tarvikkeet ovat kaapelikaivojen alla.'), cta: L('Till järnvägsmaterial', 'Rautatietarvikkeisiin') },
-            { href: P.cat + '?kat=vatten-och-avlopp', title: L('Avskiljare, pumpar och tankar', 'Erottimet, pumput ja säiliöt'), text: L('Dimensionering kräver beräkning. Skicka uppgifterna, så dimensionerar vi.', 'Mitoitus vaatii laskentaa. Lähetä tiedot, niin mitoitamme.'), cta: L('Till Vatten & avlopp', 'Vesi ja viemäri') }
-          ],
           helpTitle: L('Osäker ändå?', 'Epävarma silti?'), helpText: L('Skicka ett foto och ett mått, eller ring oss. Vi hjälper dig välja, och dina svar följer med så att du inte behöver upprepa något.', 'Lähetä kuva ja yksi mitta tai soita. Autamme valitsemaan, ja vastauksesi kulkevat mukana, joten mitään ei tarvitse toistaa.'), helpPhoto: L('Skicka foto och mått', 'Lähetä kuva ja mitat'), helpHref: 'SvKontakt.dc.html',
           faqTitle: L('Vanliga frågor', 'Usein kysyttyä'),
           faq: [

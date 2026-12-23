@@ -85,6 +85,7 @@ body{font-variant-numeric:tabular-nums}
 </div>
 <sc-if value="{{ leadLong }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ toggleLead }}" aria-expanded="{{ leadOpen }}" style="align-self: flex-start; border: 0; background: none; padding: 0; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer; min-height: 44px">{{ leadLabel }}</button></sc-if>
 </sc-if>
+<sc-if value="{{ hasClsNote }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #474747; max-width: 68ch">Locket avgör hela brunnens belastningsklass. Lock finns från A15 till F900. <span title="Svenska Brunnslock bekräftar uppgiften" style="display: inline-block; vertical-align: 1px; padding: 0 7px; border: 1.5px dashed #8a8a88; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #474747; line-height: 1.6">Bekräftas av SB</span></p></sc-if>
 </div>
 
 <!-- 6 Avaintiedot nimettyinä arvoina (T + P) -->
@@ -693,6 +694,7 @@ class Component extends DCLogic {
       // Belastningsklass med samma piktogram som kategorisidans kort (support.js SBLoadClass)
       clsChips: !okv('cls') || !W.SBLoadClass ? [] : it.cls.length <= 3 ? it.cls.slice().sort((a, b) => CLS_ORDER.indexOf(a) - CLS_ORDER.indexOf(b)).map((k) => W.SBLoadClass.chip(k, LANG)) : [W.SBLoadClass.badge(it, LANG)].filter(Boolean),
       hasArt: !!it.sku, artLabel: T.art + (it.sku || ''), copyLabel: St.copied ? T.copied : T.copy, copyArt: () => { try { navigator.clipboard.writeText(it.sku); } catch (e) {} this.setState({ copied: true }); },
+      hasClsNote: /^Kompositbrunn OXPRO\b/.test(it.n || ''),
       hasLead: lead.length > 0, lead: lead, leadLong: leadLong, leadOpen: String(St.leadOpen), leadStyle: leadLong ? leadMask(St.leadOpen) : 'max-width: 68ch', leadLabel: St.leadOpen ? T.leadLess : T.leadMore, toggleLead: () => this.setState({ leadOpen: !St.leadOpen }),
 
       hasStamps: isBasta || isGar5, isBasta: isBasta, isGar5: isGar5,

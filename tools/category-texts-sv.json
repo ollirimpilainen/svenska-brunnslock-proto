@@ -632,7 +632,7 @@
   ]
  },
  "luckor": {
-  "intro": "Luckor för mark, golv och krypgrund: körbara luckor, plana och överfalsade markluckor, inspektionsluckor, golvluckor, krypgrundsluckor, säkerhets- och evakueringsluckor, durkplåtsluckor och luckor efter mått.",
+  "intro": "Luckor för mark, golv, vägg och krypgrund, även körbara. Vi har också inspektions- och säkerhetsluckor, och kan offerera luckor efter mått.",
   "introDraft": true,
   "blocks": [
    {
@@ -984,9 +984,13 @@
   "faq": []
  },
  "kabelbrunnar": {
-  "intro": "Vi levererar olika typer av kabelbrunnar till ett flertal infrastrukturområden som till järnvägar, ställverk, vindkraftsparker, mm.",
-  "introDraft": false,
+  "intro": "Kabelbrunnar, lock, kabelrännor och kabelskyddsrör för bland annat järnväg och ställverk.",
+  "introDraft": true,
   "blocks": [
+   {
+    "t": "p",
+    "x": "Vi levererar olika typer av kabelbrunnar till ett flertal infrastrukturområden som till järnvägar, ställverk, vindkraftsparker, mm."
+   },
    {
     "t": "h3",
     "x": "Kabelbrunn: central komponent för effektiv kabelhantering"
@@ -1880,7 +1884,7 @@
   ]
  },
  "fundament": {
-  "intro": "Fundament och plintar för byggen och anläggningar i mark: betongplintar, markskruvar, stolpfundament, stolpskor och beslag samt stolpar och stolprör.",
+  "intro": "Fundament för byggen och anläggningar i mark. Välj mellan betongplintar, markskruvar och stolpfundament, och komplettera med stolpskor och beslag.",
   "introDraft": true,
   "blocks": [
    {
@@ -2118,7 +2122,7 @@
   "faq": []
  },
  "vatten-och-avlopp": {
-  "intro": "Produkter för vatten och avlopp: dagvattenbrunnar, vattenmätarbrunnar, bevattningsbrunnar, pumpar och pumpbrunnar, brunnsöverbyggnader och pumphus, fett- och oljeavskiljare, tankar och minireningsverk, tryckrör i PE och sjöledningsvikter.",
+  "intro": "Brunnar för vatten och dagvatten, pumphus, avskiljare, tankar och minireningsverk samt tryckrör och sjöledningsvikter.",
   "introDraft": true,
   "blocks": [
    {
@@ -2353,7 +2357,7 @@
   "faq": []
  },
  "mark-och-anlaggning": {
-  "intro": "Produkter för mark och anläggning: stödmurar och L-stöd i betong, geotextil och markförstärkning, plastspont, markgaller och trädskydd, grod- och kräldjursevakuering och balkdragare.",
+  "intro": "Stödmurar och L-stöd, geotextil, spont och markgaller. Här finns också produkter för grod- och kräldjursevakuering.",
   "introDraft": true,
   "blocks": [
    {
@@ -2536,7 +2540,7 @@
   ]
  },
  "brunnstillbehor": {
-  "intro": "Tillbehör för brunnar och säkerhet: teleskoprör och manschetter, tätningsringar och avluftningsventiler, locköppnare, fallskydd för brunnar, trumögon, stegjärn och glasfiberstegar.",
+  "intro": "Tillbehör som gör brunnen tät, säker och lätt att öppna. Här finns tätningslister, avluftningsventiler, locköppnare, stegar, trumögon, fallskydd och teleskoprör.",
   "introDraft": true,
   "blocks": [
    {

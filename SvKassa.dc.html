@@ -205,7 +205,7 @@ class Component extends DCLogic {
     const opt = (on) => 'display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; padding: 10px 14px; border-radius: 10px; cursor: pointer; font-size: 15px; ' + (on ? 'border: 2px solid #111111; background: #f5f5f4' : 'border: 1px solid #e2e2e0; background: #ffffff');
     const pays = fo
       ? [ { id: 'faktura', label: 'Faktura för företag', text: 'Fakturan kommer via e-post. Referensen syns på fakturan.' } ]
-      : [ { id: 'klarna', label: 'Klarna eller Qliro', text: 'Kort, Swish, faktura eller delbetalning.' }, { id: 'pfaktura', label: 'Faktura', text: 'Eventuell fakturaavgift visas innan du beställer.' } ];
+      : [ { id: 'klarna', label: 'Klarna', text: 'Kort, Swish, faktura eller delbetalning.' }, { id: 'pfaktura', label: 'Faktura', text: 'Eventuell fakturaavgift visas innan du beställer.' } ];
     const payNow = pays.find((p) => p.id === S.pay) ? S.pay : pays[0].id;
     const SBc = typeof window !== 'undefined' ? window.SBCart : null;
     // Tyhjä kori: ei keksitä demorivejä (demokori: ?demo)

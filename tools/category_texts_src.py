@@ -92,7 +92,7 @@ RECIPES = {
     'luckor/kundanpassade': {'parts': [('luckor/kundanpassade-luckor', 'all')], 'check': '(lock/kund) "De senaste 10 åren" ajantasaisuus.'},
 
     # ---------------- Kabelbrunnar & kabelskydd ----------------
-    'kabelbrunnar': {'parts': [('kabelbrunnar-2', 'all')], 'faq': ['kabelbrunn'], 'check': 'Vanha Kabelbrunnar-teksti (oli osa el/kabelbrunn-tekstiä).'},
+    'kabelbrunnar': {'intro': 'Kabelbrunnar, lock, kabelrännor och kabelskyddsrör för bland annat järnväg och ställverk.', 'intro_draft': True, 'parts': [('kabelbrunnar-2', 'all')], 'faq': ['kabelbrunn'], 'check': 'Vanha Kabelbrunnar-teksti (oli osa el/kabelbrunn-tekstiä).'},
     'kabelbrunnar/komposit': {'parts': [('kabelbrunnar-2/kabelbrunn-i-komposit', 'all'), ('kabelbrunnar-2/oxpro', 'all'), ('kabelbrunnar-2/kabelbrunn-nexus', 'all', 'Kabelbrunn NEXUS'),
                                         ('kabelbrunnar-2/opto-slingbrunn', 'all', 'Optobrunn och slingbrunn')],
                               'check': 'UC, OXPRO, NEXUS ja opto yhdistetty. Skarvlåda siirretty betoniin (John 7.12.).'},
@@ -331,7 +331,7 @@ NEW_DRAFTS = {
         P('Det lätta brunnslocket har belastningsklass A15 och är avsett för grönområden och gångytor. Behöver brunnen höjas? Se förhöjningsringar och passdelar.'),
     ],
     'luckor': [
-        P('Luckor för mark, golv och krypgrund: körbara luckor, plana och överfalsade markluckor, inspektionsluckor, golvluckor, krypgrundsluckor, säkerhets- och evakueringsluckor, durkplåtsluckor och luckor efter mått.'),
+        P('Luckor för mark, golv, vägg och krypgrund, även körbara. Vi har också inspektions- och säkerhetsluckor, och kan offerera luckor efter mått.'),
         H3('Välj efter placering och belastning'),
         P('Körbara luckor finns i belastningsklasser från B125 till F900, i gjutjärn och komposit. Golvluckor finns i aluminium för ingjutning (A15) och som infill-luckor i varmförzinkat stål (D400). Inspektionsluckorna är brandklassade och har lås.'),
         P('Luckor i andra mått tillverkas på beställning. Använd produktguiden för luckor, eller ring oss på 0920-52 00 56.'),
@@ -351,7 +351,7 @@ NEW_DRAFTS = {
         P('Planeringslåda för makadam och grus, utvecklad för planeringsarbeten vid järnväg och infrastruktur, exempelvis inför läggning av kabelkanal. Lådan finns i arbetsbredderna 550 och 950 mm, anpassade för Trafikverkets och SL:s kabelränna 350 och 535. Kantstål i slitstål finns som reservdel.'),
     ],
     'fundament-main': [
-        P('Fundament och plintar för byggen och anläggningar i mark: betongplintar, markskruvar, stolpfundament, stolpskor och beslag samt stolpar och stolprör.'),
+        P('Fundament för byggen och anläggningar i mark. Välj mellan betongplintar, markskruvar och stolpfundament, och komplettera med stolpskor och beslag.'),
         H3('Betongplintar och markskruvar'),
         P('Betongplintar med bred fot finns i fyra modeller, från AP med maxbelastning 900 kg till KP+ med maxbelastning 10 000 kg. Markskruvar i varmförzinkat stål skruvas ner direkt i marken och används som grund utan gjutning.'),
         H3('Stolpfundament'),
@@ -359,7 +359,7 @@ NEW_DRAFTS = {
         P('Ring oss på 0920-52 00 56 om du vill ha hjälp att välja fundament.'),
     ],
     'vatten': [
-        P('Produkter för vatten och avlopp: dagvattenbrunnar, vattenmätarbrunnar, bevattningsbrunnar, pumpar och pumpbrunnar, brunnsöverbyggnader och pumphus, fett- och oljeavskiljare, tankar och minireningsverk, tryckrör i PE och sjöledningsvikter.'),
+        P('Brunnar för vatten och dagvatten, pumphus, avskiljare, tankar och minireningsverk samt tryckrör och sjöledningsvikter.'),
         H3('Brunnar och pumpar'),
         P('Vattenmätarbrunnar, bevattningsbrunnar och dagvattenbrunnar i polyeten. Pumpar för borrade och grävda brunnar, pumpbrunnar och isolerade pumphus.'),
         H3('Avskiljare, tankar och rör'),
@@ -383,7 +383,7 @@ NEW_DRAFTS = {
         P('Plastspont är korrosions- och UV-beständig och kan vibreras, tryckas eller grävas ner. Den kan ersätta stålspont och används bland annat i hamnar, dammar, kanaler, diken och för att stabilisera slänter.'),
     ],
     'mark': [
-        P('Produkter för mark och anläggning: stödmurar och L-stöd i betong, geotextil och markförstärkning, plastspont, markgaller och trädskydd, grod- och kräldjursevakuering och balkdragare.'),
+        P('Stödmurar och L-stöd, geotextil, spont och markgaller. Här finns också produkter för grod- och kräldjursevakuering.'),
         P('Flera produkter i kategorin offereras efter behov. Ring oss på 0920-52 00 56 eller begär offert.'),
         H3('Balkdragare'),
         P('Stedox balkdragare håller ihop träskarvar medan du fäster dem. Det extra långa spärrhandtaget gör att en person kan rikta in och montera tunga element utan extra hjälp. Modellen Hammer Down har smidda krokar som slås in i träet, och Screw Down har skruvfästen som minskar risken för sprickbildning i känsliga träslag.'),
@@ -393,7 +393,7 @@ NEW_DRAFTS = {
         P('Produkterna offereras efter behov. Ring oss på 0920-52 00 56 eller begär offert.'),
     ],
     'tillbehor': [
-        P('Tillbehör för brunnar och säkerhet: teleskoprör och manschetter, tätningsringar och avluftningsventiler, locköppnare, fallskydd för brunnar, trumögon, stegjärn och glasfiberstegar.'),
+        P('Tillbehör som gör brunnen tät, säker och lätt att öppna. Här finns tätningslister, avluftningsventiler, locköppnare, stegar, trumögon, fallskydd och teleskoprör.'),
         H3('Säkerhet'),
         P('Fallskydd monteras i brunnen och trumögon i dagvattenledningens in- och utlopp för att förhindra olyckor. Stegjärn används som nedstigningshjälpmedel i brunnar.'),
         P('Ring oss på 0920-52 00 56 om du vill veta vilket tillbehör som passar din brunn.'),

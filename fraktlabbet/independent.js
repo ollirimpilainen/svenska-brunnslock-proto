@@ -12,7 +12,8 @@
   var LIMIT_HOME_KG = 30;       // rule 3
   var LIMIT_HEAVY_KG = 150;     // rule 4
   var LARGE_PER_PALLET = 10;    // rules 3, 4, 5 and pallet step 2/3
-  var KG_PER_PALLET = 1000;     // pallet step 2/3
+  var KG_PER_PALLET = 800;      // general pallet, step 2/3
+  var KG_RIDING_FREE = 1000;    // other goods on plinth and Betonglock pallets, step 2
   var MAX_PALLETS = 5;          // rule 6
 
   var PRICE_OMBUD = 172;
@@ -178,12 +179,12 @@
 
     if (hasSpecial) {
       steps.push('  Step 1: plinth pallets ' + nPlint + ' (sum of shares ' + round6(plintUnits / PLINT_UNITS_PER_PALLET) + ', rounded up), Betonglock 1000 pallets ' + nB1000 + ', Betonglock 1200 pallets ' + nB1200 + '.');
-      var excessKg = Math.max(0, otherKg - KG_PER_PALLET);
+      var excessKg = Math.max(0, otherKg - KG_RIDING_FREE);
       var excessLarge = Math.max(0, otherLarge - LARGE_PER_PALLET);
       var byKg = Math.ceil(round6(excessKg / KG_PER_PALLET));
       var byLarge = Math.ceil(excessLarge / LARGE_PER_PALLET);
       nGeneral = Math.max(byKg, byLarge);
-      steps.push('  Step 2: other goods ' + otherKg + ' kg and ' + otherLarge + ' large ride free up to ' + KG_PER_PALLET + ' kg and ' + LARGE_PER_PALLET + ' large; excess ' + round6(excessKg) + ' kg needs ' + byKg + ', excess ' + excessLarge + ' large needs ' + byLarge + ', so ' + nGeneral + ' extra general pallet(s).');
+      steps.push('  Step 2: other goods ' + otherKg + ' kg and ' + otherLarge + ' large ride free up to ' + KG_RIDING_FREE + ' kg and ' + LARGE_PER_PALLET + ' large; excess ' + round6(excessKg) + ' kg needs ' + byKg + ', excess ' + excessLarge + ' large needs ' + byLarge + ', so ' + nGeneral + ' extra general pallet(s).');
     } else {
       var gKg = Math.ceil(round6(otherKg / KG_PER_PALLET));
       var gLarge = Math.ceil(otherLarge / LARGE_PER_PALLET);
@@ -230,8 +231,8 @@
     'Only the gardspump concrete lids get their own Betonglock pallet type: "Betonglock 1000/600 ..." = Betonglock 1000 pallet (2 080 kr, 2 per pallet) and "Betonglock 1200/600 ..." = Betonglock 1200 pallet (2 750 kr, 2 per pallet). Reason: sections 1 and 3.1 say the Betonglock 1000 and 1200 classes hold exactly these two products, while the other concrete lids (34) are in the Pall class. So "Betonglock 1000 till brunnsring.", "Betonglock 1200 med manhal", "Betonglock 1000 Korbart" and other concrete lids are general pallet goods counted by weight. AMBIGUITY: section 3.2 says "plinteilla ja betonikansilla on oma lavatyyppi" and lists "Betonglock 1000 ja 1200: 2", which could also be read as covering every 1000 or 1200 Betonglock.',
     'Betonglock 1000 and Betonglock 1200 are separate pallet types (different prices) and do not mix with each other or with plinth pallets ("Lavatyypit eivat sekoitu").',
     'All other goods (small, large, general pall goods, AP plinths, other concrete lids, unrecognised pall/plint names) form the "other goods" pool, measured by their weight and by the count of large (skrym) items. Plinth and Betonglock weight is not part of this pool.',
-    'With plinth or Betonglock pallets present, the free allowance for other goods is 1 000 kg and 10 large items in total for the whole cart (not per special pallet; the text gives one allowance). Extra general pallets = max(ceil(excess kg / 1000), ceil(excess large / 10)), where excess is the amount over the allowance; 0 when within it.',
-    'Without plinth or Betonglock pallets: general pallets = max(ceil(other kg / 1000), ceil(large / 10), 1).',
+    'With plinth or Betonglock pallets present, the free allowance for other goods is 1 000 kg and 10 large items in total for the whole cart (not per special pallet; the text gives one allowance). Extra general pallets = max(ceil(excess kg / 800), ceil(excess large / 10)), where excess is the amount over the allowance; 0 when within it.',
+    'Without plinth or Betonglock pallets: general pallets = max(ceil(other kg / 800), ceil(large / 10), 1).',
     'Pallet price = 2 400 per plinth pallet + 2 080 per Betonglock 1000 pallet + 2 750 per Betonglock 1200 pallet + 1 480 per general pallet. The old rule "1 480 kr per 8 kpl" for the Pall class is not used: the new model counts general pallets by weight and large items only.',
     'Unknown fr codes are treated as general pallet goods (not small, not large).',
     'qty that is not a finite number is treated as 0. Prices are SEK incl. VAT as in the document.'

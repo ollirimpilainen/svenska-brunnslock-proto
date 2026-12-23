@@ -19,7 +19,7 @@ for (const f of ['catalog.js', 'support.js']) {
 const freight = (lines) => ctx.SBCart.freight(lines, 'sv');
 
 // ---------- esimerkkiarvot (rahtimalli.md 3.2), yksi paikka ----------
-const V = { OMBUD_KG: 20, HOME_KG: 30, HEAVY_KG: 150, PALLET_KG: 1000, LARGE_PER: 10, MAX_PALLETS: 5,
+const V = { OMBUD_KG: 20, HOME_KG: 30, HEAVY_KG: 150, PALLET_KG: 800, RIDER_KG: 1000, LARGE_PER: 10, MAX_PALLETS: 5,
   P: { ombud: 172, home: 590, heavy: 1240, general: 1480, plint: 2400, betong1000: 2080, betong1200: 2750 } };
 const OWN = { TP200: { type: 'plint', per: 30 }, TP600: { type: 'plint', per: 20 }, KP: { type: 'plint', per: 8 }, KPplus: { type: 'plint', per: 4 },
   BL1000: { type: 'betong1000', per: 2 }, BL1200: { type: 'betong1200', per: 2 } };
@@ -43,7 +43,7 @@ function oracle(lines) {
   const n = {}; for (const t in share) n[t] = Math.ceil(share[t] - 1e-9);
   const hasOwn = Object.keys(n).length > 0;
   const general = hasOwn
-    ? Math.max(Math.ceil(Math.max(0, otherKg - V.PALLET_KG) / V.PALLET_KG), Math.ceil(Math.max(0, large - V.LARGE_PER) / V.LARGE_PER))
+    ? Math.max(Math.ceil(Math.max(0, otherKg - V.RIDER_KG) / V.PALLET_KG), Math.ceil(Math.max(0, large - V.LARGE_PER) / V.LARGE_PER))
     : Math.max(1, Math.ceil(W / V.PALLET_KG), Math.ceil(large / V.LARGE_PER));
   if (general) n.general = (n.general || 0) + general;
   const pallets = Object.values(n).reduce((a, b) => a + b, 0);
@@ -88,13 +88,13 @@ const B = [
   ['kori 30 kg', [L('skrym', 15, 2)], 'home'], ['kori 30,1 kg', [L('skrym', 30.1, 1)], 'heavy'],
   ['kori 150 kg', [L('pall', 50, 3)], 'heavy'], ['kori 150,1 kg', [L('pall', 150.1, 1)], 'pallet'],
   ['10 isoa yleislavalla', [L('skrym', 16, 10)], 'pallet'], ['11 isoa', [L('skrym', 16, 11)], 'pallet'],
-  ['yleislava 1 000 kg', [L('pall', 100, 10)], 'pallet'], ['yleislava 1 000,1 kg', [L('pall', 100.01, 10)], 'pallet'],
+  ['yleislava 800 kg', [L('pall', 80, 10)], 'pallet'], ['yleislava 800,1 kg', [L('pall', 80.01, 10)], 'pallet'],
 ];
 for (const [n, ls, k] of B) { const r = run(ls), o = oracle(ls); check('raja: ' + n + ' = ' + k, r.kind === k, show(r)); check('raja vs oracle: ' + n, same(r, o), show(r) + ' / ' + show(o)); }
 check('raja: 10 isoa = 1 lava', run([L('skrym', 16, 10)]).pallets === 1);
 check('raja: 11 isoa = 2 lavaa', run([L('skrym', 16, 11)]).pallets === 2);
-check('raja: 1 000 kg = 1 lava', run([L('pall', 100, 10)]).pallets === 1);
-check('raja: 1 000,1 kg = 2 lavaa', run([L('pall', 100.01, 10)]).pallets === 2);
+check('raja: 800 kg = 1 lava', run([L('pall', 80, 10)]).pallets === 1);
+check('raja: 800,1 kg = 2 lavaa', run([L('pall', 80.01, 10)]).pallets === 2);
 for (const [nm, own, kg] of [['TP 200', OWN.TP200, 45], ['TP 600', OWN.TP600, 67], ['KP', OWN.KP, 144], ['KP+', OWN.KPplus, 360], ['Betonglock 1000', OWN.BL1000, 225], ['Betonglock 1200', OWN.BL1200, 300]]) {
   const fr = own.type === 'plint' ? 'plint' : 'pall';
   const atCap = run([L(fr, kg, own.per, own)]), over = run([L(fr, kg, own.per + 1, own)]);

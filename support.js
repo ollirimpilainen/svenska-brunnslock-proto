@@ -311,7 +311,7 @@
   var FREIGHT_HOME_MAX_KG = 30;     // koko kori enintään 30 kg: kotiinkuljetus pakettina (DSV 30, DHL Parcel Connect 31,5, PostNord 35)
   var FREIGHT_HEAVY_MAX_KG = 150;   // koko kori enintään 150 kg: tung kotiinkuljetus rahtina kotiovelle (uusi porras, SB päättää)
   var FREIGHT_RIDER_MAX_KG = 1000;  // muut tuotteet kulkevat lavojen mukana enintään 1 000 kg, sen yli lisää yleislavoja
-  var FREIGHT_PALLET_MAX_KG = 1000; // yleislava enintään 1 000 kg (SB vahvisti 4.12., F10)
+  var FREIGHT_PALLET_MAX_KG = 800;  // yleislava enintään 800 kg (Fortnoxin raja, voimassa kunnes SB vastaa; SB sanoi 4.12. 1 000 kg)
   var FREIGHT_LARGE_PER_PALLET = 10; // isoja tuotteita (esim. Composite-kannet) enintään 10 per lava (SB vahvisti 4.12., F10)
   var FREIGHT_MAX_PALLETS = 5;      // yli 5 lavaa: rahti offeroidaan, ei lisätä summaan (Olli 4.12., F11)
   var FREIGHT_OMBUD_PRICE = 172, FREIGHT_HOME_PRICE = 590;
@@ -538,7 +538,7 @@
       if (c5) {
         // 2 Lavat: lavatuotteet osuuksina lavatyypeittäin (summa pyöristetään ylöspäin), eri tyypit lasketaan yhteen.
         // Muut tuotteet kulkevat lavojen mukana enintään 1 000 kg; sen yli ne vievät lisää yleislavoja.
-        // Ilman lavatuotteita yli 150 kg:n kori menee yleislavoille painon mukaan (enintään 1 000 kg per lava).
+        // Ilman lavatuotteita yli 150 kg:n kori menee yleislavoille painon mukaan (enintään 800 kg per lava).
         var n = {};
         Object.keys(share).forEach(function (k) { n[k] = Math.ceil(share[k] - 1e-9); });
         // Isot tuotteet vievät tilaa: lavoja vähintään kappalemäärän mukaan (FREIGHT_LARGE_PER_PALLET). Plinttilavojen mukana kulkee enintään 1 000 kg ja 10 isoa tuotetta.
